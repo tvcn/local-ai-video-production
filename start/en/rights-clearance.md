@@ -96,11 +96,12 @@ Write “uncertain” as a to-do and never release on a feeling. Replacing an as
 
 ## Page basis
 
-- Version and date: tool and model parameters were checked on checked 2026-12-18 against official public pages and the cards here. Prices, quotas, queues and regional availability change; re-check the official page before you run it. Next price and version review: 2027-01-01.
-- License: the tool or model's own license and commercial terms govern. “Free / open source / see official” here is a finding label, not a licensing conclusion.
-- Reproducibility: the steps, prompts, settings and checks are reproducible; queue position, model version and account quota are not. Re-test with the troubleshooting table.
-- Asset labels: real footage is marked “not AI-generated”; official screenshots are marked “official public page”; unlabelled images are illustrative, not this page's test output.
 
+
+- Date and version: tool and model parameters for “Commercial Use and Rights Check for AI Video” rest on official public pages and the cards here, checked 2026-12-18; prices, quotas, queues and regional availability change, so re-check the official page before use (next review 2027-01-01).
+- License: the official page sets the licence and commercial terms for each tool or model; “free / open source / see official” is a finding label, not a licensing conclusion.
+- Reproducibility: the steps, prompts, settings and acceptance checks are reproducible; platform queues, model versions and account quotas are not, so retest against the fix table.
+- Asset labels: “not AI-generated” means real-shot sample, “official public page” means official screenshot, and images without a label are illustrative, not outputs tested on this page.
 ## Next
 
 After rights pass, run the export spec check at /en/deliver/export/ or fix picture issues at /en/fix/.

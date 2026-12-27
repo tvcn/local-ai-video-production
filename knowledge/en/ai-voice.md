@@ -93,11 +93,12 @@ Opening line, numbers and units, brand name and closing call to action. Regenera
 
 ## Page basis
 
-- Version and date: tool and model parameters were checked on checked 2026-12-18 against official public pages and the cards here. Prices, quotas, queues and regional availability change; re-check the official page before you run it. Next price and version review: 2027-01-01.
-- License: the tool or model's own license and commercial terms govern. “Free / open source / see official” here is a finding label, not a licensing conclusion.
-- Reproducibility: the steps, prompts, settings and checks are reproducible; queue position, model version and account quota are not. Re-test with the troubleshooting table.
-- Asset labels: real footage is marked “not AI-generated”; official screenshots are marked “official public page”; unlabelled images are illustrative, not this page's test output.
 
+
+- Version check: “AI Voice and Voice Cloning Limits: What Is Usable” draws on tool and model details verified on 2026-12-18 from official public pages and cards; prices, quotas, queues and regional availability move, so consult the official page before you start (next review 2027-01-01).
+- License: tool and model licences and commercial terms follow the official pages; “free / open source / see official” is only a search label and not a licensing conclusion.
+- Reproducibility: steps, prompts, parameters and checklists can be reproduced; platform queues, model versions and account quotas cannot, so retest with the failure table.
+- Asset labels: “not AI-generated” marks real-shot samples, “official public page” marks official screenshots; unlabelled images are illustrative, not outputs tested on this page.
 ## Next
 
 After voice-over, add lip sync and ambience at /en/drama/audio/ or check exports at /en/deliver/export/.

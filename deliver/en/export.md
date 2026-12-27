@@ -118,11 +118,12 @@ ffmpeg -i input.mp4 -c:v libx264 -preset slow -crf 18 -pix_fmt yuv420p -r 30 -c:
 
 ## Page basis
 
-- Version and date: tool and model parameters were checked on checked 2026-12-18 against official public pages and the cards here. Prices, quotas, queues and regional availability change; re-check the official page before you run it. Next price and version review: 2027-01-01.
-- License: the tool or model's own license and commercial terms govern. “Free / open source / see official” here is a finding label, not a licensing conclusion.
-- Reproducibility: the steps, prompts, settings and checks are reproducible; queue position, model version and account quota are not. Re-test with the troubleshooting table.
-- Asset labels: real footage is marked “not AI-generated”; official screenshots are marked “official public page”; unlabelled images are illustrative, not this page's test output.
 
+
+- Version and date: for “Export, platform specs and 12-point QC”, tool and model parameters were checked against official public pages and the cards here on 2026-12-18. Prices, quotas, queues and regional availability change, so re-check the official page before you run it (next review 2027-01-01).
+- License: each tool or model follows its own official licence and commercial terms; “free / open source / see official” is a finding label here, not a licensing conclusion.
+- Reproducibility: steps, prompts, settings and checklists are reproducible; platform queues, model versions and account quotas are not, so retest against the fix table.
+- Asset labels: “not AI-generated” marks real-shot samples; “official public page” marks official screenshots; unlabelled images are illustrative, not outputs tested on this page.
 ## Downloads
 
 - [Platform specs](../../assets/templates/en/platform-specs.csv) Six platforms

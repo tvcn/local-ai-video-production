@@ -95,11 +95,12 @@ Sharpening amplifies blocks and noise, especially in motion. Clean exposure and 
 
 ## Page basis
 
-- Version and date: tool and model parameters were checked on checked 2026-12-18 against official public pages and the cards here. Prices, quotas, queues and regional availability change; re-check the official page before you run it. Next price and version review: 2027-01-01.
-- License: the tool or model's own license and commercial terms govern. “Free / open source / see official” here is a finding label, not a licensing conclusion.
-- Reproducibility: the steps, prompts, settings and checks are reproducible; queue position, model version and account quota are not. Re-test with the troubleshooting table.
-- Asset labels: real footage is marked “not AI-generated”; official screenshots are marked “official public page”; unlabelled images are illustrative, not this page's test output.
 
+
+- Review date: parameters for tools and models in “Compression and Recompression Softness: Diagnose Before Export” were checked on 2026-12-18 against official public pages and the cards here. Prices, quotas, queues and regional availability may change, so check the official page before running it (next review 2027-01-01).
+- Licensing: commercial use of a tool or model is governed by its current official licence page; labels such as “free / open source / see official” are search clues, not a licensing conclusion.
+- Reproducibility: the steps, prompts, settings and checklists can be followed again; platform queues, model versions and account quotas cannot, so retest any drift against the fix table.
+- Image labels: “not AI-generated” means a real-shot sample, “official public page” means an official screenshot, and unlabelled images are illustrative rather than outputs tested here.
 ## Next
 
 After compression passes, finish 12-item QC at /en/deliver/export/ or check other picture issues at /en/fix/.
