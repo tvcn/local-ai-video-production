@@ -1,6 +1,6 @@
 # 本地 AI 做视频开放课程与实战片场 / Local AI Video Production
 
-> TVCN 的开源 AI 视频内容仓，只对应 **AI 做视频站**（ai.tvcn.org）：**122 篇中英双语 Markdown（61 对，17 个栏目）**，覆盖本地优先的 AI 视频生产、AI 短剧、短视频、工作流、模型选型、工具、排障与交付；核心是「实战片场 Studio V2」——围绕 50 秒横屏主样片《渡口的灯》（The Ferry Lamp）的 10 个工位中英 40 页教材、24 个模板、38 张原创图解、6 个工作流、8 份基准文件与可下载样例包。
+> TVCN 的开源 AI 视频内容仓，只对应 **AI 做视频站**（ai.tvcn.org）：**122 篇中英双语 Markdown（61 对，17 个栏目）**，覆盖本地优先的 AI 视频生产、AI 短剧、短视频、工作流、模型选型、工具、排障与交付；核心是「实战片场 Studio V2」——围绕 50 秒横屏主样片《渡口的灯》（The Ferry Lamp）的 10 个工位中英 40 页教材、24 个模板、38 张原创图解、4 个 ComfyUI 工作流（工作流包共 6 个文件，含模型清单与说明）、8 份基准文件与可下载样例包。
 >
 > 关键词：local AI video production · local-first AI video · AI short drama · ComfyUI · Ollama · LTX · Qwen-Image · text-to-video · video generation · bilingual course。
 
@@ -19,7 +19,7 @@
 ```text
 local-ai-video-production/
 ├─ studio/{zh,en}/                实战片场 Studio V2：10 个工位中英各 20 页（40 页）
-├─ studio/assets/studio/          模板 24 · 图解 38 · 工作流 6 · 基准 8 · 样例 71 · 下载 6 · 脚本 6
+├─ studio/assets/studio/          模板 24 · 图解 38 · 工作流 4（另模型清单/说明 2）· 基准 8 · 样例 71 · 下载 6 · 脚本 6
 ├─ start/ drama/ short/ workflow/ models/ tools/ brand/ explainer/
 ├─ music-video/ travel/ fix/ knowledge/ deliver/ lab/ articles/ about/
 ├─ assets/                        图解、官方公开页截图、示例素材与模板
@@ -79,4 +79,4 @@ local-ai-video-production/
 
 ## English
 
-Open **local-first AI video production** curriculum and studio from TVCN: **122 bilingual Markdown pages** (61 zh/en pairs across 17 sections) covering route planning, AI short dramas, short videos, workflows, models, tools, troubleshooting and delivery. The centrepiece is **Studio V2**, a ten-station bilingual track (40 pages) built around the 50-second landscape main sample *The Ferry Lamp*, with 24 templates, 38 original diagrams, 6 workflows, 8 benchmark files and downloadable starter/sample packs. Every page is plain Markdown with frontmatter, tables, checklists and relative links that work on GitHub. Chinese and English pages are paired by `translation_key` but edited for their own readers. Content is licensed CC BY-SA 4.0; tools, prices, models and licences follow their official pages. Sister repositories: [video-production-course](https://github.com/tvcn/video-production-course), [visual-media-history](https://github.com/tvcn/visual-media-history), [video-watch-guide](https://github.com/tvcn/video-watch-guide), [free-video-resources](https://github.com/tvcn/free-video-resources).
+Open **local-first AI video production** curriculum and studio from TVCN: **122 bilingual Markdown pages** (61 zh/en pairs across 17 sections) covering route planning, AI short dramas, short videos, workflows, models, tools, troubleshooting and delivery. The centrepiece is **Studio V2**, a ten-station bilingual track (40 pages) built around the 50-second landscape main sample *The Ferry Lamp*, with 24 templates, 38 original diagrams, 4 ComfyUI workflows (6 files in the workflow pack including the model manifest and README), 8 benchmark files and downloadable starter/sample packs. Every page is plain Markdown with frontmatter, tables, checklists and relative links that work on GitHub. Chinese and English pages are paired by `translation_key` but edited for their own readers. Content is licensed CC BY-SA 4.0; tools, prices, models and licences follow their official pages. Sister repositories: [video-production-course](https://github.com/tvcn/video-production-course), [visual-media-history](https://github.com/tvcn/visual-media-history), [video-watch-guide](https://github.com/tvcn/video-watch-guide), [free-video-resources](https://github.com/tvcn/free-video-resources).
