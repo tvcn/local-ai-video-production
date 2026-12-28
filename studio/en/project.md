@@ -105,7 +105,7 @@ On 2026-12-27 the RTX 5090 Laptop 24GB machine (Ultra 9 275HX, 63.4GB RAM, Comfy
 | 08 Finish | mix 0.45 s, loudnorm 0.93 + 0.90 s, final encode 22.09 s, QC 2.01 s |
 | 09 Deliver | delivery zip 75,133,118 B; sample kit 77 files 31,626,359 B |
 
-**Licence boundary**: Qwen-Image 2512, Qwen3-TTS 0.6B CustomVoice, ACE-Step 1.5 turbo are Apache-2.0; faster-whisper small is MIT; LXGW WenKai Medium is OFL 1.1; ambience and ten effects are self-made; LTX-2.5 is limited free commercial (about < US$10M annual revenue, no direct competition), logged. Zero-restriction projects switch video to Wan 2.2 5B (Apache-2.0).
+**Licence boundary**: Qwen-Image 2512 and Qwen3-TTS 0.6B CustomVoice are Apache-2.0, ACE-Step 1.5 turbo is MIT; faster-whisper small is MIT; LXGW WenKai Medium is OFL 1.1; ambience and ten effects are self-made; LTX-2.5 is conditional free commercial (under US$10M combined annual revenue, no direct competition, AI disclosure as required), logged. Zero-condition projects switch video to Wan 2.2 5B (Apache-2.0).
 
 ## Acceptance checklist
 

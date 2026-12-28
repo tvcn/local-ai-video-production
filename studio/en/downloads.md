@@ -44,7 +44,7 @@ Each zip has a matching `.sha256` and `.manifest.json` with per-file bytes and h
 |---|---|---|
 | `templates/zh/`, `templates/en/` | 12 templates per language: 00 project brief, 01 story beats, 02 script, 03 shotlist.csv, 04 character and set sheets, 05 audio-cue.md, 06 prompt-pack.md, 07 edit-timeline.csv, 08 QC checklist, 09 cost-time log, 10 licence ledger, 11 archive manifest | Copy into `ferry-lamp-film/` station by station; already filled with the V2 sample data |
 | `scripts/` | 4 Node production scripts (`run-comfy-workflow.mjs`, `render-cut.mjs`, `mix-audio.mjs`, `qc-report.mjs`) and 2 read-only self-checks (`check-local-ai.ps1`, `.sh`) | Run the check once, then call scripts at Stations 04/06/07/08 |
-| `workflows/` | 4 ComfyUI API workflows (`qwen-image-2512-t2i-1280x720`, `ltx25-i2v-1280x704-5s`, `wan22-ti2v-5b-i2v-720p-5s` zero-limit fallback, `upscale-to-1920x1080`) + `models.json` + `README.md` | Station 04 uses Qwen-Image 2512 landscape; Station 06 uses LTX-2.5 1280×704 or Wan 2.2 5B for zero restriction |
+| `workflows/` | 4 ComfyUI API workflows (`qwen-image-2512-t2i-1280x720`, `ltx25-i2v-1280x704-5s`, `wan22-ti2v-5b-i2v-720p-5s` zero-condition fallback, `upscale-to-1920x1080`) + `models.json` + `README.md` | Station 04 uses Qwen-Image 2512 landscape; Station 06 uses LTX-2.5 1280×704 (conditional free commercial, logged) or Wan 2.2 5B for zero conditions |
 | `timeline.json` | Single source of truth: ten cut points, five VO lines, ten effects, five subtitles, grade and export settings | Every station reads it; never hand-edit copies |
 | `benchmarks/` | 2026-12-27 reference data: The Ferry Lamp V2 end-to-end summary JSON, 19 keyframe and 25 take raw logs, audio/finish logs, stage CSV, AI review notes | Compare models and plan schedules; measure your own machine too |
 | `diagrams/` | 38 original SVG diagrams (19 per language) | Offline viewing or matching pages |
@@ -96,7 +96,7 @@ sha256sum -c ferry-lamp-sample-kit.zip.sha256
 - [ ] `ferry-lamp-sample-kit.zip` SHA-256 equals `220e297f…` and contains 77 files
 - [ ] `templates/zh/` and `templates/en/` each hold 12 files, all in the ten-shot / 50-second spec
 - [ ] `timeline.json` cut points are 0/5/10/…/50; VO starts are 0.6/5.8/15.5/30.6/45.4
-- [ ] `workflows/models.json` lists only the V2 stack, with non-commercial or research models removed; LTX-2.5's cap is recorded and Wan 2.2 5B is the zero-limit route
+- [ ] `workflows/models.json` lists only the V2 stack, with non-commercial or research models removed; LTX-2.5's conditions (revenue, no direct competition, AI disclosure) are recorded and Wan 2.2 5B is the zero-condition route
 - [ ] Unzipped into a separate folder, never over an existing project
 
 ## Common failures and fixes

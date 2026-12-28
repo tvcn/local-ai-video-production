@@ -26,7 +26,7 @@ This is the **2026-12-27 V2 reference-machine main-sample run log**: the fixed p
 - **AI-generated reference sample, not a universal quality promise.** Changing GPU, model version or seed changes the result; rejected takes and failure notes are kept.
 - **Story and pacing**: a landscape three-act film — Keep (0–20 s) → Lamp (20–40 s) → Handover (40–50 s) — with 10 shots × 5 s and all 5 narration lines moving the plot; no dialogue.
 - **Pipeline:** Qwen-Image 2512 made 5 reference boards + 10 1280×720 shot first frames (15 first-round + 4 q2 retries) → LTX-2.5 (1280×704 native, 24 fps, 121 frames) made 2–3 takes per shot, 24 in total, plus 1 no-person S03 re-roll (25 total) → render-cut hard-cuts ten shots → mix-audio mixes five sound groups (narration, music, adaptive ambience, ten effects) → two-pass loudnorm → cool-teal/warm-amber grade + unsharp + light grain + vignette + opening title + 5 Chinese subtitles → 7 QC checks.
-- **Licences:** main video model LTX-2.5 (capped free commercial licence: entity annual revenue below about US$10M, check current official terms); Qwen-Image 2512 / Qwen3-TTS / ACE-Step 1.5 are Apache-2.0, faster-whisper is MIT. Title and subtitles use open-source **LXGW WenKai Medium (SIL OFL 1.1)** instead of proprietary system fonts; ambience and ten effects are procedural Python synthesis. **MiniMax H3 was a local technical comparison only, neither in the film nor published; SeedVR2 was not integrated or used.**
+- **Licences:** main video model LTX-2.5 (conditional free commercial licence: combined annual revenue below US$10M, no direct competition, AI disclosure; check current official terms); Qwen-Image 2512 and Qwen3-TTS are Apache-2.0, ACE-Step 1.5 and faster-whisper are MIT. Title and subtitles use open-source **LXGW WenKai Medium (SIL OFL 1.1)** instead of proprietary system fonts; ambience and ten effects are procedural Python synthesis. **MiniMax H3 was a local technical comparison only and is not in the film; its conditional free terms are not used for releases in the US, EU, UK or Korea and require under US$20M revenue plus “Powered by MiniMax H3” credit. SeedVR2 was not integrated or used.**
 - **Zero-restriction alternative:** a new project that needs fully free commercial use with no limits should switch video to Wan 2.2 5B (Apache-2.0); it was not used in this film and is recorded only as a fallback.
 
 <figure class="studio-figure" data-studio-figure="shot-map">
@@ -70,7 +70,7 @@ This is the **2026-12-27 V2 reference-machine main-sample run log**: the fixed p
 - **Every cut is a 5 s hard cut:** no transitions or longer shots; that is the pacing limit of the 5 s LTX workflow.
 - **No human blind review or human viewing test:** QC is automated script checks plus AI/proxy frame review; the page does not claim human sign-off.
 - **Shared GPU queue:** keyframes, BGM and LTX shared the queue with another project; `queue_s` is reported separately and never mixed into GPU execution time.
-- **H3 and Wan 2.2:** H3 was tested locally for comparison only, not in the film and not published; Wan 2.2 is only an unrestricted fallback and was not used for the main sample.
+- **H3 and Wan 2.2:** H3 is not used in this film (its conditional free terms exclude releases in the US/EU/UK/Korea, cap revenue at US$20M and require “Powered by MiniMax H3” credit); Wan 2.2 is only a zero-condition fallback and was not used for the main sample.
 
 ## Sources
 
@@ -91,5 +91,5 @@ This is the **2026-12-27 V2 reference-machine main-sample run log**: the fixed p
 
 - Machine and software versions are on [hardware](/en/studio/stack/hardware/) and [model matrix](/en/studio/stack/models/); all timings and VRAM are single-machine, single-day readings, not long-term averages.
 - Stations 01–03 did not call Ollama this round; the [benchmarks page](/en/studio/benchmarks/) lists only The Ferry Lamp V2 end-to-end measurements, with no mixed datasets.
-- Only commercially usable models and assets (including capped free commercial licences) are used; the font is open-source LXGW WenKai (OFL 1.1); per-item evidence is on the [licences page](/en/studio/stack/licenses/) and in `license-ledger.csv` inside the sample kit.
+- Only models and assets that pass the free-commercial gate are used (zero-condition Apache-2.0/MIT plus LTX-2.5 under logged conditional terms); the font is open-source LXGW WenKai (OFL 1.1); per-item evidence is on the [licences page](/en/studio/stack/licenses/) and in `license-ledger.csv` inside the sample kit.
 - Templates, diagrams, sample kits and all ten station lessons now follow The Ferry Lamp V2 specs; the site and download cards promote only this version.

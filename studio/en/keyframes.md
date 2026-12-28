@@ -32,7 +32,7 @@ Keyframes decide whether the film holds together. If Lao Zhou wears glasses in o
 - **Tasks (19) = 5 boards + 10 first frames (q1) + 4 second passes (q2)** for S03, S04, S05 and S10.
 - **Final pick**: boards K1_laozhou_t2, K2, K3, K4; first frames S01/S02/S06/S07/S08/S09 use q1, and S03/S04/S05/S10 use q2.
 
-**Hard licence rule**: use unrestricted free commercial models first (Apache-2.0 / MIT), and never put non-commercial or research weights (FLUX.1 dev, FLUX.2 klein 9B, Qwen-Image 2.1) into the pipeline. Qwen-Image 2512 is Apache-2.0.
+**Hard licence rule**: pass the free-commercial gate first and log every condition; zero-condition Apache-2.0 / MIT models remain the fallback. Never put non-commercial or research weights (FLUX.1 dev, FLUX.2 klein 9B, Qwen-Image 2.1) into the pipeline. Qwen-Image 2512 is Apache-2.0; FLUX 3 Klein (under US$5M revenue) is a conditional option for multi-reference sets.
 
 **Not for**: people who skip the boards and go straight to batch sampling; fixing a character later costs ten times more.
 

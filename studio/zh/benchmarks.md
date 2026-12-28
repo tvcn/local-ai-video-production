@@ -27,7 +27,7 @@ related: [ai.studio-stack-models, ai.studio-choose, ai.studio-voice, ai.studio-f
 - **GPU 纯执行合计 1,744.2 秒 ≈ 29.1 分钟**：关键帧 157.8 秒 + BGM 20.3 秒 + LTX-2.5 镜头 1,566.1 秒；另加共享 GPU 排队 731.4 分钟（关键帧 366.6 + LTX 364.9），排队不混进执行耗时。
 - **整体显存峰值 23,936 MiB**（LTX 阶段），Qwen-Image 关键帧 23,678 MiB，BGM 14,600 MiB；24GB 卡能跑但余量只有 500–600 MiB。
 - **成片 50.000 秒 / 1920×1080 / 24fps / H.264 High 11,365 kbps / AAC 194 kbps**，实测 −14.23 LUFS / TP −1.29 dBTP / LRA 6.40；QC **7/7** 通过；faster-whisper ASR 回核 5 句旁白全部出现。
-- **选型顺序**：先过许可门槛（完全免费商用无限制优先，限额免费商用登记）→ 质量优先 → 同质量限制更少。本片视频用 LTX-2.5（限额条款）、图像/旁白/配乐全为 Apache-2.0；要求零限制的视频项目改用 Wan 2.2 5B。
+- **选型顺序**：先过“可免费商用”门槛（允许附条件，但须逐项登记核对）→ 范围内画质/效果优先 → 同档看适配度、口碑与限制更少。本片视频用 LTX-2.5（附条件免费商用，已登记）；图像 Qwen-Image 2512 与旁白 Qwen3-TTS 为 Apache-2.0，配乐 ACE-Step 1.5 为 MIT；要求零条件的视频项目改用 Wan 2.2 5B（Apache-2.0）。
 
 <figure class="studio-figure" data-studio-figure="bench-scorecard">
   <img src="/assets/studio/diagrams/bench-scorecard.svg" alt="《渡口的灯》基准记分卡：关键帧 157.8 秒、BGM 20.3 秒、LTX-2.5 1566.1 秒，GPU 合计 1744.2 秒，峰值显存 23936 MiB，成片 50 秒 1080p24，响度 -14.23 LUFS，QC 7 项全过" width="960" height="420" loading="lazy" decoding="async">
@@ -39,10 +39,10 @@ related: [ai.studio-stack-models, ai.studio-choose, ai.studio-voice, ai.studio-f
 | 阶段 | 模型 / 工具 | 任务数 | 执行耗时 | 排队（另计） | 显存峰值 |
 |---|---|---|---|---|---|
 | 04 关键帧 | Qwen-Image 2512（Apache-2.0） | 19（5 板 + 10 首帧 + 4 张 q2 重跑） | 157.8 秒（单任务 6.0–20.2 秒，均值 8.3 秒） | 21,993.8 秒（366.6 分钟） | 23,678 MiB |
-| 05 配乐 | ACE-Step 1.5 turbo（Apache-2.0） | 2 条 50 秒选 1 | 20.3 秒（take1 15.4 / take2 4.9） | — | 14,600 MiB |
+| 05 配乐 | ACE-Step 1.5 turbo（MIT） | 2 条 50 秒选 1 | 20.3 秒（take1 15.4 / take2 4.9） | — | 14,600 MiB |
 | 05 旁白 | Qwen3-TTS 0.6B CustomVoice（Apache-2.0，CPU） | 5 句 × 3 take = 15 条 | 245.9 秒（CPU） | — | — |
 | 05 回听 | faster-whisper small（MIT，CPU int8） | 15 条 take + 成片 | 27.3 秒（take）；成片 load 43.72 + 转写 3.41 秒 | — | — |
-| 06 镜头 | LTX-2.5（限额免费商用） | 25 条（首轮 24 + S03 重跑 1） | 1,566.1 秒（单条 58.4–78.2 秒，均值 62.6 秒） | 21,893.1 秒（364.9 分钟） | 23,936 MiB |
+| 06 镜头 | LTX-2.5（附条件免费商用，已登记） | 25 条（首轮 24 + S03 重跑 1） | 1,566.1 秒（单条 58.4–78.2 秒，均值 62.6 秒） | 21,893.1 秒（364.9 分钟） | 23,936 MiB |
 | 07 粗剪 | FFmpeg `render-cut.mjs` | 10 镜 → 50 秒 | 14.4 秒 | — | — |
 | 08 混音 | FFmpeg `mix-audio.mjs` | 5 旁白 + BGM + AMB + 10 SFX | 0.45 秒 | — | — |
 | 08 响度 | FFmpeg loudnorm 两遍 | 50 秒 | 0.93 + 0.90 秒 | — | — |
@@ -83,7 +83,7 @@ related: [ai.studio-stack-models, ai.studio-choose, ai.studio-voice, ai.studio-f
 3. **执行与排队分开记**：`elapsed_s` 从 execution_start 到 execution_success；`queue_s` 单列，共享队列不混进模型速度。
 4. **质量不是只看“好看”**：按可检查的硬规则打分——人物身份一致（眼镜/胡须/服装）、构图约束（仅一盏灯、无人物）、手部与脸稳定性、镜头运动是否失控、灯焰是否过曝。
 5. **至少 2 条 take 再比较**：单条抽卡偶然性太大；本片 25 条 take 里也有明显失败版本。
-6. **许可与成本同列**：非商用/研究许可模型不进候选；LTX-2.5 的限额条款如实写在表里，不与 Apache-2.0 混为一谈。
+6. **许可与成本同列**：非商用/研究许可模型不进候选；LTX-2.5 的附条件条款如实写在表里，不与 Apache-2.0 混为一谈。
 
 **推荐命令（把本机实测追加到 `bench.jsonl`）**
 
@@ -109,7 +109,7 @@ related: [ai.studio-stack-models, ai.studio-choose, ai.studio-voice, ai.studio-f
 - [ ] 成片响度、真峰值、码率、时长来自成片复测或 `qc.json`
 - [ ] 对比其他模型时对齐任务集、分辨率、硬件与软件版本
 - [ ] 至少记录 2 条 take 的成败与选片理由，失败版本不删
-- [ ] 模型许可列清楚：Apache-2.0 / MIT / OFL / 自制 / 限额条款分别标注
+- [ ] 模型许可列清楚：Apache-2.0 / MIT / OFL / 自制 / 附条件免费商用分别标注
 - [ ] 把本机数据写进 `bench.jsonl`，注明硬件与日期
 
 ## 常见失败与修复

@@ -8,7 +8,7 @@ type: studio
 level: beginner
 deep_minutes: 12
 hero_eyebrow: "实战片场 · STUDIO"
-updated: 2026-12-27
+updated: 2026-12-28
 last_verified: '2026-12-27'
 review_due: '2027-06-25'
 source_kind: sourced
@@ -25,7 +25,7 @@ related: [ai.studio-project, ai.studio-choose, ai.studio-stack-install, ai.studi
 
 - **主样片就是教材**：全站 10 个工位、模板、图解、样例包和测试统一用《渡口的灯》**50.000 秒 / 1920×1080 / 24fps / 10 镜 × 5 秒 / 5 句旁白 / 零对白**，不再混用任何旧教学例。
 - **本地优先**：能本地做完全部分工的，全部给本地方案（Ollama、ComfyUI、FFmpeg + 开源权重）；云端只在显卡不够或某个模型确实需要时补位，一屏讲清，不抢主线。
-- **许可先过门槛**：新项目只选**完全免费商用、无使用限制**的模型（优先 Apache-2.0 / MIT），非商用或研究许可（FLUX.1 dev、FLUX.2 klein 9B、Qwen-Image 2.1 等）禁用；《渡口的灯》成片用的 LTX-2.5 属“年营收约 <US$10M 限额免费商用”，已如实登记，要求零限制的换 Wan 2.2 5B（Apache-2.0）兜底。
+- **许可先过门槛**：第一门槛是**可免费商用**——允许年营收、地域、署名、AI 标识等附条件，但必须逐项登记核对；过门槛后在范围内按画质/效果优先、同档看管线适配度与社区口碑，Apache-2.0 / MIT 模型留作零条件降级；非商用或研究许可（FLUX.1 dev、FLUX.2 klein 9B、Qwen-Image 2.1 等）禁用。《渡口的灯》成片用的 LTX-2.5 属“附条件免费商用（年营收 <US$10M、不直接竞争、AI 披露）”，已如实登记；要求零条件时换 Wan 2.2 5B（Apache-2.0）兜底。按片型选完整管线见[15 条本地 AI 视频管线](/pipelines/)。
 - **不编数字**：参考机（RTX 5090 Laptop 24GB）2026-12-27 跑完 10 站；GPU 纯执行合计 1,744.2 秒（约 29.1 分钟），成片实测 −14.23 LUFS / TP −1.29 dBTP / LRA 6.40，QC 7/7，ASR 回核 5 句旁白全部出现。
 
 **不适合谁**：只想一键出片、不记录耗时与许可的人；想直接做 3 分钟多角色剧情片的人，先用这条 50 秒走通再扩。
@@ -42,7 +42,7 @@ related: [ai.studio-project, ai.studio-choose, ai.studio-stack-install, ai.studi
 | 03 [分镜](/studio/storyboard/) | 10 镜 × 5 秒、10 个切点、take 配额 | `timeline.json` 单一真源 | `03_storyboard/shotlist.csv` | 20 分钟 |
 | 04 [定妆与关键帧](/studio/keyframes/) | 5 张板 + 10 张首帧（S03/S04/S05/S10 二选一重出） | ComfyUI + Qwen-Image 2512（Apache-2.0） | `04_keyframes/final/` 10 张 | 19 任务 · 执行 157.8 秒 · 峰值 23,678 MiB |
 | 05 [声音](/studio/voice/) | 5 句旁白、50 秒配乐、动态环境、10 个音效 | Qwen3-TTS 0.6B CustomVoice（CPU）+ ACE-Step 1.5 turbo + numpy/scipy 自制 + faster-whisper | `05_audio/` 分轨 | TTS 15 条 245.9 秒 · BGM 2 条 20.3 秒 |
-| 06 [镜头生成](/studio/video/) | 10 镜 × 2–3 条 take，逐镜抽帧选优 | ComfyUI + LTX-2.5（限额免费商用）；Wan 2.2 5B 兜底；H3 仅本地对照 | `06_takes/good/S01–S10.mp4` | 25 条 take · 1,566.1 秒 · 峰值 23,936 MiB |
+| 06 [镜头生成](/studio/video/) | 10 镜 × 2–3 条 take，逐镜抽帧选优 | ComfyUI + LTX-2.5（附条件免费商用，已登记）；Wan 2.2 5B 零条件兜底；H3 本片未使用（非美欧英韩且 <US$20M 才可用） | `06_takes/good/S01–S10.mp4` | 25 条 take · 1,566.1 秒 · 峰值 23,936 MiB |
 | 07 [剪辑](/studio/edit/) | 10 条 good 按切点硬切 50 秒粗剪 | Node + FFmpeg `render-cut.mjs` | `07_edit/edit_v1.mp4` | 14.4 秒 |
 | 08 [字幕 / 混音 / 导出](/studio/finish/) | 5 条字幕、两遍 loudnorm、调色标题、QC 7 项 | FFmpeg + LXGW WenKai（OFL 1.1） | `final.mp4`、`final.srt`、`qc.md` | 混音 0.45 秒 + 终版编码 22.09 秒 |
 | 09 [交付与归档](/studio/deliver/) | 6 件交付物、SHA-256 清单、许可台账 | PowerShell / sha256sum | `09_delivery/ferry-lamp-delivery-20261227.zip` | 75,133,118 B |
@@ -79,8 +79,8 @@ related: [ai.studio-project, ai.studio-choose, ai.studio-stack-install, ai.studi
 ## 三条使用规则
 
 1. **先选档位再开工**：24GB 显存取 A 档；12–16GB 走 B 档（图像可用 Qwen-Image 2512 或量化图，视频用 Wan 2.2 5B）；没有独显走 C 档云补位。见[10 分钟选你的本地 AI 栈](/studio/choose/)与[硬件档位与显存预算](/studio/stack/hardware/)。
-2. **先装基础再下模型**：驱动 → FFmpeg →（可选 Ollama）→ ComfyUI → 图像模型 → 视频模型 → 声音与 ASR → 脚本联调；图像用 Qwen-Image 2512（Apache-2.0）主线，视频本片用 LTX-2.5，零限制新项目换 Wan 2.2 5B。见[本地安装](/studio/stack/install/)。
-3. **模型与许可先查后下**：完全免费商用无限制优先（Apache-2.0 / MIT / CC0），限额免费商用需登记，非商用/研究许可直接排除。见[本地模型与量化矩阵](/studio/stack/models/)与[许可与合规](/studio/stack/licenses/)。
+2. **先装基础再下模型**：驱动 → FFmpeg →（可选 Ollama）→ ComfyUI → 图像模型 → 视频模型 → 声音与 ASR → 脚本联调；图像用 Qwen-Image 2512（Apache-2.0）主线，视频本片用 LTX-2.5（附条件免费商用已登记），要求零条件的新项目换 Wan 2.2 5B（Apache-2.0）。见[本地安装](/studio/stack/install/)。
+3. **模型与许可先查后下**：先过“可免费商用”门槛（附条件须逐项核对登记），范围内画质/效果优先、同档看适配度与口碑；Apache-2.0 / MIT / CC0 作零条件降级，非商用/研究许可直接排除。见[本地模型与量化矩阵](/studio/stack/models/)与[许可与合规](/studio/stack/licenses/)。
 
 ## 验收清单
 
@@ -95,7 +95,7 @@ related: [ai.studio-project, ai.studio-choose, ai.studio-stack-install, ai.studi
 | 症状 | 原因 | 先改什么 | 再改什么 |
 |---|---|---|---|
 | 不知道从哪一页开始 | 直接跳进工位 04 或 06 | 先读[样板项目](/studio/project/)与[立项](/studio/brief/) | 按 00→09 顺序过门 |
-| 模型下了发现许可不能用 | 只看画质不看模型卡 | 查[许可与合规](/studio/stack/licenses/) | 换 Apache-2.0 或限额内可商用模型 |
+| 模型下了发现许可不能用 | 只看画质不看模型卡 | 查[许可与合规](/studio/stack/licenses/) | 换 Apache-2.0 零条件模型，或核对条款后改用附条件免费商用模型 |
 | 24GB 显存跑视频显存不足 | 图像与视频模型同时驻留 | 关掉 ComfyUI 里闲置的图像工作流 | 以 `nvidia-smi` 实测峰值为准，留 1–2GB 余量 |
 | 成片和页面示例对不上 | 打开了旧模板或旧包 | 用[资料包下载](/studio/downloads/)的新包 | 清掉浏览器缓存并重开项目 |
 

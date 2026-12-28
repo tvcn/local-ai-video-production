@@ -29,7 +29,7 @@ related: [ai.studio-finish, ai.studio-downloads, ai.studio-stack-licenses, ai.st
 
 - **核心 6 件交付物**：`08_finish/final.mp4`、`08_finish/final.srt`、`08_finish/cover.png`、海报帧（`final-poster.jpg` / `final-poster-web.jpg`）、`timeline.json`、`08_finish/qc.md` + `qc.json`。
 - **两层包别混**：交付 zip 是给甲方/合作者的完整包（约 71.65 MiB）；站点样板包 `ferry-lamp-sample-kit.zip` 是去掉大体积中间文件的轻量包（77 文件 / 30.16 MiB），用于跟着教材复现。
-- **校验和与台账必带**：每个文件登记字节数 + SHA-256，写在 `manifest.json` 与 `SHA256SUMS.txt`；模型、字体、音乐、音效、素材逐条进 `license-ledger.csv`，自制写“自制”，限额许可写明条款。
+- **校验和与台账必带**：每个文件登记字节数 + SHA-256，写在 `manifest.json` 与 `SHA256SUMS.txt`；模型、字体、音乐、音效、素材逐条进 `license-ledger.csv`，自制写“自制”，附条件许可写明条款。
 
 **不适合谁**：只交一个 `final.mp4`、不给时间线、日志或许可说明的人。
 
@@ -82,7 +82,7 @@ Compress-Archive -Path 00_plan,01_story,02_script,03_storyboard,04_keyframes,05_
   "files": [
     { "path": "08_finish/final.mp4", "bytes": 72282965, "sha256": "02a944b9ce5acd397324a5ca24cc33295edb92850df6a016e52f8d3c48f34c03" }
   ],
-  "license_summary": "见 license-ledger.csv；LTX-2.5 限额免费商用，其余 Apache-2.0 / MIT / OFL 1.1 / 自制"
+  "license_summary": "见 license-ledger.csv；LTX-2.5 附条件免费商用（已登记），其余 Apache-2.0 / MIT / OFL 1.1 / 自制"
 }
 ```
 
@@ -117,15 +117,15 @@ Compress-Archive -Path 00_plan,01_story,02_script,03_storyboard,04_keyframes,05_
 
 | 资产 | 来源 / 模型 | 许可 | 商用口径 |
 |---|---|---|---|
-| 10 条镜头视频 | LTX-2.5（本地 i2v） | 限额免费商用（约年营收 < US$10M；不得直接竞争） | 已登记，台账如实注明 |
+| 10 条镜头视频 | LTX-2.5（本地 i2v） | 附条件免费商用（合并年营收 < US$10M；不得直接竞争；按要求 AI 披露） | 已登记，台账如实注明 |
 | 10 张首帧 + 5 张板 | Qwen-Image 2512 | Apache-2.0 | 可商用，无附加限制 |
 | 5 句旁白 | Qwen3-TTS 0.6B CustomVoice（Uncle_Fu） | Apache-2.0 | 可商用 |
-| 配乐 | ACE-Step 1.5 turbo（2 条选 1） | Apache-2.0 | 可商用 |
+| 配乐 | ACE-Step 1.5 turbo（2 条选 1） | MIT | 可商用 |
 | 环境声 + 10 音效 | numpy / scipy 自制 | 自制（项目原创） | 可商用，无第三方采样 |
 | ASR 回核 | faster-whisper small | MIT | 仅回听，不入成片 |
 | 字幕字体 | LXGW WenKai Medium v1.530 | SIL OFL 1.1 | 可嵌入成片与再分发 |
-| 对照模型 | MiniMax H3（仅本地对照） | 未入片、未公开 | 不随包分发、不用于成片 |
-| 兜底模型 | Wan 2.2 5B | Apache-2.0 | 本片未启用；零限制新项目首选 |
+| 对照模型 | MiniMax H3（本片未使用） | 未入片、未公开 | 不随包分发；若用于非美欧英韩且营收<US$20M 项目，须署名 “Powered by MiniMax H3” |
+| 兜底模型 | Wan 2.2 5B | Apache-2.0 | 本片未启用；零条件新项目首选 |
 
 **证据图 6 张**：`04-boards.jpg`、`04-keyframes.jpg`、`05-audio-waveforms.jpg`、`06-takes-mid.jpg`、`07-edit-timeline.jpg`、`08-final-poster.jpg`，随包放 `09_delivery/evidence/`。
 
@@ -136,7 +136,7 @@ Compress-Archive -Path 00_plan,01_story,02_script,03_storyboard,04_keyframes,05_
 - [ ] `manifest.json` 与 `SHA256SUMS.txt` 覆盖全部交付文件，复算一致
 - [ ] zip 包生成后复算 SHA-256 并与交付说明一致
 - [ ] `license-ledger.csv` 每个素材都有许可/自制说明与来源
-- [ ] LTX-2.5 限额条款已写明；非商用/研究许可模型未进成片；H3 未入片
+- [ ] LTX-2.5 附条件条款已写明；非商用/研究许可模型未进成片；H3 未入片
 - [ ] README 写明成片规格、10 镜选片、6 条复现命令、已知瑕疵
 - [ ] 证据图 6 张齐全，均为真实产物抽帧/波形，不含伪造数据
 

@@ -1,6 +1,6 @@
 ---
 title: "工位 05 声音：5 句旁白、50 秒配乐、动态环境声与 10 个动作音效"
-summary: "实战片场第 5 站：用 Qwen3-TTS 0.6B CustomVoice（Apache-2.0，CPU）为 5 句旁白各出 3 条 take 选优；ACE-Step 1.5 turbo（Apache-2.0）出 2 条 50 秒配乐选 1；用 numpy/scipy 自制 50 秒动态环境声与 10 个动作音效，全部 48 kHz / 24 bit WAV 分轨保存。含时间码对齐表、音色授权登记、ASR 回听、可复制提示词与验收清单。"
+summary: "实战片场第 5 站：用 Qwen3-TTS 0.6B CustomVoice（Apache-2.0，CPU）为 5 句旁白各出 3 条 take 选优；ACE-Step 1.5 turbo（MIT）出 2 条 50 秒配乐选 1；用 numpy/scipy 自制 50 秒动态环境声与 10 个动作音效，全部 48 kHz / 24 bit WAV 分轨保存。含时间码对齐表、音色授权登记、ASR 回听、可复制提示词与验收清单。"
 lang: zh
 slug: studio-voice
 section: studio
@@ -28,7 +28,7 @@ related: [ai.studio-keyframes, ai.studio-edit, ai.studio-finish, ai.studio-stack
 声音不是最后“配个乐”，它决定剪辑节奏。05 工位一次做齐四条轨：**旁白（5 句）、配乐（50s）、环境声（50s 动态）、动作音效（10 个）**，全部 48 kHz / 24-bit WAV 分轨保存，再按 `timeline.json` 摆位。
 
 - 旁白：**Qwen3-TTS 0.6B CustomVoice（Apache-2.0）**，5 句各出 3 条 take（共 15 条），逐条 ASR 回听选优；选片 `VO-1:3 / VO-2:3 / VO-3:3 / VO-4:2 / VO-5:3`，裁首尾静音、RMS 统一约 −19 dBFS。
-- 配乐：**ACE-Step 1.5 turbo（Apache-2.0）**出 2 条 50 秒纯音乐，选 take 1；先测 LUFS 再决定混音增益，不拍脑袋写 −14 dB。
+- 配乐：**ACE-Step 1.5 turbo（MIT）**出 2 条 50 秒纯音乐，选 take 1；先测 LUFS 再决定混音增益，不拍脑袋写 −14 dB。
 - 环境声与 10 个动作音效：**numpy + scipy 程序化自制**，无第三方采样，台账写“自制”；不冒充录音棚素材。
 - 音色授权：只用明确授权的合成音色或本人录音；不使用未经授权的他人声音，台账单独记一行。
 
@@ -86,7 +86,7 @@ cinematic ambient folk score, solo cello, soft felt piano, distant warm strings,
 
 | 轨 | 文件 | 来源 / 许可 | 成片摆位 |
 |---|---|---|---|
-| BGM | `bgm.wav` | ACE-Step 1.5 turbo（Apache-2.0），2 选 1，take 1，50 秒 | +3.0 dB；淡入 1.5s / 淡出 2.0s |
+| BGM | `bgm.wav` | ACE-Step 1.5 turbo（MIT），2 选 1，take 1，50 秒 | +3.0 dB；淡入 1.5s / 淡出 2.0s |
 | AMB | `amb_weather.wav` | numpy/scipy 自制，50 秒动态天气床 | −8.0 dB；淡入 0.6s |
 
 **10 个动作音效（全部自制合成）**
@@ -156,7 +156,7 @@ cinematic ambient folk score, solo cello, soft felt piano, distant warm strings,
 ## 参考来源与下一步
 
 - Qwen3-TTS 官方仓库（Apache-2.0）：https://github.com/QwenLM/Qwen3-TTS
-- ACE-Step 官方仓库（Apache-2.0）：https://github.com/ace-step/ACE-Step
+- ACE-Step 官方仓库（MIT）：https://github.com/ace-step/ACE-Step
 - faster-whisper 官方仓库（MIT）：https://github.com/SYSTRAN/faster-whisper
 - 免费可商用素材库：[res.tvcn.org](https://res.tvcn.org/)
 

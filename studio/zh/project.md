@@ -104,7 +104,7 @@ ferry-lamp-film/
 | 08 导出 | 混音 0.45 秒、loudnorm 0.93+0.90 秒、终版编码 22.09 秒、QC 2.01 秒；5 条字幕 394 字节 |
 | 09 交付 | 交付 zip 75,133,118 B（sha `15584dd2…`）；样板包 `ferry-lamp-sample-kit.zip` 77 文件 31,626,359 B（sha `220e297f…`） |
 
-**许可口径**：Qwen-Image 2512、Qwen3-TTS 0.6B CustomVoice、ACE-Step 1.5 turbo 均为 Apache-2.0；faster-whisper small 为 MIT；字幕字体 LXGW WenKai Medium 为 OFL 1.1；环境声与 10 个音效为自制；LTX-2.5 为限额免费商用（约年营收 < US$10M、不得直接竞争），已如实登记。新项目要求完全无限制时，视频换 Wan 2.2 5B（Apache-2.0）兜底。
+**许可口径**：Qwen-Image 2512、Qwen3-TTS 0.6B CustomVoice 为 Apache-2.0，ACE-Step 1.5 turbo 为 MIT；faster-whisper small 为 MIT；字幕字体 LXGW WenKai Medium 为 OFL 1.1；环境声与 10 个音效为自制；LTX-2.5 为附条件免费商用（合并年营收 <US$10M、不得直接竞争、按要求 AI 披露），已如实登记。要求零条件的新项目，视频换 Wan 2.2 5B（Apache-2.0）兜底。
 
 ## 验收清单
 

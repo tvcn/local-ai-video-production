@@ -1,8 +1,11 @@
 # 本地 AI 做视频开放课程与实战片场 / Local AI Video Production
 
-> TVCN 的开源 AI 视频内容仓，只对应 **AI 做视频站**（ai.tvcn.org）：**122 篇中英双语 Markdown（61 对，17 个栏目）**，覆盖本地优先的 AI 视频生产、AI 短剧、短视频、工作流、模型选型、工具、排障与交付；核心是「实战片场 Studio V2」——围绕 50 秒横屏主样片《渡口的灯》（The Ferry Lamp）的 10 个工位中英 40 页教材、24 个模板、38 张原创图解、4 个 ComfyUI 工作流（工作流包共 6 个文件，含模型清单与说明）、8 份基准文件与可下载样例包。
+> TVCN 的开源 AI 视频内容仓，只对应 **AI 做视频站**（ai.tvcn.org）：**152 篇中英双语 Markdown（76 对，18 个栏目）**，覆盖本地优先的 AI 视频生产、AI 短剧、短视频、工作流、模型选型、工具、排障与交付。两大主体：
 >
-> 关键词：local AI video production · local-first AI video · AI short drama · ComfyUI · Ollama · LTX · Qwen-Image · text-to-video · video generation · bilingual course。
+> 1. **实战片场 Studio V2**——围绕 50 秒横屏主样片《渡口的灯》（The Ferry Lamp）的 10 个工位中英 40 页教材、24 个模板、38 张原创图解、4 个 ComfyUI 工作流、8 份基准文件与可下载样例包。
+> 2. **本地 AI 视频管线库 P0–P14**——15 条片型管线中英 30 页逐工位选型（每条 10 工位、5 步开工顺序、候选对比、主选/零条件降级/取舍与验收），并全部在本地跑出真实样片：75 个分支成片、15 组 LTX-2.5 vs MiniMax H3 同首帧 5 秒 A/B、45 张真实图像模型分镜对照（Qwen-Image 2512 / Z-Image Turbo / MOSS-Image）。样片与对照资产共 181 个文件（约 662 MB），通过 [AI 做视频站管线库](https://ai.tvcn.org/pipelines/) 与 [GitHub Release](https://github.com/tvcn/ai-video/releases/tag/ai-pipelines-2026-12-28) 提供，源目录 `pipelines/assets/` 不随内容仓提交。
+>
+> 关键词：local AI video production · local-first AI video · local AI video pipeline · AI short drama · ComfyUI · Ollama · LTX-2.5 · MiniMax H3 · Qwen-Image · text-to-video · video generation · bilingual course。
 
 本仓是 [TVCN](https://tvcn.org/) 的开源内容仓之一，只对应 AI 视频内容：
 
@@ -20,10 +23,14 @@
 local-ai-video-production/
 ├─ studio/{zh,en}/                实战片场 Studio V2：10 个工位中英各 20 页（40 页）
 ├─ studio/assets/studio/          模板 24 · 图解 38 · 工作流 4（另模型清单/说明 2）· 基准 8 · 样例 71 · 下载 6 · 脚本 6
+├─ pipelines/{zh,en}/             15 条管线中英各 15 页（30 页）：10 工位选型、取舍、验收与常见失败
+├─ pipelines/assets/P0..P14/      本地实跑样片（.gitignore 排除，约 662 MB，经 AI 站与 Release 托管）：主片 · English cut · 双旗舰交换 · 竖屏 · 零条件 · A/B 锚点 · 图像对照
+├─ pipelines/{flows,samples,branches,comparisons}/  逐工位、样片、分支、对照结构化数据
+├─ pipelines/{atlas,coverage,index}.json            模型全景与覆盖统计
 ├─ start/ drama/ short/ workflow/ models/ tools/ brand/ explainer/
 ├─ music-video/ travel/ fix/ knowledge/ deliver/ lab/ articles/ about/
 ├─ assets/                        图解、官方公开页截图、示例素材与模板
-├─ index.json                     机器可读索引（122 条：61 中文 + 61 英文）
+├─ index.json                     机器可读索引（152 条：76 中文 + 76 英文）
 ├─ README.md                      本文件
 └─ LICENSE                        内容许可（CC BY-SA 4.0）
 ```
@@ -34,6 +41,7 @@ local-ai-video-production/
 
 - **先判断路线**：从 [`start/zh/route.md`](start/zh/route.md) 开始，判断走本地、云还是混合；再看硬件预算与许可核对。
 - **想跟着固定项目走完整条本地流程**：从 [`studio/zh/index.md`](studio/zh/index.md) 进入实战片场 Studio，按 [`choose.md`](studio/zh/choose.md) 选路线，跟 10 个工位（立项、故事、剧本、分镜、定妆与关键帧、声音、镜头生成、剪辑、字幕混音导出、交付归档）做到 `deliver.md`；实跑与成片在 [`run.md`](studio/zh/run.md)，模板、工作流和资料包在 `studio/assets/studio/`。
+- **想按片型找一条能出片的完整管线**：从 [`pipelines/README.md`](pipelines/README.md) 或管线总入口进入 P0–P14；每条管线有 10 工位完整选型、真实样片（主片 + English cut + 双旗舰交换 + 竖屏 + 零条件栈）、5 秒同首帧 LTX-2.5 / MiniMax H3 A/B，以及真实分镜图像模型对照。许可与取舍先看主站模型全景与 `generator/v5/data/local-model-license-registry.json`。
 - **按任务查找**：短剧看 `drama/`，短视频看 `short/`，模型看 `models/`，工具看 `tools/`，排障与交付看 `fix/`、`deliver/`，知识与技巧看 `knowledge/`。
 - **英文阅读**：每个栏目下都有 `en/` 目录；中英页面按 `translation_key` 配对，英文页按英语读者习惯独立成稿，不是逐字翻译。
 - **按索引找**：[`index.json`](index.json) 记录每篇的 `lang`、`v5_site`、`v5_section`、`title`、`summary`、`slug`、`file`、`diagram`、`level` 与 `deep_minutes`；`repo` 与 `content_site` 均为 `local-ai-video-production`。

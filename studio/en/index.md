@@ -25,7 +25,7 @@ Studio is the third AI Video track, separate from the basics and the systematic 
 
 - **One sample everywhere**: all ten lessons, templates, diagrams, the sample kit and the tests use *The Ferry Lamp*: **50.000 s, 1920×1080, 24 fps, 10 shots × 5 s, five narration lines, no dialogue**.
 - **Local first**: everything that can run locally has a local route (ComfyUI, FFmpeg, open weights). Cloud is only a one-screen fallback when VRAM is short.
-- **Licence gate first**: new projects choose fully free commercial models with no restrictions first (Apache-2.0 / MIT). Non-commercial or research licences (FLUX.1 dev, FLUX.2 klein 9B, Qwen-Image 2.1) are banned. The sample used LTX-2.5, which is free commercial below roughly US$10M annual revenue with conditions; that is recorded in the ledger. For a zero-restriction project, switch video to Wan 2.2 5B (Apache-2.0).
+- **Free-commercial gate first**: the first gate is free commercial use — revenue, territory, credit and AI-disclosure conditions are allowed, but must be checked and logged clause by clause. Within that pool, quality and output lead; at equal quality, pipeline fit, community reputation and fewer conditions decide. Apache-2.0 / MIT models remain zero-condition fallbacks; non-commercial or research licences (FLUX.1 dev, FLUX.2 klein 9B, Qwen-Image 2.1) are banned. The sample's LTX-2.5 is conditional free commercial (under US$10M revenue, no direct competition, AI disclosure) and logged; for a zero-condition project, switch video to Wan 2.2 5B (Apache-2.0). See [the 15 local AI video pipelines](/en/pipelines/) for the full per-format routes.
 - **No invented numbers**: on the RTX 5090 Laptop 24GB reference machine the GPU-only compute total was **1,744.2 s (about 29.1 min)**; the final measured **−14.23 LUFS, TP −1.29 dBTP, LRA 6.40**, QC 7/7, and ASR found all five narration lines.
 
 **Not for**: people who want a one-click film without time or licence records, or who want a three-minute multi-character drama right away. Finish this 50 s film first.
@@ -42,7 +42,7 @@ Studio is the third AI Video track, separate from the basics and the systematic 
 | 03 [Storyboard](/en/studio/storyboard/) | 10 shots × 5 s, ten cut points, take quota | `timeline.json` as the single source of truth | `03_storyboard/shotlist.csv` | 20 min |
 | 04 [Keyframes](/en/studio/keyframes/) | 5 boards + 10 first frames (S03/S04/S05/S10 regenerated as q2) | ComfyUI + Qwen-Image 2512 (Apache-2.0) | 10 final frames in `04_keyframes/final/` | 19 tasks, 157.8 s, peak 23,678 MiB |
 | 05 [Voice](/en/studio/voice/) | 5 narration lines, 50 s score, dynamic ambience, 10 effects | Qwen3-TTS 0.6B CustomVoice (CPU) + ACE-Step 1.5 turbo + numpy/scipy + faster-whisper | Stems in `05_audio/` | TTS 15 takes 245.9 s; BGM 2 takes 20.3 s |
-| 06 [Video](/en/studio/video/) | 2–3 takes per shot, pick by inspected frames | ComfyUI + LTX-2.5 (limited free commercial); Wan 2.2 5B fallback; H3 local comparison only | `06_takes/good/S01–S10.mp4` | 25 takes, 1,566.1 s, peak 23,936 MiB |
+| 06 [Video](/en/studio/video/) | 2–3 takes per shot, pick by inspected frames | ComfyUI + LTX-2.5 (conditional free commercial, logged); Wan 2.2 5B zero-condition fallback; H3 not used in this film (allowed only outside US/EU/UK/Korea and under US$20M) | `06_takes/good/S01–S10.mp4` | 25 takes, 1,566.1 s, peak 23,936 MiB |
 | 07 [Edit](/en/studio/edit/) | Hard-cut 10 good shots into a 50 s rough cut | Node + FFmpeg `render-cut.mjs` | `07_edit/edit_v1.mp4` | 14.4 s |
 | 08 [Finish](/en/studio/finish/) | 5 subtitles, two-pass loudnorm, grade, titles, 7 QC checks | FFmpeg + LXGW WenKai (OFL 1.1) | `final.mp4`, `final.srt`, `qc.md` | mix 0.45 s + final encode 22.09 s |
 | 09 [Deliver](/en/studio/deliver/) | Six deliverables, SHA-256 manifest, licence ledger | PowerShell / sha256sum | `09_delivery/ferry-lamp-delivery-20261227.zip` | 75,133,118 B |
@@ -79,8 +79,8 @@ Studio is the third AI Video track, separate from the basics and the systematic 
 ## Three rules before you start
 
 1. **Pick a tier first**: 24GB VRAM is tier A; 12–16GB is tier B (Qwen-Image 2512 at lower resolution or quantised, Wan 2.2 5B for video); no discrete GPU is tier C with cloud for visuals. See [Choose your stack](/en/studio/choose/) and [Hardware](/en/studio/stack/hardware/).
-2. **Base tools before big models**: driver → FFmpeg → ComfyUI → image model → video model → voice and ASR → scripts. Use Qwen-Image 2512 for image; LTX-2.5 for this film or Wan 2.2 5B for zero restrictions. See [Install](/en/studio/stack/install/).
-3. **Check licences before download**: unrestricted free commercial (Apache-2.0 / MIT / CC0) first, limited terms recorded, non-commercial banned. See [Models](/en/studio/stack/models/) and [Licences](/en/studio/stack/licenses/).
+2. **Base tools before big models**: driver → FFmpeg → ComfyUI → image model → video model → voice and ASR → scripts. Use Qwen-Image 2512 for image; LTX-2.5 for this film (conditional terms logged) or Wan 2.2 5B (Apache-2.0) for zero conditions. See [Install](/en/studio/stack/install/).
+3. **Check licences before download**: pass the free-commercial gate first (log every condition), then rank by quality and output, then fit, reputation and fewer conditions; Apache-2.0 / MIT / CC0 are zero-condition fallbacks, non-commercial/research licences are banned. See [Models](/en/studio/stack/models/) and [Licences](/en/studio/stack/licenses/).
 
 ## Acceptance checklist
 

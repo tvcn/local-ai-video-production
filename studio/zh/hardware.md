@@ -1,6 +1,6 @@
 ---
 title: "本地硬件与系统：三档配置、三系统差异与只读检测"
-summary: "本地 AI 出片的硬件与系统底盘：A / B / C 三档配置、Windows / macOS / Linux 差异、显存与可跑模型对照（Qwen-Image 2512 峰值 23,678 MiB、LTX-2.5 峰值 23,936 MiB、ACE-Step 1.5 峰值 14,600 MiB、Wan 2.2 5B 作为无限制兜底）、只读检测命令，以及 RTX 5090 Laptop 24GB 参考机的真实检测与《渡口的灯》实测记录（2026-12-27）。"
+summary: "本地 AI 出片的硬件与系统底盘：A / B / C 三档配置、Windows / macOS / Linux 差异、显存与可跑模型对照（Qwen-Image 2512 峰值 23,678 MiB、LTX-2.5 峰值 23,936 MiB、ACE-Step 1.5 峰值 14,600 MiB、Wan 2.2 5B 作为零条件兜底）、只读检测命令，以及 RTX 5090 Laptop 24GB 参考机的真实检测与《渡口的灯》实测记录（2026-12-27）。"
 lang: zh
 slug: studio-stack-hardware
 section: studio
@@ -23,7 +23,7 @@ related: [ai.studio-choose, ai.studio-stack-install, ai.studio-stack-models, ai.
 
 《渡口的灯》在 RTX 5090 Laptop 24GB 上全本地跑完：Qwen-Image 2512 峰值 23,678 MiB、LTX-2.5 峰值 23,936 MiB、ACE-Step 1.5 峰值 14,600 MiB，已经贴近 24GB 上限，所以**显存预算必须按实测 MiB 算，不能按标称 24GB 算**。
 
-- **A 档（24GB 显存）**：全流程本地方案。图像 Qwen-Image 2512；视频本片用 LTX-2.5（限额免费商用），要求完全无限制改 Wan 2.2 5B（Apache-2.0）；旁白 Qwen3-TTS 0.6B CustomVoice（CPU）；配乐 ACE-Step 1.5（Apache-2.0）；字幕/回听 faster-whisper small（MIT）。
+- **A 档（24GB 显存）**：全流程本地方案。图像 Qwen-Image 2512；视频本片用 LTX-2.5（附条件免费商用，已登记），要求零条件改 Wan 2.2 5B（Apache-2.0）；旁白 Qwen3-TTS 0.6B CustomVoice（CPU）；配乐 ACE-Step 1.5（MIT）；字幕/回听 faster-whisper small（MIT）。
 - **B 档（12–16GB 显存）**：图像 16GB 可试 Qwen-Image 2512 低分辨率/量化版，12GB 走云补位；视频用 Wan 2.2 5B 576p / 720p；旁白与 ASR 纯 CPU 可跑；剪辑导出不受影响。
 - **C 档（8GB、核显或无独显）**：本地做文本、旁白、ASR、字幕、剪辑与 QC，图像和视频走云补位。
 - **不要同时驻留图像与视频工作流**：参考机跑 LTX 时只剩约 500 MiB 余量；同时开 Qwen-Image 与 LTX 会直接 OOM。
@@ -37,7 +37,7 @@ related: [ai.studio-choose, ai.studio-stack-install, ai.studio-stack-models, ai.
 
 | 档位 | 硬件参考 | 文本 | 图像 | 视频 | 声音与字幕 | 磁盘 |
 |---|---|---|---|---|---|---|
-| **A** | Windows/Linux + NVIDIA 24GB（RTX 3090 / 4090 / 5090 Laptop 等），64GB 内存 | Qwen2.5 14B Q4_K_M（可选） | Qwen-Image 2512（峰值 23,678 MiB） | 本片：LTX-2.5（限额条款）；零限制：Wan 2.2 5B（Apache-2.0） | Qwen3-TTS（CPU）+ ACE-Step 1.5 + faster-whisper | 约 120–160GB |
+| **A** | Windows/Linux + NVIDIA 24GB（RTX 3090 / 4090 / 5090 Laptop 等），64GB 内存 | Qwen2.5 14B Q4_K_M（可选） | Qwen-Image 2512（峰值 23,678 MiB） | 本片：LTX-2.5（附条件免费商用，已登记）；零条件：Wan 2.2 5B（Apache-2.0） | Qwen3-TTS（CPU）+ ACE-Step 1.5（MIT）+ faster-whisper | 约 120–160GB |
 | **B** | NVIDIA 12–16GB；Apple 芯片 32GB 统一内存以上（偏 B） | Qwen2.5 7B Q4_K_M（16GB 可试 14B Q4） | 16GB 试 Qwen-Image 2512 降分辨率/量化版；12GB 云补位 | Wan 2.2 5B 576p / 720p；不把 LTX-2.5 当稳定生产 | Qwen3-TTS（CPU）+ faster-whisper；ACE-Step 视显存 | 约 35–40GB |
 | **C** | 8GB 显存、核显、无独显或 Apple 16GB 内存 | 本地 Qwen2.5 3B/7B 写草稿 | 云补位 | 云补位 | Qwen3-TTS（CPU）+ faster-whisper + FFmpeg 本地完成 | < 10GB（声音与脚本） |
 

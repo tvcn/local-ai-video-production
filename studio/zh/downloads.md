@@ -44,7 +44,7 @@ related: [ai.studio-brief, ai.studio-project, ai.studio-benchmarks, ai.studio-de
 |---|---|---|
 | `templates/zh/`、`templates/en/` | 中英各 12 个模板：00 项目简报、01 故事节拍、02 剧本、03 shotlist.csv、04 角色场景板、05 audio-cue.md、06 prompt-pack.md、07 edit-timeline.csv、08 QC 清单、09 成本耗时日志、10 许可台账、11 归档清单 | 建 `ferry-lamp-film/` 后按工位复制，已填好《渡口的灯》V2 数据 |
 | `scripts/` | 4 个 Node 生产脚本：`run-comfy-workflow.mjs`、`render-cut.mjs`、`mix-audio.mjs`、`qc-report.mjs`；2 个只读自检脚本：`check-local-ai.ps1`、`check-local-ai.sh` | 先跑自检确认环境，工位 04/06/07/08 直接调用 |
-| `workflows/` | 4 个 ComfyUI API 工作流（`qwen-image-2512-t2i-1280x720`、`ltx25-i2v-1280x704-5s`、`wan22-ti2v-5b-i2v-720p-5s` 零限制兜底、`upscale-to-1920x1080`）+ `models.json` 许可清单 + `README.md` | 04 关键帧用 Qwen-Image 2512 横屏工作流；06 本片用 LTX-2.5 1280×704，零限制新项目换 Wan 2.2 5B |
+| `workflows/` | 4 个 ComfyUI API 工作流（`qwen-image-2512-t2i-1280x720`、`ltx25-i2v-1280x704-5s`、`wan22-ti2v-5b-i2v-720p-5s` 零条件兜底、`upscale-to-1920x1080`）+ `models.json` 许可清单 + `README.md` | 04 关键帧用 Qwen-Image 2512 横屏工作流；06 本片用 LTX-2.5 1280×704（附条件免费商用已登记），零条件新项目换 Wan 2.2 5B |
 | `timeline.json` | 《渡口的灯》唯一时间线真源：10 镜切点、5 句旁白、10 个音效、5 条字幕、调色与导出参数 | 所有工位都读它，不要手改散落数字 |
 | `benchmarks/` | 参考机 2026-12-27《渡口的灯》V2 端到端实测：汇总 JSON、19 条关键帧与 25 条镜头原始日志、声音/后期日志、阶段汇总 CSV、AI 走查记录 | 做选型与排期时对照，不替代自己的实测 |
 | `diagrams/` | 38 张原创 SVG 图解（中英各 19） | 离线看图，或对应站内页面 |
@@ -101,7 +101,7 @@ sha256sum -c ferry-lamp-sample-kit.zip.sha256
 - [ ] `ferry-lamp-sample-kit.zip` 的 SHA-256 等于 `220e297f…`，解压后文件数 77
 - [ ] `templates/zh/` 与 `templates/en/` 各 12 个文件，且都是 10 镜 / 50 秒口径
 - [ ] `timeline.json` 的 10 个切点是 0/5/10/…/50，5 句旁白入点是 0.6/5.8/15.5/30.6/45.4
-- [ ] `workflows/models.json` 只列 V2 模型栈，非商用/研究许可模型已剔除；LTX-2.5 限额已登记，零限制新项目走 Wan 2.2 5B
+- [ ] `workflows/models.json` 只列 V2 模型栈，非商用/研究许可模型已剔除；LTX-2.5 附条件条款已登记，零条件新项目走 Wan 2.2 5B
 - [ ] 解压目录与正在用的旧项目分开，不覆盖已有文件
 
 ## 常见失败与修复

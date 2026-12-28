@@ -1,6 +1,6 @@
 ---
 title: "Station 06 Shot generation: pass the licence gate first, then pick the best takes"
-summary: "Studio station 6: choose video models in the order licence gate → highest quality → fewest restrictions. The Ferry Lamp uses LTX-2.5 landscape image-to-video (1280×704, 121 frames, 24 fps; free commercial below roughly US$10M annual revenue, recorded in the ledger). Wan 2.2 5B (Apache-2.0) is the zero-restriction fallback; MiniMax H3 is local comparison only, never published or used in the film. 25 takes: 24 first round plus one S03 no-people rerun; 10 shots selected."
+summary: "Studio station 6: choose video models by the free-commercial gate first (log every condition) → quality and output → fit, reputation and fewer conditions. The Ferry Lamp uses LTX-2.5 landscape image-to-video (1280×704, 121 frames, 24 fps; conditional free commercial under US$10M revenue, no direct competition, AI disclosure, logged). Wan 2.2 5B (Apache-2.0) is the zero-condition fallback; MiniMax H3 is not used in this film (only outside the US/EU/UK/Korea, under US$20M revenue, with “Powered by MiniMax H3” credit). 25 takes: 24 first round plus one S03 no-people rerun; 10 shots selected."
 lang: en
 slug: studio-video
 section: studio
@@ -15,7 +15,7 @@ source_kind: sourced
 studio_step: 6
 studio_phase: station
 studio_outputs: ["06_takes/raw/ (25 candidate takes)", "06_takes/good/S01.mp4 … S10.mp4", "10_logs/shot-log.csv", "10_logs/takes-log.jsonl"]
-local_stack: "ComfyUI + LTX-2.5 (film) / Wan 2.2 5B (Apache-2.0 unrestricted fallback) / MiniMax H3 (local comparison only)"
+local_stack: "ComfyUI + LTX-2.5 (film, logged conditional free commercial) / Wan 2.2 5B (Apache-2.0 zero-condition fallback) / MiniMax H3 (not used in this film; only outside US/EU/UK/Korea and under US$20M)"
 hardware_tier: "Tier A 24GB runs LTX-2.5; tier B 12–16GB runs Wan 2.2 5B; tier C cloud top-up"
 license_risk: "check"
 benchmark_ref: "ferry-lamp-v2-2026-12-27"
@@ -25,10 +25,10 @@ related: [ai.studio-keyframes, ai.studio-edit, ai.studio-stack-models, ai.studio
 
 ## The short version: licence gate first, quality second
 
-Video generation is the most expensive and most licence-sensitive step. The selection order cannot be reversed: **first the licence gate** (unrestricted free commercial first; limited free commercial only if written down), **then quality**, **then fewer restrictions at equal quality**.
+Video generation is the most expensive and most licence-sensitive step. The selection order cannot be reversed: **first the free-commercial gate** (conditions such as revenue caps, territory limits, credit or AI disclosure are allowed only when checked and logged), **then quality and output within that pool**, **then pipeline fit, community reputation and fewer conditions at equal quality**; Apache-2.0 / MIT models stay available as zero-condition fallbacks.
 
-- **LTX-2.5** ran *The Ferry Lamp*: landscape image-to-video at 1280×704, 121 frames, 24 fps, 5.04 s natively then hard-cut to 5.000 s. Its community licence is free commercial for entities below roughly US$10M annual revenue, with a no-direct-competition clause; that is recorded in the ledger. It is **not** unlimited.
-- **Zero-restriction projects**: use **Wan 2.2 5B (Apache-2.0)** or another Apache-2.0/MIT video model. **MiniMax H3** stays as local comparison only: never published, never in the film. Non-commercial or research weights are banned.
+- **LTX-2.5** ran *The Ferry Lamp*: landscape image-to-video at 1280×704, 121 frames, 24 fps, 5.04 s natively then hard-cut to 5.000 s. Its open model licence is conditional free commercial — under US$10M combined annual revenue, no direct competition, AI disclosure as required, no regional exclusion — and is logged in the ledger. It is **not** a zero-condition licence; if a condition fails or zero conditions are required, switch to Wan 2.2 5B at the same tier.
+- **Global releases**: main pick **LTX-2.5** (within conditions, logged) or zero-condition **Wan 2.2 5B (Apache-2.0)**. **MiniMax H3** is allowed only for releases outside the US, EU, UK and Korea, under US$20M revenue and with visible “Powered by MiniMax H3” credit; this film has no dialogue and targets a global release, so H3 is not used. Non-commercial or research weights are banned.
 - **2–3 takes per shot**: hero shots S01/S06/S07/S10 get 3 takes; the other six get 2. Inspect 3–5 frames per take and write down why each rejected take lost.
 
 **Not for**: people who expect the first take to be final, or who skip the licence and publish outputs of a non-commercial model.
@@ -80,7 +80,7 @@ person, human figure, face, old man, man, headscarf, shawl, hands, glasses, bear
 ```
 
 <figure class="studio-figure" data-studio-figure="station-video">
-  <img src="/assets/studio/diagrams/station-video-en.svg" alt="Station 6 video generation flow: ten first frames enter the LTX-2.5 landscape workflow, 2 to 3 takes per shot, ten selected by frame inspection; H3 local comparison only, Wan 2.2 fallback" width="960" height="420" loading="lazy" decoding="async">
+  <img src="/assets/studio/diagrams/station-video-en.svg" alt="Station 6 video generation flow: ten first frames enter the LTX-2.5 landscape workflow, 2 to 3 takes per shot, ten selected by frame inspection; H3 not used in this film, Wan 2.2 zero-condition fallback" width="960" height="420" loading="lazy" decoding="async">
   <figcaption>Figure 1 · Licence first, multiple takes second: 25 raw takes yield 10 selected shots <span class="media-credit">Original TVCN diagram · CC BY-SA 4.0</span></figcaption>
 </figure>
 
@@ -92,7 +92,7 @@ person, human figure, face, old man, man, headscarf, shawl, hands, glasses, bear
 | Take count | First round 24 (S01/S06/S07/S10 ×3, others ×2) + one S03 rerun = **25**, `takes-log.jsonl` 25/25 ok |
 | Compute / VRAM | Single take 58.4–78.2 s; 25 takes 1,566.1 s (about 26.1 min); peak 23,936 MiB; shared queue 21,893.1 s separately |
 | Chosen takes | S01 t3, S02 t2, S03 t3, S04 t1, S05 t1, S06 t1, S07 t2, S08 t2, S09 t2, S10 t1 |
-| Other models | MiniMax H3 local comparison only, not published; Wan 2.2 5B (Apache-2.0) fallback, not used |
+| Other models | MiniMax H3 not used in this film (only outside US/EU/UK/Korea, under US$20M revenue, with “Powered by MiniMax H3” credit); Wan 2.2 5B (Apache-2.0) zero-condition fallback, not used |
 
 **Why each take won**
 

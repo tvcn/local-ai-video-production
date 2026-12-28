@@ -48,7 +48,7 @@ related: [ai.studio-project, ai.studio-choose, ai.studio-stack-licenses, ai.stud
 1. **建目录**：按[样板项目](/studio/project/)的 00–10 结构建好 `ferry-lamp-film/`，把 `00-project-brief.md` 复制成 `01_brief/project-brief.md`。
 2. **跑只读自检**：Windows 运行 `powershell -ExecutionPolicy Bypass -File .\check-local-ai.ps1`，macOS / Linux 运行 `bash ./check-local-ai.sh`；把输出原样贴进 `00_brief/hardware-log.md`。
 3. **填交付规格与红线**：画幅 16:9、1920×1080、24fps、50 秒、10 镜 × 5 秒；2 个角色（老周、阿海）、2 个场景板（黄昏渡口 / 暴雨渡口）、1 个核心道具（黄铜煤油防风灯）；明确“不做口型、不做可读文字、不做多人调度”。
-4. **先过模型许可门槛**：新项目只选**完全免费商用、无使用限制、优先 Apache-2.0 / MIT 等宽松许可**的本地模型；FLUX.1 dev、FLUX.2 klein 9B、Qwen-Image 2.1 等非商用或研究许可模型直接禁用。主样片实际用了 Qwen-Image 2512、Qwen3-TTS、ACE-Step 1.5（均 Apache-2.0）与 faster-whisper（MIT）；视频 LTX-2.5 属“年营收限额内免费商用”，已在台账如实登记，若项目要求零限制，改用 Wan 2.2（Apache-2.0）兜底。
+4. **先过模型许可门槛**：第一门槛是**可免费商用**——允许年营收、地域、署名、AI 标识等附条件，但必须逐项登记核对；过门槛后按画质/效果优先，同档看管线适配度与社区口碑，Apache-2.0 / MIT 模型留作零条件降级。FLUX.1 dev、FLUX.2 klein 9B、Qwen-Image 2.1 等非商用或研究许可模型直接禁用。主样片实际用了 Qwen-Image 2512、Qwen3-TTS（Apache-2.0）、ACE-Step 1.5（MIT）与 faster-whisper（MIT）；视频 LTX-2.5 属“附条件免费商用”（年营收 <US$10M、不直接竞争、AI 披露），已在台账如实登记，要求零条件时改用 Wan 2.2（Apache-2.0）兜底。
 5. **建许可台账**：复制 `10-license-ledger.csv` 到 `09_deliver/`，先登记 3 类：软件（Ollama / ComfyUI / FFmpeg）、权重（图像、视频、声音各 1 项）、声音与字体（是否用旁白、音色授权、字幕字体许可）。
 6. **让本地 LLM 挑矛盾**（可选）并锁版：只让 Qwen2.5 找“互相冲突或缺失的条目”，不许它改规格；在 Brief 末尾记下日期与版本号。
 
@@ -102,7 +102,7 @@ Brief：{粘贴 project-brief.md}
 - **红线**：2 角色（老周约 60 岁、阿海约 22 岁）、2 个渡口场景板、1 盏黄铜煤油防风灯；零对白、无口型、无可读文字、无现代建筑穿帮。
 - **旁白**：5 句，分别落在 S01 / S02 / S04 / S07 / S10，给画面留呼吸。
 - **自检读数（参考机，2026-12-27）**：Ultra 9 275HX、63.4 GB RAM、RTX 5090 Laptop 24,463 MiB、FFmpeg 9.0.1、ComfyUI 0.50.0、Node v26.8.1；Ollama 未装，本轮故事由人工与既有素材直接定稿，不写“LLM 实跑”。
-- **台账初版**：Qwen-Image 2512（Apache-2.0）、Qwen3-TTS 0.6B CustomVoice（Apache-2.0）、ACE-Step 1.5 turbo（Apache-2.0）、faster-whisper small（MIT）、LXGW WenKai Medium（OFL 1.1）；LTX-2.5（年营收限额内免费商用）、MiniMax H3（仅本地对照，不入成片、不公开）。
+- **台账初版**：Qwen-Image 2512（Apache-2.0）、Qwen3-TTS 0.6B CustomVoice（Apache-2.0）、ACE-Step 1.5 turbo（MIT）、faster-whisper small（MIT）、LXGW WenKai Medium（OFL 1.1）；LTX-2.5（附条件免费商用：<US$10M、不直接竞争、AI 披露）；MiniMax H3 本片未使用（若用于非美欧英韩发布且营收 <US$20M，须署名 “Powered by MiniMax H3”）。
 - **耗时**：立项准备未单独计时；产出 3 个文件。
 
 ## 验收清单
@@ -111,7 +111,7 @@ Brief：{粘贴 project-brief.md}
 - [ ] 红线里写明了角色数（2）、场景板数（2）、道具数（1）和“不做”的 3 件事
 - [ ] `hardware-log.md` 有系统、CPU、内存、显卡、显存、磁盘、工具版本七项
 - [ ] Brief 里写明了是否商用，并决定许可台账的口径
-- [ ] 模型门槛写明“完全免费商用、无使用限制、优先 Apache-2.0 / MIT”，并列出禁用名单
+- [ ] 模型门槛写明“可免费商用（附条件须逐项登记核对）→ 画质/效果优先 → 同档看适配度、口碑与限制更少；Apache-2.0 / MIT 作零条件降级”，并列出禁用名单
 - [ ] `license-ledger.csv` 至少有 3 行（软件、权重、声音）
 - [ ] 云补位预算写了具体数字（《渡口的灯》为 0 元）
 - [ ] 验收口径至少 5 条，且每条都能用“是 / 否”判断
@@ -122,7 +122,7 @@ Brief：{粘贴 project-brief.md}
 | 症状 | 原因 | 先改什么 | 再改什么 |
 |---|---|---|---|
 | 做到第 6 镜发现时长超了 10 秒 | Brief 没写“总时长 ±1 秒” | 回 Brief 补时长硬指标 | 按分镜表压缩单镜时长，而不是加镜头 |
-| 选了非商用模型，成片不能公开 | 只看画质、没先过许可门槛 | 回 Brief 写死“只允许完全免费商用宽松许可”，查模型卡原文 | 换成 Apache-2.0 / MIT 同类模型并重跑受影响工位 |
+| 选了非商用模型，成片不能公开 | 只看画质、没先过许可门槛 | 回 Brief 写死“只允许可免费商用模型（附条件须登记）”，查模型卡原文 | 换成 Apache-2.0 / MIT 同类模型并重跑受影响工位 |
 | 自检脚本被系统拦住不让跑 | PowerShell 执行策略限制 | 用 `-ExecutionPolicy Bypass` 参数运行 | 仍不行就手动跑 `nvidia-smi` 与 `ffmpeg -version` |
 | 台账只有软件，忘了声音与字体 | 不知道“声音、字体也算一项” | 补一行“旁白音色”“字幕字体”和授权方式 | 查平台对 AI 配音的标注要求 |
 | 客户中途加需求，工期失控 | 没有变更记录和“默认不做”条款 | 把新需求写进变更记录并评估工时 | 超出红线就重新报价或砍镜头 |

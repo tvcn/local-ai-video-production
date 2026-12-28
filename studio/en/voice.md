@@ -1,6 +1,6 @@
 ---
 title: "Station 05 Voice and sound: narration, score, ambience and effects on four separate stems"
-summary: "Studio station 5: use Qwen3-TTS 0.6B CustomVoice (Apache-2.0, CPU) to generate three takes for each of five narration lines and pick the best; ACE-Step 1.5 turbo (Apache-2.0) for two 50-second score candidates; numpy/scipy to synthesise a dynamic 50-second weather bed and ten action effects. All stems are 48 kHz / 24-bit WAV with a timecode table, voice-rights logging, ASR playback checks and copy-ready prompts."
+summary: "Studio station 5: use Qwen3-TTS 0.6B CustomVoice (Apache-2.0, CPU) to generate three takes for each of five narration lines and pick the best; ACE-Step 1.5 turbo (MIT) for two 50-second score candidates; numpy/scipy to synthesise a dynamic 50-second weather bed and ten action effects. All stems are 48 kHz / 24-bit WAV with a timecode table, voice-rights logging, ASR playback checks and copy-ready prompts."
 lang: en
 slug: studio-voice
 section: studio
@@ -28,7 +28,7 @@ related: [ai.studio-keyframes, ai.studio-edit, ai.studio-finish, ai.studio-stack
 Sound is not “add music at the end”; it sets the cutting rhythm. Station 05 produces four stems: **five narration lines, a 50-second score, a dynamic 50-second ambience and ten action effects**, all 48 kHz / 24-bit WAV, then placed by `timeline.json`.
 
 - **Narration**: Qwen3-TTS 0.6B CustomVoice (Apache-2.0), speaker `Uncle_Fu`, CPU; 3 takes per line, 15 takes total; ASR-check each take, trim silence and normalise RMS to about −19 dBFS. Picked takes: 3 / 3 / 3 / 2 / 3.
-- **Score**: ACE-Step 1.5 turbo (Apache-2.0), two 50-second instrumentals, pick take 1; measure LUFS before deciding the mix gain (+3.0 dB, fade in 1.5 s, fade out 2.0 s).
+- **Score**: ACE-Step 1.5 turbo (MIT), two 50-second instrumentals, pick take 1; measure LUFS before deciding the mix gain (+3.0 dB, fade in 1.5 s, fade out 2.0 s).
 - **Ambience and effects**: numpy + scipy synthesis, no third-party samples; the ledger says “self-made”. The 50 s ambience moves dusk river → wind → storm → rain easing → dawn, mixed at −8.0 dB with 0.6 s fade-in.
 - **Voice rights**: use only a clearly licensed synthetic speaker or your own recording; never clone someone without permission.
 
@@ -83,7 +83,7 @@ cinematic ambient folk score, solo cello, soft felt piano, distant warm strings,
 
 | Stem | File | Source / licence | Mix placement |
 |---|---|---|---|
-| BGM | `bgm.wav` | ACE-Step 1.5 turbo (Apache-2.0), take 1 of 2, 50 s | +3.0 dB; fade in 1.5 s / fade out 2.0 s |
+| BGM | `bgm.wav` | ACE-Step 1.5 turbo (MIT), take 1 of 2, 50 s | +3.0 dB; fade in 1.5 s / fade out 2.0 s |
 | AMB | `amb_weather.wav` | numpy/scipy self-made, 50 s weather bed | −8.0 dB; fade in 0.6 s |
 
 **Ten action effects (all self-made)**
@@ -138,7 +138,7 @@ cinematic ambient folk score, solo cello, soft felt piano, distant warm strings,
 ## Sources and next step
 
 - Qwen3-TTS (Apache-2.0): https://github.com/QwenLM/Qwen3-TTS
-- ACE-Step (Apache-2.0): https://github.com/ace-step/ACE-Step
+- ACE-Step (MIT): https://github.com/ace-step/ACE-Step
 - faster-whisper (MIT): https://github.com/SYSTRAN/faster-whisper
 - Free commercial media library: [res.tvcn.org](https://res.tvcn.org/)
 

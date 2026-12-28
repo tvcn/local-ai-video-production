@@ -1,6 +1,6 @@
 ---
 title: "工位 06 镜头生成：10 镜 × 2–3 条 take，先合规再选片"
-summary: "实战片场第 6 站：按“完全免费商用 / 宽松许可 → 质量最高 → 同质量限制更少”选视频模型。《渡口的灯》用 LTX-2.5 横屏工作流（1280×704 / 121 帧 / 24fps）首轮出 24 条 take，S03 因人物漂移重跑 1 条，共 25 条；逐镜抽帧选 10 条，淘汰原因全部留档。MiniMax H3 只做本地对照不公开，Wan 2.2 5B（Apache-2.0）做无限制兜底。"
+summary: "实战片场第 6 站：按“可免费商用（附条件须逐项登记）→ 画质/效果优先 → 同档看适配度、口碑与限制更少”选视频模型。《渡口的灯》用 LTX-2.5 横屏工作流（1280×704 / 121 帧 / 24fps）首轮出 24 条 take，S03 因人物漂移重跑 1 条，共 25 条；逐镜抽帧选 10 条，淘汰原因全部留档。MiniMax H3 本片未用（仅非美欧英韩且营收 <US$20M 可用并须署名），Wan 2.2 5B（Apache-2.0）做零条件兜底。"
 lang: zh
 slug: studio-video
 section: studio
@@ -15,7 +15,7 @@ source_kind: sourced
 studio_step: 6
 studio_phase: station
 studio_outputs: ["06_takes/raw/", "06_takes/good/S01.mp4 … S10.mp4", "10_logs/shot-log.csv", "10_logs/takes-log.jsonl"]
-local_stack: "ComfyUI + LTX-2.5（本片实跑）/ Wan 2.2 5B（Apache-2.0 无限制兜底）/ MiniMax H3（仅本地对照）"
+local_stack: "ComfyUI + LTX-2.5（本片实跑，附条件免费商用已登记）/ Wan 2.2 5B（Apache-2.0 零条件兜底）/ MiniMax H3（本片未用，限非美欧英韩且 <US$20M）"
 hardware_tier: "A 档 24GB 跑 LTX-2.5；B 档 12–16GB 跑 Wan 2.2 5B；C 档云补位"
 license_risk: "check"
 benchmark_ref: ""
@@ -25,10 +25,10 @@ related: [ai.studio-keyframes, ai.studio-edit, ai.studio-stack-models, ai.studio
 
 ## 先看结论：先过许可门槛，再谈质量
 
-视频模型是整条管线最贵的一步，也是许可最容易踩坑的一步。选型顺序不能反：**第一关是许可**（完全免费商用、无使用限制优先，至少允许免费商用且限额写清）；**过门槛后质量优先**；**同质量选限制更少**。
+视频模型是整条管线最贵的一步，也是许可最容易踩坑的一步。选型顺序不能反：**第一关是“可免费商用”**（允许年营收、地域、署名、AI 标识等附条件，但必须逐项核对登记）；**过门槛后在范围内画质/效果优先**；**同档看管线适配度、社区口碑与限制更少**，Apache-2.0 / MIT 模型留作零条件降级。
 
-- 本片实际用 **LTX-2.5** 横屏 i2v 工作流（1280×704、121 帧、24 fps）：年营收约低于 US$10M 可免费商用，已在台账如实登记；它带限额与“不得做直接竞争产品”条款，**不满足“完全无限制”门槛**。
-- 新项目若要求零限制：优先选 **Wan 2.2 5B（Apache-2.0）** 等宽松许可模型；**MiniMax H3** 仅保留为本地对照，不公开输出、不进入成片；FLUX.1 dev、FLUX.2 klein 9B、Qwen-Image 2.1 等非商用/研究许可模型直接禁用。
+- 本片实际用 **LTX-2.5** 横屏 i2v 工作流（1280×704、121 帧、24 fps）：附条件免费商用（合并年营收 <US$10M、不得直接竞争、按要求 AI 披露），已在台账如实登记；它**不是零条件许可**，不满足条件或要求零条件时改走 Wan 2.2 5B。
+- 新项目若面向全球发布：主选 **LTX-2.5**（满足条件并登记）或零条件 **Wan 2.2 5B（Apache-2.0）**；**MiniMax H3** 仅可用于非美欧英韩发布、年营收 <US$20M 且显著署名 “Powered by MiniMax H3” 的项目（本片无对白、面向全球，未使用）；FLUX.1 dev、FLUX.2 klein 9B、Qwen-Image 2.1 等非商用/研究许可模型直接禁用。
 - 每镜出 2–3 条 take：英雄镜（S01/S06/S07/S10）各 3 条，其余各 2 条；逐镜抽 3–5 帧看，再决定用哪条，**淘汰理由必须写下来**。
 
 **不适合谁**：想一镜一抽就过、不愿多出 take 做对比的人；以及不看许可原文就把模型输出拿去商用的人。
@@ -60,7 +60,7 @@ node scripts/run-comfy-workflow.mjs workflows/ltx25-i2v-1280x704-5s.json `
   --prompt "首帧定稿；镜头极缓慢推近渡口与码头尽头的煤油灯，黄昏微风轻晃灯身，河面薄雾缓慢流动，老周背影抬手把灯挂稳后放下手，动作克制自然，镜头平稳，写实电影感，16:9。" `
   --seed 20261535 --length 121 --prefix studio/v2_s01_take3 --out out/takes
 
-# 无限制兜底（新项目零限制门槛时）：换成 Wan 2.2 5B 工作流
+# 零条件兜底（新项目要求零条件时）：换成 Wan 2.2 5B 工作流
 # node scripts/run-comfy-workflow.mjs workflows/wan22-ti2v-5b-i2v-720p-5s.json --image <首帧> --prompt "<镜头提示词>" --seed <seed> --out out/takes
 ```
 
@@ -84,7 +84,7 @@ node scripts/run-comfy-workflow.mjs workflows/ltx25-i2v-1280x704-5s.json `
 ```
 
 <figure class="studio-figure" data-studio-figure="station-video">
-  <img src="/assets/studio/diagrams/station-video.svg" alt="工位 06 镜头生成流程：10 张首帧进 LTX-2.5 横屏工作流，每镜出 2–3 条 take，逐镜抽帧选 10 条进入剪辑，H3 仅本地对照、Wan 2.2 兜底" width="960" height="420" loading="lazy" decoding="async">
+  <img src="/assets/studio/diagrams/station-video.svg" alt="工位 06 镜头生成流程：10 张首帧进 LTX-2.5 横屏工作流，每镜出 2–3 条 take，逐镜抽帧选 10 条进入剪辑，H3 本片未用、Wan 2.2 零条件兜底" width="960" height="420" loading="lazy" decoding="async">
   <figcaption>图 1 · 先合规、再多 take、再抽帧选片：25 条 raw take 里只取 10 条 <span class="media-credit">TVCN 原创图解 · CC BY-SA 4.0</span></figcaption>
 </figure>
 
@@ -96,7 +96,7 @@ node scripts/run-comfy-workflow.mjs workflows/ltx25-i2v-1280x704-5s.json `
 | take 数量 | 首轮 24 条（S01/S06/S07/S10 各 3，其余各 2）+ S03 重跑 1 条 = **25 条**，`takes-log.jsonl` 25/25 成功 |
 | 耗时与显存 | 单条执行 58.4–78.2 秒；25 条合计 1,566.1 秒（约 26.1 分钟）；执行峰值 23,936 MiB；共享队列等待 21,893.1 秒单列 |
 | 终选 10 条 | S01 t3、S02 t2、S03 t3、S04 t1、S05 t1、S06 t1、S07 t2、S08 t2、S09 t2、S10 t1 |
-| 其他模型 | MiniMax H3 仅本地同题对照，不公开输出、不入成片；Wan 2.2 5B（Apache-2.0）为无限制兜底，本片未启用 |
+| 其他模型 | MiniMax H3 本片未使用（仅非美欧英韩且营收 <US$20M 的项目可启用，须署名 “Powered by MiniMax H3”）；Wan 2.2 5B（Apache-2.0）为零条件兜底，本片未启用 |
 
 **逐镜选片理由（摘自已写入的 `take-selection.json`）**
 
@@ -149,7 +149,7 @@ node scripts/run-comfy-workflow.mjs workflows/ltx25-i2v-1280x704-5s.json `
 
 ## 参考来源与下一步
 
-- Wan 2.2 官方仓库（Apache-2.0，无限制兜底）：https://github.com/Wan-Video/Wan2.2
+- Wan 2.2 官方仓库（Apache-2.0，零条件兜底）：https://github.com/Wan-Video/Wan2.2
 - ComfyUI 官方文档：https://docs.comfy.org/
 - ComfyUI 官方仓库：https://github.com/comfyanonymous/ComfyUI
 

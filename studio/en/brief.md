@@ -31,7 +31,7 @@ Station 00 is not paperwork. It is the shortest place to prevent rework: write d
 - **Sheet 2 — hardware log**: real GPU, VRAM, RAM, free disk and tool versions from a read-only check, not guesses.
 - **Sheet 3 — licence ledger**: every model, font, sound and voice source with licence, commercial terms, evidence and verification date.
 
-**Licence gate**: put unrestricted free commercial first (Apache-2.0 / MIT / CC0), then quality, then fewest restrictions. Limited free commercial (LTX-2.5, roughly under US$10M annual revenue, no direct competition) is allowed only if written down. Non-commercial or research licences are banned: FLUX.1 dev, FLUX.2 klein 9B, Qwen-Image 2.1, F5-TTS, ChatTTS, MusicGen.
+**Licence gate**: put free commercial use first — conditions such as revenue caps, territory limits, credit or AI disclosure are allowed only when checked and logged clause by clause. Within that pool, quality and output lead; then pipeline fit, community reputation and fewer conditions decide. Apache-2.0 / MIT / CC0 models remain zero-condition fallbacks. LTX-2.5 (under US$10M combined annual revenue, no direct competition, AI disclosure) and FLUX 3 Klein (under US$5M, content review) are conditional candidates; non-commercial or research licences are banned: FLUX.1 dev, FLUX.2 klein 9B, Qwen-Image 2.1, F5-TTS, ChatTTS, MusicGen.
 
 **Not for**: people who refuse to write a delivery spec and want to change the film halfway through.
 
@@ -67,7 +67,7 @@ Characters: Lao Zhou (about 60, grey short hair, no glasses, no beard, navy jack
 Locations / props: dusk ferry dock; storm-night dock; one brass kerosene storm lamp.
 Red lines: only one lamp in S04; no people in S03; no readable text; no face shown from behind in S05.
 Gates: 50.000 s ±0.2 s; 1920×1080; QC 7/7; −14 ±1 LUFS; TP ≤ −1 dBTP.
-Licence: Apache-2.0 first; LTX-2.5 limited terms recorded; zero-restriction fallback Wan 2.2 5B.
+Licence: free commercial first (conditions logged clause by clause); start from zero-condition Apache-2.0/MIT such as Wan 2.2 5B; LTX-2.5 conditional terms recorded.
 ```
 
 ## Worked example: The Ferry Lamp
@@ -76,7 +76,7 @@ Licence: Apache-2.0 first; LTX-2.5 limited terms recorded; zero-restriction fall
 |---|---|
 | Spec | 50.000 s, 1920×1080, 24 fps, 1200 frames, 10 shots × 5 s, 5 VO, 0 dialogue |
 | Folder | `ferry-lamp-film/` with 00–10 and `timeline.json` |
-| Model gate | Image Qwen-Image 2512, voice Qwen3-TTS, score ACE-Step 1.5 (all Apache-2.0); video LTX-2.5 limited free commercial, logged; zero-restriction alternative Wan 2.2 5B |
+| Model gate | Image Qwen-Image 2512 and voice Qwen3-TTS (Apache-2.0), score ACE-Step 1.5 (MIT); video LTX-2.5 conditional free commercial (<US$10M, no direct competition, AI disclosure), logged; zero-condition alternative Wan 2.2 5B |
 | Reference machine | Ultra 9 275HX, 63.4GB RAM, RTX 5090 Laptop 24,463 MiB, driver 621.47, FFmpeg 9.0.1, ComfyUI 0.50.0, Node v26.8.1; Ollama not installed, story written without an LLM |
 
 **Checklist**
@@ -85,7 +85,7 @@ Licence: Apache-2.0 first; LTX-2.5 limited terms recorded; zero-restriction fall
 - [ ] Hardware readings copied from the real machine
 - [ ] `license-ledger.csv` lists image, video, voice, score, effects, font and text
 - [ ] Non-commercial or research models excluded
-- [ ] LTX-2.5 limited terms written down; zero-restriction fallback noted
+- [ ] LTX-2.5 conditional terms written down; zero-condition fallback noted
 - [ ] Folder `ferry-lamp-film/` and `timeline.json` created
 
 ## Common failures and fixes

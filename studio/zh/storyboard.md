@@ -118,6 +118,6 @@ related: [ai.studio-script, ai.studio-keyframes, ai.studio-video, ai.studio-down
 ## 参考来源与下一步
 
 - 本地 LLM 漏项检查（与工位 01–03 共用）：Qwen2.5 官方仓库 https://github.com/QwenLM/Qwen2.5
-- Wan 2.2 官方仓库（无限制兜底视频模型，Apache-2.0）：https://github.com/Wan-Video/Wan2.2
+- Wan 2.2 官方仓库（零条件兜底视频模型，Apache-2.0）：https://github.com/Wan-Video/Wan2.2
 
 下一步：[工位 04 定妆与关键帧](/studio/keyframes/)，先定老周、阿海与两个渡口场景板，再出 10 张首帧。

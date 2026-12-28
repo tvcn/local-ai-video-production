@@ -1,6 +1,6 @@
 ---
 title: "安装与联调：8 个检查点，从零装好本地 AI 出片环境"
-summary: "本地 AI 出片环境的安装顺序与 8 个联调检查点：显卡驱动、FFmpeg、Node/Python、ComfyUI、图像模型 Qwen-Image 2512（Apache-2.0）、视频模型 Wan 2.2 5B（Apache-2.0 无限制）或 LTX-2.5（本片实跑，限额条款）、旁白 Qwen3-TTS 0.6B CustomVoice 与 faster-whisper（MIT）、剪辑混音 QC 脚本。附可直接提交的横屏 API 工作流、统一 runner、只读自检脚本与参考机实测读数。"
+summary: "本地 AI 出片环境的安装顺序与 8 个联调检查点：显卡驱动、FFmpeg、Node/Python、ComfyUI、图像模型 Qwen-Image 2512（Apache-2.0）、视频模型 Wan 2.2 5B（Apache-2.0 零条件）或 LTX-2.5（本片实跑，附条件免费商用，已登记）、旁白 Qwen3-TTS 0.6B CustomVoice 与 faster-whisper（MIT）、剪辑混音 QC 脚本。附可直接提交的横屏 API 工作流、统一 runner、只读自检脚本与参考机实测读数。"
 lang: zh
 slug: studio-stack-install
 section: studio
@@ -25,7 +25,7 @@ related: [ai.studio-stack-hardware, ai.studio-stack-models, ai.studio-stack-lice
 
 1. **先装基础**：显卡驱动 → FFmpeg → Node.js（≥ 22，参考机 v26.8.1）→ Python（3.10+）。
 2. **再装引擎**：ComfyUI 0.50.0（端口 8188，`/system_stats` 能访问）；Ollama 可选，只有想用 LLM 写草稿才装（参考机未装，主样片人工定稿）。
-3. **先验证链路再下大模型**：图像先跑通 **Qwen-Image 2512**（Apache-2.0）1280×720；视频优先验证 **Wan 2.2 5B**（Apache-2.0 无限制）720p；要复现《渡口的灯》再下 LTX-2.5（限额免费商用，约 17.4GB + 文本编码器 14.3GB，已登记）。
+3. **先验证链路再下大模型**：图像先跑通 **Qwen-Image 2512**（Apache-2.0）1280×720；视频优先验证 **Wan 2.2 5B**（Apache-2.0 零条件）720p；要复现《渡口的灯》再下 LTX-2.5（附条件免费商用，合并年营收 <US$10M、不直接竞争、按要求 AI 披露；约 17.4GB + 文本编码器 14.3GB，已登记）。
 4. **声音最后装**：Qwen3-TTS 0.6B CustomVoice（Apache-2.0，CPU 也能跑）+ faster-whisper small（MIT）。
 5. **用资料包脚本联调**：`check-local-ai.ps1` 只读自检；`run-comfy-workflow.mjs`、`render-cut.mjs`、`mix-audio.mjs`、`qc-report.mjs` 四个生产脚本跑一次最小闭环。
 
@@ -43,7 +43,7 @@ related: [ai.studio-stack-hardware, ai.studio-stack-models, ai.studio-stack-lice
 | 3 | Node / Python | Node ≥ 22（参考机 v26.8.1）；Python 3.10+ 并建虚拟环境 | `node -v`、`python --version` 正常 | 多版本冲突，固定一个终端窗口 |
 | 4 | ComfyUI | 按官方 Windows 安装包或手动部署，监听 `127.0.0.1:8188` | 浏览器打开或 `curl http://127.0.0.1:8188/system_stats` 返回 JSON；参考机 0.50.0 | 端口被占、模型目录未配置 |
 | 5 | 图像模型 | 放 Qwen-Image 2512 权重；提交 `workflows/qwen-image-2512-t2i-1280x720.json` | 1280×720 横图 1 分钟内出、无黑图；记峰值显存（参考机 23,678 MiB） | 显存不足→关其他程序/换低比特版/降分辨率 |
-| 6 | 视频模型 | 无限制先测 `workflows/wan22-ti2v-5b-i2v-720p-5s.json`；复现主片用 `workflows/ltx25-i2v-1280x704-5s.json` | 单条 5 秒视频能播、帧数正确；LTX 单条参考 58.4–78.2 秒、峰值 23,936 MiB | 显存不足→B 档改 Wan 5B 576p；首次加载慢看日志 |
+| 6 | 视频模型 | 零条件先测 `workflows/wan22-ti2v-5b-i2v-720p-5s.json`；复现主片用 `workflows/ltx25-i2v-1280x704-5s.json` | 单条 5 秒视频能播、帧数正确；LTX 单条参考 58.4–78.2 秒、峰值 23,936 MiB | 显存不足→B 档改 Wan 5B 576p；首次加载慢看日志 |
 | 7 | 旁白与字幕 | Qwen3-TTS 0.6B CustomVoice（CPU 可跑）+ faster-whisper small | 生成 1 句 48 kHz WAV；ASR 能转写出这行字 | 缺少 ffmpeg 在 PATH、模型下载不完整 |
 | 8 | 脚本联调 | 跑 `check-local-ai.ps1`；用 `scripts/render-cut.mjs` 等跑最小测试 | 产出粗剪 mp4、mix.wav、qc.md；`qc-report.mjs` 能读出 7 项 | 路径含空格、Node 版本过低、工作目录不对 |
 
@@ -58,7 +58,7 @@ node scripts/run-comfy-workflow.mjs workflows/qwen-image-2512-t2i-1280x720.json 
   --prompt "黄昏的江南渡口，青灰色木桩上挂着一只黄铜煤油防风灯，暖黄灯光与冷青河面，远山薄雾，无人物，无文字，写实电影感，16:9，横屏。" `
   --seed 20261231 --out out/keyframes
 
-# 2) 视频：LTX-2.5 横屏 5 秒（无限制项目改为 wan22-ti2v-5b-i2v-720p-5s.json）
+# 2) 视频：LTX-2.5 横屏 5 秒（要求零条件的项目改为 wan22-ti2v-5b-i2v-720p-5s.json）
 node scripts/run-comfy-workflow.mjs workflows/ltx25-i2v-1280x704-5s.json `
   --image out/keyframes/v2_k3_dusk_00001_.png `
   --prompt "首帧定稿；镜头极缓慢推近，黄昏渡口，老周背对镜头把煤油灯挂上木桩，动作克制自然，镜头平稳，写实电影感，16:9。" `
@@ -77,7 +77,7 @@ node scripts/qc-report.mjs --help
 | 硬件 | Ultra 9 275HX · RTX 5090 Laptop 24,463 MiB · 63.4GB 内存 · Windows 11 |
 | 软件 | 驱动 621.47 · ComfyUI 0.50.0 · FFmpeg 9.0.1 · Node v26.8.1 · Ollama 未装 |
 | 模型（本片实际用） | Qwen-Image 2512、LTX-2.5、Qwen3-TTS 0.6B CustomVoice、ACE-Step 1.5 turbo、faster-whisper small |
-| 模型（备选/对照） | Wan 2.2 5B 未启用；MiniMax H3 仅本地对照、不入片 |
+| 模型（备选/对照） | Wan 2.2 5B 未启用；MiniMax H3 本片未使用（非美欧英韩且 <US$20M 才可启用） |
 | 实测峰值 | Qwen-Image 23,678 MiB · LTX-2.5 23,936 MiB · ACE-Step 14,600 MiB |
 | 实测耗时 | Qwen-Image 19 任务 157.8 秒；LTX 25 条 1,566.1 秒；Qwen3-TTS 15 条 245.9 秒（CPU） |
 
@@ -103,7 +103,7 @@ node scripts/qc-report.mjs --help
 - [ ] 旁白能出 48kHz WAV，ASR 能回听
 - [ ] 4 个生产脚本能跑通，`qc-report.mjs` 能读出 7 项
 - [ ] 已确认模型许可，非商用/研究许可模型没有进环境说明与项目目录
-- [ ] 先测的是 Wan 2.2 5B 或 Qwen-Image 2512 这类 Apache-2.0 模型；LTX-2.5 限额条款已知晓并登记
+- [ ] 先测的是 Wan 2.2 5B 或 Qwen-Image 2512 这类 Apache-2.0 模型；LTX-2.5 附条件条款已知晓并登记
 
 ## 常见失败与修复
 

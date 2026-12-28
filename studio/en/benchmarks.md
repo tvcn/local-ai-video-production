@@ -27,7 +27,7 @@ The reference machine ran all ten stations of *The Ferry Lamp* on 2026-12-27. Ev
 - **GPU-only compute: 1,744.2 s ≈ 29.1 minutes**: keyframes 157.8 s + score 20.3 s + LTX-2.5 shots 1,566.1 s. Shared GPU queue wait is listed separately: 731.4 minutes (keyframes 366.6 + LTX 364.9).
 - **Overall VRAM peak 23,936 MiB** (LTX stage), Qwen-Image keyframes 23,678 MiB, score 14,600 MiB. A 24GB card works, but headroom is only 500–600 MiB.
 - **Final film**: 50.000 s, 1920×1080, 24 fps, H.264 High 11,365 kbps, AAC 194 kbps; measured **−14.23 LUFS / TP −1.29 dBTP / LRA 6.40**; QC **7/7**; faster-whisper ASR found all five narration lines.
-- **Selection order**: licence gate (unrestricted free commercial first, limited terms logged) → quality → fewest restrictions. The video model is LTX-2.5 under limited terms; image, voice and score are Apache-2.0. Zero-restriction video projects use Wan 2.2 5B.
+- **Selection order**: free-commercial gate first (conditions logged clause by clause) → quality and output → fit, reputation and fewer conditions. The video model is LTX-2.5 under conditional free-commercial terms; Qwen-Image 2512 and Qwen3-TTS are Apache-2.0, and ACE-Step 1.5 is MIT. Zero-condition video projects use Wan 2.2 5B.
 
 <figure class="studio-figure" data-studio-figure="bench-scorecard">
   <img src="/assets/studio/diagrams/bench-scorecard-en.svg" alt="The Ferry Lamp benchmark scorecard: keyframes 157.8 s, score 20.3 s, LTX-2.5 1566.1 s, total GPU 1744.2 s, peak VRAM 23936 MiB, film 50 s 1080p24, loudness -14.23 LUFS, QC 7 of 7" width="960" height="420" loading="lazy" decoding="async">
@@ -39,10 +39,10 @@ The reference machine ran all ten stations of *The Ferry Lamp* on 2026-12-27. Ev
 | Stage | Model / tool | Tasks | Compute | Queue (separate) | Peak VRAM |
 |---|---|---|---|---|---|
 | 04 Keyframes | Qwen-Image 2512 (Apache-2.0) | 19 (5 boards + 10 first frames + 4 q2 reruns) | 157.8 s (6.0–20.2 s each, mean 8.3 s) | 21,993.8 s (366.6 min) | 23,678 MiB |
-| 05 Score | ACE-Step 1.5 turbo (Apache-2.0) | 2 × 50 s, pick 1 | 20.3 s (15.4 + 4.9 s) | — | 14,600 MiB |
+| 05 Score | ACE-Step 1.5 turbo (MIT) | 2 × 50 s, pick 1 | 20.3 s (15.4 + 4.9 s) | — | 14,600 MiB |
 | 05 Narration | Qwen3-TTS 0.6B CustomVoice (Apache-2.0, CPU) | 5 lines × 3 takes = 15 | 245.9 s (CPU) | — | — |
 | 05 ASR check | faster-whisper small (MIT, CPU int8) | 15 takes + final film | 27.3 s (takes); final load 43.72 s + transcribe 3.41 s | — | — |
-| 06 Shots | LTX-2.5 (limited free commercial) | 25 (24 first round + 1 S03 rerun) | 1,566.1 s (58.4–78.2 s each, mean 62.6 s) | 21,893.1 s (364.9 min) | 23,936 MiB |
+| 06 Shots | LTX-2.5 (conditional free commercial, logged) | 25 (24 first round + 1 S03 rerun) | 1,566.1 s (58.4–78.2 s each, mean 62.6 s) | 21,893.1 s (364.9 min) | 23,936 MiB |
 | 07 Rough cut | FFmpeg `render-cut.mjs` | 10 shots → 50 s | 14.4 s | — | — |
 | 08 Mix | FFmpeg `mix-audio.mjs` | 5 VO + BGM + AMB + 10 SFX | 0.45 s | — | — |
 | 08 Loudness | FFmpeg two-pass loudnorm | 50 s | 0.93 + 0.90 s | — | — |
@@ -81,7 +81,7 @@ The reference machine ran all ten stations of *The Ferry Lamp* on 2026-12-27. Ev
 3. **Execution and queue separate**: `elapsed_s` from execution_start to execution_success; `queue_s` logged separately.
 4. **Hard quality rules, not vibes**: identity consistency (glasses, beard, clothes), composition constraints (one lamp, no people), face and hand stability, camera control, lamp exposure.
 5. **At least 2 takes before comparing**: single draws are noisy; the sample had clear failures among 25 takes.
-6. **Licence and cost side by side**: no non-commercial models; LTX-2.5 limited terms never mixed with Apache-2.0.
+6. **Licence and cost side by side**: no non-commercial models; LTX-2.5 conditional terms never mixed with Apache-2.0.
 
 **Add your own measurements**
 
@@ -106,7 +106,7 @@ The reference machine ran all ten stations of *The Ferry Lamp* on 2026-12-27. Ev
 - [ ] Loudness, true peak, bitrate and duration measured from the final file or `qc.json`
 - [ ] Comparisons align task set, resolution, hardware and software versions
 - [ ] At least 2 takes per shot, failures kept and reasons written
-- [ ] Licence column distinguishes Apache-2.0 / MIT / OFL / self-made / limited terms
+- [ ] Licence column distinguishes Apache-2.0 / MIT / OFL / self-made / conditional free commercial
 - [ ] Your own numbers written to `bench.jsonl` with hardware and date
 
 ## Common failures and fixes

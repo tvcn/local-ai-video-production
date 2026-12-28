@@ -29,7 +29,7 @@ A delivery pack answers three questions: **what the film is (specs + hashes), ho
 
 - **Six core deliverables**: `08_finish/final.mp4`, `08_finish/final.srt`, `08_finish/cover.png`, the poster frames (`final-poster.jpg` and `final-poster-web.jpg`), `timeline.json`, and the QC report (`qc.md` + `qc.json`).
 - **Do not confuse two packs**: the delivery zip is the full project package (about 71.65 MiB); the site sample kit `ferry-lamp-sample-kit.zip` is the light package without heavy intermediates (77 files, 30.16 MiB) for following the lessons.
-- **Hashes and ledger are mandatory**: bytes + SHA-256 for every file in `manifest.json` and `SHA256SUMS.txt`; every model, font, score, effect and asset in `license-ledger.csv`. Write “self-made” where true, and write limited licence terms explicitly.
+- **Hashes and ledger are mandatory**: bytes + SHA-256 for every file in `manifest.json` and `SHA256SUMS.txt`; every model, font, score, effect and asset in `license-ledger.csv`. Write “self-made” where true, and write conditional licence terms explicitly.
 
 **Not for**: people who send only `final.mp4` with no timeline, logs or licence notes.
 
@@ -76,7 +76,7 @@ Compress-Archive -Path 00_brief,01_story,02_script,03_storyboard,04_keyframes,05
   "files": [
     { "path": "08_finish/final.mp4", "bytes": 72282965, "sha256": "02a944b9ce5acd397324a5ca24cc33295edb92850df6a016e52f8d3c48f34c03" }
   ],
-  "license_summary": "See license-ledger.csv; LTX-2.5 limited free commercial, others Apache-2.0 / MIT / OFL 1.1 / self-made"
+  "license_summary": "See license-ledger.csv; LTX-2.5 conditional free commercial (<US$10M, no direct competition, AI disclosure); Qwen-Image 2512 / Qwen3-TTS Apache-2.0; ACE-Step 1.5 / faster-whisper MIT; font OFL 1.1; ambience self-made"
 }
 ```
 
@@ -110,12 +110,12 @@ Compress-Archive -Path 00_brief,01_story,02_script,03_storyboard,04_keyframes,05
 | Ten video shots | LTX-2.5 local I2V | Limited free commercial (roughly < US$10M revenue; no direct competition) | Logged as limited |
 | Ten first frames + five boards | Qwen-Image 2512 | Apache-2.0 | Free commercial, no extra limits |
 | Five narration lines | Qwen3-TTS 0.6B CustomVoice (Uncle_Fu) | Apache-2.0 | Free commercial |
-| Score | ACE-Step 1.5 turbo (take 1 of 2) | Apache-2.0 | Free commercial |
+| Score | ACE-Step 1.5 turbo (take 1 of 2) | MIT | Free commercial |
 | Ambience + ten effects | numpy / scipy self-made | Project original | No third-party samples |
 | ASR check | faster-whisper small | MIT | QC only, not in the film |
 | Subtitle font | LXGW WenKai Medium v1.530 | SIL OFL 1.1 | Embeddable and redistributable |
 | Comparison model | MiniMax H3 | Not in film, not published | Not distributed |
-| Fallback model | Wan 2.2 5B | Apache-2.0 | Not used; preferred for zero-restriction projects |
+| Fallback model | Wan 2.2 5B | Apache-2.0 | Not used; preferred for zero-condition projects |
 
 **Six evidence images**: `04-boards.jpg`, `04-keyframes.jpg`, `05-audio-waveforms.jpg`, `06-takes-mid.jpg`, `07-edit-timeline.jpg`, `08-final-poster.jpg`.
 

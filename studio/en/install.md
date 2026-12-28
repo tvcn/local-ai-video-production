@@ -1,6 +1,6 @@
 ---
 title: "Install and integration: eight checkpoints from bare machine to local AI studio"
-summary: "Install order and eight integration checkpoints for a local AI filmmaking setup: GPU driver, FFmpeg, Node/Python, ComfyUI, image model Qwen-Image 2512 (Apache-2.0), video model Wan 2.2 5B (Apache-2.0, unrestricted) or LTX-2.5 (used in the sample under limited terms), narration Qwen3-TTS 0.6B CustomVoice and faster-whisper (MIT), then editing, mixing and QC scripts. Includes ready-to-submit landscape workflows, one runner, a read-only check script and reference readings."
+summary: "Install order and eight integration checkpoints for a local AI filmmaking setup: GPU driver, FFmpeg, Node/Python, ComfyUI, image model Qwen-Image 2512 (Apache-2.0), video model Wan 2.2 5B (Apache-2.0, zero-condition) or LTX-2.5 (used in the sample under logged conditional free-commercial terms), narration Qwen3-TTS 0.6B CustomVoice and faster-whisper (MIT), then editing, mixing and QC scripts. Includes ready-to-submit landscape workflows, one runner, a read-only check script and reference readings."
 lang: en
 slug: studio-stack-install
 section: studio
@@ -25,7 +25,7 @@ Most failed installs come from installing everything before testing anything. Us
 
 1. **Base first**: GPU driver → FFmpeg → Node.js (22+, reference v26.8.1) → Python 3.10+.
 2. **Engine next**: ComfyUI 0.50.0 on port 8188 with `/system_stats` reachable. Ollama is optional for LLM drafting (not installed on the reference machine; the story was written by hand).
-3. **Validate the chain before big downloads**: run Qwen-Image 2512 (Apache-2.0) at 1280×720 first; for video test Wan 2.2 5B (Apache-2.0, unrestricted) at 720p first; download LTX-2.5 only to reproduce *The Ferry Lamp* (limited free commercial, about 17.4GB plus a 14.3GB text encoder, logged).
+3. **Validate the chain before big downloads**: run Qwen-Image 2512 (Apache-2.0) at 1280×720 first; for video test Wan 2.2 5B (Apache-2.0, zero-condition) at 720p first; download LTX-2.5 only to reproduce *The Ferry Lamp* (conditional free commercial: under US$10M revenue, no direct competition, AI disclosure; about 17.4GB plus a 14.3GB text encoder, logged).
 4. **Voice last**: Qwen3-TTS 0.6B CustomVoice (Apache-2.0, CPU-capable) + faster-whisper small (MIT).
 5. **Integrate with the pack scripts**: `check-local-ai.ps1` read-only check, then `run-comfy-workflow.mjs`, `render-cut.mjs`, `mix-audio.mjs` and `qc-report.mjs` for one minimal loop.
 
@@ -43,7 +43,7 @@ Most failed installs come from installing everything before testing anything. Us
 | 3 | Node / Python | Node 22+ (reference v26.8.1); Python 3.10+ | `node -v`, `python --version` work | Multiple versions conflict; pin one terminal |
 | 4 | ComfyUI | Official Windows package or manual deploy on `127.0.0.1:8188` | `curl http://127.0.0.1:8188/system_stats` returns JSON; reference 0.50.0 | Port busy, model folders missing |
 | 5 | Image model | Install Qwen-Image 2512; submit `workflows/qwen-image-2512-t2i-1280x720.json` | 1280×720 landscape in under a minute, no black image; record peak VRAM (reference 23,678 MiB) | Close other apps, lower resolution or use lower bit depth |
-| 6 | Video model | Unrestricted: `wan22-ti2v-5b-i2v-720p-5s.json`; sample: `ltx25-i2v-1280x704-5s.json` | A 5 s clip plays with correct frame count; LTX reference 58.4–78.2 s and 23,936 MiB | Tier B: Wan 2.2 5B at 576p; read first-load logs |
+| 6 | Video model | Zero-condition: `wan22-ti2v-5b-i2v-720p-5s.json`; sample: `ltx25-i2v-1280x704-5s.json` | A 5 s clip plays with correct frame count; LTX reference 58.4–78.2 s and 23,936 MiB | Tier B: Wan 2.2 5B at 576p; read first-load logs |
 | 7 | Voice and subtitles | Qwen3-TTS 0.6B CustomVoice (CPU) + faster-whisper small | One 48 kHz WAV generated; ASR transcribes it | Check FFmpeg PATH and model download |
 | 8 | Script integration | Run `check-local-ai.ps1`; run the four Node scripts on a minimal test | Rough cut mp4, `mix.wav` and `qc.md` produced; QC reads 7 checks | Spaces in paths, Node version, wrong working folder |
 
@@ -73,7 +73,7 @@ node scripts/qc-report.mjs --help
 | Hardware | Ultra 9 275HX, RTX 5090 Laptop 24,463 MiB, 63.4GB RAM, Windows 11 |
 | Software | Driver 621.47, ComfyUI 0.50.0, FFmpeg 9.0.1, Node v26.8.1, Ollama not installed |
 | Models used in film | Qwen-Image 2512, LTX-2.5, Qwen3-TTS 0.6B CustomVoice, ACE-Step 1.5 turbo, faster-whisper small |
-| Backup / comparison | Wan 2.2 5B not enabled; MiniMax H3 local comparison only, not in film |
+| Backup / comparison | Wan 2.2 5B not enabled; MiniMax H3 not used in this film (allowed only outside US/EU/UK/Korea, under US$20M revenue, with credit) |
 | Peak VRAM | Qwen-Image 23,678 MiB; LTX-2.5 23,936 MiB; ACE-Step 14,600 MiB |
 | Measured time | Qwen-Image 19 tasks 157.8 s; LTX 25 takes 1,566.1 s; Qwen3-TTS 15 takes 245.9 s (CPU) |
 
@@ -99,7 +99,7 @@ node scripts/qc-report.mjs --help
 - [ ] Narration produces a 48 kHz WAV and ASR transcribes it
 - [ ] Four scripts run; `qc-report.mjs` reads 7 checks
 - [ ] Licences checked; no non-commercial or research model in the project
-- [ ] First tests use Apache-2.0 models such as Wan 2.2 5B or Qwen-Image 2512; LTX-2.5 limited terms understood and logged
+- [ ] First tests use Apache-2.0 models such as Wan 2.2 5B or Qwen-Image 2512; LTX-2.5 conditional terms understood and logged
 
 ## Common failures and fixes
 

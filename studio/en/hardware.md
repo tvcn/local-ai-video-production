@@ -1,6 +1,6 @@
 ---
 title: "Local hardware and systems: three tiers, three operating systems, one read-only check"
-summary: "The hardware and OS foundation for local AI filmmaking: tier A, B and C builds, how Windows, macOS and Linux differ, a VRAM-to-model cheat sheet with measured peaks (Qwen-Image 2512 at 23,678 MiB, LTX-2.5 at 23,936 MiB, ACE-Step 1.5 at 14,600 MiB, Wan 2.2 5B as the unrestricted fallback), read-only check commands and the real log from a 24 GB RTX 5090 Laptop reference machine on 2026-12-27."
+summary: "The hardware and OS foundation for local AI filmmaking: tier A, B and C builds, how Windows, macOS and Linux differ, a VRAM-to-model cheat sheet with measured peaks (Qwen-Image 2512 at 23,678 MiB, LTX-2.5 at 23,936 MiB, ACE-Step 1.5 at 14,600 MiB, Wan 2.2 5B as the zero-condition fallback), read-only check commands and the real log from a 24 GB RTX 5090 Laptop reference machine on 2026-12-27."
 lang: en
 slug: studio-stack-hardware
 section: studio
@@ -23,7 +23,7 @@ related: [ai.studio-choose, ai.studio-stack-install, ai.studio-stack-models, ai.
 
 *The Ferry Lamp* ran fully locally on an RTX 5090 Laptop 24GB: Qwen-Image 2512 peaked at 23,678 MiB, LTX-2.5 at 23,936 MiB and ACE-Step 1.5 at 14,600 MiB. That is right against the 24GB ceiling, so **budget from measured MiB, not the nominal 24GB**.
 
-- **Tier A (24GB VRAM)**: full local stack. Qwen-Image 2512; LTX-2.5 under limited terms (or Wan 2.2 5B, Apache-2.0, for zero restriction); Qwen3-TTS 0.6B CustomVoice on CPU; ACE-Step 1.5 (Apache-2.0); faster-whisper small (MIT).
+- **Tier A (24GB VRAM)**: full local stack. Qwen-Image 2512; LTX-2.5 under logged conditional free-commercial terms (or Wan 2.2 5B, Apache-2.0, for zero conditions); Qwen3-TTS 0.6B CustomVoice on CPU; ACE-Step 1.5 (MIT); faster-whisper small (MIT).
 - **Tier B (12–16GB)**: 16GB can try Qwen-Image 2512 at lower resolution/quantised; 12GB uses cloud for images; video uses Wan 2.2 5B at 576p/720p; voice and ASR run on CPU; editing and export unaffected.
 - **Tier C (8GB, integrated GPU, no dGPU)**: local text, narration, ASR, subtitles, editing and QC; image and video via cloud top-up.
 - **Never run image and video workflows together**: LTX leaves only about 500 MiB free on the reference card.
@@ -37,7 +37,7 @@ related: [ai.studio-choose, ai.studio-stack-install, ai.studio-stack-models, ai.
 
 | Tier | Hardware reference | Text | Image | Video | Voice and subtitles | Disk |
 |---|---|---|---|---|---|---|
-| **A** | Windows/Linux + NVIDIA 24GB (RTX 3090/4090/5090 Laptop), 64GB RAM | Qwen2.5 14B Q4_K_M (optional) | Qwen-Image 2512 (peak 23,678 MiB) | Sample: LTX-2.5 (limited terms); zero restriction: Wan 2.2 5B (Apache-2.0) | Qwen3-TTS (CPU) + ACE-Step 1.5 + faster-whisper | About 120–160GB |
+| **A** | Windows/Linux + NVIDIA 24GB (RTX 3090/4090/5090 Laptop), 64GB RAM | Qwen2.5 14B Q4_K_M (optional) | Qwen-Image 2512 (peak 23,678 MiB) | Sample: LTX-2.5 (conditional free commercial, logged); zero conditions: Wan 2.2 5B (Apache-2.0) | Qwen3-TTS (CPU) + ACE-Step 1.5 (MIT) + faster-whisper | About 120–160GB |
 | **B** | NVIDIA 12–16GB; Apple silicon 32GB unified or more (B-ish) | Qwen2.5 7B Q4_K_M (14B tight on 16GB) | 16GB try Qwen-Image 2512 lower-res/quantised; 12GB cloud | Wan 2.2 5B at 576p/720p; do not treat LTX-2.5 as stable | Qwen3-TTS (CPU) + faster-whisper; ACE-Step if VRAM allows | About 35–40GB |
 | **C** | 8GB VRAM, integrated GPU, no dGPU or Apple 16GB | Local Qwen2.5 3B/7B drafts | Cloud | Cloud | Qwen3-TTS (CPU) + faster-whisper + FFmpeg locally | Under 10GB (sound and scripts) |
 

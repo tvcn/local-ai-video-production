@@ -26,8 +26,8 @@ related: [ai.studio-keyframes, ai.studio-voice, ai.studio-video, ai.studio-bench
 - **AI 生成 · 参考机实跑主样片，不是普遍画质承诺。** 换显卡、模型版本或 seed，结果会变；本轮保留了未选中的 take 与失败经验。
 - **故事与节奏**：横屏三幕——守（0–20s）→ 灯（20–40s）→ 交（40–50s），10 镜 × 5 秒，5 句旁白全部推动情节，零对白。
 - **声画路线**：Qwen-Image 2512 出 5 张参考板 + 10 张 1280×720 逐镜首帧 → LTX-2.5（1280×704 原生 / 24fps / 121 帧）每镜 2–3 条 take 共 24 条（另 S03 同步无人物提示词并加 vneg 后重跑 1 条，合计 25 条）→ render-cut 按 10 个切点硬切 → mix-audio 五类分轨（旁白整轨 / BGM / 动态环境声 / 10 个动作音效）→ loudnorm 两遍 → 冷青暖黄调色 + unsharp + 轻颗粒 + 暗角 + 片头标题 + 5 条中文字幕 → QC 7 项。
-- **许可口径**：主模型 LTX-2.5（有限制的免费商用：实体年营收约 < US$10M，以官方最新条款为准）；Qwen-Image 2512 / Qwen3-TTS / ACE-Step 1.5 为 Apache-2.0，faster-whisper 为 MIT；片头/字幕字体换成开源 **LXGW WenKai Medium（SIL OFL 1.1）**，不再使用系统宋体/微软雅黑；环境声与 10 个音效为 Python 程序化自制。**MiniMax H3 只做本地技术对照，不公开输出、不进入成片；SeedVR2 本轮未接入、未使用。**
-- **零限制替代**：新项目若要求完全免费商用、无使用限制，视频改用 Wan 2.2 5B（Apache-2.0）；本片未启用，仅作兜底登记。
+- **许可口径**：主模型 LTX-2.5（附条件免费商用：合并年营收 <US$10M、不得直接竞争、按要求 AI 披露，以官方最新条款为准）；Qwen-Image 2512 与 Qwen3-TTS 为 Apache-2.0，ACE-Step 1.5 与 faster-whisper 为 MIT；片头/字幕字体换成开源 **LXGW WenKai Medium（SIL OFL 1.1）**，不再使用系统宋体/微软雅黑；环境声与 10 个音效为 Python 程序化自制。**MiniMax H3 本片未使用；其附条件免费条款不适用于美国、欧盟、英国、韩国发布，且需年营收 <US$20M 并署名 “Powered by MiniMax H3”。SeedVR2 本轮未接入、未使用。**
+- **零条件替代**：新项目若要求零条件（Apache-2.0/MIT 等无附加条件许可），视频改用 Wan 2.2 5B（Apache-2.0）；本片未启用，仅作兜底登记。
 
 <figure class="studio-figure" data-studio-figure="shot-map">
   <img src="/assets/studio/diagrams/shot-map.svg" alt="《渡口的灯》十镜时间轴与情绪曲线：0 到 50 秒依次为开场、日常、起风、阻碍、发现、决定、转折、靠岸、交接、余韵，五条旁白落在 0.6、5.8、15.5、30.6、45.4 秒" width="960" height="420" loading="lazy" decoding="async">
@@ -70,7 +70,7 @@ related: [ai.studio-keyframes, ai.studio-voice, ai.studio-video, ai.studio-bench
 - **镜头全部 5 秒 hard cut**：没有转场与更长镜头；这是 LTX 5 秒工作流的节奏边界。
 - **没有真人盲评与真人观看测试**：QC 为脚本自动检查 + AI/代理抽帧复核，页面不写成“人工验收通过”。
 - **共享 GPU 队列**：本轮关键帧、BGM、LTX 与另一个项目的任务共享队列，`queue_s` 单列，未混入 GPU 执行耗时。
-- **H3 与 Wan 2.2**：H3 只做本地技术对照、不公开输出；Wan 2.2 仅作无限制兜底候选，本轮未用于主样片。
+- **H3 与 Wan 2.2**：H3 本片未使用（并非“本地跑即可任意公开”：免费条款排除美欧英韩且限 <US$20M、须署名）；Wan 2.2 仅作零条件兜底候选，本轮未用于主样片。
 
 ## 参考来源
 
@@ -91,5 +91,5 @@ related: [ai.studio-keyframes, ai.studio-voice, ai.studio-video, ai.studio-bench
 
 - 参考机配置与软件版本见[系统与硬件](/studio/stack/hardware/)与[模型矩阵](/studio/stack/models/)；耗时与显存均为单机单日实测，不是长期平均。
 - 01–03 工位本轮未调用 Ollama；[基准页](/studio/benchmarks/)只列《渡口的灯》V2 端到端实测，不混算其他项目的数字。
-- 成片只使用可商用（或限额内免费商用）模型与素材；字体为开源 LXGW WenKai（OFL 1.1）；逐项证据见[许可页](/studio/stack/licenses/)与样例包内 `license-ledger.csv`。
+- 成片只使用可免费商用（零条件或附条件已登记）的模型与素材；字体为开源 LXGW WenKai（OFL 1.1）；逐项证据见[许可页](/studio/stack/licenses/)与样例包内 `license-ledger.csv`。
 - 模板、图解、样例包与 10 个工位正文全部统一为《渡口的灯》V2 口径；站点与下载卡只主推这一版。
