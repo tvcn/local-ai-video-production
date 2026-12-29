@@ -7,6 +7,8 @@ summary: "Auto-editors handle transcription, rough cuts, captions, clip splittin
 lang: en
 slug: "tools-auto-edit"
 section: "tools"
+formats: [talking-head-ugc, explainer-tutorial, documentary-archive, vertical-drama, music-video]
+stages: [editing, finish]
 type: "ai"
 level: "beginner"
 deep_minutes: 8
@@ -16,7 +18,7 @@ source_url: "https://ai.tvcn.org/en/tools/auto-edit/"
 legacy_path: "/en/tools/auto-edit/"
 translation_key: "ai.tools-auto-edit"
 hero_eyebrow: "Tools & models / Knowledge"
-updated: 2026-12-18
+updated: 2026-12-29
 review_due: '2027-06-18'
 source_kind: sourced
 last_verified: '2026-12-18'
@@ -134,10 +136,7 @@ Do not select by volume or face size; select by information.
 
 ## Page scope
 
-- Versions and dates: tool and model parameters were checked against official public pages and cards on 2026-12-18; prices, quotas, queues and regional availability change, so check the official page before you run.
-- Licensing: commercial terms for tools and models follow the official pages; labels such as "free / open / official" are search tags, not a licence conclusion.
-- Reproducibility: steps, prompts, parameters and checklists can be reproduced; platform queues, model versions and account quotas cannot, so retest against the fix table.
-- Media labels: live-action samples are marked "not AI-generated"; official screenshots are marked "official public page"; unlabelled images are illustrative, not outputs from this page.
+Scope (AI auto-editing: it removes grunt work, not the director): this page focuses on text-based cutting, filler removal and automatic rough cuts. Editorially updated on 29 December 2026. When checking prices, quotas or queues for “AI auto-editing: it removes grunt work, not the director”, use the 18 December 2026 check as a baseline and the official page as the live source; commercial licences and local run status for “AI auto-editing: it removes grunt work, not the director” follow the Model Atlas and the local model licence register as the single source of truth.
 
 ## Downloads
 

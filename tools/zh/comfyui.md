@@ -7,6 +7,8 @@ summary: "不要一上来就装 20 个节点、下 5 个模型。只装一个前
 lang: zh
 slug: "tools-comfyui"
 section: "tools"
+formats: [scenery-atmosphere, narrative-short, vertical-drama, music-video, animation-comic, motion-graphics-loop]
+stages: [keyframes, generation]
 type: "ai"
 level: "advanced"
 deep_minutes: 11
@@ -16,7 +18,7 @@ source_url: "https://ai.tvcn.org/tools/comfyui/"
 legacy_path: "/tools/comfyui/"
 translation_key: "ai.tools-comfyui"
 hero_eyebrow: "工具与模型 / 任务页"
-updated: 2026-12-18
+updated: 2026-12-29
 review_due: '2027-06-18'
 source_kind: sourced
 last_verified: '2026-12-18'
@@ -81,8 +83,8 @@ Wan 2.2 通常需要 diffusion model、text encoder（umt5）、VAE。把文件�
 
 ## 这一步用什么工具
 
-- **ComfyUI**（本地） — 本地图像/视频工作流、批量、私密 价格: 免费开源；限制: 要显卡/模型/节点；新手第一周痛苦 [工具卡](index.md#tool-tool.comfyui) used\_in P03, P21, P24
-- **ComfyUI Manager**（本地） — 装节点、查缺失、更新 价格: 免费；限制: 装错版本会崩 [工具卡](index.md#tool-tool.comfyui-manager) used\_in P21, P24
+- **ComfyUI**（本地） — 本地图像/视频工作流、批量、私密 价格: 免费开源；限制: 要显卡/模型/节点；新手第一周痛苦 [工具卡](index.md#tool-tool.comfyui)
+- **ComfyUI Manager**（本地） — 装节点、查缺失、更新 价格: 免费；限制: 装错版本会崩 [工具卡](index.md#tool-tool.comfyui-manager)
 
 ## 这一步用什么模型
 
@@ -161,12 +163,8 @@ seed：____；采样器：____；步数：____
 
 ## 本页口径
 
+口径（ComfyUI 安装 + 第一条 5 秒：从 0 到能跑的本地工作流）：本页聚焦本地 ComfyUI 工作流、模型目录与显存管理；编辑更新于 2026-12-29。围绕「ComfyUI 安装 + 第一条 5 秒：从 0 到能跑的本地工作流」核对价格、额度与排队时，仍以 2026-12-18 的核对值为基线、官方页为准；「ComfyUI 安装 + 第一条 5 秒：从 0 到能跑的本地工作流」涉及的商用许可与本地实跑状态，以「模型全景」和本地模型许可登记表为唯一真源。
 
-
-- 版本与日期：本页“ComfyUI 安装 + 第一条 5 秒：从 0 到能跑的本地工作流”涉及的工具/模型信息于 2026-12-18 按官方公开页与页面卡片复核；价格、额度、排队和地区可用性随时会变，执行前以官方页为准（下次复核 2027-01-01）。
-- 许可：页面中提到的工具/模型，其许可与商用条件由官方页决定；“免费/开源/按官方”仅是检索标签，不能当作授权依据。
-- 复现：操作步骤、提示词、参数与验收清单可以在本地重做；平台队列、模型版本和账号额度无法复现，结果用失败表复测。
-- 素材标识：标“非 AI 生成”的是实拍样片，标“官方公开页”的是官方截图；其余未标注图片为示意，不是本页实测输出。
 ## 本页下载物
 
 - [ComfyUI 配置记录.md](../../assets/templates/comfyui-setup.md) 目录/模型/参数/显存记录

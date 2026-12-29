@@ -7,6 +7,8 @@ summary: "自动剪辑能做转写、粗剪、字幕、拆条、踩点；不能�
 lang: zh
 slug: "tools-auto-edit"
 section: "tools"
+formats: [talking-head-ugc, explainer-tutorial, documentary-archive, vertical-drama, music-video]
+stages: [editing, finish]
 type: "ai"
 level: "beginner"
 deep_minutes: 8
@@ -16,7 +18,7 @@ source_url: "https://ai.tvcn.org/tools/auto-edit/"
 legacy_path: "/tools/auto-edit/"
 translation_key: "ai.tools-auto-edit"
 hero_eyebrow: "工具与模型 / 知识页"
-updated: 2026-12-18
+updated: 2026-12-29
 review_due: '2027-06-18'
 source_kind: sourced
 last_verified: '2026-12-18'
@@ -64,12 +66,12 @@ AI 粗剪的目标是"把 60 分钟的活压到 10 分钟"，不是"点一下就
 
 ## 这一步用什么工具
 
-- **剪映专业版**（桌面） — 剪辑、字幕、音频、AI文字成片、智能粗剪、长改短 价格: 免费+会员；限制: 高级AI/素材会员；复杂调色弱 [工具卡](index.md#tool-tool.jianying) used\_in P10, P12, P13, P25, P27
-- **小云雀**（云） — 短剧Agent：剧本→角色→故事板→预演→生成→配音→返工 价格: 按平台；限制: 新平台；复杂镜头仍要人 [工具卡](index.md#tool-tool.xiaoyunque) used\_in P04, P05, P06, P25
-- **AIMIX 智剪**（桌面） — 对话式剪辑、按文稿剪、30条短片、FCP XML/SRT 价格: 点数/订阅；限制: 点数；复杂创作仍要人 [工具卡](index.md#tool-tool.aimix) used\_in P25
-- **CapCut**（桌面/移动） — AutoCut、自动字幕、长视频拆条 价格: 免费+订阅；限制: 地区/网络；高级订阅 [工具卡](index.md#tool-tool.capcut) used\_in P25, P27
-- **Descript**（桌面/云） — 按文本剪、删口癖、自动转录 价格: 订阅；限制: 英文强，中文一般 [工具卡](index.md#tool-tool.descript) used\_in P17, P25
-- **Opus Clip**（云） — 长视频自动切短视频、评分选段 价格: 订阅；限制: 评分不等于叙事；需人工 [工具卡](index.md#tool-tool.opus) used\_in P25
+- **剪映专业版**（桌面） — 剪辑、字幕、音频、AI文字成片、智能粗剪、长改短 价格: 免费+会员；限制: 高级AI/素材会员；复杂调色弱 [工具卡](index.md#tool-tool.jianying)
+- **小云雀**（云） — 短剧Agent：剧本→角色→故事板→预演→生成→配音→返工 价格: 按平台；限制: 新平台；复杂镜头仍要人 [工具卡](index.md#tool-tool.xiaoyunque)
+- **AIMIX 智剪**（桌面） — 对话式剪辑、按文稿剪、30条短片、FCP XML/SRT 价格: 点数/订阅；限制: 点数；复杂创作仍要人 [工具卡](index.md#tool-tool.aimix)
+- **CapCut**（桌面/移动） — AutoCut、自动字幕、长视频拆条 价格: 免费+订阅；限制: 地区/网络；高级订阅 [工具卡](index.md#tool-tool.capcut)
+- **Descript**（桌面/云） — 按文本剪、删口癖、自动转录 价格: 订阅；限制: 英文强，中文一般 [工具卡](index.md#tool-tool.descript)
+- **Opus Clip**（云） — 长视频自动切短视频、评分选段 价格: 订阅；限制: 评分不等于叙事；需人工 [工具卡](index.md#tool-tool.opus)
 
 ## 操作步骤
 
@@ -134,12 +136,8 @@ AI 粗剪的目标是"把 60 分钟的活压到 10 分钟"，不是"点一下就
 
 ## 本页口径
 
+口径（AI 自动剪辑：能省粗活，不能替导演）：本页聚焦按文稿剪、去口癖与自动粗剪；编辑更新于 2026-12-29。围绕「AI 自动剪辑：能省粗活，不能替导演」核对价格、额度与排队时，仍以 2026-12-18 的核对值为基线、官方页为准；「AI 自动剪辑：能省粗活，不能替导演」涉及的商用许可与本地实跑状态，以「模型全景」和本地模型许可登记表为唯一真源。
 
-
-- 版本与日期：本页“AI 自动剪辑：能省粗活，不能替导演”的工具/模型参数依据 2026-12-18 复核的官方公开页与页面卡片；价格、额度、排队及地区可用性会变，执行前请查官方页（下次复核 2027-01-01）。
-- 许可：工具与模型的许可及商用条款以官方页为准；“免费/开源/按官方”仅是检索标签，不构成授权结论。
-- 复现：步骤、提示词、参数与验收清单可以复现；平台队列、模型版本和账号额度不可复现，结果按失败表复测。
-- 素材标识：标注“非 AI 生成”为实拍样片，标注“官方公开页”为官方截图；未标注图片为示意，不是本页实测输出。
 ## 本页下载物
 
 - [验收清单.md](../../assets/templates/qc-checklist.md) 粗剪/字幕/导出

@@ -7,6 +7,8 @@ summary: "An audience may forgive soft pictures longer than wrong sound. Lock di
 lang: en
 slug: "drama-audio"
 section: "drama"
+formats: [vertical-drama]
+stages: [sound, finish]
 type: "ai"
 level: "intermediate"
 deep_minutes: 40
@@ -16,7 +18,7 @@ source_url: "https://ai.tvcn.org/en/drama/audio/"
 legacy_path: "/en/drama/audio/"
 translation_key: "ai.drama-audio"
 hero_eyebrow: "Drama / Task page"
-updated: 2026-12-18
+updated: 2026-12-29
 review_due: '2027-06-18'
 source_kind: sourced
 last_verified: '2026-12-18'
@@ -217,14 +219,10 @@ Actions: keep / realign and rerender / change picture. Do not call a visual revi
 | Music and effects | ¥0–50 | Licensed assets |
 | Mixing | 1–2 hours | Planning time in Jianying or DaVinci |
 
-## Page basis
+## Page scope
 
+Scope (Build dialogue, lip sync and a four-track mix in the right order): this page focuses on dialogue-first voice, lip sync, effects and score. Editorially updated on 29 December 2026. When checking prices, quotas or queues for “Build dialogue, lip sync and a four-track mix in the right order”, use the 18 December 2026 check as a baseline and the official page as the live source; commercial licences and local run status for “Build dialogue, lip sync and a four-track mix in the right order” follow the Model Atlas and the local model licence register as the single source of truth.
 
-
-- Review date: parameters for tools and models in “Build dialogue, lip sync and a four-track mix in the right order” were checked on 2026-12-18 against official public pages and the cards here. Prices, quotas, queues and regional availability may change, so check the official page before running it (next review 2027-01-01).
-- Licensing: commercial use of a tool or model is governed by its current official licence page; labels such as “free / open source / see official” are search clues, not a licensing conclusion.
-- Reproducibility: the steps, prompts, settings and checklists can be followed again; platform queues, model versions and account quotas cannot, so retest any drift against the fix table.
-- Image labels: “not AI-generated” means a real-shot sample, “official public page” means an official screenshot, and unlabelled images are illustrative rather than outputs tested here.
 ## Downloads
 
 - [English audio task record](../../assets/templates/en/audio-record.md) Dialogue CSV, track layout, lip QC, loudness measurements, rights and acceptance
@@ -234,14 +232,14 @@ Actions: keep / realign and rerender / change picture. Do not call a visual revi
 
 With approved stems and measured mix, go to [/drama/edit/](../zh/edit.md) and assemble by Shot List. Do not start with effects.
 
-**相关阅读**
+**Related reading**
 
 - [Shots →](../zh/shots.md)
 - [Edit →](../zh/edit.md)
 - [Short-form hub →](../../short/en/index.md)
 - [Tools →](../../tools/en/index.md)
 
-**参考来源**（Sources; prices and availability follow the official page.）
+**Sources** (Sources; prices and availability follow the official page.)
 
 - [ElevenLabs](https://elevenlabs.io/docs)
 - [Kling API reference](https://help.aliyun.com/zh/model-studio/kling-video-generation-api-reference/)

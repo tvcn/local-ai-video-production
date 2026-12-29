@@ -48,7 +48,7 @@ Station 08 turns the rough cut into a finished film in one pass: **mix → two-p
 1. **Write `final.srt`** from `timeline.json`: 0.600→4.227, 5.800→9.337, 15.500→19.505, 30.600→33.888, 45.400→48.820 seconds; UTF-8 without BOM.
 2. **Mix five stem types**: `mix-audio.mjs` reads `voice`, `sfx` and `beds`, mixes to a 50-second 48kHz stereo `mix.wav`: VO, ten effects, BGM +3.0 dB (fade in 1.5 s / out 2.0 s) and ambience −8.0 dB (fade in 0.6 s).
 3. **Loudnorm twice**: pass 1 measured −18.12 LUFS and TP +0.01 dBTP; pass 2 output −14.11 LUFS / TP −1.50 dBTP / LRA 6.20 (dynamic).
-4. **Final picture**: cool-cyan shadows and warm-yellow highlights (eq contrast 1.07, saturation 1.06), unsharp 5:5:0.35, light grain `noise alls=5`, vignette PI/6; title “渡 口 的 灯 / THE FERRY LAMP” 0.8–4.0 s; five bottom subtitles at y=h-118; fade in and out.
+4. **Final picture**: cool-cyan shadows and warm-yellow highlights (eq contrast 1.07, saturation 1.06), unsharp 5:5:0.35, light grain `noise alls=5`, vignette PI/6; title “THE FERRY LAMP” 0.8–4.0 s; five bottom subtitles at y=h-118; fade in and out.
 5. **Encode**: H.264 High L4.2, 1920×1080, 24fps, 10–14 Mbps (measured 11,365 kbps), yuv420p; AAC 48kHz stereo 192k (measured 194 kbps); `final.mp4` 50.000 s.
 6. **Poster + QC + ASR check**: extract the 32.4 s frame for poster and cover; run `qc-report.mjs`; transcribe the final film with faster-whisper to confirm all five lines.
 
@@ -108,7 +108,7 @@ node scripts/qc-report.mjs `
 | Timings | mix 0.45 s; loudnorm 0.93 + 0.90 s; final encode 22.09 s; poster ffprobe 0.57 s; QC 2.01 s |
 | ASR check | faster-whisper small: load 43.72 s, transcribe 3.41 s, language zh 1.0; all five VO lines present |
 
-**Fixes and known issues**: FFmpeg `drawtext` rendered blank Chinese with `textfile=` on this machine; switching to inline `text=` and LXGW WenKai fixed it. Colloquial homophones in ASR (“找到岸” heard as “找到暗”, “桥通了” as “瞧通了”) are reported, not edited into the subtitles. The film has no human viewing test; QC is script checks plus frame inspection.
+**Fixes and known issues**: FFmpeg `drawtext` rendered blank Chinese with `textfile=` on this machine; switching to inline `text=` and LXGW WenKai fixed it. Colloquial near-homophones in the Mandarin ASR transcript (for example, “reach the shore” heard as “find the dark”) are reported, not edited into the subtitles. The film has no human viewing test; QC is script checks plus frame inspection.
 
 <figure class="studio-figure"><img src="/assets/studio/sample/evidence/08-final-poster.jpg" alt="The Ferry Lamp poster frame at 32.4 seconds: stormy night ferry lit by a warm brass lamp, a small boat heading toward the light" width="1280" height="720" loading="lazy" decoding="async"><figcaption>Frame at 32.4 s from the final film (downscaled from 1920×1080; grade and grain already applied). <span class="media-credit">AI-generated · reference-machine sample</span></figcaption></figure>
 

@@ -9,14 +9,14 @@ pipeline_id: P3
 pipeline_order: 3
 pipeline_slug: product-ecommerce
 pipeline_group: commerce
-pipeline_status: spec
+pipeline_status: evidence
 premium_stack: "LTX-2.5（A 档，<US$10M）做 hero/微距微动 + 实拍产品图与 Qwen-Image-Edit 2511 场景合成 + Qwen3-TTS 0.6B 口播 + ACE-Step 1.5 配乐。"
 zero_stack: "Wan 2.2 5B I2V 做微动 + Qwen-Image 2512/Edit 2511 + Qwen3-TTS 0.6B + ACE-Step 1.5，零附加条件。"
 budget_stack: "B 档用 Wan 2.2 5B 720p + FLUX 3 Klein（仅 <US$5M）做多参考；C 档用实拍/静态图 + FFmpeg 运镜 + 2D 动效字卡。"
 license_note: "FLUX 3 Klein 需主体及关联方年营收 <US$5M、内容审核与 AI 披露；H3-Image 排除美欧英韩且需 <US$20M；MiniMax Music 3 需 <US$20M 并显示 MiniMax-Music3；Stable Audio 3 仅 <US$1M 且需注册。"
 hardware_tier: "A/B/C"
 license_risk: "check"
-updated: "2026-12-28"
+updated: "2026-12-29"
 last_verified: "2026-12-28"
 review_due: '2027-06-28'
 source_kind: sourced
@@ -55,7 +55,7 @@ related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-brand-corporate","ai
 | 01 故事 | 人工卖点排序；Qwen3；Qwen2.5 | 人工：钩子→hero→2–3 卖点→证据→CTA | Qwen3 8B 生成 15 秒/30 秒双版 | 卖点按“用户可感知”排序；每个卖点绑定证据；先写 15 秒骨架再扩 30 秒 |
 | 02 剧本 | 广告脚本模板；Qwen3；Qwen3-TTS 试读 | 人工 15/30 秒口播/字幕稿 + TTS 试读 | Qwen3 14B 润色；Qwen3-TTS 0.6B 试读 | 每句短、含利益点；不允许绝对化/医疗化/虚假对比；口播按时长试读 |
 | 03 分镜 | 产品 shotlist 模板；Qwen3；Qwen2.5 | 手工 6–12 镜：hero/细节/使用/场景/对比/CTA；多比例安全区 | Qwen3 8B 润色 | 每镜标产品角度/手部动作/是否实拍；产品标签与价格留给后期；9:16 安全区留白 |
-| 04 关键帧 | 实拍产品图；Qwen-Image 2512；Qwen-Image-Edit 2511；FLUX 3 Klein（<$5M）；MiniMax-H3-Image（亚洲主体默认可用地区）；MOSS-Image；Z-Image Turbo | 真实产品图 + Qwen-Image-Edit 2511 做一致性场景/局部修订；Qwen-Image 2512 做背景 | FLUX 3 Klein（<$5M，4K/10 参考）；H3-Image（亚洲主体默认可用地区/高配）；Z-Image Turbo 草图 | 产品本体优先实拍/低重绘；生成只补背景与光线；瓶型/标签/容量/颜色零变形；包装文字后期叠 |
+| 04 关键帧 | 实拍产品图；Qwen-Image 2512；Qwen-Image-Edit 2511；FLUX 3 Klein（<$5M）；MiniMax-H3-Image（非美欧英韩限定地区）；MOSS-Image；Z-Image Turbo | 真实产品图 + Qwen-Image-Edit 2511 做一致性场景/局部修订；Qwen-Image 2512 做背景 | FLUX 3 Klein（<$5M，4K/10 参考）；H3-Image（非美欧英韩限定地区/高配）；Z-Image Turbo 草图 | 产品本体优先实拍/低重绘；生成只补背景与光线；瓶型/标签/容量/颜色零变形；包装文字后期叠 |
 | 05 声音 | Qwen3-TTS 0.6B；VoxCPM2；CosyVoice 3（英文）；ACE-Step 1.5；MiniMax Music 3（<$20M）；Stable Audio 3（<$1M）；MOSS-SoundEffect/自制；faster-whisper | Qwen3-TTS 0.6B 口播；ACE-Step 1.5 配乐；MOSS/自制音效（开盖/蒸汽/水声） | 0.6B/CosyVoice 3；MOSS-SoundEffect；Stable Audio 3 SFX | 食品/美妆靠真实拟音与节奏；BGM 不压口播；不用未授权声音克隆 |
 | 06 镜头生成 | LTX-2.5；Wan 2.2 5B；Kandinsky 6.0；H3（口播变体）；Wan 2.2 S2V（口播） | LTX-2.5 做 hero/微距/光影微动（A，<$10M） | Wan 2.2 5B I2V（零条件/B）；Kandinsky 6.0（MIT 音画） | 产品需要“微动而非大动”：转台/推拉/倒液/蒸汽；每镜只做 1 个动作；手部与标签逐帧检查，失败换实拍/静态图+运镜 |
 | 07 剪辑 | FFmpeg；Kdenlive/Shotcut；Blender（可选） | FFmpeg 卡点 + 多版本自动导出 | Kdenlive 手工精剪 | 3 秒钩子，15/30 秒双版；每个卖点≤3 秒；价格/活动落版≤2 秒但可读 |
@@ -89,6 +89,6 @@ related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-brand-corporate","ai
 - FLUX 3 Klein 发布说明：https://bfl.ai/blog/flux-3-image-klein/
 - Qwen-Image 官方仓库：https://github.com/QwenLM/Qwen-Image
 - ACE-Step 官方仓库：https://github.com/ace-step/ACE-Step
-- 模型许可总表：[本地模型与许可见证](/models/) · 管线总入口：[15 条管线与选型器](/pipelines/)
+- 模型许可总表：[本地模型与许可见证](/models/) · 管线总入口：[23 条管线与选型器](/pipelines/)
 
-> 状态说明：本页是逐站选型规范稿，候选、主选、降级与验收门槛已确定，但整片基线尚未实跑；页面不把规范稿冒充实测，实跑完成后会补日志与数字并更新状态。
+> 状态说明：本页已附本地实跑记录与可公开样片/分支（H3 主片按地域条款隔离的管线以公开分支与说明为准；主样片默认 16.8 秒标准证据剪辑，另见同首帧 5 秒 A/B 与图像模型分镜对照，P8 另有原创歌曲）；页面不把证据样片写成完整成片或实拍，完整成片与待补边界见本页与成片库标注。

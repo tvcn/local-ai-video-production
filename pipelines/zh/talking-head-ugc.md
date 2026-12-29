@@ -9,14 +9,14 @@ pipeline_id: P4
 pipeline_order: 4
 pipeline_slug: talking-head-ugc
 pipeline_group: dialogue
-pipeline_status: spec
-premium_stack: "MiniMax H3 主选出镜与口播（亚洲运营主体不触发美欧英韩排除；<US$20M；显著署名 “Powered by MiniMax H3”）+ Qwen-Image 2512 + Qwen3-TTS 0.6B + ACE-Step 1.5；零条件兜底 Wan 2.2 S2V-14B/5B。"
+pipeline_status: evidence
+premium_stack: "MiniMax H3 主选出镜与口播（美欧英韩地域排除适用：仅限非美欧英韩限定发行，全球公开页不使用；<US$20M；显著署名 “Powered by MiniMax H3”）+ Qwen-Image 2512 + Qwen3-TTS 0.6B + ACE-Step 1.5；零条件兜底 Wan 2.2 S2V-14B/5B。"
 zero_stack: "Wan 2.2 S2V-14B/5B（Apache-2.0，授权真人或原创合成形象）+ Qwen3-TTS 0.6B + ACE-Step 1.5，零地域与营收条件。"
 budget_stack: "B 档：Kandinsky 6.0（MIT，口型）或真实口播视频重配音用 LatentSync 1.6/MuseTalk；C 档：真人手机实拍 + 提词器 + 剪辑。"
-license_note: "H3 对亚洲运营主体（上海）默认可用（不向美欧英韩定向发行），需 <US$20M 并显著标注 “Powered by MiniMax H3”；IndexTTS2 商用需登记并获书面授权；克隆只能用已签授权的人声；Qwen3-TTS、Wan S2V、Kandinsky 6.0 为零条件选项。"
+license_note: "H3 对仅限非美欧英韩限定发行（全球公开页与免费素材库不使用），需 <US$20M 并显著标注 “Powered by MiniMax H3”；IndexTTS2 商用需登记并获书面授权；克隆只能用已签授权的人声；Qwen3-TTS、Wan S2V、Kandinsky 6.0 为零条件选项。"
 hardware_tier: "A/B/C"
 license_risk: "check"
-updated: "2026-12-28"
+updated: "2026-12-29"
 last_verified: "2026-12-28"
 review_due: '2027-06-28'
 source_kind: sourced
@@ -30,10 +30,10 @@ related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-product-ecommerce","
 
 口播的核心不是“AI 会不会说话”，而是观众信不信镜头前这个人是真的。没有书面授权就不做真人克隆或数字分身；有授权也要先定声音再定画面，台词按 4–5 字/秒试读，前 3 秒必须给出钩子。
 
-- **A 档主选（满足条件）**：MiniMax H3 主选出镜与口播（亚洲运营主体不触发美欧英韩排除；<US$20M；显著署名 “Powered by MiniMax H3”）+ Qwen-Image 2512 + Qwen3-TTS 0.6B + ACE-Step 1.5；零条件兜底 Wan 2.2 S2V-14B/5B。
+- **A 档主选（满足条件）**：MiniMax H3 主选出镜与口播（美欧英韩地域排除适用：仅限非美欧英韩限定发行，全球公开页不使用；<US$20M；显著署名 “Powered by MiniMax H3”）+ Qwen-Image 2512 + Qwen3-TTS 0.6B + ACE-Step 1.5；零条件兜底 Wan 2.2 S2V-14B/5B。
 - **零条件降级**：Wan 2.2 S2V-14B/5B（Apache-2.0，授权真人或原创合成形象）+ Qwen3-TTS 0.6B + ACE-Step 1.5，零地域与营收条件。
 - **B / C 档路线**：B 档：Kandinsky 6.0（MIT，口型）或真实口播视频重配音用 LatentSync 1.6/MuseTalk；C 档：真人手机实拍 + 提词器 + 剪辑。
-- **许可与市场提醒**：H3 对亚洲运营主体（上海）默认可用（不向美欧英韩定向发行），需 <US$20M 并显著标注 “Powered by MiniMax H3”；IndexTTS2 商用需登记并获书面授权；克隆只能用已签授权的人声；Qwen3-TTS、Wan S2V、Kandinsky 6.0 为零条件选项。
+- **许可与市场提醒**：H3 对仅限非美欧英韩限定发行（全球公开页与免费素材库不使用），需 <US$20M 并显著标注 “Powered by MiniMax H3”；IndexTTS2 商用需登记并获书面授权；克隆只能用已签授权的人声；Qwen3-TTS、Wan S2V、Kandinsky 6.0 为零条件选项。
 
 **适合**：知识口播、产品讲解、UGC 带货、真人口播重配音和已授权数字人。**不适合**：冒充专家、医生、客户或做假证言；未经授权克隆明星/公众人物；需要复杂肢体表演的内容。**前提**：肖像、声音与出镜授权书先签，平台要求 AI 标识时如实标注。
 
@@ -43,7 +43,7 @@ related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-product-ecommerce","
 2. 写 3 秒钩子 + 身份信任 + 3 个信息点 + 转折 + 行动，按 4–5 字/秒试读并留气口。
 3. 分三条线画分镜：口播机位（A-roll）、插入画面（B-roll）、关键词字卡；竖屏安全区先画出来。
 4. 声音先定稿：有授权用 Qwen3-TTS 0.6B CustomVoice 克隆，无授权用 CustomVoice/VoxCPM2；数字人先做 5–8 张锁脸锚点。
-5. 按路线选生成方案：亚洲主体默认路线用 H3（<US$20M、署名）；定向美欧英韩或营收超标时用 Wan 2.2 S2V-14B 或 Kandinsky 6.0；每 3–5 秒给画面变化，字卡与字幕全部后期叠。
+5. 按路线选生成方案：非美欧英韩限定发行路线（全球公开页不使用）用 H3（<US$20M、署名）；定向美欧英韩或营收超标时用 Wan 2.2 S2V-14B 或 Kandinsky 6.0；每 3–5 秒给画面变化，字卡与字幕全部后期叠。
 
 ## 10 个工位逐站选型（候选 → 主选 → 备选 → 理由与验收）
 
@@ -55,9 +55,9 @@ related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-product-ecommerce","
 | 01 故事 | 人工选题/人设；Qwen3；Qwen2.5 | 人工：3 秒钩子→身份/信任→3 个信息点→转折→行动 | Qwen3 8B 生成 5 个钩子备选 | 口播是“人话”，先抓痛点/反常识；不要编造亲测经历 |
 | 02 剧本 | 口播稿模板；Qwen3 14B/8B；Qwen3-TTS 试读 | 人工定稿 + Qwen3-TTS 试读对齐时长 | Qwen3 14B 润色；CosyVoice 3（英文）试读 | 每句≤一行字幕；去书面语；语速按 4–5 字/秒试读；留气口 |
 | 03 分镜 | 手工 A-roll/B-roll/字卡三线表；Qwen3；Qwen2.5 | 手工三线分镜：口播机位 + 插入 B-roll + 关键词字卡 | Qwen3 8B 补 B-roll 清单 | 每条信息点配对应画面；B-roll 不用无关空镜；先定竖屏安全区/字幕位 |
-| 04 关键帧 | Qwen-Image 2512；Qwen-Image-Edit 2511；Z-Image Turbo；MOSS-Image；FLUX 3 Klein（<$5M）；MiniMax-H3-Image（亚洲主体默认可用地区） | Qwen-Image 2512 做形象/场景锚点；Qwen-Image-Edit 2511 统一服装/环境 | Z-Image Turbo 草图；FLUX 3 Klein（<$5M）多参考 | 数字人形象先锁脸/服装/背景 5–8 张；不得未经授权用真人照片当参考；画面不做假证言 |
+| 04 关键帧 | Qwen-Image 2512；Qwen-Image-Edit 2511；Z-Image Turbo；MOSS-Image；FLUX 3 Klein（<$5M）；MiniMax-H3-Image（非美欧英韩限定地区） | Qwen-Image 2512 做形象/场景锚点；Qwen-Image-Edit 2511 统一服装/环境 | Z-Image Turbo 草图；FLUX 3 Klein（<$5M）多参考 | 数字人形象先锁脸/服装/背景 5–8 张；不得未经授权用真人照片当参考；画面不做假证言 |
 | 05 声音 | Qwen3-TTS 0.6B Base/CustomVoice；VoxCPM2；CosyVoice 3；Chatterbox（归档）；ACE-Step 1.5；MOSS-SoundEffect；faster-whisper | 本人授权声音克隆：Qwen3-TTS 0.6B Base；无克隆：CustomVoice/VoxCPM2；配乐 ACE-Step 1.5 | 0.6B CPU；CosyVoice 3 方言；CosyVoice 3 英文 | 先定声音再定画面；克隆须签授权书；试听口癖/气口/数字读法；不冒充专家/医生/真人客户 |
-| 06 镜头生成 | H3（原生对白/口型）；Wan 2.2 S2V-14B；Kandinsky 6.0；LatentSync 1.6；MuseTalk；MultiTalk；EchoMimicV3；Wan 2.2 5B（B-roll）；LTX-2.5（B-roll） | A 档：H3（亚洲运营主体默认可用，不作美欧英韩定向发行；<US$20M、署名）或 Wan 2.2 S2V-14B（Apache，授权真人/形象）；B 档：Kandinsky 6.0（MIT 口型）；真实口播视频重配音用 LatentSync 1.6/MuseTalk | Wan 2.2 5B + 旁白 + 实拍/素材 B-roll（零条件）；C 档不跑生成，真人实拍+剪辑 | 口型/对白优先选原生音画双旗舰 H3；定向美欧英韩时用 Wan 2.2 S2V/Kandinsky 零条件兜底；纯 B-roll 用 LTX/Wan；数字人表演/手部/口型逐条验；不使用 InfiniteTalk 等待核模型 |
+| 06 镜头生成 | H3（原生对白/口型）；Wan 2.2 S2V-14B；Kandinsky 6.0；LatentSync 1.6；MuseTalk；MultiTalk；EchoMimicV3；Wan 2.2 5B（B-roll）；LTX-2.5（B-roll） | A 档：H3（非美欧英韩限定发行可用（全球公开页不使用），不作美欧英韩定向发行；<US$20M、署名）或 Wan 2.2 S2V-14B（Apache，授权真人/形象）；B 档：Kandinsky 6.0（MIT 口型）；真实口播视频重配音用 LatentSync 1.6/MuseTalk | Wan 2.2 5B + 旁白 + 实拍/素材 B-roll（零条件）；C 档不跑生成，真人实拍+剪辑 | 口型/对白优先选原生音画双旗舰 H3；定向美欧英韩时用 Wan 2.2 S2V/Kandinsky 零条件兜底；纯 B-roll 用 LTX/Wan；数字人表演/手部/口型逐条验；不使用 InfiniteTalk 等待核模型 |
 | 07 剪辑 | FFmpeg；Kdenlive/Shotcut；Audacity | FFmpeg 按口播节奏去气口 + 字卡/B-roll 插入 | Kdenlive/Shotcut 手工精剪 | 前 3 秒钩子必须出现；每 3–5 秒画面变化；大字幕逐句同步；响度达标 |
 | 08 导出 | faster-whisper；Qwen3-ASR；FFmpeg loudnorm；Inkscape 字卡；OFL 字体 | faster-whisper 生成字幕 + 人工校对 + 重点词放大；FFmpeg 导出 9:16 | Qwen3-ASR 困难音频；SeedVR2 提高素材清晰度 | 字幕零错字；数字/价格/功效词重点核；封面/标题与实际内容一致；广告标识合规 |
 | 09 交付 | 归档脚本；肖像/声音授权书；许可台账；decision-log | 六件套 + 授权书 + 源素材 + 平台多版 | 多语言字幕/配音版 | 克隆声音授权链可追溯；数字人画面标注（如平台要求）；保留删除/撤回机制 |
@@ -89,6 +89,6 @@ related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-product-ecommerce","
 - Wan 2.2 S2V 模型页：https://huggingface.co/Wan-AI/Wan2.2-S2V-14B
 - Qwen3-TTS 官方仓库：https://github.com/QwenLM/Qwen3-TTS
 - Kandinsky 6.0 官方仓库：https://github.com/kandinskylab/kandinsky-5
-- 模型许可总表：[本地模型与许可见证](/models/) · 管线总入口：[15 条管线与选型器](/pipelines/)
+- 模型许可总表：[本地模型与许可见证](/models/) · 管线总入口：[23 条管线与选型器](/pipelines/)
 
-> 状态说明：本页是逐站选型规范稿，候选、主选、降级与验收门槛已确定，但整片基线尚未实跑；页面不把规范稿冒充实测，实跑完成后会补日志与数字并更新状态。
+> 状态说明：本页已附本地实跑记录与可公开样片/分支（H3 主片按地域条款隔离的管线以公开分支与说明为准；主样片默认 16.8 秒标准证据剪辑，另见同首帧 5 秒 A/B 与图像模型分镜对照，P8 另有原创歌曲）；页面不把证据样片写成完整成片或实拍，完整成片与待补边界见本页与成片库标注。

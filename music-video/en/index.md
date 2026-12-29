@@ -2,145 +2,139 @@
 related: [ai.start-route.en, ai.models.en, ai.deliver-export.en]
 price_checked: '2026-12-18'
 price_review_due: '2027-01-01'
-title: "Music video / concept piece: beats, style and transitions"
-summary: "A music video is not 'a song slapped onto footage' — the picture follows the beat. Build a beat map first, then 4–8 shots; every cut needs a musical reason."
+title: "Music video: write the song first, then the shots"
+summary: "An MV is not stock footage laid over a track. Write and generate the song first, cut it into verse, chorus and bridge, lock character and location anchors, then build six to eight five-second shots. A real 48-second Last Tram case shows the whole chain and its subtitle limits."
 lang: en
 slug: "music-video"
 section: "music-video"
+formats: [music-video, animation-comic]
+stages: [story, script, storyboard, keyframes, sound, generation, editing, finish]
 type: "ai"
 level: "advanced"
-deep_minutes: 8
+deep_minutes: 12
 diagram: ""
 license: "CC BY-SA 4.0"
 source_url: "https://ai.tvcn.org/en/music-video/"
 legacy_path: "/en/music-video/"
 translation_key: "ai.music-video"
-hero_eyebrow: "Short video / Extended task"
-updated: 2026-12-18
-review_due: '2027-06-18'
+hero_eyebrow: "Music video / extended task"
+updated: 2026-12-29
+review_due: '2027-06-29'
 source_kind: sourced
-last_verified: '2026-12-18'
-task: {"Output":"A 15–60s 9:16 film + beat map + style board.","Time":"1–2 days","Cost":"$7–30","Level":"Advanced","Not for":"Full-length song videos or group choreography; the first version covers only a 15–60s concept."}
-meta: ["Extended task","TVCN AI Desk","Edited 2026-12-18"]
+last_verified: '2026-12-29'
+task: {"Output":"45–60s original MV MP4 + song file + shot table + zh/en lyric subtitles + licence table.","Time":"1–2 days","Cost":"Local $0–15; cloud fallback $15–60.","Level":"Advanced","Not for":"Laying visuals over an existing song without clearing music rights; check the song licence first."}
+meta: ["Extended task","TVCN AI Desk","Edited 2026-12-29"]
 ---
-## Beat map: listen to the song before you write pictures
+## Start with the answer: song, sections, shots — never the reverse
 
-Split the track into 4–8 sections: intro, verse, chorus, bridge, outro. Mark the downbeat timestamps in each section (0.0s, 2.4s, 5.1s...). Cuts land only on downbeats, snare hits or vocal entries — never on a random frame.
+Make pictures first and find a song later and 90% of cuts turn into slow-motion collage: nothing lands on the beat and the emotion never connects. The reliable order is: write complete lyrics and style tags, generate a 45–60 second original song with ACE-Step, split it into verse, chorus and bridge sections, assign one visual motif per section, then cut six to eight five-second shots into a finished film.
 
-A 15-second concept usually has 4–6 shots; a 60-second piece has 8–12. The beat decides the shot count, not "how many shots you feel like making".
+This page uses Last Tram, a 48-second original MV completed locally on 29 December 2026. It pairs with the [P8 music video pipeline](https://ai.tvcn.org/en/pipelines/music-video/): the pipeline handles ten-station selection; this page handles song structure, shot mapping and subtitle boundaries.
 
-## Locking style: one word plus three parameters
+## Step one: give the song an executable spec sheet
 
-"Neon" is not a style, it is a lamp. Break style into palette (two main colours and one accent), material (wet / metal / film) and movement (handheld / mechanical / slow shutter). Lock the three parameters and share them across every shot.
-
-Example: "Cyan-blue and magenta, wet pavement, slight handheld sway, low saturation." That is executable; "cyberpunk" is not.
-
-## Shot types: action, lip sync, empty shot, transition
-
-| Type | Model | Watch out for |
+| Field | Last Tram actual value | How to write it usefully |
 | --- | --- | --- |
-| Dance / action | Kling 4.0 | Hands, feet and crowds break easily; keep shots short |
-| Lip sync | Kling / Seedance | Frontal close-up, one line per shot |
-| Empty shot / mood | LTX / Veo | Keep the palette locked |
-| Transition / liquid | Runway / LTX | Do not overuse |
+| Duration | 48.0s | Lock total length, then plan sections; under 35s rarely fits full verses and choruses |
+| Mood tags | dream pop, city pop, rain-night synth pads, mellow bass, nostalgic | Name instruments and scenes, not "nice" or "premium" |
+| Vocal | warm female vocal | State gender/timbre; for instrumental write instrumental, no vocals |
+| BPM / key | 82 bpm / E minor | BPM lets you land cuts on bars |
+| Lyric structure | verse ×2 + chorus ×2 + bridge, 18 lines | Keep lines short; choruses shorter and more repetitive |
+| Seed | 20261288 | Record seed for reproduction or selective regeneration |
 
-## Editing: cuts on the beat, picture never fights the song
+Locally, ACE-Step 1.5 XL produced this 48-second MP3 at 1,299 KB in about 20 seconds; timings vary by GPU. Lyrics, arrangement and vocals are all locally generated, with no outside song or samples.
 
-The first layer of a music video is music; the second is picture. Cuts land on beats, and frames do not need to be stuffed on every beat — leave one or two empty or slow shots so the song can breathe. Use transitions only at section changes, not as a show at every cut.
+## Step two: cut 48 seconds into five musical sections
 
-## Prerequisites
-
-- A licensed track or royalty-free beat.
-- One style word: neon / film / black-and-white / liquid / glitch — pick one.
-- A list of 4–8 shots assigned to beats.
-- Kling, Seedance or LTX; CapCut or DaVinci.
-
-## Tools for this step
-
-- **Kling AI** (cloud) — Kling video, motion, lip sync, continuation. Price: credits / membership; limits: credits get expensive, regional restrictions, 4K limited to certain versions. [Tool card](../../tools/en/index.md#tool-tool.kling)
-- **Dreamina / Jimeng AI** (cloud) — Seedance video, images, storyboards, character library. Price: credits / membership; limits: credits, high resolution is costly, features vary by version. [Tool card](../../tools/en/index.md#tool-tool.jimeng)
-- **CapCut / Jianying Pro** (desktop) — editing, captions, audio, AI text-to-video, smart rough cut. Price: free tier + membership; limits: advanced AI and stock need membership, weak complex grading. [Tool card](../../tools/en/index.md#tool-tool.jianying)
-
-## Models for this step
-
-- **Kling 4.0** (cloud) — motion, people, 30s narrative, lip sync. Length 3–30s (4K mode 3–15s); 720/1080; audio yes; 10 images + 5 videos + 7 subjects. [Model card](../../models/en/index.md#model.kling4) $0.13–0.17/s at 1080p, $0.42/s at 4K
-- **Seedance 2.5** (cloud) — 30s single take, multi-reference, short drama, editable. Length 4–30s; 480/720/1080 with 4K on some channels; audio yes; 30 images + 10 videos + 10 audio references. [Model card](../../models/en/index.md#model.seedance25) about $0.20–0.30/s at 720p
-- **LTX-2.5** (cloud + local) — 4K, long takes, multi-shot, local. Length 20s at 1080p or 10s at 4K; 720/1080/1440/4K at 24–50fps; audio yes; multi-keyframes, multi-input, LoRA. [Model card](../../models/en/index.md#model.ltx25) API $0.04–0.16/s
-
-## Steps
-
-1. Choose a licensed 15–60s track or beat.
-2. Build the beat map: sections plus downbeat timestamps.
-3. Define style: one word plus palette, material and movement.
-4. Assign 4–8 shots to beats and name each shot type.
-5. Create keyframes or character references first; generate only after the style is locked.
-6. Make 2–3 takes per shot; pick on valid motion and composition.
-7. Edit: cuts on downbeats; hard cuts first, transitions only at section changes.
-8. Apply one grade; do not squash the music's high end.
-9. Export 9:16 and check the rhythm through a phone speaker.
-
-## Copy-ready prompt and parameters
-
-**Music video shot prompt**
-
-```text
-Style: ____ (one word) + palette ____ + material ____ + movement ____.
-Subject: ____, action ____, wardrobe ____.
-Camera: medium / close shot, ____ (handheld / mechanical / slow shutter), ____ seconds.
-Light: ____, one colour temperature across shots.
-Negative: no face swap, no extra hands, no text, no sudden style shift.
-```
-
-## Acceptance checklist
-
-- 15–60s and cuts land on downbeats.
-- 4–8 shots with one locked style.
-- Action and lip sync show no obvious breakage.
-- Music is licensed; AI generation is disclosed.
-- Rhythm still works through a phone speaker.
-
-## Fix table
-
-| Symptom | Cause | First fix | Second fix |
+| Section | Time (approx.) | Lyric lines | Emotion and picture motif |
 | --- | --- | --- | --- |
-| Cuts do not hit the beat | Edited before listening | Rebuild the beat map | Recut on downbeats |
-| Style jumps between shots | Prompt rewritten per shot | Lock the three parameters | One shared grade |
-| Motion breaks | Long actions or crowds | Shorter, single-person takes | Switch to Kling |
-| Transitions look busy | Added at every cut | Keep only section changes | Hard cuts |
+| Verse 1 | 4.2–11.8s | 4 | Rain polishes the stop sign: platform arrival, rain window establish |
+| Verse 2 | 12.0–20.0s | 4 | Wind in the empty carriage: hanging grips, old ticket |
+| Chorus 1 | 20.2–27.6s | 4 | Last tram, slow down: profile at the window, neon outside |
+| Bridge | 27.8–33.2s | 2 | If the last stop is not goodbye: a look back, emotional pause |
+| Chorus 2 | 33.4–43.2s | 4 | Chorus repeats: rain window and profile close, end card |
+
+Title 3.5s + eight 5s shots + end card 4.5s = 48s. Do not stretch eight shots evenly across 48 seconds at six seconds each: five-second AI shots are more stable, and spare time belongs in cards and one or two beats of black.
+
+## Step three: choose and align shots
+
+| Shot | First-frame source | Engine | Picture job |
+| --- | --- | --- | --- |
+| 1 | New anchor P8_B | LTX-2.5 | Rainy terminus, last tram pulls in and stops |
+| 2 | New anchor P8_C | LTX-2.5 | Raindrops slide down the window, neon bokeh drifts |
+| 3 | Original MV character anchor | LTX-2.5 | Woman turns slowly to the neon outside |
+| 4 | Original MV character anchor | MiniMax H3 | Character close performance insert |
+| 5 | New anchor P8_D | LTX-2.5 | Empty carriage grips sway under warm ceiling light |
+| 6 | Original MV character anchor | MiniMax H3 | Character looks back, second performance insert |
+| 7 | New anchor P8_C | LTX-2.5 | Rain window and profile settle |
+| 8 | Original MV character anchor | LTX-2.5 | Woman looks quietly outside, closing shot |
+
+**Anchor retry example**: the first P8_C window anchor accidentally contained a different blonde woman, breaking character continuity. It was moved to rejected and regenerated with a new seed as an empty carriage rain window; only then did it feed shots 2 and 7. Skip anchor review and all eight shots inherit the problem.
+
+## Step four: models and licence terms (29 December 2026)
+
+| Model | Use | Licence / conditions | Fallback |
+| --- | --- | --- | --- |
+| ACE-Step 1.5 XL turbo | Original song: lyrics, arrangement, vocals | MIT (register wording; old page's Apache-2.0 label yields to the register) | Instrumental version without vocals |
+| Qwen-Image 2512 Lightning 4-step | Three new MV anchors | Apache-2.0, unconditional | Reuse existing character anchors |
+| LTX-2.5 distilled nvfp4 | Six shots | Conditional: operator revenue under US$10M, non-competing, AI disclosure | Wan 2.2 5B (Apache-2.0) |
+| MiniMax H3 4-step turbo | Two performance shots | Conditional: revenue under US$20M, excludes US/EU/UK/South Korea operators, Powered by MiniMax H3 credit | Wan 2.2 5B |
+| Qwen3-ForcedAligner 0.6B | Subtitle alignment trial | Apache-2.0; degenerated on sung vocal locally | Section-block subtitles or manual timing |
+
+Check conditional revenue and territory terms before release. If they fail, switch all LTX shots to Wan 2.2 5B or drop the two H3 inserts and regenerate with LTX.
+
+## Lyric subtitles: why this film is not line-synced
+
+This machine tested Qwen3-ForcedAligner 0.6B: it worked on spoken voice-over but degenerated on the 48-second sung vocal. Full-length, 20-second excerpt and 20–40s window tests all produced all-zero spans or an 11-second span for one character. Using that as line-level subtitles would give a completely wrong timeline, so Last Tram ships five section-block lyric subtitles (each block shows 2–4 lines) and labels them clearly on the [Full films page](https://ai.tvcn.org/en/films/#p8-mv) as "section blocks, not line-synced". If you need line-level lyrics, use manual listening or a tool that supports singing alignment — and say so in the delivery notes.
+
+## Steps: build a 48-second MV
+
+1. Write 16–20 lyric lines: two verses, two choruses and one bridge. Record style, vocal, BPM, key and seed in the spec sheet.
+2. Generate the complete song with ACE-Step and export MP3/WAV. Check length, silent head/tail and whether vocals are present.
+3. Split the waveform or phrase structure into five section times and fill the section table before generating picture.
+4. Prepare three to four new anchors and one character anchor. Inspect each image for face, composition, text and rain-night colour.
+5. Write eight five-second shot prompts, one action each; assign LTX-2.5 or MiniMax H3 and record seeds.
+6. Generate eight shots and check first frames against anchors. Regenerate failures with new seeds and keep rejected files.
+7. Assemble with unified settings: title/end cards + eight 5s shots, H.264 CRF19, AAC 192k 48kHz, 24fps, faststart.
+8. Make zh/en subtitles (line-level or section blocks, labelled honestly), export VTT, poster and generation ledger.
+9. Spot-check five points: vocal entry, chorus entry, bridge pause, end card and subtitle clearance.
+
+## Checks
+
+- [ ] Song is locally generated or an original/external track with clear commercial rights; duration, BPM, seed and licence are recorded.
+- [ ] All eight shots have anchor, seed, model, prompt and run log; rejects sit in rejected.
+- [ ] Character consistency verified across three frames: profile, wardrobe and rain-night grade do not jump.
+- [ ] Subtitles match the actual alignment quality; section blocks are disclosed in the end card or page.
+- [ ] Conditional models (LTX-2.5 / MiniMax H3) meet revenue, territory, credit and AI disclosure terms, or use the zero-condition stack.
+- [ ] Final cut runs 48s with synced picture/sound and full model + AI disclosure.
+
+## Common failures and troubleshooting
+
+| Symptom | Cause | Fix |
+| --- | --- | --- |
+| Melody plays but no vocals appear | Style tags omit vocal, or lyric format is wrong | State warm female vocal or male vocal; label [verse]/[chorus] |
+| Shots feel like a slideshow, not an MV | Every camera is locked; no movement motif | Keep one motion verb per section: rain sliding, grips swaying, slow turn |
+| A stranger appears in shot 2 | Window anchor contained an accidental extra person | Regenerate anchor as empty carriage or pure rain window before batching |
+| Subtitles are wildly off | Speech aligner applied to sung vocal | Use section blocks or manual timing; disclose non-line-synced |
+| Release asks for a missing credit | Used H3 without Powered by MiniMax H3 | Check all three places: end card, description and page |
 
 ## Time and cost
 
-| Item | Range | Note |
-| --- | --- | --- |
-| Music | $0–8 | Licensed / royalty-free |
-| 8 shots × 2 takes | $5–18 | Kling / Seedance / LTX |
-| Edit | 1–2 days | CapCut / DaVinci |
-| Total | $7–30 |  |
+| Step | Local time | Cash cost | Note |
+| --- | --- | --- | --- |
+| Lyrics + song generation | About 1 hour | $0 | 48s song rendered in about 20s locally |
+| Anchors + eight 5s shots | About 3–4 hours | $0–10 electricity | 70–80s per shot, with retry headroom |
+| Subtitles + assembly + spot check | About 1 hour | $0 | FFmpeg local assembly |
+| Cloud alternative | Half a day | About $15–60 per-second billing | Check each vendor's commercial terms first |
 
-## Page scope
+Prices keep the 18 December 2026 baseline; timings and file sizes come from local runs on 29 December 2026.
 
-- Versions and dates: tool and model parameters were checked against official public pages and cards on 2026-12-18; prices, quotas, queues and regional availability change, so check the official page before you run.
-- Licensing: commercial terms for tools and models follow the official pages; labels such as "free / open / official" are search tags, not a licence conclusion.
-- Reproducibility: steps, prompts, parameters and checklists can be reproduced; platform queues, model versions and account quotas cannot, so retest against the fix table.
-- Media labels: live-action samples are marked "not AI-generated"; official screenshots are marked "official public page"; unlabelled images are illustrative, not outputs from this page.
+## Sources
 
-## Downloads
+- [ACE-Step official repository (MIT)](https://github.com/ace-step/ACE-Step)
+- [LTX model licence](https://ltx.io/model/license)
+- [MiniMax H3 platform pricing and terms](https://platform.minimaxi.com/docs/guides/pricing-paygo)
+- [Qwen-Image official repository (Apache-2.0)](https://github.com/QwenLM/Qwen-Image)
+- [Qwen3-ForcedAligner official repository](https://github.com/QwenLM/Qwen3-ASR)
 
-- [Prompt pack.md](../../assets/templates/en/prompt-pack.md) — music video shot skeleton
-- [Platform export specs.csv](../../assets/templates/en/platform-specs.csv) — 9:16 parameters
-
-## Next
-
-Once music videos are stable, go to [/en/brand/](/en/brand/) for dialogue-free mood films, or [/en/travel/](/en/travel/) for spatial continuity.
-
-**Related reading**
-
-- [Brand / mood →](/en/brand/)
-- [Travel / space →](/en/travel/)
-- [Short drama editing →](/en/drama/edit/)
-- [Model matrix →](/en/models/)
-
-**Sources** (prices and availability follow official pages.)
-
-- [Kling API](https://help.aliyun.com/zh/model-studio/kling-video-generation-api-reference/)
-- [Seedance 2.5](https://www.seedance.tv/zh/seedance-2-5)
+Watch the finished MV on the [Full films page · Last Tram](https://ai.tvcn.org/en/films/#p8-mv). Model and licence conclusions follow the [Model Atlas](https://ai.tvcn.org/en/models/) and the local licence register.

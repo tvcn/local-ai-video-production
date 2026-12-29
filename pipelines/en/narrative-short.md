@@ -89,6 +89,6 @@ Baseline case: The Ferry Lamp ran all ten stations on a 24 GB laptop GPU. Keyfra
 - Wan 2.2 repository: https://github.com/Wan-Video/Wan2.2
 - Qwen-Image repository: https://github.com/QwenLM/Qwen-Image
 - ACE-Step repository: https://github.com/ace-step/ACE-Step
-- Model and licence register: [Models](/en/models/) · Pipeline hub and selector: [15 pipelines](/en/pipelines/)
+- Model and licence register: [Models](/en/models/) · Pipeline hub and selector: [23 pipelines](/en/pipelines/)
 
 > Status note: this page is based on the full reference-machine run (RTX 5090 Laptop 24 GB, 2026-12-27); measured figures come from the Studio run log. Re-test and update last_verified whenever models or licences change.

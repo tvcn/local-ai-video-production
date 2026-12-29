@@ -7,6 +7,8 @@ summary: "Soft exports can come from low bitrate, long keyframe intervals, over-
 lang: en
 slug: "fix-compression"
 section: "fix"
+formats: [narrative-short, scenery-atmosphere, brand-corporate, product-ecommerce, talking-head-ugc, vertical-drama, kids-storybook, animation-comic, music-video, explainer-tutorial, documentary-archive, photo-memoir, motion-graphics-loop, game-tech-trailer, public-service]
+stages: [finish, delivery]
 type: "ai"
 level: "intermediate"
 deep_minutes: 10
@@ -16,7 +18,7 @@ source_url: "https://ai.tvcn.org/en/fix/compression/"
 legacy_path: "/en/fix/compression/"
 translation_key: "ai.fix-compression"
 hero_eyebrow: "Fix & deliver / Troubleshooting"
-updated: 2026-12-18
+updated: 2026-12-29
 review_due: '2027-06-18'
 source_kind: sourced
 last_verified: '2026-12-18'
@@ -61,7 +63,7 @@ Sharpening amplifies blocks and noise, especially in motion. Clean exposure and 
 
 ## Copy-ready prompts / settings
 
-**压缩排查记录**
+**Compression troubleshooting record**
 
 ```text
 文件名 | 分辨率 | 码率 | 帧率 | 关键帧间隔 | 源素材是否清楚 | 平台处理后是否清楚 | 结论
@@ -93,19 +95,15 @@ Sharpening amplifies blocks and noise, especially in motion. Clean exposure and 
 | Platform draft upload | 5 minutes | Free |
 | Total | 0 CNY | 20-40 minutes |
 
-## Page basis
+## Page scope
 
+Scope (Compression and Recompression Softness: Diagnose Before Export): this page focuses on bitrate, compression artefacts and platform export specs. Editorially updated on 29 December 2026. When checking prices, quotas or queues for “Compression and Recompression Softness: Diagnose Before Export”, use the 18 December 2026 check as a baseline and the official page as the live source; commercial licences and local run status for “Compression and Recompression Softness: Diagnose Before Export” follow the Model Atlas and the local model licence register as the single source of truth.
 
-
-- Review date: parameters for tools and models in “Compression and Recompression Softness: Diagnose Before Export” were checked on 2026-12-18 against official public pages and the cards here. Prices, quotas, queues and regional availability may change, so check the official page before running it (next review 2027-01-01).
-- Licensing: commercial use of a tool or model is governed by its current official licence page; labels such as “free / open source / see official” are search clues, not a licensing conclusion.
-- Reproducibility: the steps, prompts, settings and checklists can be followed again; platform queues, model versions and account quotas cannot, so retest any drift against the fix table.
-- Image labels: “not AI-generated” means a real-shot sample, “official public page” means an official screenshot, and unlabelled images are illustrative rather than outputs tested here.
 ## Next
 
 After compression passes, finish 12-item QC at /en/deliver/export/ or check other picture issues at /en/fix/.
 
-**相关阅读**
+**Related reading**
 
 - [Export & QC →](../../deliver/en/export.md)
 - [Fix desk →](index.md)
@@ -119,7 +117,7 @@ A common misconception is compressing or sharpening harder when the picture look
 
 For example, if a 10-second 1080p export shows blocks only in a fast pan at 0:04–0:06, compare frames at 4s and 5s from the master, then export one 12 Mbps pass and one 16 Mbps pass; keep the lower bitrate that removes the blocks.
 
-**参考来源**（Sources; prices and availability follow the official page.）
+**Sources** (Sources; prices and availability follow the official page.)
 
 - [Adobe](https://helpx.adobe.com/premiere-pro/user-guide.html)
 - [Topaz Labs](https://docs.topazlabs.com/)

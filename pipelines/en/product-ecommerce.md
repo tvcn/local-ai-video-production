@@ -9,14 +9,14 @@ pipeline_id: P3
 pipeline_order: 3
 pipeline_slug: product-ecommerce
 pipeline_group: commerce
-pipeline_status: spec
+pipeline_status: evidence
 premium_stack: "LTX-2.5 (tier A, under US$10M) for hero and macro micro-motion + real product plates with Qwen-Image-Edit 2511 scene compositing + Qwen3-TTS 0.6B voiceover + ACE-Step 1.5 score."
 zero_stack: "Wan 2.2 5B I2V for micro-motion + Qwen-Image 2512/Edit 2511 + Qwen3-TTS 0.6B + ACE-Step 1.5; zero extra conditions."
 budget_stack: "Tier B uses Wan 2.2 5B at 720p plus FLUX 3 Klein only under US$5M for multi-reference work; tier C uses live or still plates, FFmpeg moves and 2D kinetic type."
 license_note: "FLUX 3 Klein needs company plus affiliates under US$5M, content moderation or human review, and AI disclosure. H3-Image excludes the US, EU, UK and South Korea and caps revenue at US$20M. MiniMax Music 3 requires under US$20M with a MiniMax-Music3 credit; Stable Audio 3 requires under US$1M and registration."
 hardware_tier: "A/B/C"
 license_risk: "check"
-updated: "2026-12-28"
+updated: "2026-12-29"
 last_verified: "2026-12-28"
 review_due: '2027-06-28'
 source_kind: sourced
@@ -55,7 +55,7 @@ In product advertising the bottle must remain the same bottle and every label ch
 | 01 Story | Human benefit ranking; Qwen3; Qwen2.5 | Human structure: hook, hero, two or three benefits, proof, CTA | Qwen3 8B drafts 15 s and 30 s variants | Rank benefits by what the buyer can perceive, bind each to evidence, and lock the 15-second skeleton before expanding. |
 | 02 Script | Ad script template; Qwen3; Qwen3-TTS test read | Human 15/30-second voice or caption script + TTS test read | Qwen3 14B polish; Qwen3-TTS 0.6B test | Keep sentences short and concrete. Avoid absolute, medical or false comparison claims, and time the read before production. |
 | 03 Storyboard | Product shot-list template; Qwen3; Qwen2.5 | Manual 6-12 shots: hero, detail, use, lifestyle, comparison, CTA; multi-ratio safe zones | Qwen3 8B polish | Mark product angle, hand action and live-versus-generated source per row. Reserve clean space for labels and prices, especially in 9:16. |
-| 04 Keyframes | Real product plates; Qwen-Image 2512; Qwen-Image-Edit 2511; FLUX 3 Klein (under US$5M); MiniMax-H3-Image (default Shanghai-operator regions); MOSS-Image; Z-Image Turbo | Real plate + Qwen-Image-Edit 2511 for consistent scene and local retouch; Qwen-Image 2512 for backgrounds | FLUX 3 Klein under US$5M; H3-Image only in default Shanghai-operator regions; Z-Image Turbo drafts | Keep the physical product as source pixels. Generation adds background and light only, with zero change to shape, label, volume or colour; packaging type is overlaid later. |
+| 04 Keyframes | Real product plates; Qwen-Image 2512; Qwen-Image-Edit 2511; FLUX 3 Klein (under US$5M); MiniMax-H3-Image (default non-US/EU/UK/KR limited regions); MOSS-Image; Z-Image Turbo | Real plate + Qwen-Image-Edit 2511 for consistent scene and local retouch; Qwen-Image 2512 for backgrounds | FLUX 3 Klein under US$5M; H3-Image only in default non-US/EU/UK/KR limited regions; Z-Image Turbo drafts | Keep the physical product as source pixels. Generation adds background and light only, with zero change to shape, label, volume or colour; packaging type is overlaid later. |
 | 05 Voice and sound | Qwen3-TTS 0.6B; VoxCPM2; CosyVoice 3; ACE-Step 1.5; MiniMax Music 3 (under US$20M); Stable Audio 3 (under US$1M); MOSS-SoundEffect; procedural foley | Qwen3-TTS 0.6B voiceover; ACE-Step 1.5 score; MOSS or procedural foley for opening, steam and pouring | 0.6B or CosyVoice 3; MOSS-SoundEffect; Stable Audio 3 SFX | Food and beauty spots live on tactile, believable sound. Keep music below the voice and never clone a voice without authorisation. |
 | 06 Shot generation | LTX-2.5; Wan 2.2 5B; Kandinsky 6.0; MiniMax H3 talking variant; Wan 2.2 S2V for presenter | LTX-2.5 for hero, macro and light micro-motion on tier A, under US$10M | Wan 2.2 5B I2V zero-condition/tier B; Kandinsky 6.0 MIT with audio | Products need micro-motion, not dramatic action: turntable, push-in, pour or steam. Inspect hands and labels every frame; fall back to a real plate when generation fails. |
 | 07 Edit | FFmpeg; Kdenlive/Shotcut; Blender optional | FFmpeg beat-cutting and multi-version export | Kdenlive hand polish | Open on a three-second hook and ship 15/30-second versions. Keep each benefit under three seconds and hold price or promo cards long enough to read. |
@@ -89,6 +89,6 @@ Example: a 15-second serum ad with a three-second dropper macro, a four-second b
 - FLUX 3 Klein announcement: https://bfl.ai/blog/flux-3-image-klein/
 - Qwen-Image repository: https://github.com/QwenLM/Qwen-Image
 - ACE-Step repository: https://github.com/ace-step/ACE-Step
-- Model and licence register: [Models](/en/models/) · Pipeline hub and selector: [15 pipelines](/en/pipelines/)
+- Model and licence register: [Models](/en/models/) · Pipeline hub and selector: [23 pipelines](/en/pipelines/)
 
-> Status note: this is a station-by-station specification. Candidates, primary picks, fallbacks and gates are set, but a full-film baseline has not yet been run; nothing here claims a completed run. Logs and figures will be added when the run is done.
+> Status note: this page ships local run records and publicly available samples/branches (where the H3 primary is withheld under regional terms, the public branch and note apply; primary samples are 16.8-second evidence cuts by default, with same-frame 5-second A/B and image-model storyboard comparisons; P8 also has an original song); evidence samples are never presented as live footage or full films; full-film and pending boundaries follow this page and the films library.

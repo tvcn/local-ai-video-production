@@ -7,6 +7,8 @@ summary: "不是所有短视频都要 90 秒。15 秒卖一个钩子，15 秒卖
 lang: zh
 slug: "short"
 section: "short"
+formats: [product-ecommerce, talking-head-ugc, narrative-short]
+stages: [initiation, storyboard, keyframes, generation, editing, finish, delivery]
 type: "ai"
 level: "beginner"
 deep_minutes: 4
@@ -16,7 +18,7 @@ source_url: "https://ai.tvcn.org/short/"
 legacy_path: "/short/"
 translation_key: "ai.short"
 hero_eyebrow: "短视频 / 任务线总览"
-updated: 2026-12-18
+updated: 2026-12-29
 review_due: '2027-06-18'
 source_kind: editorial
 last_verified: '2026-12-18'
@@ -88,12 +90,8 @@ meta: ["任务线总览","TVCN AI Desk","编辑 2026-12-18"]
 
 ## 本页口径
 
+口径（短视频总览：15 秒、产品、口播）：本页聚焦15 秒到 60 秒短视频的任务分工；编辑更新于 2026-12-29。围绕「短视频总览：15 秒、产品、口播」核对价格、额度与排队时，仍以 2026-12-18 的核对值为基线、官方页为准；「短视频总览：15 秒、产品、口播」涉及的商用许可与本地实跑状态，以「模型全景」和本地模型许可登记表为唯一真源。
 
-
-- 版本与日期：本页围绕“短视频总览：15 秒、产品、口播”列出的工具与模型参数，按 2026-12-18 核对官方公开页和页面卡片；价格、额度、排队与地区可用性会变，执行前再看官方页（下次复核 2027-01-01）。
-- 许可：工具/模型的许可与商用条款以官方页为准；页面里的“免费/开源/按官方”只是检索标签，不是授权结论。
-- 复现口径：步骤、提示词、参数与验收清单可复现；平台队列、模型版本与账号额度不可复现，结果按失败表复测。
-- 素材标识：实拍样片标注“非 AI 生成”；官方截图标注“官方公开页”；没有标注的图片是示意，不是本页实测输出。
 ## 本页下载物
 
 - [平台导出规格.csv](../../assets/templates/platform-specs.csv) 抖音/小红书/B站/YouTube

@@ -7,6 +7,8 @@ summary: "菜品视频最容易拍得比实物好看太多，导致顾客到店�
 lang: zh
 slug: "short-food-menu"
 section: "short"
+formats: [product-ecommerce, brand-corporate]
+stages: [script, keyframes, generation, editing, finish]
 type: "ai"
 level: "beginner"
 deep_minutes: 6
@@ -16,7 +18,7 @@ source_url: "https://ai.tvcn.org/short/food-menu/"
 legacy_path: "/short/food-menu/"
 translation_key: "ai.short-food-menu"
 hero_eyebrow: "短视频 / 品类配方"
-updated: 2026-12-18
+updated: 2026-12-29
 review_due: '2027-06-18'
 source_kind: sourced
 last_verified: '2026-12-18'
@@ -51,8 +53,8 @@ meta: ["品类配方","TVCN AI Desk","编辑 2026-12-18"]
 
 ## 这一步用什么工具
 
-- **剪映专业版**（桌面） — 剪辑、字幕、音频、AI文字成片、智能粗剪、长改短 价格: 免费+会员；限制: 高级AI/素材会员；复杂调色弱 [工具卡](../../tools/zh/index.md#tool-tool.jianying) used\_in P10, P12, P13, P25, P27
-- **即梦 AI**（云） — Seedance 视频、图片、分镜、角色库 价格: 积分/会员；限制: 积分；高分辨率贵；功能随版本变 [工具卡](../../tools/zh/index.md#tool-tool.jimeng) used\_in P12, P13, P07, P23
+- **剪映专业版**（桌面） — 剪辑、字幕、音频、AI文字成片、智能粗剪、长改短 价格: 免费+会员；限制: 高级AI/素材会员；复杂调色弱 [工具卡](../../tools/zh/index.md#tool-tool.jianying)
+- **即梦 AI**（云） — Seedance 视频、图片、分镜、角色库 价格: 积分/会员；限制: 积分；高分辨率贵；功能随版本变 [工具卡](../../tools/zh/index.md#tool-tool.jimeng)
 
 ## 这一步用什么模型
 
@@ -107,12 +109,8 @@ meta: ["品类配方","TVCN AI Desk","编辑 2026-12-18"]
 
 ## 本页口径
 
+口径（餐饮菜品短片：蒸汽、色泽与菜单一致性）：本页聚焦餐饮菜单短视频的食欲光与出餐节奏；编辑更新于 2026-12-29。围绕「餐饮菜品短片：蒸汽、色泽与菜单一致性」核对价格、额度与排队时，仍以 2026-12-18 的核对值为基线、官方页为准；「餐饮菜品短片：蒸汽、色泽与菜单一致性」涉及的商用许可与本地实跑状态，以「模型全景」和本地模型许可登记表为唯一真源。
 
-
-- 版本与日期：本页“餐饮菜品短片：蒸汽、色泽与菜单一致性”涉及的工具/模型信息于 2026-12-18 按官方公开页与页面卡片复核；价格、额度、排队和地区可用性随时会变，执行前以官方页为准（下次复核 2027-01-01）。
-- 许可：页面中提到的工具/模型，其许可与商用条件由官方页决定；“免费/开源/按官方”仅是检索标签，不能当作授权依据。
-- 复现：操作步骤、提示词、参数与验收清单可以在本地重做；平台队列、模型版本和账号额度无法复现，结果用失败表复测。
-- 素材标识：标“非 AI 生成”的是实拍样片，标“官方公开页”的是官方截图；其余未标注图片为示意，不是本页实测输出。
 ## 下一步
 
 菜品片稳定后，去 /short/product/ 迁移到商品结构，或去 /workflow/ 管理门店素材库。

@@ -7,6 +7,8 @@ summary: "审片最怕“我觉得差点意思”。给每轮审片设 3 个固�
 lang: zh
 slug: "workflow-team-review"
 section: "workflow"
+formats: [narrative-short, brand-corporate, vertical-drama, explainer-tutorial, music-video, documentary-archive]
+stages: [storyboard, editing, delivery]
 type: "ai"
 level: "beginner"
 deep_minutes: 5
@@ -16,7 +18,7 @@ source_url: "https://ai.tvcn.org/workflow/team-review/"
 legacy_path: "/workflow/team-review/"
 translation_key: "ai.workflow-team-review"
 hero_eyebrow: "排障交付 / 协作流程"
-updated: 2026-12-18
+updated: 2026-12-29
 review_due: '2027-06-18'
 source_kind: sourced
 last_verified: '2026-12-18'
@@ -50,8 +52,8 @@ meta: ["协作流程","TVCN AI Desk","编辑 2026-12-18"]
 
 ## 这一步用什么工具
 
-- **Premiere Pro**（桌面） — 行业剪辑、团队交接 价格: 订阅；限制: 订阅；AI另计；稳定性看机器 [工具卡](../../tools/zh/index.md#tool-tool.premiere) used\_in P27
-- **DaVinci Resolve**（桌面） — 专业剪辑、调色、Fairlight音频 价格: 免费版+Studio；限制: 学习曲线；吃硬件 [工具卡](../../tools/zh/index.md#tool-tool.davinci) used\_in P10, P27
+- **Premiere Pro**（桌面） — 行业剪辑、团队交接 价格: 订阅；限制: 订阅；AI另计；稳定性看机器 [工具卡](../../tools/zh/index.md#tool-tool.premiere)
+- **DaVinci Resolve**（桌面） — 专业剪辑、调色、Fairlight音频 价格: 免费版+Studio；限制: 学习曲线；吃硬件 [工具卡](../../tools/zh/index.md#tool-tool.davinci)
 
 ## 操作步骤
 
@@ -98,12 +100,8 @@ meta: ["协作流程","TVCN AI Desk","编辑 2026-12-18"]
 
 ## 本页口径
 
+口径（小团队审片与版本命名：30 分钟改完一轮）：本页聚焦团队审片、修改回环与交付归档；编辑更新于 2026-12-29。围绕「小团队审片与版本命名：30 分钟改完一轮」核对价格、额度与排队时，仍以 2026-12-18 的核对值为基线、官方页为准；「小团队审片与版本命名：30 分钟改完一轮」涉及的商用许可与本地实跑状态，以「模型全景」和本地模型许可登记表为唯一真源。
 
-
-- 版本与日期：本页“小团队审片与版本命名：30 分钟改完一轮”涉及的工具/模型信息于 2026-12-18 按官方公开页与页面卡片复核；价格、额度、排队和地区可用性随时会变，执行前以官方页为准（下次复核 2027-01-01）。
-- 许可：页面中提到的工具/模型，其许可与商用条件由官方页决定；“免费/开源/按官方”仅是检索标签，不能当作授权依据。
-- 复现：操作步骤、提示词、参数与验收清单可以在本地重做；平台队列、模型版本和账号额度无法复现，结果用失败表复测。
-- 素材标识：标“非 AI 生成”的是实拍样片，标“官方公开页”的是官方截图；其余未标注图片为示意，不是本页实测输出。
 ## 下一步
 
 审片流程稳定后，去 /workflow/ 看完整项目文件夹与 3-2-1 备份规范。

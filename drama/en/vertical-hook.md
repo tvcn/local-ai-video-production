@@ -7,6 +7,8 @@ summary: "Vertical viewers may swipe at second two. Do not open with a title car
 lang: en
 slug: "drama-vertical-hook"
 section: "drama"
+formats: [vertical-drama]
+stages: [initiation, story, editing]
 type: "ai"
 level: "intermediate"
 deep_minutes: 10
@@ -16,7 +18,7 @@ source_url: "https://ai.tvcn.org/en/drama/vertical-hook/"
 legacy_path: "/en/drama/vertical-hook/"
 translation_key: "ai.drama-vertical-hook"
 hero_eyebrow: "Drama / Drama craft"
-updated: 2026-12-18
+updated: 2026-12-29
 review_due: '2027-06-18'
 source_kind: sourced
 last_verified: '2026-12-18'
@@ -60,7 +62,7 @@ Big title cards, city aerials, a slow walk toward camera, two seconds of black o
 
 ## Copy-ready prompts / settings
 
-**冲突钩子提示词**
+**Conflict-hook prompt (Chinese prompt example)**
 
 ```text
 9:16 竖屏，中近景，单一主体。动作：____（一个明确的冲突动作，不要血腥）。环境：____。镜头：固定或轻手持，不要航拍。光：____。时长 5 秒。禁忌：不要文字、不要慢动作、不要多人同时做复杂动作。
@@ -92,19 +94,15 @@ Big title cards, city aerials, a slow walk toward camera, two seconds of black o
 | Edit and subtitles | 30 minutes | Editing app |
 | Total | 30-120 CNY | Excludes cast |
 
-## Page basis
+## Page scope
 
+Scope (Vertical Drama Hook: Conflict First, Context Second): this page focuses on the first-three-second vertical hook and episode-end cliffhanger. Editorially updated on 29 December 2026. When checking prices, quotas or queues for “Vertical Drama Hook: Conflict First, Context Second”, use the 18 December 2026 check as a baseline and the official page as the live source; commercial licences and local run status for “Vertical Drama Hook: Conflict First, Context Second” follow the Model Atlas and the local model licence register as the single source of truth.
 
-
-- Version check: “Vertical Drama Hook: Conflict First, Context Second” draws on tool and model details verified on 2026-12-18 from official public pages and cards; prices, quotas, queues and regional availability move, so consult the official page before you start (next review 2027-01-01).
-- License: tool and model licences and commercial terms follow the official pages; “free / open source / see official” is only a search label and not a licensing conclusion.
-- Reproducibility: steps, prompts, parameters and checklists can be reproduced; platform queues, model versions and account quotas cannot, so retest with the failure table.
-- Asset labels: “not AI-generated” marks real-shot samples, “official public page” marks official screenshots; unlabelled images are illustrative, not outputs tested on this page.
 ## Next
 
 Once the hook works, finish the 16-shot board at /en/drama/storyboard/ or lock characters at /en/drama/character/.
 
-**相关阅读**
+**Related reading**
 
 - [Storyboard →](storyboard.md)
 - [Character consistency →](character.md)
@@ -118,7 +116,7 @@ The common failure is character and screen-direction drift by shot 2; the miscon
 
 For example, cut two 3-second openings for the same 15-second episode: A starts with the slap, B starts with the line “She is not my sister.” Show both to 5 viewers, keep the version that makes at least 3 ask who she is, then lock the rest of the cut.
 
-**参考来源**（Sources; prices and availability follow the official page.）
+**Sources** (Sources; prices and availability follow the official page.)
 
 - [Kling official](https://kling.ai/quickstart/kling-4-model-user-guide)
 - [MiniMax](https://platform.minimax.io/docs/guides/video-generation)

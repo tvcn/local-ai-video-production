@@ -7,6 +7,8 @@ summary: "短剧生成到中段最容易出现衣服变款、发型跳变、光�
 lang: zh
 slug: "drama-continuity-check"
 section: "drama"
+formats: [vertical-drama]
+stages: [keyframes, generation, editing]
 type: "ai"
 level: "advanced"
 deep_minutes: 7
@@ -16,7 +18,7 @@ source_url: "https://ai.tvcn.org/drama/continuity-check/"
 legacy_path: "/drama/continuity-check/"
 translation_key: "ai.drama-continuity-check"
 hero_eyebrow: "短剧 / 质量核对"
-updated: 2026-12-18
+updated: 2026-12-29
 review_due: '2027-06-18'
 source_kind: sourced
 last_verified: '2026-12-18'
@@ -53,9 +55,9 @@ meta: ["质量核对","TVCN AI Desk","编辑 2026-12-18"]
 
 ## 这一步用什么工具
 
-- **可灵 AI**（云） — Kling 视频、动作、对口型、续拍 价格: 积分/会员；限制: 积分贵；地区限制；4K分版本 [工具卡](../../tools/zh/index.md#tool-tool.kling) used\_in P08, P09, P23
-- **即梦 AI**（云） — Seedance 视频、图片、分镜、角色库 价格: 积分/会员；限制: 积分；高分辨率贵；功能随版本变 [工具卡](../../tools/zh/index.md#tool-tool.jimeng) used\_in P12, P13, P07, P23
-- **Topaz Video AI**（桌面） — 放大、降噪、补帧 价格: 买断/订阅；限制: 贵；过度放大塑料感 [工具卡](../../tools/zh/index.md#tool-tool.topaz) used\_in P26, P27
+- **可灵 AI**（云） — Kling 视频、动作、对口型、续拍 价格: 积分/会员；限制: 积分贵；地区限制；4K分版本 [工具卡](../../tools/zh/index.md#tool-tool.kling)
+- **即梦 AI**（云） — Seedance 视频、图片、分镜、角色库 价格: 积分/会员；限制: 积分；高分辨率贵；功能随版本变 [工具卡](../../tools/zh/index.md#tool-tool.jimeng)
+- **Topaz Video AI**（桌面） — 放大、降噪、补帧 价格: 买断/订阅；限制: 贵；过度放大塑料感 [工具卡](../../tools/zh/index.md#tool-tool.topaz)
 
 ## 这一步用什么模型
 
@@ -108,12 +110,8 @@ meta: ["质量核对","TVCN AI Desk","编辑 2026-12-18"]
 
 ## 本页口径
 
+口径（角色与场景连续性核对表：不让第 7 镜换一张脸）：本页聚焦跨镜服装、光线、道具与声音连续性检查；编辑更新于 2026-12-29。围绕「角色与场景连续性核对表：不让第 7 镜换一张脸」核对价格、额度与排队时，仍以 2026-12-18 的核对值为基线、官方页为准；「角色与场景连续性核对表：不让第 7 镜换一张脸」涉及的商用许可与本地实跑状态，以「模型全景」和本地模型许可登记表为唯一真源。
 
-
-- 复核日期：与“角色与场景连续性核对表：不让第 7 镜换一张脸”相关的工具/模型参数在 2026-12-18 对照官方公开页和卡片整理；价格、额度、排队与地区可用性可能调整，运行前请重看官方页（下次复核 2027-01-01）。
-- 授权口径：工具与模型能否商用，以各自官方许可页的现行条款为准；本页“免费/开源/按官方”标签只表示检索线索，不等于授权结论。
-- 复现边界：步骤、提示词、参数和验收清单可照着做；平台排队、模型版本与账号额度不可复现，遇到偏差按失败表重测。
-- 图片口径：实拍样片标“非 AI 生成”，官方截图标“官方公开页”，未标注的图片是示意，不代表本页实测输出。
 ## 下一步
 
 连续性通过后，去 /drama/audio/ 做配音与口型，再去 /drama/edit/ 粗剪。

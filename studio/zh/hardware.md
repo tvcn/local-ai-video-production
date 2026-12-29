@@ -50,6 +50,8 @@ related: [ai.studio-choose, ai.studio-stack-install, ai.studio-stack-models, ai.
 | 16GB | Qwen2.5 14B Q4_K_M | Qwen-Image 2512 降分辨率/量化版 | Wan 2.2 5B 576p / 720p | B 档舒适 |
 | 24GB | Qwen2.5 14B Q4_K_M | Qwen-Image 2512（峰值约 23.7GB） | LTX-2.5（峰值 23.9GB）或 Wan 2.2 5B | A 档；一次只开一个视频工作流 |
 
+> **实测范围与待实测说明（2026-12-28）**：上表中只有 A 档的 RTX 5090 Laptop 24GB 参考机有完整实跑读数（峰值显存与耗时见下文“参考机实测读数”）。**8GB / 12GB / 16GB 与 Apple 统一内存档位目前均未实跑，属“待实测、仅选型建议”**：表中的模型组合、分辨率和“可试 / 不建议”判断是按显存预算与许可条款给出的选型建议，不是实测结论；没有实测的耗时或峰值显存数字，本站不填、不估算。拿到对应硬件后应先跑只读检测和一条最短测试片，把 `peak_vram_mib` 与耗时补进 `hardware-log.md`，再升级为实测结论。
+
 ## 三系统差异
 
 - **Windows 11 + NVIDIA**：教程主线，CUDA 生态最完整。参考机驱动 621.47、FFmpeg 9.0.1、ComfyUI 0.50.0、Node v26.8.1。注意 PATH 与 PowerShell 引号写法。

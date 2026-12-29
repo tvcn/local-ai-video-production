@@ -7,6 +7,8 @@ summary: "When a client says “make something cool”, do not open a generator 
 lang: en
 slug: "start-client-brief"
 section: "start"
+formats: [narrative-short, scenery-atmosphere, brand-corporate, product-ecommerce, talking-head-ugc, vertical-drama, kids-storybook, animation-comic, music-video, explainer-tutorial, documentary-archive, photo-memoir, motion-graphics-loop, game-tech-trailer, public-service]
+stages: [initiation, script, delivery]
 type: "ai"
 level: "intermediate"
 deep_minutes: 11
@@ -16,7 +18,7 @@ source_url: "https://ai.tvcn.org/en/start/client-brief/"
 legacy_path: "/en/start/client-brief/"
 translation_key: "ai.start-client-brief"
 hero_eyebrow: "Start here / Pre-production"
-updated: 2026-12-18
+updated: 2026-12-29
 review_due: '2027-06-18'
 source_kind: sourced
 last_verified: '2026-12-18'
@@ -63,7 +65,7 @@ If two boxes are empty, send a five-question confirmation first. Guessing usuall
 
 ## Copy-ready prompts / settings
 
-**向客户确认的 5 问模板**
+**Five-question client brief template**
 
 ```text
 为了避免返工，请确认这 5 项：
@@ -101,19 +103,15 @@ If two boxes are empty, send a five-question confirmation first. Guessing usuall
 | Voice and subtitles | 0-60 CNY | Listed separately |
 | Total | about 20-140 CNY | Excludes labour |
 
-## Page basis
+## Page scope
 
+Scope (Client Brief Breakdown: One Page Decides the Deliverable): this page focuses on a one-page client brief and acceptance boundaries. Editorially updated on 29 December 2026. When checking prices, quotas or queues for “Client Brief Breakdown: One Page Decides the Deliverable”, use the 18 December 2026 check as a baseline and the official page as the live source; commercial licences and local run status for “Client Brief Breakdown: One Page Decides the Deliverable” follow the Model Atlas and the local model licence register as the single source of truth.
 
-
-- Date and version: tool and model parameters for “Client Brief Breakdown: One Page Decides the Deliverable” rest on official public pages and the cards here, checked 2026-12-18; prices, quotas, queues and regional availability change, so re-check the official page before use (next review 2027-01-01).
-- License: the official page sets the licence and commercial terms for each tool or model; “free / open source / see official” is a finding label, not a licensing conclusion.
-- Reproducibility: the steps, prompts, settings and acceptance checks are reproducible; platform queues, model versions and account quotas are not, so retest against the fix table.
-- Asset labels: “not AI-generated” means real-shot sample, “official public page” means official screenshot, and images without a label are illustrative, not outputs tested on this page.
 ## Next
 
 Once the brief is confirmed, choose a route at /en/start/route/ or start your first 15-second cut at /en/short/15s/.
 
-**相关阅读**
+**Related reading**
 
 - [Starter route →](route.md)
 - [First 15s →](../../short/en/15s.md)
@@ -127,7 +125,7 @@ Common failures are briefs missing delivery ratios or deadlines, and rights gaps
 
 For example, turn a client's two-line request into a one-page brief: one 20-second vertical video, 3 selling points, 2 must-show features, 1 delivery date, 16:9 and 9:16 outputs, and a single approver; ask the client to sign off on that page before generating any shot.
 
-**参考来源**（Sources; prices and availability follow the official page.）
+**Sources** (Sources; prices and availability follow the official page.)
 
 - [Runway official](https://docs.dev.runwayml.com/)
 - [Veo on fal](https://fal.ai/veo-3.1)

@@ -9,14 +9,14 @@ pipeline_id: P6
 pipeline_order: 6
 pipeline_slug: kids-storybook
 pipeline_group: family
-pipeline_status: spec
+pipeline_status: evidence
 premium_stack: "Wan 2.2 5B low-motion I2V (Apache-2.0) + Qwen-Image 2512 character anchors + Qwen3-TTS 0.6B warm narration + ACE-Step 1.5 light score; optional LTX-2.5 (under US$10M) for atmospheric inserts."
 zero_stack: "Wan 2.2 5B + Qwen-Image 2512 + Qwen3-TTS 0.6B + ACE-Step 1.5 + faster-whisper; Apache-2.0/MIT with zero extra conditions end to end."
 budget_stack: "Tier B uses Z-Image Base plus a style LoRA for consistent art and Wan 2.2 5B at 576p/720p; HunyuanVideo 1.5 is an option outside Europe/UK/Korea. Tier C uses still storybook pages, FFmpeg pans, narration and music."
 license_note: "Wan 2.2, Qwen-Image, Qwen3-TTS, ACE-Step 1.5 (MIT) and MOSS-SoundEffect are zero-condition picks. LTX needs under US$10M and AI disclosure; Hunyuan excludes the EU, UK and South Korea. Never use unauthorised cartoon characters, nursery songs or voices."
 hardware_tier: "A/B/C"
 license_risk: "check"
-updated: "2026-12-28"
+updated: "2026-12-29"
 last_verified: "2026-12-28"
 review_due: '2027-06-28'
 source_kind: sourced
@@ -89,6 +89,6 @@ Example: a two-minute storybook called The Hedgehog Borrows an Umbrella with fou
 - Qwen-Image repository: https://github.com/QwenLM/Qwen-Image
 - Qwen3-TTS repository: https://github.com/QwenLM/Qwen3-TTS
 - ACE-Step repository: https://github.com/ace-step/ACE-Step
-- Model and licence register: [Models](/en/models/) · Pipeline hub and selector: [15 pipelines](/en/pipelines/)
+- Model and licence register: [Models](/en/models/) · Pipeline hub and selector: [23 pipelines](/en/pipelines/)
 
-> Status note: this is a station-by-station specification. Candidates, primary picks, fallbacks and gates are set, but a full-film baseline has not yet been run; nothing here claims a completed run. Logs and figures will be added when the run is done.
+> Status note: this page ships local run records and publicly available samples/branches (where the H3 primary is withheld under regional terms, the public branch and note apply; primary samples are 16.8-second evidence cuts by default, with same-frame 5-second A/B and image-model storyboard comparisons; P8 also has an original song); evidence samples are never presented as live footage or full films; full-film and pending boundaries follow this page and the films library.

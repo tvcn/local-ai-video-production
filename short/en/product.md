@@ -7,6 +7,8 @@ summary: "Release criterion: viewers must still recognize the same product. Buil
 lang: en
 slug: "short-product"
 section: "short"
+formats: [product-ecommerce]
+stages: [script, storyboard, keyframes, generation, editing, finish, delivery]
 type: "ai"
 level: "intermediate"
 deep_minutes: 40
@@ -16,7 +18,7 @@ source_url: "https://ai.tvcn.org/en/short/product/"
 legacy_path: "/en/short/product/"
 translation_key: "ai.short-product"
 hero_eyebrow: "Short-form / Task guide"
-updated: 2026-12-18
+updated: 2026-12-29
 review_due: '2027-06-18'
 source_kind: sourced
 last_verified: '2026-12-18'
@@ -262,14 +264,10 @@ If package text is wrong, first decide whether the product plane is stable. If n
 | Compositing/stabilization | ¥0–30 | CapCut/DaVinci; planning example |
 | Total | ¥20–150 | 2–5 hours; not a measured bill |
 
-## Page basis
+## Page scope
 
+Scope (Product ad: preserve the bottle, label and material): this page focuses on selling-point breakdown, hero still and scene validation for product videos. Editorially updated on 29 December 2026. When checking prices, quotas or queues for “Product ad: preserve the bottle, label and material”, use the 18 December 2026 check as a baseline and the official page as the live source; commercial licences and local run status for “Product ad: preserve the bottle, label and material” follow the Model Atlas and the local model licence register as the single source of truth.
 
-
-- Version check: “Product ad: preserve the bottle, label and material” draws on tool and model details verified on 2026-12-18 from official public pages and cards; prices, quotas, queues and regional availability move, so consult the official page before you start (next review 2027-01-01).
-- License: tool and model licences and commercial terms follow the official pages; “free / open source / see official” is only a search label and not a licensing conclusion.
-- Reproducibility: steps, prompts, parameters and checklists can be reproduced; platform queues, model versions and account quotas cannot, so retest with the failure table.
-- Asset labels: “not AI-generated” marks real-shot samples, “official public page” marks official screenshots; unlabelled images are illustrative, not outputs tested on this page.
 ## Downloads
 
 - [Product-ad production record](../../assets/templates/en/product-record.md) Reference IDs, product truth, artwork, candidates and acceptance
@@ -279,14 +277,14 @@ If package text is wrong, first decide whether the product plane is stable. If n
 
 After a product cut is approved, use [/en/drama/edit/](../../drama/en/edit.md) to assemble and QC the sequence, or [/en/short/talking-head/](talking-head.md) to add a spoken explanation.
 
-**相关阅读**
+**Related reading**
 
 - [First 15 seconds →](15s.md)
 - [Talking head →](talking-head.md)
 - [Model matrix →](../../models/en/index.md)
 - [Export and QC →](../../deliver/en/export.md)
 
-**参考来源**（Sources; prices and availability follow the official page.）
+**Sources** (Sources; prices and availability follow the official page.)
 
 - [Seedream 5.5 documentation](https://console.volcengine.com/ark/region:cn-beijing/docs/image-generation-tutorial)
 - [MiniMax H3](https://www.minimax.io/news/minimax-h3-open-source)

@@ -9,14 +9,14 @@ pipeline_id: P11
 pipeline_order: 11
 pipeline_slug: photo-memoir
 pipeline_group: narrative
-pipeline_status: spec
+pipeline_status: evidence
 premium_stack: "原照片 + SeedVR2 轻度修复 + SeedVR2 放大 + BiRefNet 抠图 + FFmpeg 2.5D 运镜 + Qwen3-TTS 0.6B 轻旁白 + ACE-Step 1.5 定制配乐。"
 zero_stack: "FFmpeg 2.5D 运镜 + SeedVR2 + BiRefNet + Qwen3-TTS 0.6B + ACE-Step 1.5；Wan 2.2 5B 仅做窗帘/树叶/光尘等背景微动。"
 budget_stack: "B 档：SeedVR2 + SeedVR2 CPU/轻量 + FFmpeg；C 档：手机/电脑照片幻灯 + 2D 平移动效 + 授权音乐，零生成。"
 license_note: "SeedVR2（Apache-2.0）、SeedVR2（BSD-3）、BiRefNet（MIT）、ACE-Step 1.5（MIT）可商用；音乐要原创或授权；DeepSeek/Qwen3-TTS 只用已授权音色或本人声音；LTX 若用于背景需 <US$10M 与 AI 披露。"
 hardware_tier: "A/B/C"
 license_risk: "check"
-updated: "2026-12-28"
+updated: "2026-12-29"
 last_verified: "2026-12-28"
 review_due: '2027-06-28'
 source_kind: sourced
@@ -89,6 +89,6 @@ related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-documentary-archive"
 - SeedVR2 官方仓库：https://github.com/xinntao/SeedVR2
 - ACE-Step 官方仓库：https://github.com/ace-step/ACE-Step
 - Qwen3-TTS 官方仓库：https://github.com/QwenLM/Qwen3-TTS
-- 模型许可总表：[本地模型与许可见证](/models/) · 管线总入口：[15 条管线与选型器](/pipelines/)
+- 模型许可总表：[本地模型与许可见证](/models/) · 管线总入口：[23 条管线与选型器](/pipelines/)
 
-> 状态说明：本页是逐站选型规范稿，候选、主选、降级与验收门槛已确定，但整片基线尚未实跑；页面不把规范稿冒充实测，实跑完成后会补日志与数字并更新状态。
+> 状态说明：本页已附本地实跑记录与可公开样片/分支（H3 主片按地域条款隔离的管线以公开分支与说明为准；主样片默认 16.8 秒标准证据剪辑，另见同首帧 5 秒 A/B 与图像模型分镜对照，P8 另有原创歌曲）；页面不把证据样片写成完整成片或实拍，完整成片与待补边界见本页与成片库标注。

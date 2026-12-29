@@ -7,6 +7,8 @@ summary: "A model is a lens, not a religion. H3 for dialogue and product, Seedan
 lang: en
 slug: "models"
 section: "models"
+formats: [narrative-short, scenery-atmosphere, brand-corporate, product-ecommerce, talking-head-ugc, vertical-drama, kids-storybook, animation-comic, music-video, explainer-tutorial, documentary-archive, photo-memoir, motion-graphics-loop, game-tech-trailer, public-service]
+stages: [keyframes, generation, sound, editing, finish]
 type: "ai"
 level: "intermediate"
 deep_minutes: 14
@@ -16,7 +18,7 @@ source_url: "https://ai.tvcn.org/en/models/"
 legacy_path: "/en/models/"
 translation_key: "ai.models"
 hero_eyebrow: "Tools & models / Model hub"
-updated: 2026-12-18
+updated: 2026-12-29
 review_due: '2027-06-18'
 source_kind: sourced
 last_verified: '2026-12-18'
@@ -126,14 +128,10 @@ Date: 2026-11-24
 | Three-shot test | ¥50–150 | 3 models × 3 shots |
 | Monthly primary | ¥100–300 | One generator |
 
-## Page basis
+## Page scope
 
+Scope (13 video models and 6 image models: pick by shot, not by leaderboard): this page focuses on the local-and-cloud video model atlas and selection rules. Editorially updated on 29 December 2026. When checking prices, quotas or queues for “13 video models and 6 image models: pick by shot, not by leaderboard”, use the 18 December 2026 check as a baseline and the official page as the live source; commercial licences and local run status for “13 video models and 6 image models: pick by shot, not by leaderboard” follow the Model Atlas and the local model licence register as the single source of truth.
 
-
-- Version and date: for “13 video models and 6 image models: pick by shot, not by leaderboard”, tool and model parameters were checked against official public pages and the cards here on 2026-12-18. Prices, quotas, queues and regional availability change, so re-check the official page before you run it (next review 2027-01-01).
-- License: each tool or model follows its own official licence and commercial terms; “free / open source / see official” is a finding label here, not a licensing conclusion.
-- Reproducibility: steps, prompts, settings and checklists are reproducible; platform queues, model versions and account quotas are not, so retest against the fix table.
-- Asset labels: “not AI-generated” marks real-shot samples; “official public page” marks official screenshots; unlabelled images are illustrative, not outputs tested on this page.
 ## Downloads
 
 - [Model test card](../../assets/templates/en/model-test-card.md) One page per model
@@ -142,7 +140,7 @@ Date: 2026-11-24
 
 Read [/en/models/h3/](h3.md) for dialogue, or [/en/models/seedance-kling/](seedance-kling.md) for length and action.
 
-**相关阅读**
+**Related reading**
 
 - [H3 →](h3.md)
 - [Seedance / Kling →](seedance-kling.md)
@@ -156,7 +154,7 @@ A common misconception is reading the longest duration and highest resolution as
 
 For example, choose models per shot for a 30-second ad: use a long-take model for the 12-second walk, an image-to-video model for the 3 pack shots, and a talking-head tool for the 8-second presenter line; list the choice and fallback beside each shot.
 
-**参考来源**（Sources; prices and availability follow the official page.）
+**Sources** (Sources; prices and availability follow the official page.)
 
 - [H3](https://platform.minimaxi.com/docs/guides/video-generation)
 - [Seedance](https://www.seedance.tv/zh/seedance-2-5)

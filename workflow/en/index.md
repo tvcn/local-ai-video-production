@@ -7,6 +7,8 @@ summary: "A short drama is not one file; it is a pile of shots, references, vers
 lang: en
 slug: "workflow"
 section: "workflow"
+formats: [narrative-short, brand-corporate, vertical-drama, explainer-tutorial, music-video, documentary-archive]
+stages: [initiation, storyboard, editing, delivery]
 type: "ai"
 level: "beginner"
 deep_minutes: 6
@@ -16,7 +18,7 @@ source_url: "https://ai.tvcn.org/en/workflow/"
 legacy_path: "/en/workflow/"
 translation_key: "ai.workflow"
 hero_eyebrow: "Fixes & delivery / Management"
-updated: 2026-12-18
+updated: 2026-12-29
 review_due: '2027-06-18'
 source_kind: sourced
 last_verified: '2026-12-18'
@@ -104,10 +106,7 @@ Back up licences, invoices and chat records too. A commercial film without its l
 
 ## Page scope
 
-- Versions and dates: tool and model parameters were checked against official public pages and cards on 2026-12-18; prices, quotas, queues and regional availability change, so check the official page before you run.
-- Licensing: commercial terms for tools and models follow the official pages; labels such as "free / open / official" are search tags, not a licence conclusion.
-- Reproducibility: steps, prompts, parameters and checklists can be reproduced; platform queues, model versions and account quotas cannot, so retest against the fix table.
-- Media labels: live-action samples are marked "not AI-generated"; official screenshots are marked "official public page"; unlabelled images are illustrative, not outputs from this page.
+Scope (Project, assets, versions and backup: find anything in 10 minutes): this page focuses on project folders, version naming and multi-person workflows. Editorially updated on 29 December 2026. When checking prices, quotas or queues for “Project, assets, versions and backup: find anything in 10 minutes”, use the 18 December 2026 check as a baseline and the official page as the live source; commercial licences and local run status for “Project, assets, versions and backup: find anything in 10 minutes” follow the Model Atlas and the local model licence register as the single source of truth.
 
 ## Downloads
 

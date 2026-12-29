@@ -7,6 +7,8 @@ summary: "Fix the symptom, not the whole pipeline. Reproduce the failure, isolat
 lang: en
 slug: "fix"
 section: "fix"
+formats: [narrative-short, scenery-atmosphere, brand-corporate, product-ecommerce, talking-head-ugc, vertical-drama, kids-storybook, animation-comic, music-video, explainer-tutorial, documentary-archive, photo-memoir, motion-graphics-loop, game-tech-trailer, public-service]
+stages: [generation, editing, finish, delivery]
 type: "ai"
 level: "intermediate"
 deep_minutes: 12
@@ -16,7 +18,7 @@ source_url: "https://ai.tvcn.org/en/fix/"
 legacy_path: "/en/fix/"
 translation_key: "ai.fix"
 hero_eyebrow: "Fix & deliver / Symptom desk"
-updated: 2026-12-18
+updated: 2026-12-29
 review_due: '2027-06-18'
 source_kind: sourced
 last_verified: '2026-12-18'
@@ -100,14 +102,10 @@ Negative: extra hands, face swap, text, camera shake, background jump.
 | One model switch | ¥0–50 | Re-test the same shot |
 | Reshoot a label | ¥0 | Phone + window light |
 
-## Page basis
+## Page scope
 
+Scope (AI video fix desk: hands, faces, flicker, text and sync): this page focuses on troubleshooting entry for broken frames, character drift, compression and watermark/licence issues. Editorially updated on 29 December 2026. When checking prices, quotas or queues for “AI video fix desk: hands, faces, flicker, text and sync”, use the 18 December 2026 check as a baseline and the official page as the live source; commercial licences and local run status for “AI video fix desk: hands, faces, flicker, text and sync” follow the Model Atlas and the local model licence register as the single source of truth.
 
-
-- Version and date: “AI video fix desk: hands, faces, flicker, text and sync” relies on tool and model parameters checked on 2026-12-18 against official public pages and the cards here; prices, quotas, queues and regional availability vary, so check the official page before executing (next review 2027-01-01).
-- License: each tool or model is governed by its official licence and commercial terms; “free / open source / see official” is a discovery tag, not a licensing conclusion.
-- Reproducibility: steps, prompts, parameters and checklists are reproducible; platform queues, model versions and account quotas are not, so use the fix table to retest results.
-- Asset labels: real-shot samples say “not AI-generated”, official screenshots say “official public page”, and unlabelled images are illustrative, not outputs tested on this page.
 ## Downloads
 
 - [QC checklist](../../assets/templates/en/qc-checklist.md) Technical and visual checks
@@ -117,7 +115,7 @@ Negative: extra hands, face swap, text, camera shake, background jump.
 
 Go to [/en/tools/](../../tools/en/index.md) for tool boundaries, [/en/models/](../../models/en/index.md) for model choice, or [/en/lab/](../../lab/en/index.md) for the first-test log.
 
-**相关阅读**
+**Related reading**
 
 - [Tools →](../../tools/en/index.md)
 - [Models →](../../models/en/index.md)
@@ -132,7 +130,7 @@ A common misconception is compressing or sharpening harder when the picture look
 
 For example, triage a rejected 15-second ad in 10 minutes: check hands first (3 shots), then face identity (2 shots), then flicker and text (1 shot each); fix only the failing category, re-export once, and attach the before/after frame numbers to the ticket.
 
-**参考来源**（Sources; prices and availability follow the official page.）
+**Sources** (Sources; prices and availability follow the official page.)
 
 - [ComfyUI docs](https://docs.comfy.org/)
 - [MiniMax H3](https://www.minimax.io/news/minimax-h3-open-source)

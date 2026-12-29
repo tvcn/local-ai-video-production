@@ -7,6 +7,8 @@ summary: "不要用\"显卡价格\"做预算。用\"成片秒数 × 单价 × �
 lang: zh
 slug: "start-budget"
 section: "start"
+formats: [narrative-short, scenery-atmosphere, brand-corporate, product-ecommerce, talking-head-ugc, vertical-drama, kids-storybook, animation-comic, music-video, explainer-tutorial, documentary-archive, photo-memoir, motion-graphics-loop, game-tech-trailer, public-service]
+stages: [initiation, generation, delivery]
 type: "ai"
 level: "beginner"
 deep_minutes: 13
@@ -16,7 +18,7 @@ source_url: "https://ai.tvcn.org/start/budget/"
 legacy_path: "/start/budget/"
 translation_key: "ai.start-budget"
 hero_eyebrow: "开始 / 决策页"
-updated: 2026-12-18
+updated: 2026-12-29
 review_due: '2027-06-18'
 source_kind: sourced
 last_verified: '2026-12-18'
@@ -107,11 +109,11 @@ meta: ["决策页","TVCN AI Desk","编辑 2026-12-18"]
 
 ## 这一步用什么工具
 
-- **ComfyUI**（本地） — 本地图像/视频工作流、批量、私密 价格: 免费开源；限制: 要显卡/模型/节点；新手第一周痛苦 [工具卡](../../tools/zh/index.md#tool-tool.comfyui) used\_in P03, P21, P24
-- **即梦 AI**（云） — Seedance 视频、图片、分镜、角色库 价格: 积分/会员；限制: 积分；高分辨率贵；功能随版本变 [工具卡](../../tools/zh/index.md#tool-tool.jimeng) used\_in P12, P13, P07, P23
-- **可灵 AI**（云） — Kling 视频、动作、对口型、续拍 价格: 积分/会员；限制: 积分贵；地区限制；4K分版本 [工具卡](../../tools/zh/index.md#tool-tool.kling) used\_in P08, P09, P23
-- **海螺 AI / MiniMax**（云） — H3 文生/图生/参考生、原生音频 价格: 按量/会员；限制: 15秒；2K托管；本地768p [工具卡](../../tools/zh/index.md#tool-tool.hailuo) used\_in P08, P22
-- **Runway**（云） — Gen-4.5 电影感、Aleph 编辑、B-roll 价格: $0.12/秒起；限制: 2-10秒、720p、无原生音频 [工具卡](../../tools/zh/index.md#tool-tool.runway) used\_in P15, P16
+- **ComfyUI**（本地） — 本地图像/视频工作流、批量、私密 价格: 免费开源；限制: 要显卡/模型/节点；新手第一周痛苦 [工具卡](../../tools/zh/index.md#tool-tool.comfyui)
+- **即梦 AI**（云） — Seedance 视频、图片、分镜、角色库 价格: 积分/会员；限制: 积分；高分辨率贵；功能随版本变 [工具卡](../../tools/zh/index.md#tool-tool.jimeng)
+- **可灵 AI**（云） — Kling 视频、动作、对口型、续拍 价格: 积分/会员；限制: 积分贵；地区限制；4K分版本 [工具卡](../../tools/zh/index.md#tool-tool.kling)
+- **海螺 AI / MiniMax**（云） — H3 文生/图生/参考生、原生音频 价格: 按量/会员；限制: 15秒；2K托管；本地768p [工具卡](../../tools/zh/index.md#tool-tool.hailuo)
+- **Runway**（云） — Gen-4.5 电影感、Aleph 编辑、B-roll 价格: $0.12/秒起；限制: 2-10秒、720p、无原生音频 [工具卡](../../tools/zh/index.md#tool-tool.runway)
 
 ## 这一步用什么模型
 
@@ -172,12 +174,8 @@ meta: ["决策页","TVCN AI Desk","编辑 2026-12-18"]
 
 ## 本页口径
 
+口径（硬件与预算：云、本地、混合，哪条更划算）：本页聚焦云端、本地与混合三档预算测算；编辑更新于 2026-12-29。围绕「硬件与预算：云、本地、混合，哪条更划算」核对价格、额度与排队时，仍以 2026-12-18 的核对值为基线、官方页为准；「硬件与预算：云、本地、混合，哪条更划算」涉及的商用许可与本地实跑状态，以「模型全景」和本地模型许可登记表为唯一真源。
 
-
-- 版本与日期：本页“硬件与预算：云、本地、混合，哪条更划算”涉及的工具/模型信息于 2026-12-18 按官方公开页与页面卡片复核；价格、额度、排队和地区可用性随时会变，执行前以官方页为准（下次复核 2027-01-01）。
-- 许可：页面中提到的工具/模型，其许可与商用条件由官方页决定；“免费/开源/按官方”仅是检索标签，不能当作授权依据。
-- 复现：操作步骤、提示词、参数与验收清单可以在本地重做；平台队列、模型版本和账号额度无法复现，结果用失败表复测。
-- 素材标识：标“非 AI 生成”的是实拍样片，标“官方公开页”的是官方截图；其余未标注图片为示意，不是本页实测输出。
 ## 本页下载物
 
 - [预算计算器.csv](../../assets/templates/budget-calculator.csv) 含单价、秒数、重试、配音、人工五行

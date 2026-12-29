@@ -9,14 +9,14 @@ pipeline_id: P1
 pipeline_order: 1
 pipeline_slug: scenery-atmosphere
 pipeline_group: visual
-pipeline_status: spec
+pipeline_status: evidence
 premium_stack: "LTX-2.5 (tier A, under US$10M) + Qwen-Image 2512 anchor boards + MOSS-SoundEffect or hand-built ambience + optional ACE-Step 1.5."
 zero_stack: "Wan 2.2 5B + Qwen-Image 2512 + MOSS-SoundEffect or hand-built ambience + ACE-Step 1.5; zero extra conditions throughout."
 budget_stack: "Tier B uses Wan 2.2 5B at 720p or HunyuanVideo 1.5 outside Europe/UK/Korea; tier C uses licensed footage or stock plates, FFmpeg moves and ambience mixing."
 license_note: "LTX requires under US$10M and AI disclosure; HunyuanVideo 1.5 excludes the EU, UK and South Korea and bans training other models on outputs; Stable Audio 3 needs under US$1M plus registration. MOSS-SoundEffect and ACE-Step 1.5 are the zero-condition defaults."
 hardware_tier: "A/B/C"
 license_risk: "check"
-updated: "2026-12-28"
+updated: "2026-12-29"
 last_verified: "2026-12-28"
 review_due: '2027-06-28'
 source_kind: sourced
@@ -89,6 +89,6 @@ Example: a 45-second valley-at-dusk film with three location boards and nine sho
 - Wan 2.2 repository: https://github.com/Wan-Video/Wan2.2
 - HunyuanVideo 1.5 model card: https://huggingface.co/tencent/HunyuanVideo-1.5
 - Qwen-Image repository: https://github.com/QwenLM/Qwen-Image
-- Model and licence register: [Models](/en/models/) · Pipeline hub and selector: [15 pipelines](/en/pipelines/)
+- Model and licence register: [Models](/en/models/) · Pipeline hub and selector: [23 pipelines](/en/pipelines/)
 
-> Status note: this is a station-by-station specification. Candidates, primary picks, fallbacks and gates are set, but a full-film baseline has not yet been run; nothing here claims a completed run. Logs and figures will be added when the run is done.
+> Status note: this page ships local run records and publicly available samples/branches (where the H3 primary is withheld under regional terms, the public branch and note apply; primary samples are 16.8-second evidence cuts by default, with same-frame 5-second A/B and image-model storyboard comparisons; P8 also has an original song); evidence samples are never presented as live footage or full films; full-film and pending boundaries follow this page and the films library.

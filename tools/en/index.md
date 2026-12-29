@@ -7,6 +7,8 @@ summary: "Tools are not a personality. Use the smallest set that gets your deliv
 lang: en
 slug: "tools"
 section: "tools"
+formats: [narrative-short, scenery-atmosphere, brand-corporate, product-ecommerce, talking-head-ugc, vertical-drama, kids-storybook, animation-comic, music-video, explainer-tutorial, documentary-archive, photo-memoir, motion-graphics-loop, game-tech-trailer, public-service]
+stages: [initiation, story, script, storyboard, keyframes, sound, generation, editing, finish, delivery]
 type: "ai"
 level: "intermediate"
 deep_minutes: 23
@@ -16,7 +18,7 @@ source_url: "https://ai.tvcn.org/en/tools/"
 legacy_path: "/en/tools/"
 translation_key: "ai.tools"
 hero_eyebrow: "Tools & models / Tool hub"
-updated: 2026-12-18
+updated: 2026-12-29
 review_due: '2027-06-18'
 source_kind: sourced
 last_verified: '2026-12-18'
@@ -124,9 +126,9 @@ Read Free 125 credits, Standard $12/625, Pro $28/2250, Max $76/9500 (annual view
 
 ## Free commercial-use footage: real footage, not AI output
 
-![示例视频封面](../../assets/samples/pexels-rain-window-13619802.jpg)
+![Sample video cover](../../assets/samples/pexels-rain-window-13619802.jpg)
 
-[▶ 示例视频（MP4）](../../assets/samples/pexels-rain-window-13619802.mp4)
+[▶ Sample video (MP4)](../../assets/samples/pexels-rain-window-13619802.mp4)
 
 — Free commercial-use real footage · not AI-generated · 960×540 · 10s
 
@@ -136,9 +138,9 @@ Read Free 125 credits, Standard $12/625, Pro $28/2250, Max $76/9500 (annual view
 
 Joey D. / Pexels [License ↗](https://www.pexels.com/license/) [Pexels ↗](https://www.pexels.com/video/raindrops-on-a-window-glass-13619802/) [Download MP4 ↓](../../assets/samples/pexels-rain-window-13619802.mp4)
 
-![示例视频封面](../../assets/samples/pexels-coffee-pour-6950167.jpg)
+![Sample video cover](../../assets/samples/pexels-coffee-pour-6950167.jpg)
 
-[▶ 示例视频（MP4）](../../assets/samples/pexels-coffee-pour-6950167.mp4)
+[▶ Sample video (MP4)](../../assets/samples/pexels-coffee-pour-6950167.mp4)
 
 — Free commercial-use real footage · not AI-generated · 960×540 · 10s
 
@@ -203,14 +205,10 @@ Do not buy an annual plan before you have exported five videos with the free tie
 | Beginner stack | ¥0–100/month | Free tiers + one sub |
 | Pro stack | ¥200–600/month | Generator + audio + editor |
 
-## Page basis
+## Page scope
 
+Scope (21 AI video tools: what each one is actually for): this page focuses on choosing cloud platforms, local front ends, editors and delivery tools by stage. Editorially updated on 29 December 2026. When checking prices, quotas or queues for “21 AI video tools: what each one is actually for”, use the 18 December 2026 check as a baseline and the official page as the live source; commercial licences and local run status for “21 AI video tools: what each one is actually for” follow the Model Atlas and the local model licence register as the single source of truth.
 
-
-- Date and version: tool and model parameters for “21 AI video tools: what each one is actually for” rest on official public pages and the cards here, checked 2026-12-18; prices, quotas, queues and regional availability change, so re-check the official page before use (next review 2027-01-01).
-- License: the official page sets the licence and commercial terms for each tool or model; “free / open source / see official” is a finding label, not a licensing conclusion.
-- Reproducibility: the steps, prompts, settings and acceptance checks are reproducible; platform queues, model versions and account quotas are not, so retest against the fix table.
-- Asset labels: “not AI-generated” means real-shot sample, “official public page” means official screenshot, and images without a label are illustrative, not outputs tested on this page.
 ## Downloads
 
 - [Tool stack sheet](../../assets/templates/en/model-test-card.md) Cost and limits
@@ -219,14 +217,14 @@ Do not buy an annual plan before you have exported five videos with the free tie
 
 Compare models in [/en/models/](../../models/en/index.md), or set up local in [/en/tools/comfyui/](comfyui.md).
 
-**相关阅读**
+**Related reading**
 
 - [Demo lab →](../../lab/en/index.md)
 - [Models →](../../models/en/index.md)
 - [ComfyUI →](comfyui.md)
 - [Budget →](../../start/zh/budget.md)
 
-**参考来源**（Sources; prices and availability follow the official page.）
+**Sources** (Sources; prices and availability follow the official page.)
 
 - [ComfyUI](https://docs.comfy.org/)
 - [Jimeng](https://www.jimeng.ai/)

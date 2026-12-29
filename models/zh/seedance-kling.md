@@ -7,6 +7,8 @@ summary: "Seedance 强在 4–30 秒、多参考、可编辑；Kling 强在动�
 lang: zh
 slug: "models-seedance-kling"
 section: "models"
+formats: [narrative-short, vertical-drama, game-tech-trailer, music-video, animation-comic]
+stages: [generation, editing]
 type: "ai"
 level: "advanced"
 deep_minutes: 8
@@ -16,7 +18,7 @@ source_url: "https://ai.tvcn.org/models/seedance-kling/"
 legacy_path: "/models/seedance-kling/"
 translation_key: "ai.models-seedance-kling"
 hero_eyebrow: "工具与模型 / 模型深页"
-updated: 2026-12-18
+updated: 2026-12-29
 review_due: '2027-06-18'
 source_kind: sourced
 last_verified: '2026-12-18'
@@ -69,8 +71,8 @@ Seedance 约 $0.20–0.30/秒 720p；Kling 1080 约 ¥0.9–1.2/秒，4K 约 ¥3
 
 ## 这一步用什么工具
 
-- **即梦 AI**（云） — Seedance 视频、图片、分镜、角色库 价格: 积分/会员；限制: 积分；高分辨率贵；功能随版本变 [工具卡](../../tools/zh/index.md#tool-tool.jimeng) used\_in P12, P13, P07, P23
-- **可灵 AI**（云） — Kling 视频、动作、对口型、续拍 价格: 积分/会员；限制: 积分贵；地区限制；4K分版本 [工具卡](../../tools/zh/index.md#tool-tool.kling) used\_in P08, P09, P23
+- **即梦 AI**（云） — Seedance 视频、图片、分镜、角色库 价格: 积分/会员；限制: 积分；高分辨率贵；功能随版本变 [工具卡](../../tools/zh/index.md#tool-tool.jimeng)
+- **可灵 AI**（云） — Kling 视频、动作、对口型、续拍 价格: 积分/会员；限制: 积分贵；地区限制；4K分版本 [工具卡](../../tools/zh/index.md#tool-tool.kling)
 
 ## 这一步用什么模型
 
@@ -129,12 +131,8 @@ S03 产品：产品 P01，微距，标签朝镜头，缓慢推近，5 秒，9:16
 
 ## 本页口径
 
+口径（Seedance 2.5 / Kling 4.0：30 秒、动作、角色怎么选）：本页聚焦Seedance 2.5 与 Kling 4.0 的长段、多参考与动作能力；编辑更新于 2026-12-29。围绕「Seedance 2.5 / Kling 4.0：30 秒、动作、角色怎么选」核对价格、额度与排队时，仍以 2026-12-18 的核对值为基线、官方页为准；「Seedance 2.5 / Kling 4.0：30 秒、动作、角色怎么选」涉及的商用许可与本地实跑状态，以「模型全景」和本地模型许可登记表为唯一真源。
 
-
-- 日期与版本：关于“Seedance 2.5 / Kling 4.0：30 秒、动作、角色怎么选”的工具/模型参数，以 2026-12-18 核对的官方公开页和页面卡片为基线；价格、额度、排队与地区可用性会变，执行前再看官方页（下次复核 2027-01-01）。
-- 许可：工具/模型的商用与许可条款以官方页面为准；本页“免费/开源/按官方”只是检索标签，不是授权结论。
-- 复现口径：步骤、提示词、参数、验收清单可复现；平台队列、模型版本、账号额度不可复现，结果按失败表复测。
-- 素材标识：实拍样片标注“非 AI 生成”，官方截图标注“官方公开页”，没有标注的图片属于示意，不是本页实测输出。
 ## 本页下载物
 
 - [模型测试卡.md](../../assets/templates/model-test-card.md) 18 条记录表

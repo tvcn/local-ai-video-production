@@ -7,6 +7,8 @@ summary: "客户说“先做个酷的”时，先别打开生成工具。把一�
 lang: zh
 slug: "start-client-brief"
 section: "start"
+formats: [narrative-short, scenery-atmosphere, brand-corporate, product-ecommerce, talking-head-ugc, vertical-drama, kids-storybook, animation-comic, music-video, explainer-tutorial, documentary-archive, photo-memoir, motion-graphics-loop, game-tech-trailer, public-service]
+stages: [initiation, script, delivery]
 type: "ai"
 level: "beginner"
 deep_minutes: 6
@@ -16,7 +18,7 @@ source_url: "https://ai.tvcn.org/start/client-brief/"
 legacy_path: "/start/client-brief/"
 translation_key: "ai.start-client-brief"
 hero_eyebrow: "开始 / 任务前置"
-updated: 2026-12-18
+updated: 2026-12-29
 review_due: '2027-06-18'
 source_kind: sourced
 last_verified: '2026-12-18'
@@ -54,8 +56,8 @@ Brief 不是把客户原话复制一遍，而是把“想要的感觉”翻译�
 
 ## 这一步用什么工具
 
-- **即梦 AI**（云） — Seedance 视频、图片、分镜、角色库 价格: 积分/会员；限制: 积分；高分辨率贵；功能随版本变 [工具卡](../../tools/zh/index.md#tool-tool.jimeng) used\_in P12, P13, P07, P23
-- **剪映专业版**（桌面） — 剪辑、字幕、音频、AI文字成片、智能粗剪、长改短 价格: 免费+会员；限制: 高级AI/素材会员；复杂调色弱 [工具卡](../../tools/zh/index.md#tool-tool.jianying) used\_in P10, P12, P13, P25, P27
+- **即梦 AI**（云） — Seedance 视频、图片、分镜、角色库 价格: 积分/会员；限制: 积分；高分辨率贵；功能随版本变 [工具卡](../../tools/zh/index.md#tool-tool.jimeng)
+- **剪映专业版**（桌面） — 剪辑、字幕、音频、AI文字成片、智能粗剪、长改短 价格: 免费+会员；限制: 高级AI/素材会员；复杂调色弱 [工具卡](../../tools/zh/index.md#tool-tool.jianying)
 
 ## 这一步用什么模型
 
@@ -113,12 +115,8 @@ Brief 不是把客户原话复制一遍，而是把“想要的感觉”翻译�
 
 ## 本页口径
 
+口径（客户 Brief 拆解：一页纸决定交付物）：本页聚焦一页纸客户 Brief 与验收边界；编辑更新于 2026-12-29。围绕「客户 Brief 拆解：一页纸决定交付物」核对价格、额度与排队时，仍以 2026-12-18 的核对值为基线、官方页为准；「客户 Brief 拆解：一页纸决定交付物」涉及的商用许可与本地实跑状态，以「模型全景」和本地模型许可登记表为唯一真源。
 
-
-- 版本与日期：本页“客户 Brief 拆解：一页纸决定交付物”涉及的工具/模型信息于 2026-12-18 按官方公开页与页面卡片复核；价格、额度、排队和地区可用性随时会变，执行前以官方页为准（下次复核 2027-01-01）。
-- 许可：页面中提到的工具/模型，其许可与商用条件由官方页决定；“免费/开源/按官方”仅是检索标签，不能当作授权依据。
-- 复现：操作步骤、提示词、参数与验收清单可以在本地重做；平台队列、模型版本和账号额度无法复现，结果用失败表复测。
-- 素材标识：标“非 AI 生成”的是实拍样片，标“官方公开页”的是官方截图；其余未标注图片为示意，不是本页实测输出。
 ## 下一步
 
 Brief 确认后，去 /start/route/ 选路线，或直接去 /short/15s/ 做第一条 15 秒。

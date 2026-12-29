@@ -7,6 +7,8 @@ summary: "Do not force one model through every shot. Prove composition and ident
 lang: en
 slug: "drama-shots"
 section: "drama"
+formats: [vertical-drama]
+stages: [generation]
 type: "ai"
 level: "intermediate"
 deep_minutes: 37
@@ -16,7 +18,7 @@ source_url: "https://ai.tvcn.org/en/drama/shots/"
 legacy_path: "/en/drama/shots/"
 translation_key: "ai.drama-shots"
 hero_eyebrow: "Drama / Task page"
-updated: 2026-12-18
+updated: 2026-12-29
 review_due: '2027-06-18'
 source_kind: sourced
 last_verified: '2026-12-18'
@@ -198,14 +200,10 @@ Negative: people, text, camera roll, excessive sharpening, background cuts.
 | Thirty-two 1080p finals | ¥100–250 | Two per shot including retries |
 | Episode generation total | ¥200–450 | Before voice and editing; reconcile with actual bills |
 
-## Page basis
+## Page scope
 
+Scope (Generate sixteen usable shots with three passes and a retry cap): this page focuses on choosing a model per shot and the three-pass selection method. Editorially updated on 29 December 2026. When checking prices, quotas or queues for “Generate sixteen usable shots with three passes and a retry cap”, use the 18 December 2026 check as a baseline and the official page as the live source; commercial licences and local run status for “Generate sixteen usable shots with three passes and a retry cap” follow the Model Atlas and the local model licence register as the single source of truth.
 
-
-- Review date: parameters for tools and models in “Generate sixteen usable shots with three passes and a retry cap” were checked on 2026-12-18 against official public pages and the cards here. Prices, quotas, queues and regional availability may change, so check the official page before running it (next review 2027-01-01).
-- Licensing: commercial use of a tool or model is governed by its current official licence page; labels such as “free / open source / see official” are search clues, not a licensing conclusion.
-- Reproducibility: the steps, prompts, settings and checklists can be followed again; platform queues, model versions and account quotas cannot, so retest any drift against the fix table.
-- Image labels: “not AI-generated” means a real-shot sample, “official public page” means an official screenshot, and unlabelled images are illustrative rather than outputs tested here.
 ## Downloads
 
 - [English shot batch record](../../assets/templates/en/shots-record.md) Sixteen-shot overview, take log, decisions, continuity, cost and retry limits
@@ -215,14 +213,14 @@ Negative: people, text, camera roll, excessive sharpening, background cuts.
 
 After selection, go to [/drama/audio/](../zh/audio.md). Record dialogue first, then lip sync; do not begin with music.
 
-**相关阅读**
+**Related reading**
 
 - [Character →](../zh/character.md)
 - [Audio →](../zh/audio.md)
 - [Edit →](../zh/edit.md)
 - [Models →](../../models/zh/index.md)
 
-**参考来源**（Sources; prices and availability follow the official page.）
+**Sources** (Sources; prices and availability follow the official page.)
 
 - [Seedance 2.5 specification](https://www.seedance.tv/zh/seedance-2-5)
 - [Kling API reference](https://help.aliyun.com/zh/model-studio/kling-video-generation-api-reference/)

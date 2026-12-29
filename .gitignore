@@ -1,3 +1,6 @@
 # Generated pipeline sample assets (181 files, ~662 MB) are published via GitHub Releases
 # (tvcn/ai-video tag ai-pipelines-2026-12-28) and the AI site, not committed to the content repo.
 pipelines/assets/
+# Film media is hosted via GitHub Releases, not committed to the content repo.
+pipelines/films/*.mp4
+pipelines/films/*.jpg

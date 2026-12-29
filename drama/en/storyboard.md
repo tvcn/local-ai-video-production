@@ -7,6 +7,8 @@ summary: "A storyboard is not a beautiful drawing. It is the execution contract 
 lang: en
 slug: "drama-storyboard"
 section: "drama"
+formats: [vertical-drama]
+stages: [script, storyboard]
 type: "ai"
 level: "intermediate"
 deep_minutes: 40
@@ -16,7 +18,7 @@ source_url: "https://ai.tvcn.org/en/drama/storyboard/"
 legacy_path: "/en/drama/storyboard/"
 translation_key: "ai.drama-storyboard"
 hero_eyebrow: "Drama / Task page"
-updated: 2026-12-18
+updated: 2026-12-29
 review_due: '2027-06-18'
 source_kind: sourced
 last_verified: '2026-12-18'
@@ -239,14 +241,10 @@ Finish with items requiring human confirmation. A static review is not a generat
 | Optional storyboard drawing | ¥0–50 | A text Shot List is sufficient |
 | Revision exposure | No fixed price promise | One bad row can affect several generations; approve statically first |
 
-## Page basis
+## Page scope
 
+Scope (Build a 16-row storyboard that generation and edit can share): this page focuses on a 16-shot list and shot-duration budget. Editorially updated on 29 December 2026. When checking prices, quotas or queues for “Build a 16-row storyboard that generation and edit can share”, use the 18 December 2026 check as a baseline and the official page as the live source; commercial licences and local run status for “Build a 16-row storyboard that generation and edit can share” follow the Model Atlas and the local model licence register as the single source of truth.
 
-
-- Version check: “Build a 16-row storyboard that generation and edit can share” draws on tool and model details verified on 2026-12-18 from official public pages and cards; prices, quotas, queues and regional availability move, so consult the official page before you start (next review 2027-01-01).
-- License: tool and model licences and commercial terms follow the official pages; “free / open source / see official” is only a search label and not a licensing conclusion.
-- Reproducibility: steps, prompts, parameters and checklists can be reproduced; platform queues, model versions and account quotas cannot, so retest with the failure table.
-- Asset labels: “not AI-generated” marks real-shot samples, “official public page” marks official screenshots; unlabelled images are illustrative, not outputs tested on this page.
 ## Downloads
 
 - [English storyboard task record](../../assets/templates/en/storyboard-record.md) Fifteen-field CSV, sixteen planned rows, reference register, decisions and acceptance
@@ -256,13 +254,13 @@ Finish with items requiring human confirmation. A static review is not a generat
 
 Confirm every storyboard ref exists, complete [/drama/character/](../zh/character.md), then generate row by row at [/drama/shots/](../zh/shots.md).
 
-**相关阅读**
+**Related reading**
 
 - [Script →](../zh/script.md)
 - [Character →](../zh/character.md)
 - [Shots →](../zh/shots.md)
 - [Edit →](../zh/edit.md)
 
-**参考来源**（Sources; prices and availability follow the official page.）
+**Sources** (Sources; prices and availability follow the official page.)
 
 - [Seedance 2.5 specification](https://www.seedance.tv/zh/seedance-2-5)

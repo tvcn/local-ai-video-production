@@ -7,6 +7,8 @@ summary: "Auto captions save most of the transcription time, yet numbers, names,
 lang: en
 slug: "knowledge-subtitles"
 section: "knowledge"
+formats: [explainer-tutorial, vertical-drama, documentary-archive, photo-memoir, narrative-short]
+stages: [sound, finish]
 type: "ai"
 level: "intermediate"
 deep_minutes: 10
@@ -16,7 +18,7 @@ source_url: "https://ai.tvcn.org/en/knowledge/subtitles/"
 legacy_path: "/en/knowledge/subtitles/"
 translation_key: "ai.knowledge-subtitles"
 hero_eyebrow: "Tools & models / Delivery skill"
-updated: 2026-12-18
+updated: 2026-12-29
 review_due: '2027-06-18'
 source_kind: sourced
 last_verified: '2026-12-18'
@@ -61,7 +63,7 @@ On vertical video keep captions above the bottom fifth and clear of platform but
 
 ## Copy-ready prompts / settings
 
-**术语表字段**
+**Glossary fields**
 
 ```text
 原词 | 译法 | 是否保留英文 | 首次出现是否加注 | 禁用译法
@@ -93,19 +95,15 @@ On vertical video keep captions above the bottom fifth and clear of platform but
 | Terminology sheet | 15 minutes | Reuse brand list |
 | Total | 0-60 CNY | Excludes professional translation |
 
-## Page basis
+## Page scope
 
+Scope (AI Subtitles and Translation Delivery: Five Checks After Auto-Generation): this page focuses on subtitle line breaks, timecodes, bilingual layout and readability. Editorially updated on 29 December 2026. When checking prices, quotas or queues for “AI Subtitles and Translation Delivery: Five Checks After Auto-Generation”, use the 18 December 2026 check as a baseline and the official page as the live source; commercial licences and local run status for “AI Subtitles and Translation Delivery: Five Checks After Auto-Generation” follow the Model Atlas and the local model licence register as the single source of truth.
 
-
-- Version and date: for “AI Subtitles and Translation Delivery: Five Checks After Auto-Generation”, tool and model parameters were checked against official public pages and the cards here on 2026-12-18. Prices, quotas, queues and regional availability change, so re-check the official page before you run it (next review 2027-01-01).
-- License: each tool or model follows its own official licence and commercial terms; “free / open source / see official” is a finding label here, not a licensing conclusion.
-- Reproducibility: steps, prompts, settings and checklists are reproducible; platform queues, model versions and account quotas are not, so retest against the fix table.
-- Asset labels: “not AI-generated” marks real-shot samples; “official public page” marks official screenshots; unlabelled images are illustrative, not outputs tested on this page.
 ## Next
 
 After captions, run full export QC at /en/deliver/export/ or improve voice at /en/knowledge/ai-voice/.
 
-**相关阅读**
+**Related reading**
 
 - [Export & QC →](../../deliver/en/export.md)
 - [AI voice limits →](ai-voice.md)
@@ -119,7 +117,7 @@ Common failures are misheard names, dropped numbers and shifted subtitle timing;
 
 For example, after auto-subtitling a 45-second product voice-over, check 5 items—brand name, price, “two for one” offer, line breaks, and caption-to-speech sync—then fix errors by editing the text file, not by re-timing every cue.
 
-**参考来源**（Sources; prices and availability follow the official page.）
+**Sources** (Sources; prices and availability follow the official page.)
 
 - [Descript](https://help.descript.com/hc/en-us)
 - [Adobe](https://helpx.adobe.com/premiere-pro/user-guide.html)

@@ -7,6 +7,8 @@ summary: "短剧不是\"把长视频剪短\"，是每 15 秒给一个新信息�
 lang: zh
 slug: "drama"
 section: "drama"
+formats: [vertical-drama]
+stages: [initiation, story, script, storyboard, keyframes, sound, generation, editing, finish, delivery]
 type: "ai"
 level: "beginner"
 deep_minutes: 7
@@ -16,7 +18,7 @@ source_url: "https://ai.tvcn.org/drama/"
 legacy_path: "/drama/"
 translation_key: "ai.drama"
 hero_eyebrow: "短剧 / 任务线总览"
-updated: 2026-12-18
+updated: 2026-12-29
 review_due: '2027-06-18'
 source_kind: sourced
 last_verified: '2026-12-18'
@@ -119,12 +121,8 @@ meta: ["任务线总览","TVCN AI Desk","编辑 2026-12-18"]
 
 ## 本页口径
 
+口径（短剧总览：90 秒一集，16 个镜头）：本页聚焦90 秒竖屏短剧从剧本到交付的完整任务线；编辑更新于 2026-12-29。围绕「短剧总览：90 秒一集，16 个镜头」核对价格、额度与排队时，仍以 2026-12-18 的核对值为基线、官方页为准；「短剧总览：90 秒一集，16 个镜头」涉及的商用许可与本地实跑状态，以「模型全景」和本地模型许可登记表为唯一真源。
 
-
-- 日期与版本：关于“短剧总览：90 秒一集，16 个镜头”的工具/模型参数，以 2026-12-18 核对的官方公开页和页面卡片为基线；价格、额度、排队与地区可用性会变，执行前再看官方页（下次复核 2027-01-01）。
-- 许可：工具/模型的商用与许可条款以官方页面为准；本页“免费/开源/按官方”只是检索标签，不是授权结论。
-- 复现口径：步骤、提示词、参数、验收清单可复现；平台队列、模型版本、账号额度不可复现，结果按失败表复测。
-- 素材标识：实拍样片标注“非 AI 生成”，官方截图标注“官方公开页”，没有标注的图片属于示意，不是本页实测输出。
 ## 本页下载物
 
 - [16镜头ShotList.csv](../../assets/templates/16-shot-list.csv) 16 行、含景别/动作/台词/模型

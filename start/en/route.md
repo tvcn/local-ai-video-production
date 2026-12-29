@@ -7,6 +7,8 @@ summary: "Four questions decide your route: what you want to make, who appears, 
 lang: en
 slug: "start-route"
 section: "start"
+formats: [narrative-short, scenery-atmosphere, brand-corporate, product-ecommerce, talking-head-ugc, vertical-drama, kids-storybook, animation-comic, music-video, explainer-tutorial, documentary-archive, photo-memoir, motion-graphics-loop, game-tech-trailer, public-service]
+stages: [initiation, story]
 type: "ai"
 level: "intermediate"
 deep_minutes: 11
@@ -16,7 +18,7 @@ source_url: "https://ai.tvcn.org/en/start/route/"
 legacy_path: "/en/start/route/"
 translation_key: "ai.start-route"
 hero_eyebrow: "Start here / Starter path"
-updated: 2026-12-18
+updated: 2026-12-29
 review_due: '2027-06-18'
 source_kind: sourced
 last_verified: '2026-12-18'
@@ -112,14 +114,10 @@ Kill criteria: ____
 | Route card | ¥0 | 10 minutes |
 | First test | ¥0–50 | 5–10 clips |
 
-## Page basis
+## Page scope
 
+Scope (Pick your first AI video route in 10 minutes): this page focuses on settling deliverables, timebox and cloud/local/hybrid route first. Editorially updated on 29 December 2026. When checking prices, quotas or queues for “Pick your first AI video route in 10 minutes”, use the 18 December 2026 check as a baseline and the official page as the live source; commercial licences and local run status for “Pick your first AI video route in 10 minutes” follow the Model Atlas and the local model licence register as the single source of truth.
 
-
-- Version and date: for “Pick your first AI video route in 10 minutes”, tool and model parameters were checked against official public pages and the cards here on 2026-12-18. Prices, quotas, queues and regional availability change, so re-check the official page before you run it (next review 2027-01-01).
-- License: each tool or model follows its own official licence and commercial terms; “free / open source / see official” is a finding label here, not a licensing conclusion.
-- Reproducibility: steps, prompts, settings and checklists are reproducible; platform queues, model versions and account quotas are not, so retest against the fix table.
-- Asset labels: “not AI-generated” marks real-shot samples; “official public page” marks official screenshots; unlabelled images are illustrative, not outputs tested on this page.
 ## Downloads
 
 - [Route card](../../assets/templates/en/route-card.md) One-page plan
@@ -128,7 +126,7 @@ Kill criteria: ____
 
 Go to [/en/drama/](../../drama/en/index.md) for story, or [/en/short/15s/](../../short/en/15s.md) for one vertical video.
 
-**相关阅读**
+**Related reading**
 
 - [Drama →](../../drama/en/index.md)
 - [15s short →](../../short/en/15s.md)
@@ -143,7 +141,7 @@ Common failures are briefs missing delivery ratios or deadlines, and rights gaps
 
 For example, take a 15-second brand short: write 1 core selling point, 3 must-have shots, 2 delivery ratios and 1 deadline into the brief; clear 6 rights items (footage, font, music, likeness, location, trademark) before publishing. Keep this brief, shot list and rights record in one shared folder so the editor and client can check status without another meeting.
 
-**参考来源**（Sources; prices and availability follow the official page.）
+**Sources** (Sources; prices and availability follow the official page.)
 
 - [ComfyUI system requirements](https://docs.comfy.org/zh/installation/system_requirements)
 - [MiniMax H3 pricing](https://platform.minimaxi.com/docs/guides/pricing-paygo)

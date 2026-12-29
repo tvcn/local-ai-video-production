@@ -7,6 +7,8 @@ summary: "没有\"最强模型\"，只有\"在这个镜头、这个条件、这�
 lang: zh
 slug: "models"
 section: "models"
+formats: [narrative-short, scenery-atmosphere, brand-corporate, product-ecommerce, talking-head-ugc, vertical-drama, kids-storybook, animation-comic, music-video, explainer-tutorial, documentary-archive, photo-memoir, motion-graphics-loop, game-tech-trailer, public-service]
+stages: [keyframes, generation, sound, editing, finish]
 type: "ai"
 level: "beginner"
 deep_minutes: 13
@@ -16,7 +18,7 @@ source_url: "https://ai.tvcn.org/models/"
 legacy_path: "/models/"
 translation_key: "ai.models"
 hero_eyebrow: "工具与模型 / 知识库"
-updated: 2026-12-18
+updated: 2026-12-29
 review_due: '2027-06-18'
 source_kind: sourced
 last_verified: '2026-12-18'
@@ -141,12 +143,8 @@ SDXL、SD3.5、FLUX、Seedream、Nano Banana 是图像模型，负责角色卡�
 
 ## 本页口径
 
+口径（模型矩阵：按镜头选，不按排行榜选）：本页聚焦本地与云端视频模型全景与选型口径；编辑更新于 2026-12-29。围绕「模型矩阵：按镜头选，不按排行榜选」核对价格、额度与排队时，仍以 2026-12-18 的核对值为基线、官方页为准；「模型矩阵：按镜头选，不按排行榜选」涉及的商用许可与本地实跑状态，以「模型全景」和本地模型许可登记表为唯一真源。
 
-
-- 版本与日期：本页“模型矩阵：按镜头选，不按排行榜选”涉及的工具/模型信息于 2026-12-18 按官方公开页与页面卡片复核；价格、额度、排队和地区可用性随时会变，执行前以官方页为准（下次复核 2027-01-01）。
-- 许可：页面中提到的工具/模型，其许可与商用条件由官方页决定；“免费/开源/按官方”仅是检索标签，不能当作授权依据。
-- 复现：操作步骤、提示词、参数与验收清单可以在本地重做；平台队列、模型版本和账号额度无法复现，结果用失败表复测。
-- 素材标识：标“非 AI 生成”的是实拍样片，标“官方公开页”的是官方截图；其余未标注图片为示意，不是本页实测输出。
 ## 本页下载物
 
 - [模型测试卡.md](../../assets/templates/model-test-card.md) 六类失败/参数/成本

@@ -9,14 +9,14 @@ pipeline_id: P7
 pipeline_order: 7
 pipeline_slug: animation-comic
 pipeline_group: family
-pipeline_status: spec
+pipeline_status: evidence
 premium_stack: "Qwen-Image 2512/Edit 2511 角色板 + Qwen-Image-Layered 分层 + Blender 2.5D 合成 + Wan 2.2 5B 局部动效 + Qwen3-TTS + ACE-Step 1.5。"
 zero_stack: "Qwen-Image 2512/Edit/Layered + Z-Image Base + Blender + FFmpeg + Wan 2.2 5B + Qwen3-TTS + ACE-Step 1.5，全程零附加条件。"
 budget_stack: "B 档：Z-Image Base + 风格 LoRA、Qwen-Image-Layered、Wan 2.2 5B；可选 FLUX 3 Klein（仅 <US$5M）做多参考。C 档：纯 SVG/Blender 2D 动态图形 + 后期口型帧。"
 license_note: "Qwen-Image 系列、Z-Image、Wan 2.2 5B、ACE-Step 1.5（MIT）均为零条件；FLUX 3 Klein 需 <US$5M 与 AI 披露；LTX 需 <US$10M。角色音色需授权，配乐/音效不得使用未授权动画原声。"
 hardware_tier: "A/B/C"
 license_risk: "check"
-updated: "2026-12-28"
+updated: "2026-12-29"
 last_verified: "2026-12-28"
 review_due: '2027-06-28'
 source_kind: sourced
@@ -89,6 +89,6 @@ related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-kids-storybook","ai.
 - Wan 2.2 官方仓库：https://github.com/Wan-Video/Wan2.2
 - ACE-Step 官方仓库：https://github.com/ace-step/ACE-Step
 - FLUX 3 Klein 说明：https://bfl.ai/blog/flux-3-image-klein/
-- 模型许可总表：[本地模型与许可见证](/models/) · 管线总入口：[15 条管线与选型器](/pipelines/)
+- 模型许可总表：[本地模型与许可见证](/models/) · 管线总入口：[23 条管线与选型器](/pipelines/)
 
-> 状态说明：本页是逐站选型规范稿，候选、主选、降级与验收门槛已确定，但整片基线尚未实跑；页面不把规范稿冒充实测，实跑完成后会补日志与数字并更新状态。
+> 状态说明：本页已附本地实跑记录与可公开样片/分支（H3 主片按地域条款隔离的管线以公开分支与说明为准；主样片默认 16.8 秒标准证据剪辑，另见同首帧 5 秒 A/B 与图像模型分镜对照，P8 另有原创歌曲）；页面不把证据样片写成完整成片或实拍，完整成片与待补边界见本页与成片库标注。

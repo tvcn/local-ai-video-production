@@ -7,6 +7,8 @@ summary: "Food videos often look far better than the plate and create a let-down
 lang: en
 slug: "short-food-menu"
 section: "short"
+formats: [product-ecommerce, brand-corporate]
+stages: [script, keyframes, generation, editing, finish]
 type: "ai"
 level: "intermediate"
 deep_minutes: 10
@@ -16,7 +18,7 @@ source_url: "https://ai.tvcn.org/en/short/food-menu/"
 legacy_path: "/en/short/food-menu/"
 translation_key: "ai.short-food-menu"
 hero_eyebrow: "Short-form / Category recipe"
-updated: 2026-12-18
+updated: 2026-12-29
 review_due: '2027-06-18'
 source_kind: sourced
 last_verified: '2026-12-18'
@@ -60,7 +62,7 @@ Copy dish name, key ingredients and price from the menu before shooting and chec
 
 ## Copy-ready prompts / settings
 
-**菜品封面文案**
+**Dish cover copy template**
 
 ```text
 菜名：____（与菜单一致）
@@ -95,19 +97,15 @@ Copy dish name, key ingredients and price from the menu before shooting and chec
 | Edit and captions | 1-2 hours | Editing app |
 | Total | 0-120 CNY | 2-3 hours |
 
-## Page basis
+## Page scope
 
+Scope (Restaurant Dish Short: Steam, Colour and Menu Consistency): this page focuses on appetite lighting and serving rhythm for food-menu videos. Editorially updated on 29 December 2026. When checking prices, quotas or queues for “Restaurant Dish Short: Steam, Colour and Menu Consistency”, use the 18 December 2026 check as a baseline and the official page as the live source; commercial licences and local run status for “Restaurant Dish Short: Steam, Colour and Menu Consistency” follow the Model Atlas and the local model licence register as the single source of truth.
 
-
-- Version and date: for “Restaurant Dish Short: Steam, Colour and Menu Consistency”, tool and model parameters were checked against official public pages and the cards here on 2026-12-18. Prices, quotas, queues and regional availability change, so re-check the official page before you run it (next review 2027-01-01).
-- License: each tool or model follows its own official licence and commercial terms; “free / open source / see official” is a finding label here, not a licensing conclusion.
-- Reproducibility: steps, prompts, settings and checklists are reproducible; platform queues, model versions and account quotas are not, so retest against the fix table.
-- Asset labels: “not AI-generated” marks real-shot samples; “official public page” marks official screenshots; unlabelled images are illustrative, not outputs tested on this page.
 ## Next
 
 Once dish shorts are stable, move to /en/short/product/ or manage your asset library at /en/deliver/export/.
 
-**相关阅读**
+**Related reading**
 
 - [Product video →](product.md)
 - [Export & QC →](../../deliver/en/export.md)
@@ -121,7 +119,7 @@ Common failures are warped product labels, hands passing through objects and bra
 
 For example, for a 15-second noodle-bowl short, plan 3s steam rising, 7s chopsticks lifting noodles and 5s bowl-and-price card; generate 2 steam takes, keep the one with natural motion, and match the bowl colour to the in-store photo.
 
-**参考来源**（Sources; prices and availability follow the official page.）
+**Sources** (Sources; prices and availability follow the official page.)
 
 - [Adobe](https://helpx.adobe.com/premiere-pro/user-guide.html)
 - [DaVinci Resolve](https://www.blackmagicdesign.com/products/davinciresolve)

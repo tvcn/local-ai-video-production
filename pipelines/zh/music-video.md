@@ -1,6 +1,6 @@
 ---
 title: "MV / 音乐视觉：本地 AI 视频管线（P8）"
-summary: "音乐与画面全部本地自生成：先用 ACE-Step 1.5 XL（MIT）在本地做原创歌曲，再用 Qwen-Image 2512 定视觉、LTX-2.5（氛围）与 MiniMax H3（表演/同步 A/B，亚洲主体默认可用、<US$20M、署名）生成镜头，FFmpeg 完成卡点剪辑与中英字幕；Qwen3-ForcedAligner 词级对齐为规划（本机未装，样片以 ACE-Step 自带动拍点+人工卡点替代）。"
+summary: "音乐与画面全部本地自生成：先用 ACE-Step 1.5 XL（MIT）在本地做原创歌曲，再用 Qwen-Image 2512 定视觉、LTX-2.5（氛围）与 MiniMax H3（表演/同步 A/B，仅限非美欧英韩限定发行（全球公开页不使用）、<US$20M、署名）生成镜头，FFmpeg 完成卡点剪辑与中英字幕；Qwen3-ForcedAligner 0.6B 已在本机安装并实测：对旁白/对白人声有效（10 条 VO 语音跨度已量用），对 48 秒演唱人声退化，因此成片歌词字幕采用 5 段段落块并如实标注，不冒充逐句同步；另已完成 48 秒完整 MV《末班电车》（6 条 LTX-2.5 + 2 条 MiniMax H3）。"
 lang: zh
 slug: pipeline-music-video
 section: pipelines
@@ -9,14 +9,14 @@ pipeline_id: P8
 pipeline_order: 8
 pipeline_slug: music-video
 pipeline_group: music
-pipeline_status: spec
-premium_stack: "ACE-Step 1.5 XL（MIT 原创歌曲）+ Qwen3-TTS 0.6B 歌词试读 + Qwen3-ForcedAligner 时间码规划（本机未装，样片以 ACE-Step 自带节拍/人工卡点替代）+ Qwen-Image 2512 + LTX-2.5（氛围/概念主选，<US$10M）+ MiniMax H3（表演/同步 A/B，亚洲主体默认可用，<US$20M、署名）+ FFmpeg 卡点；零条件降级 Wan 2.2 5B。"
+pipeline_status: evidence
+premium_stack: "ACE-Step 1.5 XL（MIT 原创歌曲）+ Qwen3-TTS 0.6B 歌词试读 + Qwen3-ForcedAligner 0.6B（已装本机并实测：旁白/念白有效，48 秒演唱人声退化，回退段落块并如实标注）+ Qwen-Image 2512 + LTX-2.5（氛围/概念主选，<US$10M）+ MiniMax H3（表演/同步 A/B，仅限非美欧英韩限定发行（全球公开页不使用），<US$20M、署名）+ FFmpeg 卡点；零条件降级 Wan 2.2 5B。"
 zero_stack: "Wan 2.2 5B + Kandinsky 6.0（MIT 音画/口型）+ Qwen-Image 2512 + ACE-Step 1.5/XL + Qwen3-ForcedAligner，零地域与营收条件。"
 budget_stack: "B 档：Wan 2.2 5B 720p + Kandinsky 6.0 + ACE-Step 1.5 生成的原创歌曲对齐；C 档：歌词排版动画 + Qwen-Image 静态主视觉 + FFmpeg 卡点，完全不用视频扩散。"
-license_note: "成片词曲、编曲、人声均由本地模型生成：ACE-Step 1.5 为 MIT，HeartMuLa 3B 为 Apache-2.0，Qwen3-ForcedAligner/Qwen-Image/Qwen3-TTS 为 Apache-2.0；MiniMax Music 3 需 <US$20M 并显著显示 “MiniMax-Music3” 与 AI 标识；H3 对亚洲运营主体（上海）默认可用，需 <US$20M 与显著署名；LTX 需 <US$10M 与非竞争；双旗舰按工位取舍（氛围/概念用 LTX-2.5，表演/同步用 H3），逐项写入许可台账。"
+license_note: "成片词曲、编曲、人声均由本地模型生成：ACE-Step 1.5 为 MIT，HeartMuLa 3B 为 Apache-2.0，Qwen3-ForcedAligner/Qwen-Image/Qwen3-TTS 为 Apache-2.0；MiniMax Music 3 需 <US$20M 并显著显示 “MiniMax-Music3” 与 AI 标识；H3 仅限非美欧英韩限定发行（全球公开页不使用），需 <US$20M 与显著署名；LTX 需 <US$10M 与非竞争；双旗舰按工位取舍（氛围/概念用 LTX-2.5，表演/同步用 H3），逐项写入许可台账。"
 hardware_tier: "A/B/C"
 license_risk: "check"
-updated: "2026-12-28"
+updated: "2026-12-29"
 last_verified: "2026-12-28"
 review_due: '2027-06-28'
 source_kind: sourced
@@ -30,20 +30,20 @@ related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-animation-comic","ai
 
 MV 不是给歌随便配空镜，而是自己写歌、自己生成画面，用画面重述歌曲结构：主歌铺陈、预副歌蓄力、副歌给记忆点。先拆 BPM 与段落，再决定视觉母题；从歌词、曲风、编曲、演唱到镜头、剪辑、字幕、混音全链路本地完成，不接入现成 MV，也不使用来路不明的外部音轨。
 
-- **A 档主选（满足条件）**：ACE-Step 1.5 XL（MIT 原创歌曲）+ Qwen3-TTS 0.6B 歌词试读 + Qwen3-ForcedAligner 时间码规划（本机未装，样片以 ACE-Step 自带节拍/人工卡点替代）+ Qwen-Image 2512 + LTX-2.5（氛围/概念主选，<US$10M）+ MiniMax H3（表演/同步 A/B，亚洲主体默认可用，<US$20M、署名）+ FFmpeg 卡点；零条件降级 Wan 2.2 5B。
+- **A 档主选（满足条件）**：ACE-Step 1.5 XL（MIT 原创歌曲）+ Qwen3-TTS 0.6B 歌词试读 + Qwen3-ForcedAligner 0.6B（已装本机并实测：旁白/念白有效，48 秒演唱人声退化，回退段落块并如实标注）+ Qwen-Image 2512 + LTX-2.5（氛围/概念主选，<US$10M）+ MiniMax H3（表演/同步 A/B，仅限非美欧英韩限定发行（全球公开页不使用），<US$20M、署名）+ FFmpeg 卡点；零条件降级 Wan 2.2 5B。
 - **零条件降级**：Wan 2.2 5B + Kandinsky 6.0（MIT 音画/口型）+ Qwen-Image 2512 + ACE-Step 1.5/XL + Qwen3-ForcedAligner，零地域与营收条件。
 - **B / C 档路线**：B 档：Wan 2.2 5B 720p + Kandinsky 6.0 + ACE-Step 1.5 生成的原创歌曲对齐；C 档：歌词排版动画 + Qwen-Image 静态主视觉 + FFmpeg 卡点，完全不用视频扩散。
-- **许可与市场提醒**：成片词曲、编曲、人声均由本地模型生成：ACE-Step 1.5 为 MIT，HeartMuLa 3B 为 Apache-2.0，Qwen3-ForcedAligner/Qwen-Image/Qwen3-TTS 为 Apache-2.0；MiniMax Music 3 需 <US$20M 并显著显示 “MiniMax-Music3” 与 AI 标识；H3 对亚洲运营主体（上海）默认可用，需 <US$20M 与显著署名；LTX 需 <US$10M 与非竞争；双旗舰按工位取舍（氛围/概念用 LTX-2.5，表演/同步用 H3），逐项写入许可台账。
+- **许可与市场提醒**：成片词曲、编曲、人声均由本地模型生成：ACE-Step 1.5 为 MIT，HeartMuLa 3B 为 Apache-2.0，Qwen3-ForcedAligner/Qwen-Image/Qwen3-TTS 为 Apache-2.0；MiniMax Music 3 需 <US$20M 并显著显示 “MiniMax-Music3” 与 AI 标识；H3 仅限非美欧英韩限定发行（全球公开页不使用），需 <US$20M 与显著署名；LTX 需 <US$10M 与非竞争；双旗舰按工位取舍（氛围/概念用 LTX-2.5，表演/同步用 H3），逐项写入许可台账。
 
-**适合**：原创歌曲 MV、歌词视觉、纯音乐概念片、演奏/对唱表演视觉（表演用本地生成角色，不克隆真人）。**不适合**：未确认词曲/录音/演唱授权的翻唱、采样或商用曲库歌曲；精确复刻某支现成 MV。**前提**：词曲/编曲/人声均由本地模型生成并有生成记录；H3 表演镜头在亚洲主体默认路线（不向美欧英韩定向发行）、<US$20M、署名时使用；双旗舰按工位取舍：氛围/概念用 LTX-2.5，表演/对口型用 H3（<US$20M、署名）；定向美欧英韩时改用 LTX-2.5 或零条件栈。
+**适合**：原创歌曲 MV、歌词视觉、纯音乐概念片、演奏/对唱表演视觉（表演用本地生成角色，不克隆真人）。**不适合**：未确认词曲/录音/演唱授权的翻唱、采样或商用曲库歌曲；精确复刻某支现成 MV。**前提**：词曲/编曲/人声均由本地模型生成并有生成记录；H3 表演镜头在非美欧英韩限定发行路线（全球公开页不使用）（不向美欧英韩定向发行）、<US$20M、署名时使用；双旗舰按工位取舍：氛围/概念用 LTX-2.5，表演/对口型用 H3（<US$20M、署名）；定向美欧英韩时改用 LTX-2.5 或零条件栈。
 
 ## 开工顺序：5 步走到第一条可审片
 
 1. 先定原创歌曲与视觉概念：写主题、曲风、歌词、BPM 与自然时长/画幅；列出本地生成模型和许可台账，不找现成 MV 或外部歌曲。
-2. 用 ACE-Step 1.5/XL 在本地生成原创歌曲（或先出纯音乐再生成人声），保存分轨/提示词/随机种子；用 Qwen3-ForcedAligner 出词级时间码并人工校歌词。
+2. 用 ACE-Step 1.5/XL 在本地生成原创歌曲（或先出纯音乐再生成人声），保存分轨/提示词/随机种子；旁白/念白用 Qwen3-ForcedAligner 0.6B 量语音跨度；演唱歌词本机实测该对齐器退化，改用段落块或人工听点，不宣称词级 0.2 秒。
 3. 听歌拆段并写视觉母题：intro、verse、pre-chorus、chorus、bridge、outro，各段一个画面升级点；分镜标 BPM 与拍点，主歌 2–4 秒/镜、副歌 1–3 秒/镜。
-4. 先用 Qwen-Image 2512/Edit 2511 做 5 张主视觉与 6–10 张角色/歌手参考；氛围/剧情向用 LTX-2.5，表演/对口型用 H3（亚洲主体默认可用，<US$20M、署名）；零条件路线用 Kandinsky/Wan。
-5. FFmpeg 按拍点切片并混音，副歌前留一拍呼吸；歌词零错字、时间码误差目标 ≤0.2 秒；输出横屏 master、竖屏 9:16 与中英歌词版，归档生成记录与许可台账。
+4. 先用 Qwen-Image 2512/Edit 2511 做 5 张主视觉与 6–10 张角色/歌手参考；氛围/剧情向用 LTX-2.5，表演/对口型用 H3（仅限非美欧英韩限定发行（全球公开页不使用），<US$20M、署名）；零条件路线用 Kandinsky/Wan。
+5. FFmpeg 按拍点切片并混音，副歌前留一拍呼吸；歌词零错字、旁白字幕误差 ≤0.3 秒；演唱歌词按段落块或人工听点并如实标注；输出横屏 master、竖屏 9:16 与中英歌词版，归档生成记录与许可台账。
 
 ## 10 个工位逐站选型（候选 → 主选 → 备选 → 理由与验收）
 
@@ -53,31 +53,31 @@ MV 不是给歌随便配空镜，而是自己写歌、自己生成画面，用�
 | --- | --- | --- | --- | --- |
 | 00 立项 | 手工模板；Qwen3；原创歌曲设定表；生成记录/许可表；逐段听歌拆解表 | 手工：主题/曲风/歌词方向/自然时长/画幅 + 目标市场 + 本地模型清单 | Qwen3 8B 查漏 | 从原创歌曲开始，不找现成 MV 或外部歌曲；先核对各模型许可条件（营收/地域/署名/AI 披露）；确认是否同时出竖版/中英歌词版 |
 | 01 故事 | 人工听歌拆段；Qwen3 14B/8B；Qwen2.5 | 人工：intro→verse→pre-chorus→chorus→bridge→outro + 每段视觉母题 | Qwen3 8B 生成 3 套概念 | 先听副歌定记忆点，再写主歌推进；不是“配画面”而是“用画面重述自己写的歌” |
-| 02 剧本 | 歌词/概念脚本模板；ACE-Step 1.5/XL 生成原创歌曲；Qwen3；Qwen3-ForcedAligner | 原创歌词 + ACE-Step 1.5 XL（MIT）本地生成整首歌/分轨 + 人工视觉脚本 + Qwen3-ForcedAligner 词级时间码 | HeartMuLa 3B；MiniMax Music 3（<$20M 且署名）；Qwen3 8B 润色 | 歌词按拍点写，歌曲与分轨本地生成并保存提示词/种子/生成记录；时间码误差≤0.2 秒目标；不使用外部词曲/音轨 |
+| 02 剧本 | 歌词/概念脚本模板；ACE-Step 1.5/XL 生成原创歌曲；Qwen3；Qwen3-ForcedAligner | 原创歌词 + ACE-Step 1.5 XL（MIT）本地生成整首歌/分轨 + 人工视觉脚本 + Qwen3-ForcedAligner 0.6B（旁白实测；演唱退化回退段落块）| HeartMuLa 3B；MiniMax Music 3（<$20M 且署名）；Qwen3 8B 润色 | 歌词按拍点写，歌曲与分轨本地生成并保存提示词/种子/生成记录；旁白字幕误差≤0.3 秒；演唱段落块如实标注；不使用外部词曲/音轨 |
 | 03 分镜 | 卡拍 shotlist；Qwen3；Qwen2.5 | 手工：主歌 2–4 秒/镜、副歌 1–3 秒/镜、间奏风格化蒙太奇 | Qwen3 8B 润色 | 标记 BPM/拍点/切点；副歌镜头规模/光影升级；同一角色/服装/色调编号 |
-| 04 关键帧 | Qwen-Image 2512；Qwen-Image-Edit 2511；FLUX 3 Klein（<$5M）；MiniMax-H3-Image（亚洲主体默认可用地区）；Z-Image Turbo；MOSS-Image | Qwen-Image 2512 主视觉/角色板 + Qwen-Image-Edit 2511 统一形象 | FLUX 3 Klein（<$5M，多参考）；H3-Image（亚洲主体默认可用地区/高配）；Z-Image Turbo 草图 | 视觉统一优先；先做 5 张主视觉+歌手/角色 6–10 张参考；不抄袭现成 MV 镜头/明星肖像 |
-| 05 声音 | ACE-Step 1.5/XL；HeartMuLa 3B；MiniMax Music 3（<$20M）；Stable Audio 3（<$1M）；MOSS-SoundEffect；Qwen3-ASR/ForcedAligner；Qwen3-TTS（少量念白） | **全原创**：ACE-Step 1.5 XL（MIT）生成本地原创歌曲与分轨；音效 MOSS/自制；Qwen3-ForcedAligner 对齐 | HeartMuLa 3B（Apache-2.0）；MiniMax Music 3（满足条件且要整歌）；Qwen3-TTS 少量念白 | 不要外部授权歌曲；歌曲、人声、伴奏全部本地生成并留存提示词/种子/分轨；若需整歌人声且 <$20M + 署名，可考虑 Music 3；必须留生成记录与许可台账 |
-| 06 镜头生成 | LTX-2.5；MiniMax H3；Kandinsky 6.0；Wan 2.2 5B；LongCat-Video；Ovi；Wan 2.2 S2V（表演对口型） | **氛围/概念向主选**：LTX-2.5（A，<$10M，全球无地域排除）；**表演/对口型主选**：MiniMax H3（<$20M、亚洲主体默认可用、署名） | Kandinsky 6.0（MIT 音画/口型）；Wan 2.2 5B（零条件/B）；LongCat-Video（MIT 长镜高配）；Ovi（Apache 音画备选） | 双旗舰按工位取舍：氛围/概念用 LTX-2.5，人物对唱/口型表演用 H3（<US$20M、署名）；定向美欧英韩发行时改用 LTX-2.5 或零条件栈；无对白表演镜头不要硬上口型模型；全片画面本地生成，不混用现成 MV 镜头 |
+| 04 关键帧 | Qwen-Image 2512；Qwen-Image-Edit 2511；FLUX 3 Klein（<$5M）；MiniMax-H3-Image（非美欧英韩限定地区）；Z-Image Turbo；MOSS-Image | Qwen-Image 2512 主视觉/角色板 + Qwen-Image-Edit 2511 统一形象 | FLUX 3 Klein（<$5M，多参考）；H3-Image（非美欧英韩限定地区/高配）；Z-Image Turbo 草图 | 视觉统一优先；先做 5 张主视觉+歌手/角色 6–10 张参考；不抄袭现成 MV 镜头/明星肖像 |
+| 05 声音 | ACE-Step 1.5/XL；HeartMuLa 3B；MiniMax Music 3（<$20M）；Stable Audio 3（<$1M）；MOSS-SoundEffect；Qwen3-ASR/ForcedAligner；Qwen3-TTS（少量念白） | **全原创**：ACE-Step 1.5 XL（MIT）生成本地原创歌曲与分轨；音效 MOSS/自制；旁白/念白用 ForcedAligner 量跨度，演唱歌词按段落块或人工听点 | HeartMuLa 3B（Apache-2.0）；MiniMax Music 3（满足条件且要整歌）；Qwen3-TTS 少量念白 | 不要外部授权歌曲；歌曲、人声、伴奏全部本地生成并留存提示词/种子/分轨；若需整歌人声且 <$20M + 署名，可考虑 Music 3；必须留生成记录与许可台账 |
+| 06 镜头生成 | LTX-2.5；MiniMax H3；Kandinsky 6.0；Wan 2.2 5B；LongCat-Video；Ovi；Wan 2.2 S2V（表演对口型） | **氛围/概念向主选**：LTX-2.5（A，<$10M，全球无地域排除）；**表演/对口型主选**：MiniMax H3（<$20M、仅限非美欧英韩限定发行（全球公开页不使用）、署名） | Kandinsky 6.0（MIT 音画/口型）；Wan 2.2 5B（零条件/B）；LongCat-Video（MIT 长镜高配）；Ovi（Apache 音画备选） | 双旗舰按工位取舍：氛围/概念用 LTX-2.5，人物对唱/口型表演用 H3（<US$20M、署名）；定向美欧英韩发行时改用 LTX-2.5 或零条件栈；无对白表演镜头不要硬上口型模型；全片画面本地生成，不混用现成 MV 镜头 |
 | 07 剪辑 | FFmpeg；DaVinci Resolve 可选（调色，非默认）；Kdenlive/Shotcut；Blender（可选） | FFmpeg 按拍点切片 + 本地生成原创歌曲/分轨对齐混音 | Resolve 调色（可选）；Kdenlive 精剪 | 镜头切点落在拍点/重音；副歌前留一拍呼吸；全片色板统一；不遮人声；只使用本地生成音乐 |
-| 08 导出 | Qwen3-ForcedAligner 歌词时间码；faster-whisper；FFmpeg loudnorm；SeedVR2/SeedVR2；OFL 字体 | FFmpeg 中英歌词字幕 + 调色 + 响度；出 master 横屏 + 竖屏 9:16 + 歌词版 | Qwen3-ASR 歌词核对；SeedVR2 清晰化 | 歌词零错字/时间码准确；竖屏重构而非直接裁切；封面用主视觉；标注 AI 生成音乐与画面 |
+| 08 导出 | Qwen3-ForcedAligner 0.6B（旁白实测）；FFmpeg loudnorm；SeedVR2；OFL 字体 | FFmpeg 中英歌词字幕 + 调色 + 响度；出 master 横屏 + 竖屏 9:16 + 歌词版 | Qwen3-ASR 歌词核对；SeedVR2 清晰化 | 歌词零错字；旁白字幕对齐，演唱段落块如实标注；竖屏重构而非直接裁切；封面用主视觉；标注 AI 生成音乐与画面 |
 | 09 交付 | 归档脚本；生成记录/分轨/提示词/种子；许可台账；decision-log | 六件套 + 原创歌曲分轨 + 生成记录 + 歌词时间码 + 主视觉/角色板 + 中英多版本 | 多语言字幕版 | **不使用/不处理外部现成 MV**；按本表逐工位回填“实选/落选/原因/实测”，归档歌曲与画面的生成记录、许可条件和 AI 披露 |
 
 ## 真实样例：怎样判断这条管线做对了
 
-本管线已实跑原创 dream-pop 样例《末班电车》：ACE-Step 1.5 XL 用本地原创词曲（雨夜末班电车与城市微光）生成 34 秒整首歌（MIT），Qwen-Image 2512 生成 1280×720 雨夜车窗锚点；LTX-2.5（雨夜氛围主选）与 MiniMax H3（人物表演 A/B、亚洲主体默认可用并署名）在同一锚点与同一 brief 下各出 5 秒镜头。当前上线的标准样片为 16.8 秒证据剪辑（标题 2.4s + 双旗舰 4.8s×2 + 锚点静帧 2.6s + 片尾 2.2s，中英旁白/字幕与原创歌曲节选），另有 English cut、双旗舰交换、竖屏 9:16 与零条件栈四个分支；完整 36–40 秒、12–16 个按拍点镜头的长版 MV 是下一步扩展目标，不以未产出的长片冒充实跑。Qwen3-ForcedAligner 词级时间码为规划项（本机未安装），本轮按 ACE-Step 节拍与人工卡点对齐。全部音乐、画面与字幕均为本地生成，不使用现成 MV、外部歌曲或第三方影像素材。
+本管线已实跑原创 dream-pop 样例《末班电车》：ACE-Step 1.5 XL 用本地原创词曲（雨夜末班电车与城市微光）生成 34 秒整首歌（MIT），Qwen-Image 2512 生成 1280×720 雨夜车窗锚点；LTX-2.5（雨夜氛围主选）与 MiniMax H3（人物表演 A/B、仅限非美欧英韩限定发行（全球公开页不使用）并署名）在同一锚点与同一 brief 下各出 5 秒镜头。当前上线的标准样片为 16.8 秒证据剪辑（标题 2.4s + 双旗舰 4.8s×2 + 锚点静帧 2.6s + 片尾 2.2s，中英旁白/字幕与原创歌曲节选），另有 English cut、双旗舰交换、竖屏 9:16 与零条件栈四个分支；2026-12-29 新增 48 秒完整版 MV《末班电车》：3.5 秒片头卡 + 8 条 5 秒镜头（6 条 LTX-2.5 + 2 条 MiniMax H3）+ 4.5 秒片尾卡，ACE-Step 1.5 XL 48 秒原创歌曲（82 bpm、E minor、18 句歌词）。Qwen3-ForcedAligner 0.6B 已安装本机并实测：旁白/对白有效（10 条 VO 语音跨度已量用），48 秒演唱人声退化（整首/分窗出现全 0 或单字跨 11 秒），成片歌词按 5 个段落块如实标注，不冒充逐句同步。全部音乐、画面与字幕均为本地生成，不使用现成 MV、外部歌曲或第三方影像素材。
 
 ## 常见失败、错误与修复
 
 | 症状 | 原因 | 先改什么 | 再改什么 |
 | --- | --- | --- | --- |
-| 歌词字幕和歌手口型/拍点对不上 | 只靠 ASR 估时间或没做词级对齐 | 用 Qwen3-ForcedAligner 重出词级时间码并人工校 | 按拍点重切片，目标误差 ≤0.2 秒 |
+| 歌词字幕和歌手口型/拍点对不上 | 只靠 ASR 估时间或没做词级对齐 | 旁白/念白用 ForcedAligner 量跨度；演唱实测退化，改段落块或人工听点 | 旁白字幕误差 ≤0.3 秒；演唱不冒充逐句 |
 | 成片被指音乐侵权 | 混入未授权外部歌曲、采样或素材 | 立即下架并替换为本地生成的 ACE-Step/HeartMuLa 原创曲与画面 | 核对生成记录/提示词/分轨，补齐许可台账与 AI 标识 |
 | 副歌不如主歌有记忆点 | 视觉母题没有随歌曲结构升级 | 给副歌单独设计更强主视觉、光影与运镜 | 重新分配镜头密度与色板对比 |
 
 ## 验收清单
 
 - [ ] 词曲/编曲/人声均由本地模型生成并留存提示词、种子、分轨与生成记录
-- [ ] 歌词零错字，词级时间码误差目标 ≤0.2 秒
+- [ ] 歌词零错字；旁白字幕误差 ≤0.3 秒，若为段落块已明确标注
 - [ ] 主歌/副歌/间奏镜头密度与色板服务歌曲结构
 - [ ] 主要切点落在拍点或重音，副歌前有呼吸
 - [ ] 音乐与混音完整清晰，无外部未授权音轨/采样
@@ -90,6 +90,6 @@ MV 不是给歌随便配空镜，而是自己写歌、自己生成画面，用�
 - MiniMax Music 3 教程：https://docs.comfy.org/tutorials/audio/minimax/minimax-music-3
 - LTX-2.5 许可说明：https://ltx.io/model/license
 - Qwen-Image 官方仓库：https://github.com/QwenLM/Qwen-Image
-- 模型许可总表：[本地模型与许可见证](/models/) · 管线总入口：[15 条管线与选型器](/pipelines/)
+- 模型许可总表：[本地模型与许可见证](/models/) · 管线总入口：[23 条管线与选型器](/pipelines/)
 
-> 状态说明：本页是逐站选型规范稿，候选、主选、降级与验收门槛已确定，但整片基线尚未实跑；页面不把规范稿冒充实测，实跑完成后会补日志与数字并更新状态。
+> 状态说明：本页已附本地实跑记录与可公开样片/分支（H3 主片按地域条款隔离的管线以公开分支与说明为准；主样片默认 16.8 秒标准证据剪辑，另见同首帧 5 秒 A/B 与图像模型分镜对照，P8 另有原创歌曲）；页面不把证据样片写成完整成片或实拍，完整成片与待补边界见本页与成片库标注。

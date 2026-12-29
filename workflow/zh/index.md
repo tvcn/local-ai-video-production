@@ -7,6 +7,8 @@ summary: "短剧不是一条片，是一堆素材、参考、版本、授权。�
 lang: zh
 slug: "workflow"
 section: "workflow"
+formats: [narrative-short, brand-corporate, vertical-drama, explainer-tutorial, music-video, documentary-archive]
+stages: [initiation, storyboard, editing, delivery]
 type: "ai"
 level: "beginner"
 deep_minutes: 6
@@ -16,7 +18,7 @@ source_url: "https://ai.tvcn.org/workflow/"
 legacy_path: "/workflow/"
 translation_key: "ai.workflow"
 hero_eyebrow: "排障交付 / 管理页"
-updated: 2026-12-18
+updated: 2026-12-29
 review_due: '2027-06-18'
 source_kind: sourced
 last_verified: '2026-12-18'
@@ -63,8 +65,8 @@ meta: ["管理页","TVCN AI Desk","编辑 2026-12-18"]
 
 ## 这一步用什么工具
 
-- **剪映专业版**（桌面） — 剪辑、字幕、音频、AI文字成片、智能粗剪、长改短 价格: 免费+会员；限制: 高级AI/素材会员；复杂调色弱 [工具卡](../../tools/zh/index.md#tool-tool.jianying) used\_in P10, P12, P13, P25, P27
-- **小云雀**（云） — 短剧Agent：剧本→角色→故事板→预演→生成→配音→返工 价格: 按平台；限制: 新平台；复杂镜头仍要人 [工具卡](../../tools/zh/index.md#tool-tool.xiaoyunque) used\_in P04, P05, P06, P25
+- **剪映专业版**（桌面） — 剪辑、字幕、音频、AI文字成片、智能粗剪、长改短 价格: 免费+会员；限制: 高级AI/素材会员；复杂调色弱 [工具卡](../../tools/zh/index.md#tool-tool.jianying)
+- **小云雀**（云） — 短剧Agent：剧本→角色→故事板→预演→生成→配音→返工 价格: 按平台；限制: 新平台；复杂镜头仍要人 [工具卡](../../tools/zh/index.md#tool-tool.xiaoyunque)
 
 ## 操作步骤
 
@@ -104,12 +106,8 @@ meta: ["管理页","TVCN AI Desk","编辑 2026-12-18"]
 
 ## 本页口径
 
+口径（项目/素材/版本/备份：10 分钟找到任何东西）：本页聚焦项目目录、版本命名与多人协作流程；编辑更新于 2026-12-29。围绕「项目/素材/版本/备份：10 分钟找到任何东西」核对价格、额度与排队时，仍以 2026-12-18 的核对值为基线、官方页为准；「项目/素材/版本/备份：10 分钟找到任何东西」涉及的商用许可与本地实跑状态，以「模型全景」和本地模型许可登记表为唯一真源。
 
-
-- 版本与日期：本页围绕“项目/素材/版本/备份：10 分钟找到任何东西”列出的工具与模型参数，按 2026-12-18 核对官方公开页和页面卡片；价格、额度、排队与地区可用性会变，执行前再看官方页（下次复核 2027-01-01）。
-- 许可：工具/模型的许可与商用条款以官方页为准；页面里的“免费/开源/按官方”只是检索标签，不是授权结论。
-- 复现口径：步骤、提示词、参数与验收清单可复现；平台队列、模型版本与账号额度不可复现，结果按失败表复测。
-- 素材标识：实拍样片标注“非 AI 生成”；官方截图标注“官方公开页”；没有标注的图片是示意，不是本页实测输出。
 ## 本页下载物
 
 - [项目文件夹模板.txt](../../assets/templates/project-folders.txt) 七层目录+命名规则

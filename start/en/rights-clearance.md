@@ -7,6 +7,8 @@ summary: "A tool can generate a clip, but that does not prove commercial clearan
 lang: en
 slug: "start-rights-clearance"
 section: "start"
+formats: [narrative-short, scenery-atmosphere, brand-corporate, product-ecommerce, talking-head-ugc, vertical-drama, kids-storybook, animation-comic, music-video, explainer-tutorial, documentary-archive, photo-memoir, motion-graphics-loop, game-tech-trailer, public-service]
+stages: [initiation, sound, delivery]
 type: "ai"
 level: "intermediate"
 deep_minutes: 11
@@ -16,7 +18,7 @@ source_url: "https://ai.tvcn.org/en/start/rights-clearance/"
 legacy_path: "/en/start/rights-clearance/"
 translation_key: "ai.start-rights-clearance"
 hero_eyebrow: "Start here / Rights check"
-updated: 2026-12-18
+updated: 2026-12-29
 review_due: '2027-06-18'
 source_kind: sourced
 last_verified: '2026-12-18'
@@ -62,7 +64,7 @@ Write “uncertain” as a to-do and never release on a feeling. Replacing an as
 
 ## Copy-ready prompts / settings
 
-**素材来源记录字段**
+**Source record fields**
 
 ```text
 素材ID | 类型 | 原始链接 | 作者/来源 | 许可名称 | 是否可商用 | 出镜/声音授权 | 使用位置(时间码)
@@ -94,19 +96,15 @@ Write “uncertain” as a to-do and never release on a feeling. Replacing an as
 | Labels and captions | 15 minutes | Built into platform |
 | Total | about 0-200 CNY | Excludes legal advice |
 
-## Page basis
+## Page scope
 
+Scope (Commercial Use and Rights Check for AI Video): this page focuses on commercial licences, likeness, fonts and music checks. Editorially updated on 29 December 2026. When checking prices, quotas or queues for “Commercial Use and Rights Check for AI Video”, use the 18 December 2026 check as a baseline and the official page as the live source; commercial licences and local run status for “Commercial Use and Rights Check for AI Video” follow the Model Atlas and the local model licence register as the single source of truth.
 
-
-- Date and version: tool and model parameters for “Commercial Use and Rights Check for AI Video” rest on official public pages and the cards here, checked 2026-12-18; prices, quotas, queues and regional availability change, so re-check the official page before use (next review 2027-01-01).
-- License: the official page sets the licence and commercial terms for each tool or model; “free / open source / see official” is a finding label, not a licensing conclusion.
-- Reproducibility: the steps, prompts, settings and acceptance checks are reproducible; platform queues, model versions and account quotas are not, so retest against the fix table.
-- Asset labels: “not AI-generated” means real-shot sample, “official public page” means official screenshot, and images without a label are illustrative, not outputs tested on this page.
 ## Next
 
 After rights pass, run the export spec check at /en/deliver/export/ or fix picture issues at /en/fix/.
 
-**相关阅读**
+**Related reading**
 
 - [Export & QC →](../../deliver/en/export.md)
 - [Fix desk →](../../fix/en/index.md)
@@ -120,7 +118,7 @@ Common failures are briefs missing delivery ratios or deadlines, and rights gaps
 
 For example, clear one 15-second AI-assisted ad by logging 6 items—source prompts and model terms, reference image licence, background music, real person or avatar consent, brand logo use, and platform disclosure; publish only when all 6 rows have a document and date.
 
-**参考来源**（Sources; prices and availability follow the official page.）
+**Sources** (Sources; prices and availability follow the official page.)
 
 - [Runway official](https://docs.dev.runwayml.com/)
 - [ElevenLabs](https://elevenlabs.io/docs)

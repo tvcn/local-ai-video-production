@@ -7,6 +7,8 @@ summary: "AI voice saves a recording booth, but delivery, proper-noun pronunciat
 lang: en
 slug: "knowledge-ai-voice"
 section: "knowledge"
+formats: [explainer-tutorial, talking-head-ugc, vertical-drama, documentary-archive, kids-storybook]
+stages: [sound, generation]
 type: "ai"
 level: "intermediate"
 deep_minutes: 10
@@ -16,7 +18,7 @@ source_url: "https://ai.tvcn.org/en/knowledge/ai-voice/"
 legacy_path: "/en/knowledge/ai-voice/"
 translation_key: "ai.knowledge-ai-voice"
 hero_eyebrow: "Tools & models / Tool boundary"
-updated: 2026-12-18
+updated: 2026-12-29
 review_due: '2027-06-18'
 source_kind: sourced
 last_verified: '2026-12-18'
@@ -59,7 +61,7 @@ Opening line, numbers and units, brand name and closing call to action. Regenera
 
 ## Copy-ready prompts / settings
 
-**口播停顿控制**
+**Talking-head pause control (Chinese prompt example)**
 
 ```text
 请用自然中文口播，语速偏中慢，句间停顿 0.3 秒；数字逐位读；品牌名“____”读作“____”；不要在句中断气；情绪保持平静可信。
@@ -91,19 +93,15 @@ Opening line, numbers and units, brand name and closing call to action. Regenera
 | Proof and loudness | 20 minutes | Editing app |
 | Total | 0-100 CNY | Excludes voice actor |
 
-## Page basis
+## Page scope
 
+Scope (AI Voice and Voice Cloning Limits: What Is Usable): this page focuses on AI voiceover, voice selection, pauses and emotional control. Editorially updated on 29 December 2026. When checking prices, quotas or queues for “AI Voice and Voice Cloning Limits: What Is Usable”, use the 18 December 2026 check as a baseline and the official page as the live source; commercial licences and local run status for “AI Voice and Voice Cloning Limits: What Is Usable” follow the Model Atlas and the local model licence register as the single source of truth.
 
-
-- Version check: “AI Voice and Voice Cloning Limits: What Is Usable” draws on tool and model details verified on 2026-12-18 from official public pages and cards; prices, quotas, queues and regional availability move, so consult the official page before you start (next review 2027-01-01).
-- License: tool and model licences and commercial terms follow the official pages; “free / open source / see official” is only a search label and not a licensing conclusion.
-- Reproducibility: steps, prompts, parameters and checklists can be reproduced; platform queues, model versions and account quotas cannot, so retest with the failure table.
-- Asset labels: “not AI-generated” marks real-shot samples, “official public page” marks official screenshots; unlabelled images are illustrative, not outputs tested on this page.
 ## Next
 
 After voice-over, add lip sync and ambience at /en/drama/audio/ or check exports at /en/deliver/export/.
 
-**相关阅读**
+**Related reading**
 
 - [Voice and lip sync →](../../drama/en/audio.md)
 - [Talking head →](../../short/en/talking-head.md)
@@ -117,7 +115,7 @@ Common failures are misheard names, dropped numbers and shifted subtitle timing;
 
 For example, record 30 seconds of your own voice, generate 2 synthetic takes of the same 12-word line, and compare pronunciation, pauses and room tone; use the synthetic voice only when all 3 pass and the written consent or platform licence is saved.
 
-**参考来源**（Sources; prices and availability follow the official page.）
+**Sources** (Sources; prices and availability follow the official page.)
 
 - [ElevenLabs](https://elevenlabs.io/docs)
 - [HeyGen](https://docs.heygen.com/)

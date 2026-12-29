@@ -7,6 +7,8 @@ summary: "Editing is not dragging sixteen clips into order. Lock information and
 lang: en
 slug: "drama-edit"
 section: "drama"
+formats: [vertical-drama]
+stages: [editing]
 type: "ai"
 level: "intermediate"
 deep_minutes: 40
@@ -16,7 +18,7 @@ source_url: "https://ai.tvcn.org/en/drama/edit/"
 legacy_path: "/en/drama/edit/"
 translation_key: "ai.drama-edit"
 hero_eyebrow: "Drama / Task page"
-updated: 2026-12-18
+updated: 2026-12-29
 review_due: '2027-06-18'
 source_kind: sourced
 last_verified: '2026-12-18'
@@ -259,14 +261,10 @@ Reviewer/date: ____
 | DaVinci Resolve | ¥0 | Free edition may be sufficient |
 | Editing time | 3–5 hours | Do not use automatic editing to skip refinement |
 
-## Page basis
+## Page scope
 
+Scope (Cut sixteen clips into a 90-second episode that survives delivery): this page focuses on cutting 16 source clips into a 90-second episode. Editorially updated on 29 December 2026. When checking prices, quotas or queues for “Cut sixteen clips into a 90-second episode that survives delivery”, use the 18 December 2026 check as a baseline and the official page as the live source; commercial licences and local run status for “Cut sixteen clips into a 90-second episode that survives delivery” follow the Model Atlas and the local model licence register as the single source of truth.
 
-
-- Version and date: “Cut sixteen clips into a 90-second episode that survives delivery” relies on tool and model parameters checked on 2026-12-18 against official public pages and the cards here; prices, quotas, queues and regional availability vary, so check the official page before executing (next review 2027-01-01).
-- License: each tool or model is governed by its official licence and commercial terms; “free / open source / see official” is a discovery tag, not a licensing conclusion.
-- Reproducibility: steps, prompts, parameters and checklists are reproducible; platform queues, model versions and account quotas are not, so use the fix table to retest results.
-- Asset labels: real-shot samples say “not AI-generated”, official screenshots say “official public page”, and unlabelled images are illustrative, not outputs tested on this page.
 ## Downloads
 
 - [English edit and delivery record](../../assets/templates/en/edit-record.md) Ninety-second timeline, EDL, SRT, preset, QC, manifest and rights
@@ -277,14 +275,14 @@ Reviewer/date: ____
 
 Use [/en/deliver/export/](../../deliver/en/export.md) for platform-specific export and QC, then return to [/en/drama/](index.md) to decide whether the next episode is viable.
 
-**相关阅读**
+**Related reading**
 
 - [Audio →](../zh/audio.md)
 - [Export and QC →](../../deliver/en/export.md)
 - [Fix desk →](../../fix/en/index.md)
 - [Drama hub →](index.md)
 
-**参考来源**（Sources; prices and availability follow the official page.）
+**Sources** (Sources; prices and availability follow the official page.)
 
 - [Doubao](https://www.doubao.com/)
 - [YouTube upload specifications](https://support.google.com/youtube/answer/1722171)

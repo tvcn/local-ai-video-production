@@ -7,6 +7,8 @@ summary: "本地视频不是\"一个模型解决所有\"。Wan 2.2 5B 适合入�
 lang: zh
 slug: "models-wan-ltx"
 section: "models"
+formats: [scenery-atmosphere, narrative-short, documentary-archive, vertical-drama, motion-graphics-loop]
+stages: [generation, editing, finish]
 type: "ai"
 level: "advanced"
 deep_minutes: 10
@@ -16,7 +18,7 @@ source_url: "https://ai.tvcn.org/models/wan-ltx/"
 legacy_path: "/models/wan-ltx/"
 translation_key: "ai.models-wan-ltx"
 hero_eyebrow: "工具与模型 / 模型深页"
-updated: 2026-12-18
+updated: 2026-12-29
 review_due: '2027-06-18'
 source_kind: sourced
 last_verified: '2026-12-18'
@@ -66,7 +68,7 @@ LTX-2.5 22B 能 20 秒 1080、10 秒 4K，带音频；但硬件重，量化有�
 
 ## 这一步用什么工具
 
-- **ComfyUI**（本地） — 本地图像/视频工作流、批量、私密 价格: 免费开源；限制: 要显卡/模型/节点；新手第一周痛苦 [工具卡](../../tools/zh/index.md#tool-tool.comfyui) used\_in P03, P21, P24
+- **ComfyUI**（本地） — 本地图像/视频工作流、批量、私密 价格: 免费开源；限制: 要显卡/模型/节点；新手第一周痛苦 [工具卡](../../tools/zh/index.md#tool-tool.comfyui)
 
 ## 这一步用什么模型
 
@@ -141,12 +143,8 @@ GPU：____ / 显存：____ / 内存：____
 
 ## 本页口径
 
+口径（Wan / LTX / Hunyuan：本地、长镜头、4K 怎么选）：本页聚焦Wan 2.2 与 LTX-2.5 的本地生成、长镜头与显存门槛；编辑更新于 2026-12-29。围绕「Wan / LTX / Hunyuan：本地、长镜头、4K 怎么选」核对价格、额度与排队时，仍以 2026-12-18 的核对值为基线、官方页为准；「Wan / LTX / Hunyuan：本地、长镜头、4K 怎么选」涉及的商用许可与本地实跑状态，以「模型全景」和本地模型许可登记表为唯一真源。
 
-
-- 日期与版本：关于“Wan / LTX / Hunyuan：本地、长镜头、4K 怎么选”的工具/模型参数，以 2026-12-18 核对的官方公开页和页面卡片为基线；价格、额度、排队与地区可用性会变，执行前再看官方页（下次复核 2027-01-01）。
-- 许可：工具/模型的商用与许可条款以官方页面为准；本页“免费/开源/按官方”只是检索标签，不是授权结论。
-- 复现口径：步骤、提示词、参数、验收清单可复现；平台队列、模型版本、账号额度不可复现，结果按失败表复测。
-- 素材标识：实拍样片标注“非 AI 生成”，官方截图标注“官方公开页”，没有标注的图片属于示意，不是本页实测输出。
 ## 本页下载物
 
 - [ComfyUI 配置记录.md](../../assets/templates/comfyui-setup.md) 本地测试配置

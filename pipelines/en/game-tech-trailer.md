@@ -1,6 +1,6 @@
 ---
 title: "Game, App & Tech Concept Trailer: Local AI Video Pipeline (P13)"
-summary: "A 30-90 second trailer pipeline where real gameplay capture and actual UI lead, and AI concept shots exist only for world-building and atmosphere with a persistent concept-demo label. MiniMax H3 leads concept shots by default for the Shanghai-based operator (under US$20M, credit), with LTX-2.5 atmosphere A/B and Wan Animate character action; all UI is real capture and every launch claim is verified."
+summary: "A 30-90 second trailer pipeline where real gameplay capture and actual UI lead, and AI concept shots exist only for world-building and atmosphere with a persistent concept-demo label. MiniMax H3 leads concept shots by default for the limited non-US/EU/UK/KR operator (never on global public pages) (under US$20M, credit), with LTX-2.5 atmosphere A/B and Wan Animate character action; all UI is real capture and every launch claim is verified."
 lang: en
 slug: pipeline-game-tech-trailer
 section: pipelines
@@ -9,14 +9,14 @@ pipeline_id: P13
 pipeline_order: 13
 pipeline_slug: game-tech-trailer
 pipeline_group: commerce
-pipeline_status: spec
-premium_stack: "MiniMax H3 primary for concept shots (Shanghai-based operator; regional exclusion not triggered; under US$20M; credit) + LTX-2.5 atmosphere A/B (under US$10M) + Qwen-Image 2512 concept boards + Qwen3-TTS 0.6B narration + ACE-Step 1.5 trailer music."
+pipeline_status: evidence
+premium_stack: "MiniMax H3 primary for concept shots (US/EU/UK/KR regional exclusions apply: limited release outside those markets only; never on global public pages; under US$20M; credit) + LTX-2.5 atmosphere A/B (under US$10M) + Qwen-Image 2512 concept boards + Qwen3-TTS 0.6B narration + ACE-Step 1.5 trailer music."
 zero_stack: "Wan 2.2 5B for concept shots + real capture and UI + Qwen-Image 2512 concept boards + Qwen3-TTS 0.6B + ACE-Step 1.5; zero extra conditions."
 budget_stack: "Tier B adds Wan 2.2 5B at 720p plus Blender/Inkscape selling-point graphics; tier C uses real capture, motion graphics and cards with no generated concept shots."
 license_note: "LTX requires under US$10M, non-competition and AI disclosure. FLUX 3 Klein requires under US$5M plus moderation and AI disclosure. Never reuse unauthorised game CG, engine assets or soundtracks; use ACE-Step 1.5 (MIT) and procedural effects."
 hardware_tier: "A/B/C"
 license_risk: "check"
-updated: "2026-12-28"
+updated: "2026-12-29"
 last_verified: "2026-12-28"
 review_due: '2027-06-28'
 source_kind: sourced
@@ -30,7 +30,7 @@ related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-motion-graphics-loop
 
 Game and tech trailers fail hardest when concept footage is cut to look like gameplay. The safe method is to tag four shot classes separately: real capture, real UI, concept footage and data graphics. Concept shots carry a persistent concept-demo label, while store buttons, prices, versions and dates are overlaid in post.
 
-- **Tier A primary (when conditions fit)**: MiniMax H3 primary for concept shots (Shanghai-based operator; regional exclusion not triggered; under US$20M; credit) + LTX-2.5 atmosphere A/B (under US$10M) + Qwen-Image 2512 concept boards + Qwen3-TTS 0.6B narration + ACE-Step 1.5 trailer music.
+- **Tier A primary (when conditions fit)**: MiniMax H3 primary for concept shots (US/EU/UK/KR regional exclusions apply: limited release outside those markets only; never on global public pages; under US$20M; credit) + LTX-2.5 atmosphere A/B (under US$10M) + Qwen-Image 2512 concept boards + Qwen3-TTS 0.6B narration + ACE-Step 1.5 trailer music.
 - **Zero-condition fallback**: Wan 2.2 5B for concept shots + real capture and UI + Qwen-Image 2512 concept boards + Qwen3-TTS 0.6B + ACE-Step 1.5; zero extra conditions.
 - **Tier B / C route**: Tier B adds Wan 2.2 5B at 720p plus Blender/Inkscape selling-point graphics; tier C uses real capture, motion graphics and cards with no generated concept shots.
 - **Licence and market note**: LTX requires under US$10M, non-competition and AI disclosure. FLUX 3 Klein requires under US$5M plus moderation and AI disclosure. Never reuse unauthorised game CG, engine assets or soundtracks; use ACE-Step 1.5 (MIT) and procedural effects.
@@ -42,7 +42,7 @@ Game and tech trailers fail hardest when concept footage is cut to look like gam
 1. Write the fact sheet first: real gameplay features, true specs, launch date and platform links. Mark what is concept only and keep a persistent concept-demo label on those shots.
 2. Structure 30-90 seconds with a world or pain-point hook in the first five seconds, a new piece of information every 10-15 seconds, a climax demo and a final five seconds of launch details and call to action.
 3. Tag every board row as real capture, real UI, concept shot or data graphic. Icons and selling points stay accurate; concept work is only for what cannot be captured.
-4. Create concept boards with Qwen-Image 2512/Edit 2511; lead concept shots with MiniMax H3 (Shanghai-operator default, under US$20M, credit), use LTX-2.5 as atmosphere A/B, Wan Animate-2-14B for character action and Wan 2.2 5B for the zero-condition route. All UI is real capture.
+4. Create concept boards with Qwen-Image 2512/Edit 2511; lead concept shots with MiniMax H3 (limited non-US/EU/UK/KR route (never on global public pages), under US$20M, credit), use LTX-2.5 as atmosphere A/B, Wan Animate-2-14B for character action and Wan 2.2 5B for the zero-condition route. All UI is real capture.
 5. Cut fast while keeping every claim readable. Align risers, hits and impacts to cuts, overlay subtitles, prices, buttons and the concept label in post, and clear product and legal review before delivery.
 
 ## Station-by-station selection (candidates, primary, fallback, reason and acceptance)
@@ -57,7 +57,7 @@ Game and tech trailers fail hardest when concept footage is cut to look like gam
 | 03 Storyboard | Real capture, UI, AI concept and data-graphic shot table; Qwen3; Qwen2.5 | Manual four-class board: gameplay, UI, concept shots, data graphics; each concept row tagged concept demo | Qwen3 8B adds shots | Capture real UI from the product. Concept shots only cover scenes that cannot be filmed; icons and claims stay accurate and concept is never passed off as gameplay. |
 | 04 Keyframes | Qwen-Image 2512; FLUX 3 Klein (under US$5M); Qwen-Image 2512 design and UI concepts; MOSS-Image; Z-Image Turbo; Qwen-Image-Edit 2511 | Concept scenes and characters with Qwen-Image 2512 + Edit 2511; icon and UI concept boards with Qwen-Image 2512 or MOSS-Image | FLUX 3 Klein under US$5M; Z-Image Turbo drafts | Concept design may be stylised but must be internally consistent. Icons, brand type and UI are redrawn as vectors; never ship model-rendered final UI or specs. |
 | 05 Voice and sound | Qwen3-TTS 0.6B; CosyVoice 3; ACE-Step 1.5; MOSS-SoundEffect; faster-whisper | Qwen3-TTS 0.6B narration or licensed character voice; ACE-Step 1.5 epic or electronic score; MOSS effects | CosyVoice 3 English; Qwen3-TTS 0.6B; procedural sound design | Trailer rhythm rides on risers, hits and impacts. Keep score and voice on separate layers and never use unauthorised game music. |
-| 06 Shot generation | MiniMax H3 native-audio, strong-motion concept shots; LTX-2.5 atmosphere A/B; Wan 2.2 5B; Wan 2.2 Animate-2-14B character action; Kandinsky 6.0 | Concept shots: MiniMax H3 (Shanghai-operator default, under US$20M, credit); atmosphere A/B: LTX-2.5 on tier A under US$10M; character action: Wan Animate-2-14B on high-tier A; tier B: Wan 2.2 5B; for US/EU/UK/KR-targeted releases lead with LTX-2.5 | Kandinsky 6.0 MIT; never closed-source game CG clips | Real capture is the star. AI concept shots cover world, atmosphere and characters only, are colour-tagged against gameplay and never fake gameplay. Dual flagships are chosen by station fit: H3 for high-energy concept shots and native audio, LTX-2.5 for restrained atmosphere. |
+| 06 Shot generation | MiniMax H3 native-audio, strong-motion concept shots; LTX-2.5 atmosphere A/B; Wan 2.2 5B; Wan 2.2 Animate-2-14B character action; Kandinsky 6.0 | Concept shots: MiniMax H3 (limited non-US/EU/UK/KR route (never on global public pages), under US$20M, credit); atmosphere A/B: LTX-2.5 on tier A under US$10M; character action: Wan Animate-2-14B on high-tier A; tier B: Wan 2.2 5B; for US/EU/UK/KR-targeted releases lead with LTX-2.5 | Kandinsky 6.0 MIT; never closed-source game CG clips | Real capture is the star. AI concept shots cover world, atmosphere and characters only, are colour-tagged against gameplay and never fake gameplay. Dual flagships are chosen by station fit: H3 for high-energy concept shots and native audio, LTX-2.5 for restrained atmosphere. |
 | 07 Edit | FFmpeg; Kdenlive/Shotcut; Blender for graphics and motion | FFmpeg fast cut + Blender graphic motion | Kdenlive fine trim | Fast pacing must keep each claim readable. UI actions and button prompts stay accurate, sound hits land on cuts and transitions earn their place. |
 | 08 Finish | faster-whisper; FFmpeg loudnorm; Inkscape or Blender vector graphics; OFL fonts | Subtitles, selling points and persistent concept-demo label + platform button and date; multiple ratios | SeedVR2 for soft capture | Check UI, features and specs against the real product. The concept label stays visible for the full shot, buttons and QR codes are overlaid later and trademarks are cleared. |
 | 09 Delivery | Archive script; capture and concept shot list; licence ledger; decision-log | Six deliverables + raw capture files + concept-shot label sheet + version matrix | 9:16 and 1:1 social cuts | Product and legal sign off. Concept and gameplay layers remain auditable; music, font and asset licences are logged and no false claim ships. |
@@ -89,6 +89,6 @@ Example: a 45-second indie game trailer with a five-second night-island world sh
 - Wan 2.2 repository: https://github.com/Wan-Video/Wan2.2
 - Qwen-Image 2512 model card: https://huggingface.co/MingLab/Qwen-Image 2512-0.2
 - ACE-Step repository: https://github.com/ace-step/ACE-Step
-- Model and licence register: [Models](/en/models/) · Pipeline hub and selector: [15 pipelines](/en/pipelines/)
+- Model and licence register: [Models](/en/models/) · Pipeline hub and selector: [23 pipelines](/en/pipelines/)
 
-> Status note: this is a station-by-station specification. Candidates, primary picks, fallbacks and gates are set, but a full-film baseline has not yet been run; nothing here claims a completed run. Logs and figures will be added when the run is done.
+> Status note: this page ships local run records and publicly available samples/branches (where the H3 primary is withheld under regional terms, the public branch and note apply; primary samples are 16.8-second evidence cuts by default, with same-frame 5-second A/B and image-model storyboard comparisons; P8 also has an original song); evidence samples are never presented as live footage or full films; full-film and pending boundaries follow this page and the films library.

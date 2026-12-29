@@ -9,14 +9,14 @@ pipeline_id: P11
 pipeline_order: 11
 pipeline_slug: photo-memoir
 pipeline_group: narrative
-pipeline_status: spec
+pipeline_status: evidence
 premium_stack: "Original photos + light SeedVR2 restoration + SeedVR2 upscale + BiRefNet cut-outs + FFmpeg 2.5D moves + Qwen3-TTS 0.6B gentle narration + custom ACE-Step 1.5 score."
 zero_stack: "FFmpeg 2.5D moves + SeedVR2 + BiRefNet + Qwen3-TTS 0.6B + ACE-Step 1.5; Wan 2.2 5B only animates curtains, leaves or dust motes in backgrounds."
 budget_stack: "Tier B uses SeedVR2 + light SeedVR2 + FFmpeg; tier C builds a photo slideshow with 2D pans and licensed music, no generation at all."
 license_note: "SeedVR2 (Apache-2.0), SeedVR2 (BSD-3), BiRefNet (MIT) and ACE-Step 1.5 (MIT) are commercially usable. Music must be original or licensed; TTS uses an approved voice or the subject’s recorded consent. If LTX is used for backgrounds, it needs under US$10M and AI disclosure."
 hardware_tier: "A/B/C"
 license_risk: "check"
-updated: "2026-12-28"
+updated: "2026-12-29"
 last_verified: "2026-12-28"
 review_due: '2027-06-28'
 source_kind: sourced
@@ -89,6 +89,6 @@ Example: a four-minute family album spanning 30 years, opening on a 1988 black-a
 - SeedVR2 repository: https://github.com/xinntao/SeedVR2
 - ACE-Step repository: https://github.com/ace-step/ACE-Step
 - Qwen3-TTS repository: https://github.com/QwenLM/Qwen3-TTS
-- Model and licence register: [Models](/en/models/) · Pipeline hub and selector: [15 pipelines](/en/pipelines/)
+- Model and licence register: [Models](/en/models/) · Pipeline hub and selector: [23 pipelines](/en/pipelines/)
 
-> Status note: this is a station-by-station specification. Candidates, primary picks, fallbacks and gates are set, but a full-film baseline has not yet been run; nothing here claims a completed run. Logs and figures will be added when the run is done.
+> Status note: this page ships local run records and publicly available samples/branches (where the H3 primary is withheld under regional terms, the public branch and note apply; primary samples are 16.8-second evidence cuts by default, with same-frame 5-second A/B and image-model storyboard comparisons; P8 also has an original song); evidence samples are never presented as live footage or full films; full-film and pending boundaries follow this page and the films library.

@@ -9,14 +9,14 @@ pipeline_id: P10
 pipeline_order: 10
 pipeline_slug: documentary-archive
 pipeline_group: narrative
-pipeline_status: spec
+pipeline_status: evidence
 premium_stack: "档案照 SeedVR2/SeedVR2 修复 + BiRefNet 抠图 + LTX-2.5（A 档，<US$10M）克制氛围空镜 + Qwen3-TTS 0.6B 旁白 + ACE-Step 1.5 低音量配乐。"
 zero_stack: "Wan 2.2 5B 轻微动态空镜 + FFmpeg 2.5D 视差 + SeedVR2/SeedVR2 + BiRefNet + Qwen3-TTS 0.6B + ACE-Step 1.5，零地域条件。"
 budget_stack: "B 档：Wan 2.2 5B + SeedVR2/SeedVR2 + FFmpeg 视差；C 档：纯档案照 + 2.5D 视差 + 旁白与字幕，无视频生成。"
 license_note: "档案照片/地图/影像逐件登记版权与授权；SeedVR2（Apache-2.0）、SeedVR2（BSD-3）、BiRefNet（MIT）可商用；LTX 需 <US$10M 与 AI 披露；HunyuanVideo 1.5 仅非欧美且禁训；口述同意书允许撤回。"
 hardware_tier: "A/B/C"
 license_risk: "check"
-updated: "2026-12-28"
+updated: "2026-12-29"
 last_verified: "2026-12-28"
 review_due: '2027-06-28'
 source_kind: sourced
@@ -89,6 +89,6 @@ related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-explainer-tutorial",
 - Wan 2.2 官方仓库：https://github.com/Wan-Video/Wan2.2
 - SeedVR2 项目页：https://github.com/ByteDance-Seed/SeedVR
 - Qwen3-TTS 官方仓库：https://github.com/QwenLM/Qwen3-TTS
-- 模型许可总表：[本地模型与许可见证](/models/) · 管线总入口：[15 条管线与选型器](/pipelines/)
+- 模型许可总表：[本地模型与许可见证](/models/) · 管线总入口：[23 条管线与选型器](/pipelines/)
 
-> 状态说明：本页是逐站选型规范稿，候选、主选、降级与验收门槛已确定，但整片基线尚未实跑；页面不把规范稿冒充实测，实跑完成后会补日志与数字并更新状态。
+> 状态说明：本页已附本地实跑记录与可公开样片/分支（H3 主片按地域条款隔离的管线以公开分支与说明为准；主样片默认 16.8 秒标准证据剪辑，另见同首帧 5 秒 A/B 与图像模型分镜对照，P8 另有原创歌曲）；页面不把证据样片写成完整成片或实拍，完整成片与待补边界见本页与成片库标注。

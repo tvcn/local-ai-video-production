@@ -80,11 +80,11 @@ Given the narration table (in, out, text), add 0.12 s to each out point and outp
 
 | ID | Shot | Narration in–out | Duration | Subtitle in–out | Text |
 |---|---|---|---|---|---|
-| VO-1 / SUB-1 | S01 | 0.6–4.107 s | 3.507 s | 0.600–4.227 s | 明天大桥通车，这个渡口就要撤了。 |
-| VO-2 / SUB-2 | S02 | 5.8–9.217 s | 3.417 s | 5.800–9.337 s | 三十年，我每晚都在这儿点一盏灯。 |
-| VO-3 / SUB-3 | S04 | 15.5–19.385 s | 3.885 s | 15.500–19.505 s | 可今晚最后一条船，还没回来。 |
-| VO-4 / SUB-4 | S07 | 30.6–33.768 s | 3.168 s | 30.600–33.888 s | 只要灯还亮着，就有人能找到岸。 |
-| VO-5 / SUB-5 | S10 | 45.4–48.7 s | 3.300 s | 45.400–48.820 s | 桥通了，这盏灯得有人接着点。 |
+| VO-1 / SUB-1 | S01 | 0.6–4.107 s | 3.507 s | 0.600–4.227 s | The bridge opens tomorrow; this ferry will close. |
+| VO-2 / SUB-2 | S02 | 5.8–9.217 s | 3.417 s | 5.800–9.337 s | For thirty years, I have lit a lamp here every night. |
+| VO-3 / SUB-3 | S04 | 15.5–19.385 s | 3.885 s | 15.500–19.505 s | But tonight the last boat has not come back. |
+| VO-4 / SUB-4 | S07 | 30.6–33.768 s | 3.168 s | 30.600–33.888 s | As long as the lamp is lit, someone can find the shore. |
+| VO-5 / SUB-5 | S10 | 45.4–48.7 s | 3.300 s | 45.400–48.820 s | The bridge is open now; someone must keep this lamp going. |
 
 **Three visual prompts (draft)**
 

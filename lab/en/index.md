@@ -2,290 +2,138 @@
 related: [ai.start-route.en, ai.models.en, ai.deliver-export.en]
 price_checked: '2026-12-18'
 price_review_due: '2027-01-01'
-title: "AI lab: three demo recipes + a 10-second tool picker"
-summary: "A demo is not a fake finished film. It is a shot sheet you can actually run. Three recipes are broken into timed beats; four questions return a tool stack. No real footage; explanatory diagrams only when they clarify the task."
+title: "AI Lab: three tested recipes and a ten-second route picker"
+summary: "The lab is not a showreel of tricks; it breaks real local runs into timing, shot size, models, sound and gates. Three recipes ran on this machine on 29 December 2026: a 38-second commercial, a 48-second MV and a 36-second vertical episode."
 lang: en
 slug: "lab"
 section: "lab"
+formats: [brand-corporate, music-video, vertical-drama]
+stages: [initiation, story, keyframes, sound, generation, editing, finish]
 type: "ai"
 level: "intermediate"
-deep_minutes: 20
+deep_minutes: 10
 diagram: ""
 license: "CC BY-SA 4.0"
 source_url: "https://ai.tvcn.org/en/lab/"
 legacy_path: "/en/lab/"
 translation_key: "ai.lab"
-hero_eyebrow: "Tools & models / Interactive lab"
-updated: 2026-12-18
-review_due: '2027-06-18'
+hero_eyebrow: "Lab / tested recipes"
+updated: 2026-12-29
+review_due: '2027-06-29'
 source_kind: sourced
-last_verified: '2026-12-18'
-task: {"Output":"One recipe timeline + one three-tool stack + one first-test record.","Time":"10–40 minutes","Cost":"¥0","Level":"Beginner","Not for":"You want one-click finished video. This gives recipes, order and checks, not generation."}
-meta: ["Interactive lab","TVCN AI Desk","Edited 2026-12-18"]
+last_verified: '2026-12-29'
+task: {"Output":"Pick one locally runnable 30–60s recipe and produce MP4 + VTT + generation ledger.","Time":"Half a day to one day","Cost":"Local $0–15; optional cloud comparison $8–30.","Level":"Intermediate","Not for":"Treating timeline samples as model capability proof; demos without run logs are illustrations only."}
+meta: ["Lab","TVCN AI Desk","Edited 2026-12-29"]
 ---
-## Three demos: structure first, not the highlight reel
+## Start with the answer: pick format, duration and sound before picking a model
 
-This is not model footage and not a rendered still. It is three shot recipes you can run: time, shot size, action, model, sound and prompt core on one timeline.
+Most people enter the lab asking which model is strongest, then discover their shots cannot cut together. A safer order is: choose the finished form (landscape commercial, landscape MV, vertical drama), decide where sound comes from (narration, song, instrumental), then choose models by format. Format sets structure, sound sets rhythm, and models only set the quality ceiling.
 
-"Play shot strip" only walks the timeline and highlights cards. It does not play video; it is for pacing, not proof of model quality.
+This page is not a leaderboard. It documents three timelines that actually ran on this machine, each linked to a finished film you can watch, with models, licences, shot counts and failure points.
 
-01:30 / 01:30timeline demo · not video playback
+## Ten-second picker: three questions choose a recipe
 
-- **Output**：16-shot list + 90s MP4 + SRT
-- **Time**：2–5 days
-- **Budget**：¥150–500 / episode
+| Your goal | Pick this | Output spec | Sound route |
+| --- | --- | --- | --- |
+| 30–40s brand/product ad, no dialogue | Recipe A — Ferry Cold Brew Tea | 16:9, 38s, six 5s shots | One VO line + 24s looping music bed |
+| 40–60s original song MV | Recipe B — Last Tram | 16:9, 48s, eight 5s shots | Complete 48s ACE-Step song |
+| 30–60s vertical story episode | Recipe C — Echo Post Office | 9:16, 36s, six 5s shots | Three off-screen VO lines + suspense bed |
 
-#### 01 The voice note
+Ten-second rule: **a song means B; no song and a product hold means A; people and story mean C**. If all three fail, cut shot count before changing models and return to the [10-minute route chooser](https://ai.tvcn.org/en/start/route/).
 
-00:00–00:08 · Close / phone screen
+## Recipe A: 38-second product ad, Ferry Cold Brew Tea
 
-Phone fills one third of the frame; thumb hovers, does not play.
+| Time | Picture | Model / sound |
+| --- | --- | --- |
+| 0.0–4.0s | Title card: Ferry Cold Brew Tea / concept commercial | FFmpeg blurred still + title text |
+| 4.0–34.0s | Six 5s shots: dawn pier, bottle droplets, pouring, tea plaque, table, hold | LTX-2.5 ×6, first frames from Qwen-Image 2512 anchors |
+| 34.0–38.0s | End card: eight-hour slow steep + AI disclosure | FFmpeg card, music fades over 4.5s |
+| Whole soundtrack | 5.52s Chinese VO / 7.52s English VO + 24s music bed | Qwen3-TTS 0.6B; ACE-Step 1.5 XL |
 
-Model：H3 / Seedance · Sound：Room tone + notification
+**Gate**: consistent colour temperature across six shots, stable bottle label, VO and subtitles within 0.3s. **Most common retry**: a milky bottle or garbled label; regenerate the anchor with a new seed instead of fixing in post.
 
-**Prompt core**：Phone fills 1/3; thumb hovers; do not play; locked-off.
+## Recipe B: 48-second original MV, Last Tram
 
-#### 02 First callback
+| Time | Content | Model / sound |
+| --- | --- | --- |
+| 0.0–3.5s | Title card: Last Tram / original MV | FFmpeg card |
+| 3.5–43.5s | Eight 5s shots: platform arrival, rain window, profile, performance, empty carriage, performance, rain window, look back | LTX-2.5 ×6 + MiniMax H3 ×2 |
+| 43.5–48.0s | End card: lyric close + model and AI disclosure | FFmpeg card, music fades over 4.5s |
+| Whole soundtrack | Complete 48s song: 2 verse + 2 chorus + bridge, 82 bpm, E minor | ACE-Step 1.5 XL (48.0s, 1,299 KB) |
+| Lyric subtitles | Five lyric blocks, not line-synced | See the boundary note below |
 
-00:08–00:18 · Medium / hand
+**Gate**: cuts land on bar lines, character profile matches across window anchors, end card keeps full model disclosure. **Boundary note**: Qwen3-ForcedAligner 0.6B worked on spoken voice-over but degenerated on this 48-second sung vocal (all-zero or an 11-second span for one character), so the film uses five lyric blocks and states clearly that they are not line-synced.
 
-Thumb hits callback; cut to the hallway outside.
+## Recipe C: 36-second vertical drama, Echo Post Office episode 1
 
-Model：Kling 4.0 / Seedance · Sound：Low heartbeat
+| Time | Content | Model / sound |
+| --- | --- | --- |
+| 0.0–2.5s | Title card: Echo Post Office, episode 1 | Vertical 1080×1920 card |
+| 2.5–32.5s | Six 5s vertical shots: counter, rainy doorway, envelope, desk lamp, clock, look back | LTX-2.5 ×6, first frames from four vertical anchors |
+| 32.5–36.0s | End card: episode 1 end / next episode | Vertical card |
+| Whole soundtrack | Three VO lines (4.8s / 3.68s / 4.48s) + suspense bed | Qwen3-TTS 0.6B; ForcedAligner spans used for cues |
 
-**Prompt core**：Thumb hits callback; cut to hallway; medium.
+**Gate**: subtitles stay above bottom safe area, three VO lines line up with cuts, episode 2 reuses the same anchor set. **Most common retry**: platform buttons cover vertical subtitles; always export and check frames.
 
-#### 03 Someone outside
+## Model and licence quick reference
 
-00:18–00:30 · Wide / door
+| Model | Use | Licence / conditions | If conditions fail |
+| --- | --- | --- | --- |
+| Qwen-Image 2512 Lightning 4-step | Anchors and keyframes | Apache-2.0, unconditional | Z-Image after checking weights |
+| LTX-2.5 distilled nvfp4 | Main 5s shots | Conditional: operator revenue under US$10M, non-competing, AI disclosure | Wan 2.2 5B (Apache-2.0) |
+| MiniMax H3 4-step turbo | Performance / atmosphere shots | Conditional: revenue under US$20M, excludes US/EU/UK/South Korea operators, Powered by MiniMax H3 credit | Wan 2.2 5B |
+| ACE-Step 1.5 XL turbo | Songs and score | MIT (register wording) | Music-free mix |
+| Qwen3-TTS 0.6B CustomVoice | VO and dialogue | Apache-2.0, unconditional | Human pickup recording |
+| Qwen3-ForcedAligner 0.6B | Spoken alignment | Apache-2.0; works on speech, degenerates on singing | Manual timing |
 
-Door opens a crack; hall light flickers; no face.
+## Steps: rerun one recipe locally
 
-Model：Kling 4.0 · Sound：Lock + footsteps
-
-**Prompt core**：Door ajar; hall light flickers; no face.
-
-#### 04 Turn
-
-00:30–00:42 · Close / face
-
-She hears her own voice, but the line is from the future.
-
-Model：H3 · Sound：Overlapping voice
-
-**Prompt core**：Close face; her own line, but from the future.
-
-#### 05 The cost
-
-00:42–00:54 · Insert / clock
-
-Each callback costs ten minutes; only clock and hand.
-
-Model：H3 · Sound：Ticking
-
-**Prompt core**：Clock and hand; ten minutes gone; insert.
-
-#### 06 The decision
-
-00:54–01:08 · Medium / hallway
-
-She walks to the door; follow her back, no face.
-
-Model：Kling 4.0 · Sound：Steps + breath
-
-**Prompt core**：Follow her back to the door; no face.
-
-#### 07 Climax
-
-01:08–01:20 · Two-shot close
-
-Two voices speak at once; only one face on screen.
-
-Model：Seedance 2.5 · Sound：Dual dialogue
-
-**Prompt core**：One face; two voices at once; close.
-
-#### 08 Out
-
-01:20–01:30 · Close / black
-
-Phone goes black; silence outside; hold two seconds.
-
-Model：H3 · Sound：Two seconds of silence
-
-**Prompt core**：Phone black; silence; two-second black hold.
-
-- **Output**：3-shot product film + cover + SRT
-- **Time**：2–3 hours
-- **Budget**：¥20–80
-
-#### 01 Label macro
-
-00:00–00:03 · Macro / label
-
-Label fills half the frame; hand enters; hold 0.5s.
-
-Model：H3 / Seedance · Sound：No music; keep room tone
-
-**Prompt core**：Label fills 1/2; hand enters; macro.
-
-#### 02 Hand in frame
-
-00:03–00:08 · Medium / use
-
-One action: lift, open, pour; one selling point only.
-
-Model：Seedance 2.5 · Sound：Fabric / bottle foley
-
-**Prompt core**：Lift, open, pour; one action; medium.
-
-#### 03 Payoff
-
-00:08–00:15 · Close / result
-
-Result on a clean background; leave caption safe area.
-
-Model：H3 · Sound：One VO line + light music
-
-**Prompt core**：Result on clean background; caption safe area right.
-
-- **Output**：30s talking head + SRT + cover
-- **Time**：1–2 hours
-- **Budget**：¥10–50
-
-#### 01 Hook
-
-00:00–00:05 · Close / front
-
-First line is the result, not an introduction.
-
-Model：HeyGen / Hedra · Sound：VO first
-
-**Prompt core**：Front close; first line is the result; no reading.
-
-#### 02 Proof
-
-00:05–00:20 · Medium / demo
-
-One verifiable action or screen result; do not cut five angles.
-
-Model：Hedra / H3 · Sound：VO + room tone
-
-**Prompt core**：One verifiable action or screen result.
-
-#### 03 Close
-
-00:20–00:30 · Close / CTA
-
-One action line; leave caption space; no logo animation.
-
-Model：HeyGen · Sound：VO lands
-
-**Prompt core**：One CTA; caption space; no logo animation.
-
-## 10-second tool picker: four questions, three cards
-
-Pick the deliverable, then hardware and budget, then priority. The result is not "the best"; it is what to run first, what to keep as backup, and what to avoid under these conditions.
-
-Change one variable at a time. Run 5s, 720p, three takes on the same prompt before 1080p/4K or 30s.
-
-- **Deliverable**：90s drama / 15s short / Product film / Talking head / Brand / mood
-
-- **Hardware**：No GPU / cloud only / 16GB GPU / 24GB or more
-
-- **Monthly budget**：¥0–100 / ¥100–500 / ¥500+
-
-- **Priority**：Speed / Control / local / Native audio
-
-Directions, not a leaderboard. Prices, quotas and access follow the official pages.
-
-## Prerequisites
-
-- Read [/en/start/route/](../../start/en/route.md) , or already have a defined deliverable.
-- Know your GPU / cloud credit / monthly budget; if not, pick the lowest tier.
-- Prepare a log: model, length, resolution, time, cost, failure type.
-
-## Steps
-
-1. Pick one recipe: drama, product or talking head.
-2. Copy its three to eight beats into a shot list without changing durations.
-3. Run the four questions; get main / backup / avoid cards.
-4. Run only the first test: 5s, 720p, three takes.
-5. Log face, hands, text, audio sync, time and cost.
-6. Change one variable per failure; then decide on 1080p.
-
-## Copy-ready prompts / settings
-
-**Lab control prompt**
-
-```text
-Subject: ____ (one character / one product).
-Action: ____ (one action completed in 5s).
-Camera: locked-off medium close; subject fills half the frame.
-Light: soft window light from camera right; clean background.
-Sound: room tone only; no music.
-Output: 5s, 9:16, 720p; three takes on the same prompt.
-Negative: face swap, extra hands, garbled text, camera shake, background jump.
-```
+1. Pick A, B or C from the picker and write runtime, aspect ratio and sound route into the project card.
+2. Prepare anchors: A needs four product/scene anchors, B needs three new anchors plus the original MV character anchor, C needs four vertical anchors.
+3. Generate one 5-second test shot and check framing, motion, text and character consistency before batch generation.
+4. Generate music and VO, log duration, sample rate, licence and seed; run ForcedAligner on spoken lines for speech spans.
+5. Assemble with H.264 CRF19, AAC 192k 48kHz, 24fps and faststart: 1920×1080 landscape or 1080×1920 vertical.
+6. Export zh/en VTT and poster; spot-check first frame, midpoint and last line for subtitle safety.
+7. Store run logs, anchors, clips, music, subtitles and licence table together, then pack using [Delivery and export](https://ai.tvcn.org/en/deliver/export/).
 
 ## Checks
 
-- Can name the beat count and total duration of each recipe.
-- Knows the timeline is not video playback, and the recipe is not model footage.
-- The tool result has main, backup and avoid, not a leaderboard.
-- First test is fixed at 5s/720p/3 takes; no 4K first.
-- The log includes face, hands, text, audio sync, time and cost.
+- [ ] One recipe (A/B/C) selected; runtime within ±0.5s.
+- [ ] Every shot has seed, prompt and run log; rejected anchors are isolated.
+- [ ] VO, music and subtitle durations agree; spoken VO checked with ForcedAligner or manual listening.
+- [ ] Conditional models meet revenue, territory, credit and AI disclosure terms, or use the zero-condition fallback.
+- [ ] Video starts instantly on the web (faststart), subtitles switch cleanly, vertical cues are unobstructed.
+- [ ] Full film and assets download and match the recipe table on this page.
 
-## Troubleshooting
+## Common failures and troubleshooting
 
-| Symptom | Cause | First fix | Then |
-| --- | --- | --- | --- |
-| Demo looks easy; my run fails | Watched output, not structure | Copy timeline and prompt | Run 5s first |
-| Back to a leaderboard | Deliverable not fixed | Answer the four questions | Keep three tools |
-| First test burns budget | Straight to 1080/4K/30s | 720p/5s/3 takes | Log before upgrade |
-| Avatar lip sync fails | Side face / covered mouth / long line | Front close-up / short line | Use a human or H3 |
+| Symptom | Cause | Fix |
+| --- | --- | --- |
+| Batch generation after one test shot leads to full redo | Framing or anchor consistency not checked | Pass the test shot first; resample bad anchors |
+| Lyric subtitles never match the singing | Speech aligner applied to sung vocal | State the limit, use blocks or manual timing; never fake line sync |
+| Vertical character changes face between episodes | New character anchor generated every episode | Lock the anchor set and seed policy across episodes |
+| Large files or poor compatibility | Mixed frame rates or missing faststart | Standardise on 24fps, H.264, AAC, yuv420p |
 
 ## Time and cost
 
-| Item | Basis | Note |
-| --- | --- | --- |
-| The lab | ¥0 | No account needed |
-| First 5s test | ¥0–20 | Cloud per-second billing |
-| All three recipes | ¥50–200 | Before human edit |
+| Recipe | Local time | Cash cost | Main output |
+| --- | --- | --- | --- |
+| A 38s commercial | About half a day | $0–8 electricity | One film (can derive bilingual versions) |
+| B 48s MV | About one day | $0–12 electricity | One film + one original song |
+| C 36s vertical episode | About half a day | $0–9 electricity | One episode (episode 2 reuses anchors) |
 
-## Page basis
+Cloud price and quota baselines still use the 18 December 2026 check; local timings come from runs logged on 29 December 2026 and vary by GPU.
 
+## Related download and next steps
 
+- [Demo recipe pack.md](../../assets/templates/lab-demo-pack.md): three timelines + four questions + log sheet.
+- Watch the outputs on the [Full films page](https://ai.tvcn.org/en/films/) (P3, P8, two P5 episodes and the P0 alternate ending).
 
-- Review date: parameters for tools and models in “AI lab: three demo recipes + a 10-second tool picker” were checked on 2026-12-18 against official public pages and the cards here. Prices, quotas, queues and regional availability may change, so check the official page before running it (next review 2027-01-01).
-- Licensing: commercial use of a tool or model is governed by its current official licence page; labels such as “free / open source / see official” are search clues, not a licensing conclusion.
-- Reproducibility: the steps, prompts, settings and checklists can be followed again; platform queues, model versions and account quotas cannot, so retest any drift against the fix table.
-- Image labels: “not AI-generated” means a real-shot sample, “official public page” means an official screenshot, and unlabelled images are illustrative rather than outputs tested here.
-## Downloads
+### Sources
 
-- [Demo recipe pack](../../assets/templates/en/lab-demo-pack.md) Three timelines + four questions + log
+- [ACE-Step official repository (MIT)](https://github.com/ace-step/ACE-Step)
+- [Qwen-Image official repository (Apache-2.0)](https://github.com/QwenLM/Qwen-Image)
+- [Qwen3-TTS official repository (Apache-2.0)](https://github.com/QwenLM/Qwen3-TTS)
+- [LTX model licence](https://ltx.io/model/license)
 
-## Next
-
-Take the selected stack to [/en/drama/](../../drama/en/index.md), [/en/short/15s/](../../short/en/15s.md) or [/en/tools/](../../tools/en/index.md); run the first 5s.
-
-**相关阅读**
-
-- [Tool hub →](../../tools/en/index.md)
-- [Model matrix →](../../models/en/index.md)
-- [Drama →](../../drama/en/index.md)
-- [First 15s →](../../short/en/15s.md)
-
-## Common failures and misconceptions
-
-Common failures are using different prompts for each model and scoring by taste alone; the misconception is treating one run as a general conclusion. Avoid a single sample and lock conditions while recording full results.
-
-## Worked example
-
-For example, run one model comparison: use the same 5-second prompt across 3 models, generate 2 clips per model (6 total), score each on clarity, motion, text and audio from 1 to 5, and record 1 table before choosing.
-
-**参考来源**（Sources; prices and availability follow the official page.）
-
-- [MiniMax H3 pricing](https://platform.minimaxi.com/docs/guides/pricing-paygo)
-- [Seedance 2.5](https://www.seedance.tv/zh/seedance-2-5)
-- [Kling 4.0 Guide](https://kling.ai/quickstart/kling-4-model-user-guide)
+Model, duration and alignment facts in these recipes come from local generation logs on 29 December 2026; cloud prices keep the 18 December 2026 baseline and official pages remain live.

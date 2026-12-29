@@ -7,6 +7,8 @@ summary: "Release criterion: permission, script length, voice, lip sync, caption
 lang: en
 slug: "short-talking-head"
 section: "short"
+formats: [talking-head-ugc]
+stages: [story, script, keyframes, sound, generation, editing, finish]
 type: "ai"
 level: "intermediate"
 deep_minutes: 40
@@ -16,7 +18,7 @@ source_url: "https://ai.tvcn.org/en/short/talking-head/"
 legacy_path: "/en/short/talking-head/"
 translation_key: "ai.short-talking-head"
 hero_eyebrow: "Short-form / Task guide"
-updated: 2026-12-18
+updated: 2026-12-29
 review_due: '2027-06-18'
 source_kind: sourced
 last_verified: '2026-12-18'
@@ -278,14 +280,10 @@ Reviewer/date: ____
 | Editing | ¥0 | Free-tier planning example |
 | Total | ¥20–100 | 1–2 hours; not a measured bill |
 
-## Page basis
+## Page scope
 
+Scope (Talking head: clear rights first, script before avatar): this page focuses on scripts, breathing pauses and subtitle rhythm for talking-head shorts. Editorially updated on 29 December 2026. When checking prices, quotas or queues for “Talking head: clear rights first, script before avatar”, use the 18 December 2026 check as a baseline and the official page as the live source; commercial licences and local run status for “Talking head: clear rights first, script before avatar” follow the Model Atlas and the local model licence register as the single source of truth.
 
-
-- Version check: “Talking head: clear rights first, script before avatar” draws on tool and model details verified on 2026-12-18 from official public pages and cards; prices, quotas, queues and regional availability move, so consult the official page before you start (next review 2027-01-01).
-- License: tool and model licences and commercial terms follow the official pages; “free / open source / see official” is only a search label and not a licensing conclusion.
-- Reproducibility: steps, prompts, parameters and checklists can be reproduced; platform queues, model versions and account quotas cannot, so retest with the failure table.
-- Asset labels: “not AI-generated” marks real-shot samples, “official public page” marks official screenshots; unlabelled images are illustrative, not outputs tested on this page.
 ## Downloads
 
 - [Talking-head permission and production record](../../assets/templates/en/talking-head-record.md) Permissions, complete script, sentence timing, platform path and acceptance
@@ -295,14 +293,14 @@ Reviewer/date: ____
 
 Once talking-head delivery is stable, use [/en/drama/edit/](../../drama/en/edit.md) to assemble the sequence, or [/en/deliver/export/](../../deliver/en/export.md) to prepare the platform version.
 
-**相关阅读**
+**Related reading**
 
 - [Short-form overview →](index.md)
 - [Voice and lip sync →](../../drama/en/audio.md)
 - [Edit and delivery →](../../drama/en/edit.md)
 - [Export and QC →](../../deliver/en/export.md)
 
-**参考来源**（Sources; prices and availability follow the official page.）
+**Sources** (Sources; prices and availability follow the official page.)
 
 - [HeyGen](https://docs.heygen.com/)
 - [Hedra](https://docs.hedra.com/)

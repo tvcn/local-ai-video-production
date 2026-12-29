@@ -7,6 +7,8 @@ summary: "任务结论：产品片的放行标准不是\"高级感\"，而是观
 lang: zh
 slug: "short-product"
 section: "short"
+formats: [product-ecommerce]
+stages: [script, storyboard, keyframes, generation, editing, finish, delivery]
 type: "ai"
 level: "advanced"
 deep_minutes: 23
@@ -16,7 +18,7 @@ source_url: "https://ai.tvcn.org/short/product/"
 legacy_path: "/short/product/"
 translation_key: "ai.short-product"
 hero_eyebrow: "短视频 / 任务页"
-updated: 2026-12-18
+updated: 2026-12-29
 review_due: '2027-06-18'
 source_kind: sourced
 last_verified: '2026-12-18'
@@ -180,10 +182,10 @@ meta: ["任务页","TVCN AI Desk","编辑 2026-12-18"]
 
 ## 这一步用什么工具
 
-- **即梦 AI**（云） — Seedance 视频、图片、分镜、角色库 价格: 积分/会员；限制: 积分；高分辨率贵；功能随版本变 [工具卡](../../tools/zh/index.md#tool-tool.jimeng) used\_in P12, P13, P07, P23
-- **可灵 AI**（云） — Kling 视频、动作、对口型、续拍 价格: 积分/会员；限制: 积分贵；地区限制；4K分版本 [工具卡](../../tools/zh/index.md#tool-tool.kling) used\_in P08, P09, P23
-- **海螺 AI / MiniMax**（云） — H3 文生/图生/参考生、原生音频 价格: 按量/会员；限制: 15秒；2K托管；本地768p [工具卡](../../tools/zh/index.md#tool-tool.hailuo) used\_in P08, P22
-- **剪映专业版**（桌面） — 剪辑、字幕、音频、AI文字成片、智能粗剪、长改短 价格: 免费+会员；限制: 高级AI/素材会员；复杂调色弱 [工具卡](../../tools/zh/index.md#tool-tool.jianying) used\_in P10, P12, P13, P25, P27
+- **即梦 AI**（云） — Seedance 视频、图片、分镜、角色库 价格: 积分/会员；限制: 积分；高分辨率贵；功能随版本变 [工具卡](../../tools/zh/index.md#tool-tool.jimeng)
+- **可灵 AI**（云） — Kling 视频、动作、对口型、续拍 价格: 积分/会员；限制: 积分贵；地区限制；4K分版本 [工具卡](../../tools/zh/index.md#tool-tool.kling)
+- **海螺 AI / MiniMax**（云） — H3 文生/图生/参考生、原生音频 价格: 按量/会员；限制: 15秒；2K托管；本地768p [工具卡](../../tools/zh/index.md#tool-tool.hailuo)
+- **剪映专业版**（桌面） — 剪辑、字幕、音频、AI文字成片、智能粗剪、长改短 价格: 免费+会员；限制: 高级AI/素材会员；复杂调色弱 [工具卡](../../tools/zh/index.md#tool-tool.jianying)
 
 ## 这一步用什么模型
 
@@ -279,12 +281,8 @@ meta: ["任务页","TVCN AI Desk","编辑 2026-12-18"]
 
 ## 本页口径
 
+口径（产品广告：瓶型、标签、材质都不许变形）：本页聚焦产品短视频的卖点拆解、主图与场景验证；编辑更新于 2026-12-29。围绕「产品广告：瓶型、标签、材质都不许变形」核对价格、额度与排队时，仍以 2026-12-18 的核对值为基线、官方页为准；「产品广告：瓶型、标签、材质都不许变形」涉及的商用许可与本地实跑状态，以「模型全景」和本地模型许可登记表为唯一真源。
 
-
-- 版本与日期：本页围绕“产品广告：瓶型、标签、材质都不许变形”列出的工具与模型参数，按 2026-12-18 核对官方公开页和页面卡片；价格、额度、排队与地区可用性会变，执行前再看官方页（下次复核 2027-01-01）。
-- 许可：工具/模型的许可与商用条款以官方页为准；页面里的“免费/开源/按官方”只是检索标签，不是授权结论。
-- 复现口径：步骤、提示词、参数与验收清单可复现；平台队列、模型版本与账号额度不可复现，结果按失败表复测。
-- 素材标识：实拍样片标注“非 AI 生成”；官方截图标注“官方公开页”；没有标注的图片是示意，不是本页实测输出。
 ## 本页下载物
 
 - [提示词包.md](../../assets/templates/prompt-pack.md) 产品微距/手部/收尾

@@ -9,14 +9,14 @@ pipeline_id: P9
 pipeline_order: 9
 pipeline_slug: explainer-tutorial
 pipeline_group: music
-pipeline_status: spec
+pipeline_status: evidence
 premium_stack: "真实录屏 + Inkscape SVG 图表 + Qwen-Image 2512 概念插图 + Qwen3-TTS 0.6B 讲解+ ACE-Step 1.5 轻配乐。"
 zero_stack: "录屏/SVG/Blender + Qwen-Image 2512 或 Z-Image Turbo 插图 + Qwen3-TTS 0.6B + ACE-Step 1.5，零附加条件。"
 budget_stack: "B 档：Z-Image Turbo 草图 + Wan 2.2 5B 少量 B-roll；C 档：纯录屏 + SVG 图表 + 旁白 + FFmpeg 剪辑，完全不用视频扩散。"
 license_note: "Qwen-Image、Z-Image、Qwen3-TTS、ACE-Step 1.5（MIT）、MOSS-SoundEffect 均为零条件；Stable Audio 3 仅 <US$1M 且需注册；引用他人截图/图表/论文图必须核对授权与署名。"
 hardware_tier: "A/B/C"
 license_risk: "check"
-updated: "2026-12-28"
+updated: "2026-12-29"
 last_verified: "2026-12-28"
 review_due: '2027-06-28'
 source_kind: sourced
@@ -89,6 +89,6 @@ related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-music-video","ai.pip
 - Qwen3-TTS 官方仓库：https://github.com/QwenLM/Qwen3-TTS
 - Wan 2.2 官方仓库：https://github.com/Wan-Video/Wan2.2
 - ACE-Step 官方仓库：https://github.com/ace-step/ACE-Step
-- 模型许可总表：[本地模型与许可见证](/models/) · 管线总入口：[15 条管线与选型器](/pipelines/)
+- 模型许可总表：[本地模型与许可见证](/models/) · 管线总入口：[23 条管线与选型器](/pipelines/)
 
-> 状态说明：本页是逐站选型规范稿，候选、主选、降级与验收门槛已确定，但整片基线尚未实跑；页面不把规范稿冒充实测，实跑完成后会补日志与数字并更新状态。
+> 状态说明：本页已附本地实跑记录与可公开样片/分支（H3 主片按地域条款隔离的管线以公开分支与说明为准；主样片默认 16.8 秒标准证据剪辑，另见同首帧 5 秒 A/B 与图像模型分镜对照，P8 另有原创歌曲）；页面不把证据样片写成完整成片或实拍，完整成片与待补边界见本页与成片库标注。

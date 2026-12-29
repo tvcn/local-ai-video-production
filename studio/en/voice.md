@@ -73,11 +73,11 @@ cinematic ambient folk score, solo cello, soft felt piano, distant warm strings,
 
 | VO | Shot | In–out | Duration | Take | Line |
 |---|---|---|---|---|---|
-| VO-1 | S01 | 0.6–4.107 s | 3.507 s | 3 | 明天大桥通车，这个渡口就要撤了。 |
-| VO-2 | S02 | 5.8–9.217 s | 3.417 s | 3 | 三十年，我每晚都在这儿点一盏灯。 |
-| VO-3 | S04 | 15.5–19.385 s | 3.885 s | 3 | 可今晚最后一条船，还没回来。 |
-| VO-4 | S07 | 30.6–33.768 s | 3.168 s | 2 | 只要灯还亮着，就有人能找到岸。 |
-| VO-5 | S10 | 45.4–48.7 s | 3.300 s | 3 | 桥通了，这盏灯得有人接着点。 |
+| VO-1 | S01 | 0.6–4.107 s | 3.507 s | 3 | The bridge opens tomorrow; this ferry will close. |
+| VO-2 | S02 | 5.8–9.217 s | 3.417 s | 3 | For thirty years, I have lit a lamp here every night. |
+| VO-3 | S04 | 15.5–19.385 s | 3.885 s | 3 | But tonight the last boat has not come back. |
+| VO-4 | S07 | 30.6–33.768 s | 3.168 s | 2 | As long as the lamp is lit, someone can find the shore. |
+| VO-5 | S10 | 45.4–48.7 s | 3.300 s | 3 | The bridge is open now; someone must keep this lamp going. |
 
 **Score and ambience**
 

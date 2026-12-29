@@ -9,14 +9,14 @@ pipeline_id: P2
 pipeline_order: 2
 pipeline_slug: brand-corporate
 pipeline_group: visual
-pipeline_status: spec
+pipeline_status: evidence
 premium_stack: "LTX-2.5 (tier A, under US$10M) for cinematic B-roll + real interviews or licensed footage + Qwen3-TTS 0.6B narration + ACE-Step 1.5 score."
 zero_stack: "Wan 2.2 5B for B-roll + real interviews or licensed footage + Qwen3-TTS 0.6B + ACE-Step 1.5; zero extra conditions."
 budget_stack: "Tier B uses Wan 2.2 5B or HunyuanVideo 1.5 outside Europe/UK/Korea; tier C skips generation and relies on real footage, licensed stock and SVG/Blender data graphics."
 license_note: "Interviews need portrait and voice releases. Use ACE-Step 1.5 (MIT) for score and only approved synthetic voices for narration. LTX needs a non-competition record and AI disclosure; Stable Audio 3 needs under US$1M plus registration."
 hardware_tier: "A/B/C"
 license_risk: "check"
-updated: "2026-12-28"
+updated: "2026-12-29"
 last_verified: "2026-12-28"
 review_due: '2027-06-28'
 source_kind: sourced
@@ -89,6 +89,6 @@ Example: a 60-second manufacturing brand film with two customer interviews and o
 - Wan 2.2 repository: https://github.com/Wan-Video/Wan2.2
 - Qwen3-TTS repository: https://github.com/QwenLM/Qwen3-TTS
 - ACE-Step repository: https://github.com/ace-step/ACE-Step
-- Model and licence register: [Models](/en/models/) · Pipeline hub and selector: [15 pipelines](/en/pipelines/)
+- Model and licence register: [Models](/en/models/) · Pipeline hub and selector: [23 pipelines](/en/pipelines/)
 
-> Status note: this is a station-by-station specification. Candidates, primary picks, fallbacks and gates are set, but a full-film baseline has not yet been run; nothing here claims a completed run. Logs and figures will be added when the run is done.
+> Status note: this page ships local run records and publicly available samples/branches (where the H3 primary is withheld under regional terms, the public branch and note apply; primary samples are 16.8-second evidence cuts by default, with same-frame 5-second A/B and image-model storyboard comparisons; P8 also has an original song); evidence samples are never presented as live footage or full films; full-film and pending boundaries follow this page and the films library.

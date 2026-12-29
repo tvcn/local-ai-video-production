@@ -7,6 +7,8 @@ summary: "观众能忍受画面糊，不能忍受声音不对。先做对白轨�
 lang: zh
 slug: "drama-audio"
 section: "drama"
+formats: [vertical-drama]
+stages: [sound, finish]
 type: "ai"
 level: "advanced"
 deep_minutes: 19
@@ -16,7 +18,7 @@ source_url: "https://ai.tvcn.org/drama/audio/"
 legacy_path: "/drama/audio/"
 translation_key: "ai.drama-audio"
 hero_eyebrow: "短剧 / 任务页"
-updated: 2026-12-18
+updated: 2026-12-29
 review_due: '2027-06-18'
 source_kind: sourced
 last_verified: '2026-12-18'
@@ -151,12 +153,12 @@ LUFS 是整段节目的综合响度，dBTP 是采样间真实峰值；二者不�
 
 ## 这一步用什么工具
 
-- **可灵 AI**（云） — Kling 视频、动作、对口型、续拍 价格: 积分/会员；限制: 积分贵；地区限制；4K分版本 [工具卡](../../tools/zh/index.md#tool-tool.kling) used\_in P08, P09, P23
-- **HeyGen**（云） — 数字人、口型同步 价格: 订阅；限制: 长台词崩；侧脸/遮挡难；授权标注 [工具卡](../../tools/zh/index.md#tool-tool.heygen) used\_in P14
-- **Hedra**（云） — 数字人、口型同步 价格: 订阅；限制: 长台词崩；授权标注 [工具卡](../../tools/zh/index.md#tool-tool.hedra) used\_in P14
-- **LatentSync / Wav2Lip**（本地） — 本地补口型、隐私/批量 价格: 免费；限制: 质量看素材；嘴型可能僵 [工具卡](../../tools/zh/index.md#tool-tool.latentsync) used\_in P09, P14
-- **ElevenLabs**（云） — 配音、克隆、多语言 价格: 字符/订阅；限制: 克隆授权；情绪有限；按字符 [工具卡](../../tools/zh/index.md#tool-tool.elevenlabs) used\_in P09, P14
-- **豆包语音/讯飞**（云） — 中文TTS、配音 价格: 字符/订阅；限制: 音色/情绪按产品；商用条款 [工具卡](../../tools/zh/index.md#tool-tool.doubao-tts) used\_in P09, P14
+- **可灵 AI**（云） — Kling 视频、动作、对口型、续拍 价格: 积分/会员；限制: 积分贵；地区限制；4K分版本 [工具卡](../../tools/zh/index.md#tool-tool.kling)
+- **HeyGen**（云） — 数字人、口型同步 价格: 订阅；限制: 长台词崩；侧脸/遮挡难；授权标注 [工具卡](../../tools/zh/index.md#tool-tool.heygen)
+- **Hedra**（云） — 数字人、口型同步 价格: 订阅；限制: 长台词崩；授权标注 [工具卡](../../tools/zh/index.md#tool-tool.hedra)
+- **LatentSync / Wav2Lip**（本地） — 本地补口型、隐私/批量 价格: 免费；限制: 质量看素材；嘴型可能僵 [工具卡](../../tools/zh/index.md#tool-tool.latentsync)
+- **ElevenLabs**（云） — 配音、克隆、多语言 价格: 字符/订阅；限制: 克隆授权；情绪有限；按字符 [工具卡](../../tools/zh/index.md#tool-tool.elevenlabs)
+- **豆包语音/讯飞**（云） — 中文TTS、配音 价格: 字符/订阅；限制: 音色/情绪按产品；商用条款 [工具卡](../../tools/zh/index.md#tool-tool.doubao-tts)
 
 ## 操作步骤
 
@@ -227,12 +229,8 @@ S06 | 男主 | &quot;知道又怎样。&quot; | 冷淡 | 正常 | 2.5s
 
 ## 本页口径
 
+口径（配音、口型、音效：先对白，后音乐）：本页聚焦对白先行、口型、音效与配乐；编辑更新于 2026-12-29。围绕「配音、口型、音效：先对白，后音乐」核对价格、额度与排队时，仍以 2026-12-18 的核对值为基线、官方页为准；「配音、口型、音效：先对白，后音乐」涉及的商用许可与本地实跑状态，以「模型全景」和本地模型许可登记表为唯一真源。
 
-
-- 日期与版本：关于“配音、口型、音效：先对白，后音乐”的工具/模型参数，以 2026-12-18 核对的官方公开页和页面卡片为基线；价格、额度、排队与地区可用性会变，执行前再看官方页（下次复核 2027-01-01）。
-- 许可：工具/模型的商用与许可条款以官方页面为准；本页“免费/开源/按官方”只是检索标签，不是授权结论。
-- 复现口径：步骤、提示词、参数、验收清单可复现；平台队列、模型版本、账号额度不可复现，结果按失败表复测。
-- 素材标识：实拍样片标注“非 AI 生成”，官方截图标注“官方公开页”，没有标注的图片属于示意，不是本页实测输出。
 ## 本页下载物
 
 - [声音任务记录.md](../../assets/templates/audio-record.md) 对白 CSV + 分轨时间线 + 响度边界/实测与授权记录

@@ -7,6 +7,8 @@ summary: "成片出现陌生水印、素材授权过期或客户要求证明来�
 lang: zh
 slug: "fix-watermark-license"
 section: "fix"
+formats: [narrative-short, scenery-atmosphere, brand-corporate, product-ecommerce, talking-head-ugc, vertical-drama, kids-storybook, animation-comic, music-video, explainer-tutorial, documentary-archive, photo-memoir, motion-graphics-loop, game-tech-trailer, public-service]
+stages: [initiation, delivery]
 type: "ai"
 level: "beginner"
 deep_minutes: 6
@@ -16,7 +18,7 @@ source_url: "https://ai.tvcn.org/fix/watermark-license/"
 legacy_path: "/fix/watermark-license/"
 translation_key: "ai.fix-watermark-license"
 hero_eyebrow: "排障交付 / 排障页"
-updated: 2026-12-18
+updated: 2026-12-29
 review_due: '2027-06-18'
 source_kind: sourced
 last_verified: '2026-12-18'
@@ -51,9 +53,9 @@ meta: ["排障页","TVCN AI Desk","编辑 2026-12-18"]
 
 ## 这一步用什么工具
 
-- **Runway**（云） — Gen-4.5 电影感、Aleph 编辑、B-roll 价格: $0.12/秒起；限制: 2-10秒、720p、无原生音频 [工具卡](../../tools/zh/index.md#tool-tool.runway) used\_in P15, P16
-- **可灵 AI**（云） — Kling 视频、动作、对口型、续拍 价格: 积分/会员；限制: 积分贵；地区限制；4K分版本 [工具卡](../../tools/zh/index.md#tool-tool.kling) used\_in P08, P09, P23
-- **DaVinci Resolve**（桌面） — 专业剪辑、调色、Fairlight音频 价格: 免费版+Studio；限制: 学习曲线；吃硬件 [工具卡](../../tools/zh/index.md#tool-tool.davinci) used\_in P10, P27
+- **Runway**（云） — Gen-4.5 电影感、Aleph 编辑、B-roll 价格: $0.12/秒起；限制: 2-10秒、720p、无原生音频 [工具卡](../../tools/zh/index.md#tool-tool.runway)
+- **可灵 AI**（云） — Kling 视频、动作、对口型、续拍 价格: 积分/会员；限制: 积分贵；地区限制；4K分版本 [工具卡](../../tools/zh/index.md#tool-tool.kling)
+- **DaVinci Resolve**（桌面） — 专业剪辑、调色、Fairlight音频 价格: 免费版+Studio；限制: 学习曲线；吃硬件 [工具卡](../../tools/zh/index.md#tool-tool.davinci)
 
 ## 这一步用什么模型
 
@@ -106,12 +108,8 @@ meta: ["排障页","TVCN AI Desk","编辑 2026-12-18"]
 
 ## 本页口径
 
+口径（水印、版权与素材溯源排障：先把来源找回来）：本页聚焦去水印边界、许可核验与可商用替代；编辑更新于 2026-12-29。围绕「水印、版权与素材溯源排障：先把来源找回来」核对价格、额度与排队时，仍以 2026-12-18 的核对值为基线、官方页为准；「水印、版权与素材溯源排障：先把来源找回来」涉及的商用许可与本地实跑状态，以「模型全景」和本地模型许可登记表为唯一真源。
 
-
-- 复核日期：与“水印、版权与素材溯源排障：先把来源找回来”相关的工具/模型参数在 2026-12-18 对照官方公开页和卡片整理；价格、额度、排队与地区可用性可能调整，运行前请重看官方页（下次复核 2027-01-01）。
-- 授权口径：工具与模型能否商用，以各自官方许可页的现行条款为准；本页“免费/开源/按官方”标签只表示检索线索，不等于授权结论。
-- 复现边界：步骤、提示词、参数和验收清单可照着做；平台排队、模型版本与账号额度不可复现，遇到偏差按失败表重测。
-- 图片口径：实拍样片标“非 AI 生成”，官方截图标“官方公开页”，未标注的图片是示意，不代表本页实测输出。
 ## 下一步
 
 溯源通过后，去 /deliver/export/ 完成最终导出，或去 /start/rights-clearance/ 建立发布前检查习惯。

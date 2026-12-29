@@ -9,14 +9,14 @@ pipeline_id: P14
 pipeline_order: 14
 pipeline_slug: public-service
 pipeline_group: visual
-pipeline_status: spec
+pipeline_status: evidence
 premium_stack: "Real footage + Inkscape SVG infographics + Qwen3-TTS 0.6B steady narration + restrained ACE-Step 1.5 score + Wan 2.2 5B dramatised inserts; optional LTX-2.5 under US$10M."
 zero_stack: "Wan 2.2 5B (Apache-2.0) + Qwen3-TTS 0.6B + ACE-Step 1.5 + Inkscape/SVG + licensed live footage; zero extra conditions."
 budget_stack: "Tier B uses Wan 2.2 5B + existing institutional footage or stock + SVG infographics; tier C uses infographics, text cards and narration only, ideal for fast multilingual versions."
 license_note: "Wan 2.2, Qwen3-TTS, ACE-Step 1.5 (MIT) and Inkscape are commercially usable; SeedVR2 restoration is Apache-2.0. Never generate official emblems, documents, leader portraits or real institutional scenes. Music, fonts and stock must be licensed."
 hardware_tier: "A/B/C"
 license_risk: "check"
-updated: "2026-12-28"
+updated: "2026-12-29"
 last_verified: "2026-12-28"
 review_due: '2027-06-28'
 source_kind: sourced
@@ -89,6 +89,6 @@ Example: a 90-second anti-fraud film with two real segments featuring police and
 - Qwen3-TTS repository: https://github.com/QwenLM/Qwen3-TTS
 - ACE-Step repository: https://github.com/ace-step/ACE-Step
 - SeedVR2 project: https://github.com/ByteDance-Seed/SeedVR
-- Model and licence register: [Models](/en/models/) · Pipeline hub and selector: [15 pipelines](/en/pipelines/)
+- Model and licence register: [Models](/en/models/) · Pipeline hub and selector: [23 pipelines](/en/pipelines/)
 
-> Status note: this is a station-by-station specification. Candidates, primary picks, fallbacks and gates are set, but a full-film baseline has not yet been run; nothing here claims a completed run. Logs and figures will be added when the run is done.
+> Status note: this page ships local run records and publicly available samples/branches (where the H3 primary is withheld under regional terms, the public branch and note apply; primary samples are 16.8-second evidence cuts by default, with same-frame 5-second A/B and image-model storyboard comparisons; P8 also has an original song); evidence samples are never presented as live footage or full films; full-film and pending boundaries follow this page and the films library.

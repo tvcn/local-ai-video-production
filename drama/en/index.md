@@ -7,6 +7,8 @@ summary: "A 90s drama is 16 shots, 2 characters, 6–10 references, one location
 lang: en
 slug: "drama"
 section: "drama"
+formats: [vertical-drama]
+stages: [initiation, story, script, storyboard, keyframes, sound, generation, editing, finish, delivery]
 type: "ai"
 level: "intermediate"
 deep_minutes: 10
@@ -16,7 +18,7 @@ source_url: "https://ai.tvcn.org/en/drama/"
 legacy_path: "/en/drama/"
 translation_key: "ai.drama"
 hero_eyebrow: "Drama / Task hub"
-updated: 2026-12-18
+updated: 2026-12-29
 review_due: '2027-06-18'
 source_kind: sourced
 last_verified: '2026-12-18'
@@ -110,14 +112,10 @@ Shot 1: C01 close-up. Shot 2: C02 medium. Shot 3: both in wide, silence.
 | 90s final | ¥150–500 | Depends on retry |
 | Editor time | 4–8h | Human |
 
-## Page basis
+## Page scope
 
+Scope (Make a 90-second AI drama with one person): this page focuses on the complete 90-second vertical drama line from script to delivery. Editorially updated on 29 December 2026. When checking prices, quotas or queues for “Make a 90-second AI drama with one person”, use the 18 December 2026 check as a baseline and the official page as the live source; commercial licences and local run status for “Make a 90-second AI drama with one person” follow the Model Atlas and the local model licence register as the single source of truth.
 
-
-- Version and date: for “Make a 90-second AI drama with one person”, tool and model parameters were checked against official public pages and the cards here on 2026-12-18. Prices, quotas, queues and regional availability change, so re-check the official page before you run it (next review 2027-01-01).
-- License: each tool or model follows its own official licence and commercial terms; “free / open source / see official” is a finding label here, not a licensing conclusion.
-- Reproducibility: steps, prompts, settings and checklists are reproducible; platform queues, model versions and account quotas are not, so retest against the fix table.
-- Asset labels: “not AI-generated” marks real-shot samples; “official public page” marks official screenshots; unlabelled images are illustrative, not outputs tested on this page.
 ## Downloads
 
 - [90s script](../../assets/templates/en/90s-script.md) 8 beats
@@ -128,14 +126,14 @@ Shot 1: C01 close-up. Shot 2: C02 medium. Shot 3: both in wide, silence.
 
 Start with the drama hub at [/en/drama/](index.md), then [/en/short/15s/](../../short/en/15s.md) for a smaller first test.
 
-**相关阅读**
+**Related reading**
 
 - [Drama hub →](index.md)
 - [Shots (zh) →](../zh/shots.md)
 - [Export →](../../deliver/en/export.md)
 - [Tools →](../../tools/en/index.md)
 
-**参考来源**（Sources; prices and availability follow the official page.）
+**Sources** (Sources; prices and availability follow the official page.)
 
 - [H3](https://platform.minimaxi.com/docs/guides/video-generation)
 - [Seedance](https://www.seedance.tv/zh/seedance-2-5)

@@ -9,14 +9,14 @@ pipeline_id: P12
 pipeline_order: 12
 pipeline_slug: motion-graphics-loop
 pipeline_group: music
-pipeline_status: spec
+pipeline_status: evidence
 premium_stack: "Inkscape/SVG + Blender + FFmpeg + Qwen-Image 2512 (MIT RGBA elements) + Qwen-Image 2512 textures + ACE-Step 1.5 (MIT) rhythmic score."
 zero_stack: "Inkscape/SVG + Blender + FFmpeg + Qwen-Image 2512 textures + ACE-Step 1.5; zero extra conditions and fully doable on tier C."
 budget_stack: "Tier B/C is the main route: Blender EEVEE render plus FFmpeg compositing. Z-Image Turbo or MOSS-Image may explore layouts, but never supply final type."
 license_note: "Qwen-Image 2512 (MIT), Qwen-Image 2512 (Apache-2.0), ACE-Step 1.5 (MIT), Inkscape and Blender (GPL tools) are commercially usable. Stable Audio 3 requires under US$1M plus registration. Brand fonts must be OFL or licensed."
 hardware_tier: "A/B/C"
 license_risk: "check"
-updated: "2026-12-28"
+updated: "2026-12-29"
 last_verified: "2026-12-28"
 review_due: '2027-06-28'
 source_kind: sourced
@@ -89,6 +89,6 @@ Example: a 12-second seamless brand loop. Blender renders three layers of abstra
 - Qwen-Image repository: https://github.com/QwenLM/Qwen-Image
 - ACE-Step repository: https://github.com/ace-step/ACE-Step
 - Blender official site: https://www.blender.org/
-- Model and licence register: [Models](/en/models/) · Pipeline hub and selector: [15 pipelines](/en/pipelines/)
+- Model and licence register: [Models](/en/models/) · Pipeline hub and selector: [23 pipelines](/en/pipelines/)
 
-> Status note: this is a station-by-station specification. Candidates, primary picks, fallbacks and gates are set, but a full-film baseline has not yet been run; nothing here claims a completed run. Logs and figures will be added when the run is done.
+> Status note: this page ships local run records and publicly available samples/branches (where the H3 primary is withheld under regional terms, the public branch and note apply; primary samples are 16.8-second evidence cuts by default, with same-frame 5-second A/B and image-model storyboard comparisons; P8 also has an original song); evidence samples are never presented as live footage or full films; full-film and pending boundaries follow this page and the films library.

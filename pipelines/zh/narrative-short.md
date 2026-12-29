@@ -89,6 +89,6 @@ related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-scenery-atmosphere"]
 - Wan 2.2 官方仓库：https://github.com/Wan-Video/Wan2.2
 - Qwen-Image 官方仓库：https://github.com/QwenLM/Qwen-Image
 - ACE-Step 官方仓库：https://github.com/ace-step/ACE-Step
-- 模型许可总表：[本地模型与许可见证](/models/) · 管线总入口：[15 条管线与选型器](/pipelines/)
+- 模型许可总表：[本地模型与许可见证](/models/) · 管线总入口：[23 条管线与选型器](/pipelines/)
 
 > 状态说明：本页基于参考机（RTX 5090 Laptop 24GB）2026-12-27 整片实跑记录整理，实测数字来自 Studio 实跑日志；后续模型或许可变化时须重测并更新 `last_verified`。

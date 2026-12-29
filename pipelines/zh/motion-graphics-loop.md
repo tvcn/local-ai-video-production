@@ -9,14 +9,14 @@ pipeline_id: P12
 pipeline_order: 12
 pipeline_slug: motion-graphics-loop
 pipeline_group: music
-pipeline_status: spec
+pipeline_status: evidence
 premium_stack: "Inkscape/SVG + Blender + FFmpeg + Qwen-Image 2512（MIT RGBA 元素）+ Qwen-Image 2512 纹理 + ACE-Step 1.5（MIT）节奏配乐。"
 zero_stack: "Inkscape/SVG + Blender + FFmpeg + Qwen-Image 2512 纹理 + ACE-Step 1.5；全程零附加条件，C 档可完成。"
 budget_stack: "B/C 档就是主路线：Blender EEVEE 渲染 + FFmpeg 合成；可选 Z-Image Turbo 草图或 MOSS-Image 版式探索，不进入最终文字。"
 license_note: "Qwen-Image 2512（MIT）、Qwen-Image 2512（Apache-2.0）、ACE-Step 1.5（MIT）、Inkscape（GPL 工具）、Blender（GPL 工具）都可商用；Stable Audio 3 仅 <US$1M 且需注册；品牌字体必须 OFL 或已购授权。"
 hardware_tier: "A/B/C"
 license_risk: "check"
-updated: "2026-12-28"
+updated: "2026-12-29"
 last_verified: "2026-12-28"
 review_due: '2027-06-28'
 source_kind: sourced
@@ -89,6 +89,6 @@ related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-photo-memoir","ai.pi
 - Qwen-Image 官方仓库：https://github.com/QwenLM/Qwen-Image
 - ACE-Step 官方仓库：https://github.com/ace-step/ACE-Step
 - Blender 官方网站：https://www.blender.org/
-- 模型许可总表：[本地模型与许可见证](/models/) · 管线总入口：[15 条管线与选型器](/pipelines/)
+- 模型许可总表：[本地模型与许可见证](/models/) · 管线总入口：[23 条管线与选型器](/pipelines/)
 
-> 状态说明：本页是逐站选型规范稿，候选、主选、降级与验收门槛已确定，但整片基线尚未实跑；页面不把规范稿冒充实测，实跑完成后会补日志与数字并更新状态。
+> 状态说明：本页已附本地实跑记录与可公开样片/分支（H3 主片按地域条款隔离的管线以公开分支与说明为准；主样片默认 16.8 秒标准证据剪辑，另见同首帧 5 秒 A/B 与图像模型分镜对照，P8 另有原创歌曲）；页面不把证据样片写成完整成片或实拍，完整成片与待补边界见本页与成片库标注。

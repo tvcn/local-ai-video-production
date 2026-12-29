@@ -7,6 +7,8 @@ summary: "Seedance wins on 4–30s, many references and editable shots. Kling wi
 lang: en
 slug: "models-seedance-kling"
 section: "models"
+formats: [narrative-short, vertical-drama, game-tech-trailer, music-video, animation-comic]
+stages: [generation, editing]
 type: "ai"
 level: "intermediate"
 deep_minutes: 9
@@ -16,7 +18,7 @@ source_url: "https://ai.tvcn.org/en/models/seedance-kling/"
 legacy_path: "/en/models/seedance-kling/"
 translation_key: "ai.models-seedance-kling"
 hero_eyebrow: "Tools & models / Model guide"
-updated: 2026-12-18
+updated: 2026-12-29
 review_due: '2027-06-18'
 source_kind: sourced
 last_verified: '2026-12-18'
@@ -103,14 +105,10 @@ Realistic, low saturation, no text/logo. 3 attempts each.
 | 30s test ×2 | ¥30–60 | With retries |
 | 4K test ×2 | ¥30–80 | Channel dependent |
 
-## Page basis
+## Page scope
 
+Scope (Seedance 2.5 vs Kling 4.0: 30 seconds, action, and character consistency): this page focuses on Seedance 2.5 and Kling 4.0 long takes, references and motion. Editorially updated on 29 December 2026. When checking prices, quotas or queues for “Seedance 2.5 vs Kling 4.0: 30 seconds, action, and character consistency”, use the 18 December 2026 check as a baseline and the official page as the live source; commercial licences and local run status for “Seedance 2.5 vs Kling 4.0: 30 seconds, action, and character consistency” follow the Model Atlas and the local model licence register as the single source of truth.
 
-
-- Version and date: for “Seedance 2.5 vs Kling 4.0: 30 seconds, action, and character consistency”, tool and model parameters were checked against official public pages and the cards here on 2026-12-18. Prices, quotas, queues and regional availability change, so re-check the official page before you run it (next review 2027-01-01).
-- License: each tool or model follows its own official licence and commercial terms; “free / open source / see official” is a finding label here, not a licensing conclusion.
-- Reproducibility: steps, prompts, settings and checklists are reproducible; platform queues, model versions and account quotas are not, so retest against the fix table.
-- Asset labels: “not AI-generated” marks real-shot samples; “official public page” marks official screenshots; unlabelled images are illustrative, not outputs tested on this page.
 ## Downloads
 
 - [Model test card](../../assets/templates/en/model-test-card.md) 18 rows
@@ -119,7 +117,7 @@ Realistic, low saturation, no text/logo. 3 attempts each.
 
 Read the model matrix at [/en/models/](index.md) for local/4K, or [/en/drama/](../../drama/en/index.md) to apply per shot.
 
-**相关阅读**
+**Related reading**
 
 - [Model matrix →](index.md)
 - [H3 →](h3.md)
@@ -133,7 +131,7 @@ A common misconception is reading the longest duration and highest resolution as
 
 For example, generate the same 8-second action shot—one actor running three steps and turning—in Seedance 2.5 and Kling 4.0; score identity, foot contact and turnaround smoothness from 1–5, and send the shot only to the model scoring at least 4 on identity and 3 on motion.
 
-**参考来源**（Sources; prices and availability follow the official page.）
+**Sources** (Sources; prices and availability follow the official page.)
 
 - [Seedance](https://www.seedance.tv/zh/seedance-2-5)
 - [Kling API](https://help.aliyun.com/zh/model-studio/kling-video-generation-api-reference/)

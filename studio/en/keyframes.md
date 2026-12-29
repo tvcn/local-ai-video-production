@@ -118,8 +118,8 @@ node scripts/run-comfy-workflow.mjs workflows/qwen-image-2512-t2i-1280x720.json 
 
 | Symptom | Cause | Fix first | Then |
 |---|---|---|---|
-| Lao Zhou gets glasses or a beard | Negative prompt lacks 眼镜/胡须, or q1 reused | Add 不戴眼镜、不留胡须 to positive and 眼镜、胡须 to negative | Rerun only that shot's keyframe; do not rerun the whole set |
-| S03 grows an old man in a headscarf | “Close-up” without an explicit no-person rule | Rewrite prompt to “only the brass lamp on the post, no people” | Put 人物、人影、人脸、老人 in the shot-specific negative |
+| Lao Zhou gets glasses or a beard | Negative prompt lacks the Chinese terms for glasses/beard, or q1 reused | Add “no glasses, no beard” to the positive prompt and “glasses, beard” to the negative | Rerun only that shot's keyframe; do not rerun the whole set |
+| S03 grows an old man in a headscarf | “Close-up” without an explicit no-person rule | Rewrite prompt to “only the brass lamp on the post, no people” | Exclude people, figures, faces and elderly men in the shot-specific negative |
 | S04 shows two lamps | Composition brought in a second light | Rewrite as “only one hung lamp on the post” | Inspect the frame before sending to video |
 | Faces drift between S01 and S05 | No character board used | Go back to the anchor board and copy its exact description | Use back view or over-shoulder where possible |
 | 24GB card runs out of memory | Image workflow and another workflow resident | Close idle ComfyUI workflows | Lower resolution or use a quantised build; record peak_vram_mib |

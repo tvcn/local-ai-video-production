@@ -24,7 +24,7 @@ related: [ai.studio-stack-hardware, ai.studio-stack-install, ai.studio-stack-mod
 本地 AI 出片卡住，九成不是“模型不够强”，而是**档位错配**：12GB 显存硬上 24GB 级视频模型，或者 32GB 统一内存的 Mac 选了 Windows 教程里的 CUDA 方案。这个选择器只做一件事：用 5 个问题把你归到 A / B / C 三档，给出推荐栈、禁止项和“必须先测项”。
 
 - 所有计算都在你的浏览器里完成，**不登录、不读设备、不上传**；结果只保存在本机 `localStorage`，也可以复制成分享链接发给同事。
-- 选型顺序固定：**先过“可免费商用”门槛 → 过门槛后画质/效果优先 → 同档看管线适配度、社区口碑与限制更少**。Apache-2.0 / MIT / BSD 作为随时可用的零条件降级；附条件免费商用（LTX-2.5、MiniMax H3、FLUX 3 Klein 等）必须逐项登记并在成片前复核；非商用/研究许可直接排除。按片型选完整管线见 [15 条本地 AI 视频管线](/pipelines/)。
+- 选型顺序固定：**先过“可免费商用”门槛 → 过门槛后画质/效果优先 → 同档看管线适配度、社区口碑与限制更少**。Apache-2.0 / MIT / BSD 作为随时可用的零条件降级；附条件免费商用（LTX-2.5、MiniMax H3、FLUX 3 Klein 等）必须逐项登记并在成片前复核；非商用/研究许可直接排除。按片型选完整管线见 [23 条本地 AI 视频管线](/pipelines/)。
 - 参考机主样片《渡口的灯》是 A 档实跑：Qwen-Image 2512 出 5 板 + 10 首帧，LTX-2.5 出 25 条 1280×704 take，Qwen3-TTS 0.6B 出 5 句旁白，ACE-Step 1.5 出配乐，numpy/scipy 自制 10 个音效，FFmpeg 导出 50 秒 1080p24 成片（−14.23 LUFS，QC 7/7）。
 
 <figure class="studio-figure" data-studio-figure="choose-flow">
@@ -49,6 +49,8 @@ related: [ai.studio-stack-hardware, ai.studio-stack-install, ai.studio-stack-mod
 | **A** | 24GB 显存（RTX 3090 / 4090 / 5090 Laptop 等），64GB 内存 | Qwen2.5 14B Q4_K_M（Apache-2.0，可选） | Qwen-Image 2512（Apache-2.0，峰值约 23.7GB） | 主选：LTX-2.5（附条件免费商用，<US$10M，全球无地域排除）；允许市场对白/口型：H3（<US$20M、非美欧英韩、署名）；零条件降级：Wan 2.2 5B（Apache-2.0） | Qwen3-TTS 0.6B CustomVoice（Apache-2.0，CPU）+ ACE-Step 1.5（MIT）+ faster-whisper small（MIT） |
 | **B** | 12–16GB 显存；Apple 芯片 32GB 统一内存 | Qwen2.5 7B Q4_K_M（16GB 可试 14B Q4） | 16GB 可试 Qwen-Image 2512 降分辨率/量化版；12GB 走云补位 | Wan 2.2 5B 576p / 720p（Apache-2.0） | Qwen3-TTS 0.6B CustomVoice（CPU 也能跑）+ ACE-Step 1.5（MIT）+ faster-whisper small |
 | **C** | 8GB 显存、核显、无独显或 Apple 16GB 内存 | 本地 Qwen2.5 3B/7B 写草稿，或云端 | 云端按许可自查 | 云端按许可自查；剪辑/字幕/声音仍可本地 | Qwen3-TTS（CPU）+ faster-whisper（CPU）+ FFmpeg 剪辑导出 |
+
+> **实测范围提醒**：这份推荐栈里只有 A 档的 RTX 5090 Laptop 24GB 有实跑读数；**B 档（12–16GB、Apple 32GB 统一内存）和 C 档（8GB 及以下）目前均为“待实测、仅选型建议”**，选择器给出的是按显存预算与许可条款推导的建议，不是实跑结论；未实测档位不写耗时与峰值数字。实测方法见<a href="../../studio/stack/hardware/">硬件页</a>的只读检测与待实测说明。
 
 **按质量排序的候选（过许可门槛后）**
 

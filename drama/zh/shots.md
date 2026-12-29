@@ -7,6 +7,8 @@ summary: "不要用一个模型硬扛 16 个镜头。对话、动作、空镜、
 lang: zh
 slug: "drama-shots"
 section: "drama"
+formats: [vertical-drama]
+stages: [generation]
 type: "ai"
 level: "advanced"
 deep_minutes: 19
@@ -16,7 +18,7 @@ source_url: "https://ai.tvcn.org/drama/shots/"
 legacy_path: "/drama/shots/"
 translation_key: "ai.drama-shots"
 hero_eyebrow: "短剧 / 任务页"
-updated: 2026-12-18
+updated: 2026-12-29
 review_due: '2027-06-18'
 source_kind: sourced
 last_verified: '2026-12-18'
@@ -130,10 +132,10 @@ H3 本地只有 768p，2K 走云；Seedance 4–30 秒，1080p 渠道要核实�
 
 ## 这一步用什么工具
 
-- **即梦 AI**（云） — Seedance 视频、图片、分镜、角色库 价格: 积分/会员；限制: 积分；高分辨率贵；功能随版本变 [工具卡](../../tools/zh/index.md#tool-tool.jimeng) used\_in P12, P13, P07, P23
-- **可灵 AI**（云） — Kling 视频、动作、对口型、续拍 价格: 积分/会员；限制: 积分贵；地区限制；4K分版本 [工具卡](../../tools/zh/index.md#tool-tool.kling) used\_in P08, P09, P23
-- **海螺 AI / MiniMax**（云） — H3 文生/图生/参考生、原生音频 价格: 按量/会员；限制: 15秒；2K托管；本地768p [工具卡](../../tools/zh/index.md#tool-tool.hailuo) used\_in P08, P22
-- **ComfyUI**（本地） — 本地图像/视频工作流、批量、私密 价格: 免费开源；限制: 要显卡/模型/节点；新手第一周痛苦 [工具卡](../../tools/zh/index.md#tool-tool.comfyui) used\_in P03, P21, P24
+- **即梦 AI**（云） — Seedance 视频、图片、分镜、角色库 价格: 积分/会员；限制: 积分；高分辨率贵；功能随版本变 [工具卡](../../tools/zh/index.md#tool-tool.jimeng)
+- **可灵 AI**（云） — Kling 视频、动作、对口型、续拍 价格: 积分/会员；限制: 积分贵；地区限制；4K分版本 [工具卡](../../tools/zh/index.md#tool-tool.kling)
+- **海螺 AI / MiniMax**（云） — H3 文生/图生/参考生、原生音频 价格: 按量/会员；限制: 15秒；2K托管；本地768p [工具卡](../../tools/zh/index.md#tool-tool.hailuo)
+- **ComfyUI**（本地） — 本地图像/视频工作流、批量、私密 价格: 免费开源；限制: 要显卡/模型/节点；新手第一周痛苦 [工具卡](../../tools/zh/index.md#tool-tool.comfyui)
 
 ## 这一步用什么模型
 
@@ -218,12 +220,8 @@ H3 本地只有 768p，2K 走云；Seedance 4–30 秒，1080p 渠道要核实�
 
 ## 本页口径
 
+口径（镜头生成：按镜头选模型，三遍法选条）：本页聚焦按镜头选模型与三遍选条法；编辑更新于 2026-12-29。围绕「镜头生成：按镜头选模型，三遍法选条」核对价格、额度与排队时，仍以 2026-12-18 的核对值为基线、官方页为准；「镜头生成：按镜头选模型，三遍法选条」涉及的商用许可与本地实跑状态，以「模型全景」和本地模型许可登记表为唯一真源。
 
-
-- 版本与日期：本页围绕“镜头生成：按镜头选模型，三遍法选条”列出的工具与模型参数，按 2026-12-18 核对官方公开页和页面卡片；价格、额度、排队与地区可用性会变，执行前再看官方页（下次复核 2027-01-01）。
-- 许可：工具/模型的许可与商用条款以官方页为准；页面里的“免费/开源/按官方”只是检索标签，不是授权结论。
-- 复现口径：步骤、提示词、参数与验收清单可复现；平台队列、模型版本与账号额度不可复现，结果按失败表复测。
-- 素材标识：实拍样片标注“非 AI 生成”；官方截图标注“官方公开页”；没有标注的图片是示意，不是本页实测输出。
 ## 本页下载物
 
 - [镜头批次记录.md](../../assets/templates/shots-record.md) 16 镜头批次表 + A/B/C + 成本/重试/连续性记录

@@ -9,14 +9,14 @@ pipeline_id: P1
 pipeline_order: 1
 pipeline_slug: scenery-atmosphere
 pipeline_group: visual
-pipeline_status: spec
+pipeline_status: evidence
 premium_stack: "LTX-2.5（A 档，<US$10M）+ Qwen-Image 2512 场景锚点 + MOSS-SoundEffect/自制环境声 + ACE-Step 1.5（可选）。"
 zero_stack: "Wan 2.2 5B + Qwen-Image 2512 + MOSS-SoundEffect/自制环境声 + ACE-Step 1.5，全程零附加条件。"
 budget_stack: "B 档用 Wan 2.2 5B 720p 或 HunyuanVideo 1.5（仅非欧美发布）；C 档用授权实拍/图库 + FFmpeg 运镜与环境声混音。"
 license_note: "LTX 需 <US$10M 并做 AI 披露；HunyuanVideo 1.5 排除 EU/UK/韩国且禁止用输出训练其他模型；Stable Audio 3 仅 <US$1M 且需注册；MOSS-SoundEffect 与 ACE-Step 1.5 为零条件首选。"
 hardware_tier: "A/B/C"
 license_risk: "check"
-updated: "2026-12-28"
+updated: "2026-12-29"
 last_verified: "2026-12-28"
 review_due: '2027-06-28'
 source_kind: sourced
@@ -89,6 +89,6 @@ related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-narrative-short","ai
 - Wan 2.2 官方仓库：https://github.com/Wan-Video/Wan2.2
 - HunyuanVideo 1.5 模型页：https://huggingface.co/tencent/HunyuanVideo-1.5
 - Qwen-Image 官方仓库：https://github.com/QwenLM/Qwen-Image
-- 模型许可总表：[本地模型与许可见证](/models/) · 管线总入口：[15 条管线与选型器](/pipelines/)
+- 模型许可总表：[本地模型与许可见证](/models/) · 管线总入口：[23 条管线与选型器](/pipelines/)
 
-> 状态说明：本页是逐站选型规范稿，候选、主选、降级与验收门槛已确定，但整片基线尚未实跑；页面不把规范稿冒充实测，实跑完成后会补日志与数字并更新状态。
+> 状态说明：本页已附本地实跑记录与可公开样片/分支（H3 主片按地域条款隔离的管线以公开分支与说明为准；主样片默认 16.8 秒标准证据剪辑，另见同首帧 5 秒 A/B 与图像模型分镜对照，P8 另有原创歌曲）；页面不把证据样片写成完整成片或实拍，完整成片与待补边界见本页与成片库标注。

@@ -7,6 +7,8 @@ summary: "A beauty film is not about a pretty model; it is about showing texture
 lang: en
 slug: "short-beauty-product"
 section: "short"
+formats: [product-ecommerce, talking-head-ugc]
+stages: [script, storyboard, keyframes, generation, editing, finish]
 type: "ai"
 level: "intermediate"
 deep_minutes: 10
@@ -16,7 +18,7 @@ source_url: "https://ai.tvcn.org/en/short/beauty-product/"
 legacy_path: "/en/short/beauty-product/"
 translation_key: "ai.short-beauty-product"
 hero_eyebrow: "Short-form / Category recipe"
-updated: 2026-12-18
+updated: 2026-12-29
 review_due: '2027-06-18'
 source_kind: sourced
 last_verified: '2026-12-18'
@@ -61,7 +63,7 @@ Side-back light shows cream structure better than flat front light; a solid card
 
 ## Copy-ready prompts / settings
 
-**质地特写提示词**
+**Texture close-up prompt (Chinese prompt example)**
 
 ```text
 9:16 竖屏，微距特写，干净手部，产品质地____（乳霜/精华/唇釉），动作：缓慢推开 2 厘米，侧逆光，纯色背景____，不要额外文字，不要改变包装形状，时长 5 秒。
@@ -93,19 +95,15 @@ Side-back light shows cream structure better than flat front light; a solid card
 | Generated pickups | 80-200 CNY | 2-3 texture shots |
 | Total | 80-300 CNY | 1-2 days |
 
-## Page basis
+## Page scope
 
+Scope (Beauty Product Short: Texture, Hands and Compliant Claims): this page focuses on texture, lighting and comparison shots for beauty spots. Editorially updated on 29 December 2026. When checking prices, quotas or queues for “Beauty Product Short: Texture, Hands and Compliant Claims”, use the 18 December 2026 check as a baseline and the official page as the live source; commercial licences and local run status for “Beauty Product Short: Texture, Hands and Compliant Claims” follow the Model Atlas and the local model licence register as the single source of truth.
 
-
-- Version and date: for “Beauty Product Short: Texture, Hands and Compliant Claims”, tool and model parameters were checked against official public pages and the cards here on 2026-12-18. Prices, quotas, queues and regional availability change, so re-check the official page before you run it (next review 2027-01-01).
-- License: each tool or model follows its own official licence and commercial terms; “free / open source / see official” is a finding label here, not a licensing conclusion.
-- Reproducibility: steps, prompts, settings and checklists are reproducible; platform queues, model versions and account quotas are not, so retest against the fix table.
-- Asset labels: “not AI-generated” marks real-shot samples; “official public page” marks official screenshots; unlabelled images are illustrative, not outputs tested on this page.
 ## Next
 
 After compliance passes, review the general product structure at /en/short/product/ or check specs at /en/deliver/export/.
 
-**相关阅读**
+**Related reading**
 
 - [Product video →](product.md)
 - [Talking head →](talking-head.md)
@@ -119,7 +117,7 @@ Common failures are warped product labels, hands passing through objects and bra
 
 For example, for a 15-second serum short, use a 4s texture pour, a 6s hand-spread close-up and a 5s bottle-and-label end card; generate 2 options for the pour, keep the one with no hand distortion, and check the claim wording against the approved list.
 
-**参考来源**（Sources; prices and availability follow the official page.）
+**Sources** (Sources; prices and availability follow the official page.)
 
 - [Runway official](https://docs.dev.runwayml.com/)
 - [Adobe](https://helpx.adobe.com/premiere-pro/user-guide.html)

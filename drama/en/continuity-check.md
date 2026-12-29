@@ -7,6 +7,8 @@ summary: "Mid-drama generations often flip clothing, hair or light direction. Us
 lang: en
 slug: "drama-continuity-check"
 section: "drama"
+formats: [vertical-drama]
+stages: [keyframes, generation, editing]
 type: "ai"
 level: "intermediate"
 deep_minutes: 11
@@ -16,7 +18,7 @@ source_url: "https://ai.tvcn.org/en/drama/continuity-check/"
 legacy_path: "/en/drama/continuity-check/"
 translation_key: "ai.drama-continuity-check"
 hero_eyebrow: "Drama / Continuity check"
-updated: 2026-12-18
+updated: 2026-12-29
 review_due: '2027-06-18'
 source_kind: sourced
 last_verified: '2026-12-18'
@@ -62,7 +64,7 @@ If A looks right and B looks left, the cut reads as a conversation. Write each e
 
 ## Copy-ready prompts / settings
 
-**统一光向提示词后缀**
+**Unified light-direction prompt suffix (Chinese prompt example)**
 
 ```text
 角色外观与参考图一致；主光来自画面左侧，背景窗在右侧；服装为____；发型为____；不要改变配饰；同一场景保持桌面道具位置不变。
@@ -94,19 +96,15 @@ If A looks right and B looks left, the cut reads as a conversation. Write each e
 | Checks and regens | about 20 percent | One variable per regen |
 | Total | 0-80 CNY | Excludes voice and edit |
 
-## Page basis
+## Page scope
 
+Scope (Character and Scene Continuity Check: No New Face in Shot 7): this page focuses on checking wardrobe, lighting, props and audio continuity across shots. Editorially updated on 29 December 2026. When checking prices, quotas or queues for “Character and Scene Continuity Check: No New Face in Shot 7”, use the 18 December 2026 check as a baseline and the official page as the live source; commercial licences and local run status for “Character and Scene Continuity Check: No New Face in Shot 7” follow the Model Atlas and the local model licence register as the single source of truth.
 
-
-- Version and date: for “Character and Scene Continuity Check: No New Face in Shot 7”, tool and model parameters were checked against official public pages and the cards here on 2026-12-18. Prices, quotas, queues and regional availability change, so re-check the official page before you run it (next review 2027-01-01).
-- License: each tool or model follows its own official licence and commercial terms; “free / open source / see official” is a finding label here, not a licensing conclusion.
-- Reproducibility: steps, prompts, settings and checklists are reproducible; platform queues, model versions and account quotas are not, so retest against the fix table.
-- Asset labels: “not AI-generated” marks real-shot samples; “official public page” marks official screenshots; unlabelled images are illustrative, not outputs tested on this page.
 ## Next
 
 Once continuity passes, add voice and lip sync at /en/drama/audio/ and rough-cut at /en/drama/edit/.
 
-**相关阅读**
+**Related reading**
 
 - [Character consistency →](character.md)
 - [Shot generation →](shots.md)
@@ -120,7 +118,7 @@ The common failure is character and screen-direction drift by shot 2; the miscon
 
 For example, in shot 7 of a 16-shot episode, compare the character's jacket zipper, the doorframe colour and the hairstyle against the shot-3 reference board; if 2 of 3 markers drift, regenerate shot 7 once with the reference image attached, and if it still drifts swap to a 2-second reaction close-up.
 
-**参考来源**（Sources; prices and availability follow the official page.）
+**Sources** (Sources; prices and availability follow the official page.)
 
 - [Kling official](https://kling.ai/quickstart/kling-4-model-user-guide)
 - [Runway official](https://docs.dev.runwayml.com/)

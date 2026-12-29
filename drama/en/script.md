@@ -7,6 +7,8 @@ summary: "A script is not finished when the prose is polished. It is finished wh
 lang: en
 slug: "drama-script"
 section: "drama"
+formats: [vertical-drama]
+stages: [story, script]
 type: "ai"
 level: "intermediate"
 deep_minutes: 40
@@ -16,7 +18,7 @@ source_url: "https://ai.tvcn.org/en/drama/script/"
 legacy_path: "/en/drama/script/"
 translation_key: "ai.drama-script"
 hero_eyebrow: "Drama / Task page"
-updated: 2026-12-18
+updated: 2026-12-29
 review_due: '2027-06-18'
 source_kind: sourced
 last_verified: '2026-12-18'
@@ -230,14 +232,10 @@ Preserve the relationship-changing purpose of each line. Delete what the picture
 | Timed read | ¥0 | Self-recording or a friend's retelling |
 | Revision | 1–2 hours | Task budget including one read and one retelling; not measured labour |
 
-## Page basis
+## Page scope
 
+Scope (Write a 90-second script that can actually be shot): this page focuses on a one-line logline and a five-beat 90-second script. Editorially updated on 29 December 2026. When checking prices, quotas or queues for “Write a 90-second script that can actually be shot”, use the 18 December 2026 check as a baseline and the official page as the live source; commercial licences and local run status for “Write a 90-second script that can actually be shot” follow the Model Atlas and the local model licence register as the single source of truth.
 
-
-- Date and version: tool and model parameters for “Write a 90-second script that can actually be shot” rest on official public pages and the cards here, checked 2026-12-18; prices, quotas, queues and regional availability change, so re-check the official page before use (next review 2027-01-01).
-- License: the official page sets the licence and commercial terms for each tool or model; “free / open source / see official” is a finding label, not a licensing conclusion.
-- Reproducibility: the steps, prompts, settings and acceptance checks are reproducible; platform queues, model versions and account quotas are not, so retest against the fix table.
-- Asset labels: “not AI-generated” means real-shot sample, “official public page” means official screenshot, and images without a label are illustrative, not outputs tested on this page.
 ## Downloads
 
 - [English script task record](../../assets/templates/en/script-record.md) Prerequisites, fixed facts, five beats, sixteen rows, timing, faults and acceptance
@@ -247,13 +245,13 @@ Preserve the relationship-changing purpose of each line. Delete what the picture
 
 Take the accepted `script-record` to [/drama/storyboard/](../zh/storyboard.md). Keep S01–S16, facts and dialogue unchanged; add only coverage, references, routing and status.
 
-**相关阅读**
+**Related reading**
 
 - [Drama hub →](index.md)
 - [Storyboard →](../zh/storyboard.md)
 - [Character →](../zh/character.md)
 - [Shots →](../zh/shots.md)
 
-**参考来源**（Sources; prices and availability follow the official page.）
+**Sources** (Sources; prices and availability follow the official page.)
 
 - [Doubao](https://www.doubao.com/)

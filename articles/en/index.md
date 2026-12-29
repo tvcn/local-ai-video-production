@@ -2,70 +2,86 @@
 related: [ai.start-route.en, ai.models.en, ai.deliver-export.en]
 price_checked: '2026-12-18'
 price_review_due: '2027-01-01'
-title: "All pages"
-summary: "Every AI video page, grouped by task line."
+title: "All pages: where to start reading"
+summary: "A complete map of AI Video: watch six full films and 15 local pipelines first, then dive into 16 columns. Every older column article now carries format and station tags and links back to its pipeline and licence register."
 lang: en
 slug: "articles"
 section: "articles"
+formats: [narrative-short, brand-corporate, product-ecommerce, talking-head-ugc, vertical-drama, kids-storybook, animation-comic, music-video, explainer-tutorial, documentary-archive, photo-memoir, motion-graphics-loop, game-tech-trailer, public-service]
+stages: [initiation, story, script, storyboard, keyframes, sound, generation, editing, finish, delivery]
 type: "ai"
-level: "intermediate"
-deep_minutes: 8
+level: "beginner"
+deep_minutes: 4
 diagram: ""
 license: "CC BY-SA 4.0"
 source_url: "https://ai.tvcn.org/en/articles/"
 legacy_path: "/en/articles/"
 translation_key: "ai.articles"
-hero_eyebrow: "INDEX / AI"
-updated: 2026-12-18
-review_due: '2027-06-18'
-source_kind: editorial
-last_verified: '2026-12-18'
-task: {}
-meta: []
+hero_eyebrow: "Article index / learning map"
+updated: 2026-12-29
+review_due: '2027-06-29'
+source_kind: sourced
+last_verified: '2026-12-29'
+task: {"Output":"Find the next page to read or the first pipeline to run.","Time":"4 minutes","Cost":"Free","Level":"Beginner","Not for":"People who already know their format; open that pipeline and start."}
+meta: ["Index page","TVCN AI Desk","Edited 2026-12-29"]
 ---
-## Start here
+## Start with the answer: watch, pick, make, look up
 
-- [Pick your first AI video route in 10 minutes](../../start/en/route.md) Starter path
-- [Hardware and budget: cloud, local or hybrid](../../start/en/budget.md) Decision page
-- [Client Brief Breakdown: One Page Decides the Deliverable](../../start/en/client-brief.md) Pre-production
-- [Commercial Use and Rights Check for AI Video](../../start/en/rights-clearance.md) Rights check
+First-time visitors should not start at the bottom of an old column. Watch one of the [six full films](https://ai.tvcn.org/en/films/) to calibrate what finished means, pick a route from the [15 pipelines](https://ai.tvcn.org/en/pipelines/) by format, run one five-second test shot, then use columns for troubleshooting.
 
-## Tools & models
+## Stop one: films and selectors
 
-- [21 AI video tools: what each one is actually for](../../tools/en/index.md) Tool hub
-- [13 video models and 6 image models: pick by shot, not by leaderboard](../../models/en/index.md) Model hub
-- [ComfyUI for video: install order, first 5s, and when to stop](../../tools/en/comfyui.md) Tool guide
-- [MiniMax H3: native audio, 9 references, and the 2K cloud line](../../models/en/h3.md) Model guide
-- [Seedance 2.5 vs Kling 4.0: 30 seconds, action, and character consistency](../../models/en/seedance-kling.md) Model guide
-- [AI lab: three demo recipes + a 10-second tool picker](../../lab/en/index.md) Interactive lab
-- [AI Voice and Voice Cloning Limits: What Is Usable](../../knowledge/en/ai-voice.md) Tool boundary
-- [AI Subtitles and Translation Delivery: Five Checks After Auto-Generation](../../knowledge/en/subtitles.md) Delivery skill
+| Entry | What it holds | When to open it |
+| --- | --- | --- |
+| [Full films · /en/films/](https://ai.tvcn.org/en/films/) | Six 36–64s local films: P3 bilingual ad, P8 48s MV, two P5 vertical episodes, P0 alternate ending | To see what done looks like |
+| [Pipelines · /en/pipelines/](https://ai.tvcn.org/en/pipelines/) | 15 local pipelines, four-step selector, ten stations each | You have a format idea and need primary picks and gates |
+| [Same-scene A/B · /en/pipelines/compare/](https://ai.tvcn.org/en/pipelines/compare/) | Same-frame flagship comparisons and branch evidence | You are weighing LTX-2.5 against MiniMax H3 |
+| [Studio · /en/studio/](https://ai.tvcn.org/en/studio/) | Ten stations on The Ferry Lamp, tier chooser, film pack | First time learning a full workflow |
+| [Model Atlas · /en/models/](https://ai.tvcn.org/en/models/) | Candidates, licence conditions, run status and fallbacks | Before purchase or release to verify free commercial use |
 
-## Drama
+## Stop two: 16 columns in depth
 
-- [Make a 90-second AI drama with one person](../../drama/en/index.md) Task hub
-- [Write a 90-second script that can actually be shot](../../drama/en/script.md) Task page
-- [Build a 16-row storyboard that generation and edit can share](../../drama/en/storyboard.md) Task page
-- [Build a character reference pack that survives sixteen shots](../../drama/en/character.md) Task page
-- [Generate sixteen usable shots with three passes and a retry cap](../../drama/en/shots.md) Task page
-- [Build dialogue, lip sync and a four-track mix in the right order](../../drama/en/audio.md) Task page
-- [Cut sixteen clips into a 90-second episode that survives delivery](../../drama/en/edit.md) Task page
-- [Vertical Drama Hook: Conflict First, Context Second](../../drama/en/vertical-hook.md) Drama craft
-- [Character and Scene Continuity Check: No New Face in Shot 7](../../drama/en/continuity-check.md) Continuity check
+| Column | What it answers | Entry |
+| --- | --- | --- |
+| Start and route | 10-minute route picker, local setup and first GPU decision | [Start](https://ai.tvcn.org/en/start/) |
+| Drama | Story, script, storyboard, shot generation and character consistency | [Drama](https://ai.tvcn.org/en/drama/) |
+| Short video | 15-second structure, talking head, product and vertical rhythm | [Short](https://ai.tvcn.org/en/short/) |
+| Workflow | Ten-station collaboration, file management, local/cloud split | [Workflow](https://ai.tvcn.org/en/workflow/) |
+| Models | Model comparisons, licence analysis, local runs and selection | [Models](https://ai.tvcn.org/en/models/) |
+| Tools | Local deployment, ComfyUI, FFmpeg and self-checks | [Tools](https://ai.tvcn.org/en/tools/) |
+| Brand / mood film | Empty shots, B-roll, one grade and a 38s commercial case | [Brand](https://ai.tvcn.org/en/brand/) |
+| Explainer / tutorial | Screen capture, analogy inserts, narration and subtitle sync | [Explainer](https://ai.tvcn.org/en/explainer/) |
+| Music video | Song-first workflow, section structure and the Last Tram case | [Music video](https://ai.tvcn.org/en/music-video/) |
+| Travel and space | Route logic, location anchors and a six-shot structure | [Travel](https://ai.tvcn.org/en/travel/) |
+| Fix | Morphing, subtitle drift, licences and common breakages | [Fix](https://ai.tvcn.org/en/fix/) |
+| Knowledge | Terms, principles, visual grammar and workflow concepts | [Knowledge](https://ai.tvcn.org/en/knowledge/) |
+| Delivery and export | Platform specs, encoding, naming, VTT and delivery pack | [Delivery](https://ai.tvcn.org/en/deliver/) |
+| AI Lab | Three tested recipes and a ten-second tool picker | [Lab](https://ai.tvcn.org/en/lab/) |
+| About | Editorial standards, evidence tiers, bilingual status and corrections | [About](https://ai.tvcn.org/en/about/) |
+| Changelog | Version changes, new runs and fixes | [Updates](https://ai.tvcn.org/en/updates/) |
 
-## Short-form
+## How columns relate to pipelines
 
-- [Your first 15-second vertical video](../../short/en/15s.md) Task guide
-- [Short-form AI video: 15s, product and talking-head recipes](../../short/en/index.md) Format hub
-- [Product ad: preserve the bottle, label and material](../../short/en/product.md) Task guide
-- [Talking head: clear rights first, script before avatar](../../short/en/talking-head.md) Task guide
-- [Beauty Product Short: Texture, Hands and Compliant Claims](../../short/en/beauty-product.md) Category recipe
-- [Restaurant Dish Short: Steam, Colour and Menu Consistency](../../short/en/food-menu.md) Category recipe
+Older columns do not compete with pipelines. Each column article links back to its pipeline or format page and carries `formats` and `stages` tags in frontmatter; the [15 format guides](https://tvcn.org/en/formats/) and [10 station pages](https://tvcn.org/en/stages/) in turn reference the matching AI deep reads. Read the pipeline prescription and gates first, then use columns as dictionary, case book and troubleshooting manual.
 
-## Fix & deliver
+## Search and navigation
 
-- [Export, platform specs and 12-point QC](../../deliver/en/export.md) Delivery guide
-- [AI video fix desk: hands, faces, flicker, text and sync](../../fix/en/index.md) Symptom desk
-- [Compression and Recompression Softness: Diagnose Before Export](../../fix/en/compression.md) Troubleshooting
-- [Watermark, Copyright and Asset Provenance Troubleshooting](../../fix/en/watermark-license.md) Troubleshooting
-- [Small-Team Review and Version Naming: One 30-Minute Revision Loop](../../workflow/en/team-review.md) Team workflow
+- Site search filters by format, station, difficulty and keyword: [open search](https://ai.tvcn.org/en/search/).
+- Chinese readers can start from [完整成片](https://ai.tvcn.org/films/), [本地管线](https://ai.tvcn.org/pipelines/) or [文章索引](https://ai.tvcn.org/articles/).
+- Every page ends with next steps and related reading.
+
+## Checks for a first visit
+
+- [ ] Opened at least one full film and know the format and runtime you want.
+- [ ] Picked one pipeline and checked whether its primary models' licences fit your entity.
+- [ ] Found one matching column article and know where to troubleshoot next.
+- [ ] Know the difference between the price baseline (18 December 2026) and local run data (29 December 2026), and will re-check official pages before decisions.
+
+## Sources
+
+- [15 format guides (TVCN main site)](https://tvcn.org/en/formats/)
+- [10 station pages (TVCN main site)](https://tvcn.org/en/stages/)
+- [Qwen3-ForcedAligner / Qwen3-ASR official repository](https://github.com/QwenLM/Qwen3-ASR)
+- [LTX model licence](https://ltx.io/model/license)
+
+Index updated on 29 December 2026; link checks run in the full site audit. Report broken entries through an issue in the open content repository.

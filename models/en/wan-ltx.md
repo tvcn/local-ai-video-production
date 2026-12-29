@@ -7,6 +7,8 @@ summary: "Local video is not one model to rule them all. Wan 2.2 5B is the entry
 lang: en
 slug: "models-wan-ltx"
 section: "models"
+formats: [scenery-atmosphere, narrative-short, documentary-archive, vertical-drama, motion-graphics-loop]
+stages: [generation, editing, finish]
 type: "ai"
 level: "advanced"
 deep_minutes: 10
@@ -16,7 +18,7 @@ source_url: "https://ai.tvcn.org/en/models/wan-ltx/"
 legacy_path: "/en/models/wan-ltx/"
 translation_key: "ai.models-wan-ltx"
 hero_eyebrow: "Tools & models / Model deep dive"
-updated: 2026-12-18
+updated: 2026-12-29
 review_due: '2027-06-18'
 source_kind: sourced
 last_verified: '2026-12-18'
@@ -141,10 +143,7 @@ Result: usable / rejected / failure type: ____
 
 ## Page scope
 
-- Versions and dates: tool and model parameters were checked against official public pages and cards on 2026-12-18; prices, quotas, queues and regional availability change, so check the official page before you run.
-- Licensing: commercial terms for tools and models follow the official pages; labels such as "free / open / official" are search tags, not a licence conclusion.
-- Reproducibility: steps, prompts, parameters and checklists can be reproduced; platform queues, model versions and account quotas cannot, so retest against the fix table.
-- Media labels: live-action samples are marked "not AI-generated"; official screenshots are marked "official public page"; unlabelled images are illustrative, not outputs from this page.
+Scope (Wan, LTX or Hunyuan: choosing local, long-take and 4K models): this page focuses on Wan 2.2 and LTX-2.5 local generation, long takes and VRAM floors. Editorially updated on 29 December 2026. When checking prices, quotas or queues for “Wan, LTX or Hunyuan: choosing local, long-take and 4K models”, use the 18 December 2026 check as a baseline and the official page as the live source; commercial licences and local run status for “Wan, LTX or Hunyuan: choosing local, long-take and 4K models” follow the Model Atlas and the local model licence register as the single source of truth.
 
 ## Downloads
 

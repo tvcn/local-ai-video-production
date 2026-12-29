@@ -7,6 +7,8 @@ summary: "When an unknown watermark appears, a licence expires or a client asks 
 lang: en
 slug: "fix-watermark-license"
 section: "fix"
+formats: [narrative-short, scenery-atmosphere, brand-corporate, product-ecommerce, talking-head-ugc, vertical-drama, kids-storybook, animation-comic, music-video, explainer-tutorial, documentary-archive, photo-memoir, motion-graphics-loop, game-tech-trailer, public-service]
+stages: [initiation, delivery]
 type: "ai"
 level: "intermediate"
 deep_minutes: 10
@@ -16,7 +18,7 @@ source_url: "https://ai.tvcn.org/en/fix/watermark-license/"
 legacy_path: "/en/fix/watermark-license/"
 translation_key: "ai.fix-watermark-license"
 hero_eyebrow: "Fix & deliver / Troubleshooting"
-updated: 2026-12-18
+updated: 2026-12-29
 review_due: '2027-06-18'
 source_kind: sourced
 last_verified: '2026-12-18'
@@ -60,7 +62,7 @@ Screenshot the timeline, asset paths and generation record before replacing anyt
 
 ## Copy-ready prompts / settings
 
-**素材溯源表字段**
+**Asset provenance table fields**
 
 ```text
 时间码 | 画面描述 | 文件路径 | 来源链接 | 许可 | 是否可商用 | 替换状态 | 证据截图
@@ -92,19 +94,15 @@ Screenshot the timeline, asset paths and generation record before replacing anyt
 | Re-export | 10 minutes | Free locally |
 | Total | 0-200 CNY | 30-60 minutes |
 
-## Page basis
+## Page scope
 
+Scope (Watermark, Copyright and Asset Provenance Troubleshooting): this page focuses on watermark boundaries, licence verification and commercial alternatives. Editorially updated on 29 December 2026. When checking prices, quotas or queues for “Watermark, Copyright and Asset Provenance Troubleshooting”, use the 18 December 2026 check as a baseline and the official page as the live source; commercial licences and local run status for “Watermark, Copyright and Asset Provenance Troubleshooting” follow the Model Atlas and the local model licence register as the single source of truth.
 
-
-- Version check: “Watermark, Copyright and Asset Provenance Troubleshooting” draws on tool and model details verified on 2026-12-18 from official public pages and cards; prices, quotas, queues and regional availability move, so consult the official page before you start (next review 2027-01-01).
-- License: tool and model licences and commercial terms follow the official pages; “free / open source / see official” is only a search label and not a licensing conclusion.
-- Reproducibility: steps, prompts, parameters and checklists can be reproduced; platform queues, model versions and account quotas cannot, so retest with the failure table.
-- Asset labels: “not AI-generated” marks real-shot samples, “official public page” marks official screenshots; unlabelled images are illustrative, not outputs tested on this page.
 ## Next
 
 Once provenance passes, finish at /en/deliver/export/ or build a pre-release habit at /en/start/rights-clearance/.
 
-**相关阅读**
+**Related reading**
 
 - [Rights check →](../../start/en/rights-clearance.md)
 - [Export & QC →](../../deliver/en/export.md)
@@ -118,7 +116,7 @@ A common misconception is compressing or sharpening harder when the picture look
 
 For example, when a client-supplied clip shows a stock watermark at 0:02, trace its source page and check the licence record and music sheet before editing; if any of the 3 documents is missing, keep the clip out of the cut and log the request in the asset sheet.
 
-**参考来源**（Sources; prices and availability follow the official page.）
+**Sources** (Sources; prices and availability follow the official page.)
 
 - [Creative Commons](https://creativecommons.org/licenses/)
 - [Wikimedia Commons](https://commons.wikimedia.org/wiki/Commons:Licensing)

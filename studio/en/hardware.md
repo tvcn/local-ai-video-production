@@ -48,6 +48,8 @@ related: [ai.studio-choose, ai.studio-stack-install, ai.studio-stack-models, ai.
 | 16GB | Qwen2.5 14B Q4_K_M | Qwen-Image 2512 lower-res/quantised | Wan 2.2 5B at 576p/720p | Tier B comfort |
 | 24GB | Qwen2.5 14B Q4_K_M | Qwen-Image 2512 (peak ~23.7GB) | LTX-2.5 (peak ~23.9GB) or Wan 2.2 5B | Tier A; one video workflow at a time |
 
+> **What has actually been measured (2026-12-28)**: only tier A on the RTX 5090 Laptop 24GB reference machine has full run readings (peak VRAM and timings are in “reference machine readings” below). **The 8GB, 12GB, 16GB and Apple unified-memory tiers have not been run and are explicitly “pending measurement — selection advice only”**: the model stacks, resolutions and “try / not advised” labels above are recommendations based on VRAM budgets and licence terms, not measured results. We publish no timing or peak-VRAM figures for tiers we have not run, and do not estimate them. When that hardware is available, run the read-only check and one shortest test clip first, add `peak_vram_mib` and timing to `hardware-log.md`, and only then treat the tier as measured.
+
 ## Operating systems
 
 - **Windows 11 + NVIDIA**: tutorial main line, fullest CUDA support. Reference: driver 621.47, FFmpeg 9.0.1, ComfyUI 0.50.0, Node v26.8.1.

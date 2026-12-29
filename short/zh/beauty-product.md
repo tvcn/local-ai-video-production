@@ -7,6 +7,8 @@ summary: "美妆片的核心不是漂亮模特，而是让观众看清质地、�
 lang: zh
 slug: "short-beauty-product"
 section: "short"
+formats: [product-ecommerce, talking-head-ugc]
+stages: [script, storyboard, keyframes, generation, editing, finish]
 type: "ai"
 level: "beginner"
 deep_minutes: 7
@@ -16,7 +18,7 @@ source_url: "https://ai.tvcn.org/short/beauty-product/"
 legacy_path: "/short/beauty-product/"
 translation_key: "ai.short-beauty-product"
 hero_eyebrow: "短视频 / 品类配方"
-updated: 2026-12-18
+updated: 2026-12-29
 review_due: '2027-06-18'
 source_kind: sourced
 last_verified: '2026-12-18'
@@ -52,9 +54,9 @@ meta: ["品类配方","TVCN AI Desk","编辑 2026-12-18"]
 
 ## 这一步用什么工具
 
-- **即梦 AI**（云） — Seedance 视频、图片、分镜、角色库 价格: 积分/会员；限制: 积分；高分辨率贵；功能随版本变 [工具卡](../../tools/zh/index.md#tool-tool.jimeng) used\_in P12, P13, P07, P23
-- **Runway**（云） — Gen-4.5 电影感、Aleph 编辑、B-roll 价格: $0.12/秒起；限制: 2-10秒、720p、无原生音频 [工具卡](../../tools/zh/index.md#tool-tool.runway) used\_in P15, P16
-- **剪映专业版**（桌面） — 剪辑、字幕、音频、AI文字成片、智能粗剪、长改短 价格: 免费+会员；限制: 高级AI/素材会员；复杂调色弱 [工具卡](../../tools/zh/index.md#tool-tool.jianying) used\_in P10, P12, P13, P25, P27
+- **即梦 AI**（云） — Seedance 视频、图片、分镜、角色库 价格: 积分/会员；限制: 积分；高分辨率贵；功能随版本变 [工具卡](../../tools/zh/index.md#tool-tool.jimeng)
+- **Runway**（云） — Gen-4.5 电影感、Aleph 编辑、B-roll 价格: $0.12/秒起；限制: 2-10秒、720p、无原生音频 [工具卡](../../tools/zh/index.md#tool-tool.runway)
+- **剪映专业版**（桌面） — 剪辑、字幕、音频、AI文字成片、智能粗剪、长改短 价格: 免费+会员；限制: 高级AI/素材会员；复杂调色弱 [工具卡](../../tools/zh/index.md#tool-tool.jianying)
 
 ## 这一步用什么模型
 
@@ -107,12 +109,8 @@ meta: ["品类配方","TVCN AI Desk","编辑 2026-12-18"]
 
 ## 本页口径
 
+口径（美妆产品短片：质地、手部与合规用词）：本页聚焦美妆产品短视频的质地、光效与对比镜头；编辑更新于 2026-12-29。围绕「美妆产品短片：质地、手部与合规用词」核对价格、额度与排队时，仍以 2026-12-18 的核对值为基线、官方页为准；「美妆产品短片：质地、手部与合规用词」涉及的商用许可与本地实跑状态，以「模型全景」和本地模型许可登记表为唯一真源。
 
-
-- 日期与版本：关于“美妆产品短片：质地、手部与合规用词”的工具/模型参数，以 2026-12-18 核对的官方公开页和页面卡片为基线；价格、额度、排队与地区可用性会变，执行前再看官方页（下次复核 2027-01-01）。
-- 许可：工具/模型的商用与许可条款以官方页面为准；本页“免费/开源/按官方”只是检索标签，不是授权结论。
-- 复现口径：步骤、提示词、参数、验收清单可复现；平台队列、模型版本、账号额度不可复现，结果按失败表复测。
-- 素材标识：实拍样片标注“非 AI 生成”，官方截图标注“官方公开页”，没有标注的图片属于示意，不是本页实测输出。
 ## 下一步
 
 美妆片过审后，去 /short/product/ 看更通用的产品片结构，或去 /deliver/export/ 核对平台规格。

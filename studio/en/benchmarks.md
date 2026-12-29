@@ -63,7 +63,7 @@ The reference machine ran all ten stations of *The Ferry Lamp* on 2026-12-27. Ev
 | Loudness range | Reported, no hard gate | LRA 6.40 (dynamic pass2 6.20) | Recorded |
 | Subtitles | 5 cards matching VO timing | 5 cards, 394 bytes, error ≤ 0.11 s | Pass |
 | QC total | 7 / 7 | 7 / 7 | Pass |
-| ASR check | All five VO lines appear | 5 / 5; two homophones (“找到岸→找到暗”, “桥通了→瞧通了”) | Pass, subtitles not changed |
+| ASR check | All five VO lines appear | 5 / 5; two Mandarin near-homophones (“reach the shore” vs “find the dark”) | Pass, subtitles not changed |
 
 **Trade-offs**
 

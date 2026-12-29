@@ -9,14 +9,14 @@ pipeline_id: P14
 pipeline_order: 14
 pipeline_slug: public-service
 pipeline_group: visual
-pipeline_status: spec
+pipeline_status: evidence
 premium_stack: "真实素材/实拍 + Inkscape SVG 信息图 + Qwen3-TTS 0.6B 稳重旁白 + ACE-Step 1.5 克制配乐 + Wan 2.2 5B 情景空镜；可选 LTX-2.5（<US$10M）。"
 zero_stack: "Wan 2.2 5B（Apache-2.0）+ Qwen3-TTS 0.6B + ACE-Step 1.5 + Inkscape/SVG + 授权实拍，零附加条件。"
 budget_stack: "B 档：Wan 2.2 5B + 机构现有实拍/图库 + SVG 信息图；C 档：纯信息图 + 文字卡 + 旁白，适合快速多语言版本。"
 license_note: "Wan 2.2、Qwen3-TTS、ACE-Step 1.5（MIT）、Inkscape 可商用；SeedVR2 修复旧照为 Apache-2.0；绝不用 AI 生成官方徽章、公文、领导肖像或真实机构画面；音乐/字体/图库须有授权。"
 hardware_tier: "A/B/C"
 license_risk: "check"
-updated: "2026-12-28"
+updated: "2026-12-29"
 last_verified: "2026-12-28"
 review_due: '2027-06-28'
 source_kind: sourced
@@ -89,6 +89,6 @@ related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-game-tech-trailer"]
 - Qwen3-TTS 官方仓库：https://github.com/QwenLM/Qwen3-TTS
 - ACE-Step 官方仓库：https://github.com/ace-step/ACE-Step
 - SeedVR2 项目页：https://github.com/ByteDance-Seed/SeedVR
-- 模型许可总表：[本地模型与许可见证](/models/) · 管线总入口：[15 条管线与选型器](/pipelines/)
+- 模型许可总表：[本地模型与许可见证](/models/) · 管线总入口：[23 条管线与选型器](/pipelines/)
 
-> 状态说明：本页是逐站选型规范稿，候选、主选、降级与验收门槛已确定，但整片基线尚未实跑；页面不把规范稿冒充实测，实跑完成后会补日志与数字并更新状态。
+> 状态说明：本页已附本地实跑记录与可公开样片/分支（H3 主片按地域条款隔离的管线以公开分支与说明为准；主样片默认 16.8 秒标准证据剪辑，另见同首帧 5 秒 A/B 与图像模型分镜对照，P8 另有原创歌曲）；页面不把证据样片写成完整成片或实拍，完整成片与待补边界见本页与成片库标注。

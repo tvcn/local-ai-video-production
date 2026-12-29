@@ -7,6 +7,8 @@ summary: "工具能生成，不等于能商用。发布前把账号套餐、模�
 lang: zh
 slug: "start-rights-clearance"
 section: "start"
+formats: [narrative-short, scenery-atmosphere, brand-corporate, product-ecommerce, talking-head-ugc, vertical-drama, kids-storybook, animation-comic, music-video, explainer-tutorial, documentary-archive, photo-memoir, motion-graphics-loop, game-tech-trailer, public-service]
+stages: [initiation, sound, delivery]
 type: "ai"
 level: "beginner"
 deep_minutes: 7
@@ -16,7 +18,7 @@ source_url: "https://ai.tvcn.org/start/rights-clearance/"
 legacy_path: "/start/rights-clearance/"
 translation_key: "ai.start-rights-clearance"
 hero_eyebrow: "开始 / 合规前置"
-updated: 2026-12-18
+updated: 2026-12-29
 review_due: '2027-06-18'
 source_kind: sourced
 last_verified: '2026-12-18'
@@ -53,9 +55,9 @@ meta: ["合规前置","TVCN AI Desk","编辑 2026-12-18"]
 
 ## 这一步用什么工具
 
-- **Runway**（云） — Gen-4.5 电影感、Aleph 编辑、B-roll 价格: $0.12/秒起；限制: 2-10秒、720p、无原生音频 [工具卡](../../tools/zh/index.md#tool-tool.runway) used\_in P15, P16
-- **可灵 AI**（云） — Kling 视频、动作、对口型、续拍 价格: 积分/会员；限制: 积分贵；地区限制；4K分版本 [工具卡](../../tools/zh/index.md#tool-tool.kling) used\_in P08, P09, P23
-- **ElevenLabs**（云） — 配音、克隆、多语言 价格: 字符/订阅；限制: 克隆授权；情绪有限；按字符 [工具卡](../../tools/zh/index.md#tool-tool.elevenlabs) used\_in P09, P14
+- **Runway**（云） — Gen-4.5 电影感、Aleph 编辑、B-roll 价格: $0.12/秒起；限制: 2-10秒、720p、无原生音频 [工具卡](../../tools/zh/index.md#tool-tool.runway)
+- **可灵 AI**（云） — Kling 视频、动作、对口型、续拍 价格: 积分/会员；限制: 积分贵；地区限制；4K分版本 [工具卡](../../tools/zh/index.md#tool-tool.kling)
+- **ElevenLabs**（云） — 配音、克隆、多语言 价格: 字符/订阅；限制: 克隆授权；情绪有限；按字符 [工具卡](../../tools/zh/index.md#tool-tool.elevenlabs)
 
 ## 这一步用什么模型
 
@@ -108,12 +110,8 @@ meta: ["合规前置","TVCN AI Desk","编辑 2026-12-18"]
 
 ## 本页口径
 
+口径（AI 视频商用与授权核对：发布前先过 6 项）：本页聚焦商用授权、肖像、字体与音乐许可核对；编辑更新于 2026-12-29。围绕「AI 视频商用与授权核对：发布前先过 6 项」核对价格、额度与排队时，仍以 2026-12-18 的核对值为基线、官方页为准；「AI 视频商用与授权核对：发布前先过 6 项」涉及的商用许可与本地实跑状态，以「模型全景」和本地模型许可登记表为唯一真源。
 
-
-- 版本与日期：本页围绕“AI 视频商用与授权核对：发布前先过 6 项”列出的工具与模型参数，按 2026-12-18 核对官方公开页和页面卡片；价格、额度、排队与地区可用性会变，执行前再看官方页（下次复核 2027-01-01）。
-- 许可：工具/模型的许可与商用条款以官方页为准；页面里的“免费/开源/按官方”只是检索标签，不是授权结论。
-- 复现口径：步骤、提示词、参数与验收清单可复现；平台队列、模型版本与账号额度不可复现，结果按失败表复测。
-- 素材标识：实拍样片标注“非 AI 生成”；官方截图标注“官方公开页”；没有标注的图片是示意，不是本页实测输出。
 ## 下一步
 
 确认授权后，去 /deliver/export/ 做导出规格检查，或去 /fix/ 处理画面问题。

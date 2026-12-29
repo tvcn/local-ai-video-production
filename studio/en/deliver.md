@@ -147,7 +147,7 @@ Compress-Archive -Path 00_brief,01_story,02_script,03_storyboard,04_keyframes,05
 | README, manifest, ledger check | About 15 min |
 | Zip + hash | 1–2 min for 72 MiB locally |
 | GPU-only compute for the whole film | 1,744.2 s ≈ 29.1 min |
-| Peak VRAM | 23,936 MiB (LTX stage) |
+| Peak VRAM | 23,936 MiB (LTX stage, on the RTX 5090 Laptop 24GB reference machine) |
 | Money | 0 CNY |
 
 ## Sources and next step

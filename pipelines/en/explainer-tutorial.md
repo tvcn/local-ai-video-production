@@ -9,14 +9,14 @@ pipeline_id: P9
 pipeline_order: 9
 pipeline_slug: explainer-tutorial
 pipeline_group: music
-pipeline_status: spec
+pipeline_status: evidence
 premium_stack: "Real screen capture + Inkscape SVG diagrams + Qwen-Image 2512 concept illustrations + Qwen3-TTS 0.6B narration (CosyVoice 3 for English) + light ACE-Step 1.5 score."
 zero_stack: "Screen capture/SVG/Blender + Qwen-Image 2512 or Z-Image Turbo illustrations + Qwen3-TTS 0.6B + ACE-Step 1.5; zero extra conditions."
 budget_stack: "Tier B adds Z-Image Turbo drafts and a few Wan 2.2 5B B-roll shots; tier C uses only screen capture, SVG diagrams, narration and FFmpeg with no video diffusion."
 license_note: "Qwen-Image, Z-Image, Qwen3-TTS, ACE-Step 1.5 (MIT) and MOSS-SoundEffect are zero-condition. Stable Audio 3 requires under US$1M plus registration. Screenshots, charts and paper figures need rights and attribution checks."
 hardware_tier: "A/B/C"
 license_risk: "check"
-updated: "2026-12-28"
+updated: "2026-12-29"
 last_verified: "2026-12-28"
 review_due: '2027-06-28'
 source_kind: sourced
@@ -89,6 +89,6 @@ Example: a six-minute Excel pivot-table lesson with 70 percent real screen captu
 - Qwen3-TTS repository: https://github.com/QwenLM/Qwen3-TTS
 - Wan 2.2 repository: https://github.com/Wan-Video/Wan2.2
 - ACE-Step repository: https://github.com/ace-step/ACE-Step
-- Model and licence register: [Models](/en/models/) · Pipeline hub and selector: [15 pipelines](/en/pipelines/)
+- Model and licence register: [Models](/en/models/) · Pipeline hub and selector: [23 pipelines](/en/pipelines/)
 
-> Status note: this is a station-by-station specification. Candidates, primary picks, fallbacks and gates are set, but a full-film baseline has not yet been run; nothing here claims a completed run. Logs and figures will be added when the run is done.
+> Status note: this page ships local run records and publicly available samples/branches (where the H3 primary is withheld under regional terms, the public branch and note apply; primary samples are 16.8-second evidence cuts by default, with same-frame 5-second A/B and image-model storyboard comparisons; P8 also has an original song); evidence samples are never presented as live footage or full films; full-film and pending boundaries follow this page and the films library.

@@ -7,6 +7,8 @@ summary: "Generating many faces is easy. Making the last face resemble the first
 lang: en
 slug: "drama-character"
 section: "drama"
+formats: [vertical-drama]
+stages: [keyframes]
 type: "ai"
 level: "intermediate"
 deep_minutes: 39
@@ -16,7 +18,7 @@ source_url: "https://ai.tvcn.org/en/drama/character/"
 legacy_path: "/en/drama/character/"
 translation_key: "ai.drama-character"
 hero_eyebrow: "Drama / Task page"
-updated: 2026-12-18
+updated: 2026-12-29
 review_due: '2027-06-18'
 source_kind: sourced
 last_verified: '2026-12-18'
@@ -202,14 +204,10 @@ Using the same approved master reference and character card, create a labeled 3�
 | Local image work | Electricity | Budget 1–2 hours; actual machine use varies |
 | Reference pack | 2–4 hours | Upfront identity work reduces downstream rework |
 
-## Page basis
+## Page scope
 
+Scope (Build a character reference pack that survives sixteen shots): this page focuses on 6–10 character references and a character bible. Editorially updated on 29 December 2026. When checking prices, quotas or queues for “Build a character reference pack that survives sixteen shots”, use the 18 December 2026 check as a baseline and the official page as the live source; commercial licences and local run status for “Build a character reference pack that survives sixteen shots” follow the Model Atlas and the local model licence register as the single source of truth.
 
-
-- Version check: “Build a character reference pack that survives sixteen shots” draws on tool and model details verified on 2026-12-18 from official public pages and cards; prices, quotas, queues and regional availability move, so consult the official page before you start (next review 2027-01-01).
-- License: tool and model licences and commercial terms follow the official pages; “free / open source / see official” is only a search label and not a licensing conclusion.
-- Reproducibility: steps, prompts, parameters and checklists can be reproduced; platform queues, model versions and account quotas cannot, so retest with the failure table.
-- Asset labels: “not AI-generated” marks real-shot samples, “official public page” marks official screenshots; unlabelled images are illustrative, not outputs tested on this page.
 ## Downloads
 
 - [English character task record](../../assets/templates/en/character-record.md) Ten anchors, 3×3 grid, drift review, selection, rights and acceptance
@@ -219,14 +217,14 @@ Using the same approved master reference and character card, create a labeled 3�
 
 After both character packs pass, go to [/drama/shots/](../zh/shots.md), choose routes by shot type and begin with 480p drafts.
 
-**相关阅读**
+**Related reading**
 
 - [Storyboard →](../zh/storyboard.md)
 - [Shots →](../zh/shots.md)
 - [Audio →](../zh/audio.md)
 - [Drama hub →](index.md)
 
-**参考来源**（Sources; prices and availability follow the official page.）
+**Sources** (Sources; prices and availability follow the official page.)
 
 - [Seedream image documentation](https://console.volcengine.com/ark/region:cn-beijing/docs/image-generation-tutorial)
 - [Google image model documentation](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini-3-pro-image)

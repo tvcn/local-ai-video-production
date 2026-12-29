@@ -3,150 +3,137 @@ related: [ai.start-route.en, ai.models.en, ai.deliver-export.en]
 price_checked: '2026-12-18'
 price_review_due: '2027-01-01'
 title: "Brand / mood film: empty shots, B-roll and one unified grade"
-summary: "No dialogue, no people — just 5–8 empty shots and one music track. It looks like the easiest format, yet it depends entirely on unity: colour, camera movement, texture and rhythm. Miss one and it becomes a stock-footage collage."
+summary: "A dialogue-free brand film stands on five visual parameters, a six-shot structure and one sound bed. This page breaks down the mood board, shot order, local model stack and a real 38-second Ferry Cold Brew Tea case, with copyable settings, steps and checks."
 lang: en
 slug: "brand"
 section: "brand"
+formats: [brand-corporate, product-ecommerce]
+stages: [initiation, story, script, keyframes, generation, editing, finish, delivery]
 type: "ai"
 level: "advanced"
-deep_minutes: 8
+deep_minutes: 11
 diagram: ""
 license: "CC BY-SA 4.0"
 source_url: "https://ai.tvcn.org/en/brand/"
 legacy_path: "/en/brand/"
 translation_key: "ai.brand"
-hero_eyebrow: "Short video / Extended task"
-updated: 2026-12-18
-review_due: '2027-06-18'
+hero_eyebrow: "Short video / extended task"
+updated: 2026-12-29
+review_due: '2027-06-29'
 source_kind: sourced
-last_verified: '2026-12-18'
-task: {"Output":"A 30–60s 16:9 or 9:16 film + mood board + music licence record.","Time":"1–2 days","Cost":"$7–30","Level":"Advanced","Not for":"Product selling points or talking-head pieces; use /en/short/product/ or /en/short/talking-head/."}
-meta: ["Extended task","TVCN AI Desk","Edited 2026-12-18"]
+last_verified: '2026-12-29'
+task: {"Output":"A 30–38s 16:9 or 9:16 film + visual parameter card + sound list + model licence table.","Time":"1–2 days","Cost":"Local electricity only, about $0–15; cloud fallback $10–45.","Level":"Advanced","Not for":"Pieces that need dialogue or a presenter; read /en/short/ or /en/talking-head/ instead."}
+meta: ["Extended task","TVCN AI Desk","Edited 2026-12-29"]
 ---
-## Start with a mood board, not the word "premium"
+## Start with the answer: unity beats prettiness
 
-A mood board is not a collage of pretty pictures. It fixes five parameters: colour temperature (cool/warm), contrast (high/low), saturation (high/low), light quality (hard/soft) and movement (static/slow push/handheld). Write those five parameters as one sentence; every later shot follows it.
+A brand or mood film looks easy: no dialogue, no people, six to eight empty shots and one music track. What separates a brand film from a stock-footage collage is whether four things hold together at once: colour temperature, contrast, light quality and movement. Write those four into a single visual parameter card before generating any shot. If a shot disobeys that card, regenerate it.
 
-Example: "Cool tones, low saturation, soft light, slow push-in, no people, rain-streaked glass and metal." That sentence is more useful than "premium feel".
+This page complements the [P2 brand film pipeline](https://ai.tvcn.org/en/pipelines/brand-corporate/): the pipeline handles ten-station selection and acceptance gates; this page covers the craft rules for dialogue-free mood films, shot structure and a real case.
 
-## A structure for 5–8 empty shots
+## Write the visual parameter card first: five parameters in one sentence
 
-| Shot | Content | Job |
+A mood board is not a pile of pretty images. It fixes five parameters:
+
+| Parameter | Good example | Common mistake |
 | --- | --- | --- |
-| S01 | Establishing: city / building / space | Set the place |
-| S02 | Material close-up: glass / metal / fabric | Set the texture |
-| S03 | Action shot: a door opens / water moves / curtain lifts | Add life |
-| S04 | Partial figure: hand / back / footsteps (optional) | Give scale |
-| S05 | Product or brand reveal | Leave a memory hook |
-| S06 | Closing: wide shot / negative space | Leave aftertaste |
+| Colour temperature | Cool teal opening, warm gold ending | Every shot has a different white balance |
+| Contrast | Medium-low, shadows keep detail | Crushed blacks swallow the bottle |
+| Saturation | Low, product colour stays true | A global filter shifts the product hue |
+| Light quality | Soft dawn light or side-backlight on droplets | Harsh light jumps, highlights clip |
+| Movement | Slow push-in or locked-off camera | Every shot pushes, pans or tilts, so cuts jar |
 
-## Four moves for one unified grade
+Example card: "Dawn pier, cool teal temperature, low saturation, soft side-backlight, locked-off camera or a 5-second slow push-in, no people, mist and water droplets visible." Paste that sentence into every image and video prompt. It does more than writing "premium" ten times.
 
-- Lock the prompt: colour temperature, contrast, saturation and light quality stay the same across shots.
-- In the edit, grade one shot first, then copy the adjustment layer to all shots.
-- Do not grade each shot separately; that is how the palette drifts.
-- Choose the music mood first, then place cuts on the music — not the other way round.
+## Six empty shots are enough: a reusable structure
 
-## No dialogue does not mean no sound
-
-Ambience is the second picture track of a mood film: rain, wind, city hum, metallic resonance. Without ambience, empty shots feel like a slide deck. Music should take about 50% of the soundscape and ambience the other 50%.
-
-Do not run music wall-to-wall. Leave one or two gaps with ambience only; the picture will breathe.
-
-## Prerequisites
-
-- One mood word: calm / warm / sharp / relaxed — pick one.
-- One colour reference: 3–5 images or a film, not "premium".
-- A list of 5–8 empty shots with place, time, weather and material.
-- Licensed music; access to Veo, Runway or LTX.
-
-## Tools for this step
-
-- **Runway** (cloud) — Gen-4.5 cinematic look, Aleph editing, B-roll. Price: from $0.12/s; limits: 2–10s, 720p, no native audio. [Tool card](../../tools/en/index.md#tool-tool.runway)
-- **Google Veo / Gemini** (cloud) — Veo 3.1 cinematic look, 4K, native audio. Price: $0.15–0.40/s; limits: 4/6/8s, expensive, channels change often. [Tool card](../../tools/en/index.md#tool-tool.veo)
-- **CapCut / Jianying Pro** (desktop) — editing, captions, audio, AI text-to-video, smart rough cut. Price: free tier + membership; limits: advanced AI and stock require membership, weak complex grading. [Tool card](../../tools/en/index.md#tool-tool.jianying)
-
-## Models for this step
-
-- **Veo 3.1** (cloud) — cinematic look, dialogue, ads. Length 4/6/8s; 720/1080/4K; audio yes; up to 3 reference images and first/last frames. [Model card](../../models/en/index.md#model.veo31) $0.15–0.40/s
-- **Runway Gen-4.5** (cloud) — motion, camera, B-roll, transitions. Length 2–10s; 720p 24/25fps; no audio; text-to-video and image-to-video. [Model card](../../models/en/index.md#model.runway45) $0.12/s
-- **LTX-2.5** (cloud + local) — 4K, long takes, multi-shot, local. Length 20s at 1080p or 10s at 4K; 720/1080/1440/4K at 24–50fps; audio yes; multi-keyframes, multi-input, LoRA. [Model card](../../models/en/index.md#model.ltx25) API $0.04–0.16/s
-
-## Steps
-
-1. Write the five parameters: colour temperature, contrast, saturation, light quality, movement.
-2. Collect 3–5 references and assemble the mood board.
-3. List 5–8 empty shots, each with place, time, weather and material.
-4. Generate 5-second shots with Veo, Runway or LTX; make 2–3 takes per shot.
-5. Pick for consistent palette, not for the single prettiest clip.
-6. Assemble in CapCut or DaVinci; start with hard cuts placed on the music.
-7. Unify the grade: one adjustment layer copied across the whole timeline.
-8. Lay ambience and music; keep one or two ambience-only gaps.
-9. Export 16:9 or 9:16 and watch it once on a phone and once on a large screen.
-
-## Copy-ready prompt and parameters
-
-**Mood shot prompt**
-
-```text
-Scene: ____ (place / time / weather).
-Subject: no people, ____ (glass / metal / water / curtain).
-Camera: wide or medium shot, slow push-in, level horizon.
-Light: soft or side-back light, colour temperature ____, low saturation.
-Look: realistic, low contrast, fine grain.
-Duration: 5 seconds, 16:9.
-Negative: no people, no text, no rolling horizon, no overexposure, no ad gloss.
-```
-
-## Acceptance checklist
-
-- 30–60s with 5–8 empty shots and one consistent palette.
-- All five parameters are visible in the finished film.
-- The mood reads without people or dialogue.
-- Ambience is continuous and never buried by music.
-- Music and footage licences are recorded; AI generation is disclosed.
-
-## Fix table
-
-| Symptom | Cause | First fix | Second fix |
+| Shot | Content | Narrative job | Length |
 | --- | --- | --- | --- |
-| Looks like a stock collage | No shared parameters | Return to the five parameters | Copy one adjustment layer |
-| Shots are pretty but say nothing | Chasing beauty only | Give every shot a job | Cut decorative shots |
-| Music buries everything | No ambience bed | Lay room tone first | Lower music by 6 dB |
-| Cuts do not land on the music | Editing before listening | Mark the downbeats first | Recut on those beats |
+| S01 | Establishing: pier, water or street corner | Place and time | 4–5s |
+| S02 | Product front or bottle detail | Brand subject | 4–5s |
+| S03 | Material action: droplets sliding, tea poured | Adds life to stillness | 4–5s |
+| S04 | Environmental detail: tea plaque, wooden post, mist | Brand provenance | 4–5s |
+| S05 | Usage moment: cup rim, hand or table | Connects to the viewer's moment | 4–5s |
+| S06 | Product hold or negative space | Closure before the end card | 4–5s |
+
+With a 4-second title card and a 4-second end card, that makes 38 seconds. Avoid twelve 2-second fragments: five-second AI shots are the most stable unit, and fast cutting magnifies differences between shots.
+
+## How to make six empty shots feel like one film
+
+1. **Lock anchors first**: generate product, location, tea-plaque and pouring keyframes with Qwen-Image 2512. Inspect bottle label, liquid colour and light direction on every frame.
+2. **Keep first-frame proportions consistent**: generate landscape at 1280×704 and crop to 1920×1080; generate vertical at 768×1344 and crop to 1080×1920 so edge text is not cut off.
+3. **One camera verb per shot**: allow only one movement (slow push-in, water droplets sliding, steam drifting). Do not ask for push, pan and a person entering at the same time.
+4. **Build a 3×2 contact sheet**: place the six generated first frames side by side and compare colour temperature, black level and saturation. Regenerate outliers with a new seed instead of forcing a grade in post.
+5. **Finish sound before the final picture**: one product line in voice-over, music bed around 0.42 volume, one second of quiet before the end card.
+
+## Local model stack and licence terms (register as of 29 December 2026)
+
+| Stage | Primary | Licence and conditions | Zero-condition fallback |
+| --- | --- | --- | --- |
+| Keyframes / anchors | Qwen-Image 2512 Lightning 4-step | Apache-2.0, unconditional | Z-Image (verify weights and licence first) |
+| 5-second shots | LTX-2.5 distilled nvfp4 | Conditional free commercial use: combined annual revenue under US$10M, no competing model, AI disclosure | Wan 2.2 5B (Apache-2.0) |
+| Alternate flagship | MiniMax H3 4-step turbo | Conditional free commercial use: operator revenue under US$20M, excludes US/EU/UK/South Korea operators, visible Powered by MiniMax H3 credit | Wan 2.2 5B |
+| Music | ACE-Step 1.5 XL turbo | MIT (the register notes the old page's Apache-2.0 label and is authoritative) | Music-free mix with ambience |
+| Voice-over | Qwen3-TTS 12Hz 0.6B CustomVoice | Apache-2.0, unconditional | Text cards only |
+| VO alignment | Qwen3-ForcedAligner 0.6B | Apache-2.0; 10 local VO lines were measured successfully | Manual listening with 0.2s headroom |
+
+Check revenue, territory and credit conditions for every conditional model before release. If any condition fails, cut the whole film on Wan 2.2 5B rather than using first and fixing paperwork later.
+
+## Real case: Ferry Cold Brew Tea, 38 seconds
+
+On 29 December 2026 this machine finished a full concept commercial. Watch both language cuts on the [Full films page](https://ai.tvcn.org/en/films/#p3-zh) (38 seconds each):
+
+- **Structure**: 4-second title card + six 5-second LTX-2.5 shots + 4-second end card. The Chinese and English cuts share the same picture.
+- **Picture**: three new anchors (P3_B dawn pier, P3_C table tea set, P3_D clear bottle with amber tea) plus the original product anchor, all generated by Qwen-Image 2512 and manually inspected. The first P3_D bottle came out milky and was moved to rejected, then regenerated with a new seed.
+- **Sound**: 5.52-second Chinese VO and 7.52-second English VO from Qwen3-TTS 0.6B; a 24-second ACE-Step 1.5 XL bed loops across 38 seconds with a 1.5-second crossfade. Title and end cards carry the AI-generated disclosure.
+- **Checks**: H.264 CRF19, AAC 192k 48kHz, 24fps, faststart; both VTT files checked against VO entry points; separate subtitle tracks per language cut.
+
+## Steps: from parameter card to shippable MP4
+
+1. Write the visual parameter card (one sentence, five parameters) and one product truth (20 words or fewer).
+2. Table S01–S06 with content, camera verb and duration. Lock title and end-card copy first.
+3. Generate four anchors and inspect each image: any garbled text, wrong product colour or accidental person means regenerate.
+4. Generate six 5-second shots from first-frame anchors through the pipeline used on the [Full films page](https://ai.tvcn.org/en/films/); keep seeds and prompts.
+5. Generate VO and music, record duration, sample rate and licence; measure VO speech spans with ForcedAligner.
+6. Assemble with FFmpeg at 1920×1080 or 1080×1920, 24fps, H.264 CRF19, AAC 192k and `+faststart`.
+7. Export zh/en VTT files (shared picture, separate VO and subtitle tracks for bilingual release) and spot-check three frames inside the safe area.
+8. Complete the checklist and licence table, archive generation logs, anchors, shots, music and subtitles, then deliver.
+
+## Checks
+
+- [ ] All six shots and both cards obey one visual parameter card; the 3×2 contact sheet shows no colour-temperature jump.
+- [ ] Product label, liquid colour and tea-plaque text are clean across three spot-check frames.
+- [ ] VO does not bury the music, there is at least one second before the end card and overall loudness sits near -16 LUFS.
+- [ ] Every generated shot has seed, model, prompt and run log; rejected anchors are isolated.
+- [ ] Conditional models (LTX-2.5 / H3) are checked item by item and signed off, or the film uses the zero-condition stack.
+- [ ] Film and subtitle files download independently; VTT cues sit within 0.3s of VO entry points.
+
+## Common failures and troubleshooting
+
+| Symptom | Cause | Fix |
+| --- | --- | --- |
+| Every shot feels like a different film | Mood board stayed adjectives instead of parameters | Rewrite prompts from the five-parameter sentence |
+| Bottle looks milky or label garbles | Anchor itself has clipped highlights or text artefacts | Regenerate the anchor with a new seed; do not force-fix in post |
+| Motion stutters or morphs | Prompt asks for push, pan and character action at once | Keep one camera verb per shot |
+| Subtitles drift from the end card | TTS file length used as speech span | Re-time with ForcedAligner or manual listening |
+| Music cuts off at the end | Short track trimmed to film length | Crossfade loop or apply a dedicated 4.5s fade-out |
 
 ## Time and cost
 
-| Item | Range | Note |
-| --- | --- | --- |
-| 8 shots × 2 takes | $5–18 | Veo / Runway / LTX |
-| Music | $0–8 | Licensed library |
-| Edit and grade | 2–4 hours | CapCut / DaVinci |
-| Total | $7–30 | 1–2 days |
+| Route | Time | Cash cost | Best for |
+| --- | --- | --- | --- |
+| Full local stack | 1 day including anchor retries | Electricity only, about $0–15 | 24GB VRAM owners who value reproducibility and licence logging |
+| Local plus cloud pickups | Half a day | About $10–45 | Only a few shots fall short locally |
+| Full cloud | Half a day | From $10–30, billed per second | No local GPU, with your own commercial-term check |
 
-## Page scope
+Prices and quotas use the 18 December 2026 baseline only; confirm on official pages before ordering.
 
-- Versions and dates: tool and model parameters were checked against official public pages and cards on 2026-12-18; prices, quotas, queues and regional availability change, so check the official page before you run.
-- Licensing: commercial terms for tools and models follow the official pages; labels such as "free / open / official" are search tags, not a licence conclusion.
-- Reproducibility: steps, prompts, parameters and checklists can be reproduced; platform queues, model versions and account quotas cannot, so retest against the fix table.
-- Media labels: live-action samples are marked "not AI-generated"; official screenshots are marked "official public page"; unlabelled images are illustrative, not outputs from this page.
+## Sources and scope
 
-## Downloads
+- [Qwen-Image official repository (Apache-2.0)](https://github.com/QwenLM/Qwen-Image)
+- [LTX model licence (conditional free commercial use)](https://ltx.io/model/license)
+- [MiniMax H3 platform pricing and terms](https://platform.minimaxi.com/docs/guides/pricing-paygo)
+- [ACE-Step official repository (MIT)](https://github.com/ace-step/ACE-Step)
+- [Qwen3-TTS official repository (Apache-2.0)](https://github.com/QwenLM/Qwen3-TTS)
 
-- [Platform export specs.csv](../../assets/templates/en/platform-specs.csv) — 16:9 and 9:16 parameters
-
-## Next
-
-Once mood films are stable, go to [/en/music-video/](/en/music-video/) for beat-led editing, or [/en/travel/](/en/travel/) for spatial continuity.
-
-**Related reading**
-
-- [Short video overview →](/en/short/)
-- [Music video / concept →](/en/music-video/)
-- [Travel / space →](/en/travel/)
-- [Model matrix →](/en/models/)
-
-**Sources** (prices and availability follow official pages.)
-
-- [Runway Gen-4.5](https://docs.dev.runwayml.com/)
-- [Veo 3.1](https://fal.ai/veo-3.1)
+Model and generation facts on this page come only from local runs logged on 29 December 2026. Prices, quotas and cloud availability keep the 18 December 2026 check as a baseline; check official pages before ordering. Licence conclusions follow the [Model Atlas](https://ai.tvcn.org/en/models/) and the local model licence register.

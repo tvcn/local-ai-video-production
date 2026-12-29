@@ -9,14 +9,14 @@ pipeline_id: P2
 pipeline_order: 2
 pipeline_slug: brand-corporate
 pipeline_group: visual
-pipeline_status: spec
+pipeline_status: evidence
 premium_stack: "LTX-2.5（A 档，<US$10M）做电影感 B-roll + 真人采访/授权素材 + Qwen3-TTS 0.6B 旁白 + ACE-Step 1.5 配乐。"
 zero_stack: "Wan 2.2 5B 做 B-roll + 真人采访/授权素材 + Qwen3-TTS 0.6B + ACE-Step 1.5，零附加条件。"
 budget_stack: "B 档用 Wan 2.2 5B 或 HunyuanVideo 1.5（非欧美）；C 档不生成画面，靠真实素材、授权图库与 SVG/Blender 数据图。"
 license_note: "采访与员工出镜需肖像/声音授权；配乐选 ACE-Step 1.5（MIT），TTS 仅用已授权合成音色；LTX 需登记非竞争与 AI 披露；若用 Stable Audio 3 需 <US$1M 并注册。"
 hardware_tier: "A/B/C"
 license_risk: "check"
-updated: "2026-12-28"
+updated: "2026-12-29"
 last_verified: "2026-12-28"
 review_due: '2027-06-28'
 source_kind: sourced
@@ -89,6 +89,6 @@ related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-scenery-atmosphere",
 - Wan 2.2 官方仓库：https://github.com/Wan-Video/Wan2.2
 - Qwen3-TTS 官方仓库：https://github.com/QwenLM/Qwen3-TTS
 - ACE-Step 官方仓库：https://github.com/ace-step/ACE-Step
-- 模型许可总表：[本地模型与许可见证](/models/) · 管线总入口：[15 条管线与选型器](/pipelines/)
+- 模型许可总表：[本地模型与许可见证](/models/) · 管线总入口：[23 条管线与选型器](/pipelines/)
 
-> 状态说明：本页是逐站选型规范稿，候选、主选、降级与验收门槛已确定，但整片基线尚未实跑；页面不把规范稿冒充实测，实跑完成后会补日志与数字并更新状态。
+> 状态说明：本页已附本地实跑记录与可公开样片/分支（H3 主片按地域条款隔离的管线以公开分支与说明为准；主样片默认 16.8 秒标准证据剪辑，另见同首帧 5 秒 A/B 与图像模型分镜对照，P8 另有原创歌曲）；页面不把证据样片写成完整成片或实拍，完整成片与待补边界见本页与成片库标注。

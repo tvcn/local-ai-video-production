@@ -7,6 +7,8 @@ summary: "不要先问\"哪个模型最强\"。先回答四个问题：想做什
 lang: zh
 slug: "start-route"
 section: "start"
+formats: [narrative-short, scenery-atmosphere, brand-corporate, product-ecommerce, talking-head-ugc, vertical-drama, kids-storybook, animation-comic, music-video, explainer-tutorial, documentary-archive, photo-memoir, motion-graphics-loop, game-tech-trailer, public-service]
+stages: [initiation, story]
 type: "ai"
 level: "beginner"
 deep_minutes: 12
@@ -16,7 +18,7 @@ source_url: "https://ai.tvcn.org/start/route/"
 legacy_path: "/start/route/"
 translation_key: "ai.start-route"
 hero_eyebrow: "开始 / 诊断页"
-updated: 2026-12-18
+updated: 2026-12-29
 review_due: '2027-06-18'
 source_kind: sourced
 last_verified: '2026-12-18'
@@ -78,10 +80,10 @@ meta: ["诊断页","TVCN AI Desk","编辑 2026-12-18"]
 
 ## 这一步用什么工具
 
-- **即梦 AI**（云） — Seedance 视频、图片、分镜、角色库 价格: 积分/会员；限制: 积分；高分辨率贵；功能随版本变 [工具卡](../../tools/zh/index.md#tool-tool.jimeng) used\_in P12, P13, P07, P23
-- **可灵 AI**（云） — Kling 视频、动作、对口型、续拍 价格: 积分/会员；限制: 积分贵；地区限制；4K分版本 [工具卡](../../tools/zh/index.md#tool-tool.kling) used\_in P08, P09, P23
-- **剪映专业版**（桌面） — 剪辑、字幕、音频、AI文字成片、智能粗剪、长改短 价格: 免费+会员；限制: 高级AI/素材会员；复杂调色弱 [工具卡](../../tools/zh/index.md#tool-tool.jianying) used\_in P10, P12, P13, P25, P27
-- **ComfyUI**（本地） — 本地图像/视频工作流、批量、私密 价格: 免费开源；限制: 要显卡/模型/节点；新手第一周痛苦 [工具卡](../../tools/zh/index.md#tool-tool.comfyui) used\_in P03, P21, P24
+- **即梦 AI**（云） — Seedance 视频、图片、分镜、角色库 价格: 积分/会员；限制: 积分；高分辨率贵；功能随版本变 [工具卡](../../tools/zh/index.md#tool-tool.jimeng)
+- **可灵 AI**（云） — Kling 视频、动作、对口型、续拍 价格: 积分/会员；限制: 积分贵；地区限制；4K分版本 [工具卡](../../tools/zh/index.md#tool-tool.kling)
+- **剪映专业版**（桌面） — 剪辑、字幕、音频、AI文字成片、智能粗剪、长改短 价格: 免费+会员；限制: 高级AI/素材会员；复杂调色弱 [工具卡](../../tools/zh/index.md#tool-tool.jianying)
+- **ComfyUI**（本地） — 本地图像/视频工作流、批量、私密 价格: 免费开源；限制: 要显卡/模型/节点；新手第一周痛苦 [工具卡](../../tools/zh/index.md#tool-tool.comfyui)
 
 ## 这一步用什么模型
 
@@ -130,12 +132,8 @@ meta: ["诊断页","TVCN AI Desk","编辑 2026-12-18"]
 
 ## 本页口径
 
+口径（路线与条件：先判断你该走云还是本地）：本页聚焦先判断交付物、时间盒与云/本地/混合路线；编辑更新于 2026-12-29。围绕「路线与条件：先判断你该走云还是本地」核对价格、额度与排队时，仍以 2026-12-18 的核对值为基线、官方页为准；「路线与条件：先判断你该走云还是本地」涉及的商用许可与本地实跑状态，以「模型全景」和本地模型许可登记表为唯一真源。
 
-
-- 版本与日期：本页“路线与条件：先判断你该走云还是本地”的工具/模型参数依据 2026-12-18 复核的官方公开页与页面卡片；价格、额度、排队及地区可用性会变，执行前请查官方页（下次复核 2027-01-01）。
-- 许可：工具与模型的许可及商用条款以官方页为准；“免费/开源/按官方”仅是检索标签，不构成授权结论。
-- 复现：步骤、提示词、参数与验收清单可以复现；平台队列、模型版本和账号额度不可复现，结果按失败表复测。
-- 素材标识：标注“非 AI 生成”为实拍样片，标注“官方公开页”为官方截图；未标注图片为示意，不是本页实测输出。
 ## 本页下载物
 
 - [路线卡模板.md](../../assets/templates/route-card.md) 把四问答案和推荐路线写成一张卡

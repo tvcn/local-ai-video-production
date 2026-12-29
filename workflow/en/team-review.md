@@ -7,6 +7,8 @@ summary: "The worst review note is “it feels off”. Give each round three fix
 lang: en
 slug: "workflow-team-review"
 section: "workflow"
+formats: [narrative-short, brand-corporate, vertical-drama, explainer-tutorial, music-video, documentary-archive]
+stages: [storyboard, editing, delivery]
 type: "ai"
 level: "intermediate"
 deep_minutes: 10
@@ -16,7 +18,7 @@ source_url: "https://ai.tvcn.org/en/workflow/team-review/"
 legacy_path: "/en/workflow/team-review/"
 translation_key: "ai.workflow-team-review"
 hero_eyebrow: "Fix & deliver / Team workflow"
-updated: 2026-12-18
+updated: 2026-12-29
 review_due: '2027-06-18'
 source_kind: sourced
 last_verified: '2026-12-18'
@@ -59,7 +61,7 @@ Rewrite “the pace feels slow” as “00:08-00:12 has a four-second wide; trim
 
 ## Copy-ready prompts / settings
 
-**审片修改单表头**
+**Review change-sheet headers**
 
 ```text
 编号 | 时间码 | 问题 | 修改动作 | 必改/可选 | 负责人 | 状态 | 关闭版本号
@@ -91,25 +93,21 @@ Rewrite “the pace feels slow” as “00:08-00:12 has a four-second wide; trim
 | Archive | 5 minutes | archive folder |
 | Total | 0 CNY | Excludes labour |
 
-## Page basis
+## Page scope
 
+Scope (Small-Team Review and Version Naming: One 30-Minute Revision Loop): this page focuses on team review rounds, revision loops and delivery archiving. Editorially updated on 29 December 2026. When checking prices, quotas or queues for “Small-Team Review and Version Naming: One 30-Minute Revision Loop”, use the 18 December 2026 check as a baseline and the official page as the live source; commercial licences and local run status for “Small-Team Review and Version Naming: One 30-Minute Revision Loop” follow the Model Atlas and the local model licence register as the single source of truth.
 
-
-- Version and date: for “Small-Team Review and Version Naming: One 30-Minute Revision Loop”, tool and model parameters were checked against official public pages and the cards here on 2026-12-18. Prices, quotas, queues and regional availability change, so re-check the official page before you run it (next review 2027-01-01).
-- License: each tool or model follows its own official licence and commercial terms; “free / open source / see official” is a finding label here, not a licensing conclusion.
-- Reproducibility: steps, prompts, settings and checklists are reproducible; platform queues, model versions and account quotas are not, so retest against the fix table.
-- Asset labels: “not AI-generated” marks real-shot samples; “official public page” marks official screenshots; unlabelled images are illustrative, not outputs tested on this page.
 ## Next
 
 Once review is stable, see export settings and QC rules at /en/deliver/export/.
 
-**相关阅读**
+**Related reading**
 
 - [Export & QC →](../../deliver/en/export.md)
 - [Export & QC →](../../deliver/en/export.md)
 - [Compression softness →](../../fix/en/compression.md)
 
-**参考来源**（Sources; prices and availability follow the official page.）
+**Sources** (Sources; prices and availability follow the official page.)
 
 - [Adobe](https://helpx.adobe.com/premiere-pro/user-guide.html)
 - [Blackmagic Design](https://www.blackmagicdesign.com/products/davinciresolve)

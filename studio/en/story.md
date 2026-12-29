@@ -75,13 +75,13 @@ You are a short-film story editor. Build a 50-second landscape film as three act
 
 **Measured VO durations**
 
-| Line | Shot | In–out | Duration | Chinese text |
+| Line | Shot | In–out | Duration | English translation (Mandarin VO) |
 |---|---|---|---|---|
-| VO-1 | S01 | 0.6–4.107 s | 3.507 s | 明天大桥通车，这个渡口就要撤了。 |
-| VO-2 | S02 | 5.8–9.217 s | 3.417 s | 三十年，我每晚都在这儿点一盏灯。 |
-| VO-3 | S04 | 15.5–19.385 s | 3.885 s | 可今晚最后一条船，还没回来。 |
-| VO-4 | S07 | 30.6–33.768 s | 3.168 s | 只要灯还亮着，就有人能找到岸。 |
-| VO-5 | S10 | 45.4–48.7 s | 3.300 s | 桥通了，这盏灯得有人接着点。 |
+| VO-1 | S01 | 0.6–4.107 s | 3.507 s | The bridge opens tomorrow; this ferry will close. |
+| VO-2 | S02 | 5.8–9.217 s | 3.417 s | For thirty years, I have lit a lamp here every night. |
+| VO-3 | S04 | 15.5–19.385 s | 3.885 s | But tonight the last boat has not come back. |
+| VO-4 | S07 | 30.6–33.768 s | 3.168 s | As long as the lamp is lit, someone can find the shore. |
+| VO-5 | S10 | 45.4–48.7 s | 3.300 s | The bridge is open now; someone must keep this lamp going. |
 
 <figure class="studio-figure" data-studio-figure="station-story">
   <img src="/assets/studio/diagrams/station-story-en.svg" alt="Story structure: three acts Keep, Light and Handover across ten beats and 50 seconds, with five narration lines placed at 0.6, 5.8, 15.5, 30.6 and 45.4 seconds" width="960" height="420" loading="lazy" decoding="async">

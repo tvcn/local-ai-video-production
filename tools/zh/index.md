@@ -7,6 +7,8 @@ summary: "工具不是按\"最强\"排，是按\"这一步要什么\"选。先�
 lang: zh
 slug: "tools"
 section: "tools"
+formats: [narrative-short, scenery-atmosphere, brand-corporate, product-ecommerce, talking-head-ugc, vertical-drama, kids-storybook, animation-comic, music-video, explainer-tutorial, documentary-archive, photo-memoir, motion-graphics-loop, game-tech-trailer, public-service]
+stages: [initiation, story, script, storyboard, keyframes, sound, generation, editing, finish, delivery]
 type: "ai"
 level: "beginner"
 deep_minutes: 18
@@ -16,7 +18,7 @@ source_url: "https://ai.tvcn.org/tools/"
 legacy_path: "/tools/"
 translation_key: "ai.tools"
 hero_eyebrow: "工具与模型 / 知识库"
-updated: 2026-12-18
+updated: 2026-12-29
 review_due: '2027-06-18'
 source_kind: sourced
 last_verified: '2026-12-18'
@@ -159,27 +161,27 @@ Sascha Weber / Pexels [许可 ↗](https://www.pexels.com/license/) [Pexels ↗]
 
 ## 21 张工具卡
 
-- **ComfyUI**（本地） — 本地图像/视频工作流、批量、私密 价格: 免费开源；限制: 要显卡/模型/节点；新手第一周痛苦 [工具卡](index.md#tool-tool.comfyui) used\_in P03, P21, P24
-- **ComfyUI Manager**（本地） — 装节点、查缺失、更新 价格: 免费；限制: 装错版本会崩 [工具卡](index.md#tool-tool.comfyui-manager) used\_in P21, P24
-- **即梦 AI**（云） — Seedance 视频、图片、分镜、角色库 价格: 积分/会员；限制: 积分；高分辨率贵；功能随版本变 [工具卡](index.md#tool-tool.jimeng) used\_in P12, P13, P07, P23
-- **可灵 AI**（云） — Kling 视频、动作、对口型、续拍 价格: 积分/会员；限制: 积分贵；地区限制；4K分版本 [工具卡](index.md#tool-tool.kling) used\_in P08, P09, P23
-- **海螺 AI / MiniMax**（云） — H3 文生/图生/参考生、原生音频 价格: 按量/会员；限制: 15秒；2K托管；本地768p [工具卡](index.md#tool-tool.hailuo) used\_in P08, P22
-- **Runway**（云） — Gen-4.5 电影感、Aleph 编辑、B-roll 价格: $0.12/秒起；限制: 2-10秒、720p、无原生音频 [工具卡](index.md#tool-tool.runway) used\_in P15, P16
-- **Google Veo / Gemini**（云） — Veo 3.1 电影感、4K、原生音频 价格: $0.15-0.40/秒；限制: 4/6/8秒；贵；渠道退役快 [工具卡](index.md#tool-tool.veo) used\_in P15, P18
-- **小云雀**（云） — 短剧Agent：剧本→角色→故事板→预演→生成→配音→返工 价格: 按平台；限制: 新平台；复杂镜头仍要人 [工具卡](index.md#tool-tool.xiaoyunque) used\_in P04, P05, P06, P25
-- **剪映专业版**（桌面） — 剪辑、字幕、音频、AI文字成片、智能粗剪、长改短 价格: 免费+会员；限制: 高级AI/素材会员；复杂调色弱 [工具卡](index.md#tool-tool.jianying) used\_in P10, P12, P13, P25, P27
-- **CapCut**（桌面/移动） — AutoCut、自动字幕、长视频拆条 价格: 免费+订阅；限制: 地区/网络；高级订阅 [工具卡](index.md#tool-tool.capcut) used\_in P25, P27
-- **DaVinci Resolve**（桌面） — 专业剪辑、调色、Fairlight音频 价格: 免费版+Studio；限制: 学习曲线；吃硬件 [工具卡](index.md#tool-tool.davinci) used\_in P10, P27
-- **Premiere Pro**（桌面） — 行业剪辑、团队交接 价格: 订阅；限制: 订阅；AI另计；稳定性看机器 [工具卡](index.md#tool-tool.premiere) used\_in P27
-- **AIMIX 智剪**（桌面） — 对话式剪辑、按文稿剪、30条短片、FCP XML/SRT 价格: 点数/订阅；限制: 点数；复杂创作仍要人 [工具卡](index.md#tool-tool.aimix) used\_in P25
-- **Descript**（桌面/云） — 按文本剪、删口癖、自动转录 价格: 订阅；限制: 英文强，中文一般 [工具卡](index.md#tool-tool.descript) used\_in P17, P25
-- **Opus Clip**（云） — 长视频自动切短视频、评分选段 价格: 订阅；限制: 评分不等于叙事；需人工 [工具卡](index.md#tool-tool.opus) used\_in P25
-- **ElevenLabs**（云） — 配音、克隆、多语言 价格: 字符/订阅；限制: 克隆授权；情绪有限；按字符 [工具卡](index.md#tool-tool.elevenlabs) used\_in P09, P14
-- **豆包语音/讯飞**（云） — 中文TTS、配音 价格: 字符/订阅；限制: 音色/情绪按产品；商用条款 [工具卡](index.md#tool-tool.doubao-tts) used\_in P09, P14
-- **HeyGen**（云） — 数字人、口型同步 价格: 订阅；限制: 长台词崩；侧脸/遮挡难；授权标注 [工具卡](index.md#tool-tool.heygen) used\_in P14
-- **Hedra**（云） — 数字人、口型同步 价格: 订阅；限制: 长台词崩；授权标注 [工具卡](index.md#tool-tool.hedra) used\_in P14
-- **LatentSync / Wav2Lip**（本地） — 本地补口型、隐私/批量 价格: 免费；限制: 质量看素材；嘴型可能僵 [工具卡](index.md#tool-tool.latentsync) used\_in P09, P14
-- **Topaz Video AI**（桌面） — 放大、降噪、补帧 价格: 买断/订阅；限制: 贵；过度放大塑料感 [工具卡](index.md#tool-tool.topaz) used\_in P26, P27
+- **ComfyUI**（本地） — 本地图像/视频工作流、批量、私密 价格: 免费开源；限制: 要显卡/模型/节点；新手第一周痛苦 [工具卡](index.md#tool-tool.comfyui)
+- **ComfyUI Manager**（本地） — 装节点、查缺失、更新 价格: 免费；限制: 装错版本会崩 [工具卡](index.md#tool-tool.comfyui-manager)
+- **即梦 AI**（云） — Seedance 视频、图片、分镜、角色库 价格: 积分/会员；限制: 积分；高分辨率贵；功能随版本变 [工具卡](index.md#tool-tool.jimeng)
+- **可灵 AI**（云） — Kling 视频、动作、对口型、续拍 价格: 积分/会员；限制: 积分贵；地区限制；4K分版本 [工具卡](index.md#tool-tool.kling)
+- **海螺 AI / MiniMax**（云） — H3 文生/图生/参考生、原生音频 价格: 按量/会员；限制: 15秒；2K托管；本地768p [工具卡](index.md#tool-tool.hailuo)
+- **Runway**（云） — Gen-4.5 电影感、Aleph 编辑、B-roll 价格: $0.12/秒起；限制: 2-10秒、720p、无原生音频 [工具卡](index.md#tool-tool.runway)
+- **Google Veo / Gemini**（云） — Veo 3.1 电影感、4K、原生音频 价格: $0.15-0.40/秒；限制: 4/6/8秒；贵；渠道退役快 [工具卡](index.md#tool-tool.veo)
+- **小云雀**（云） — 短剧Agent：剧本→角色→故事板→预演→生成→配音→返工 价格: 按平台；限制: 新平台；复杂镜头仍要人 [工具卡](index.md#tool-tool.xiaoyunque)
+- **剪映专业版**（桌面） — 剪辑、字幕、音频、AI文字成片、智能粗剪、长改短 价格: 免费+会员；限制: 高级AI/素材会员；复杂调色弱 [工具卡](index.md#tool-tool.jianying)
+- **CapCut**（桌面/移动） — AutoCut、自动字幕、长视频拆条 价格: 免费+订阅；限制: 地区/网络；高级订阅 [工具卡](index.md#tool-tool.capcut)
+- **DaVinci Resolve**（桌面） — 专业剪辑、调色、Fairlight音频 价格: 免费版+Studio；限制: 学习曲线；吃硬件 [工具卡](index.md#tool-tool.davinci)
+- **Premiere Pro**（桌面） — 行业剪辑、团队交接 价格: 订阅；限制: 订阅；AI另计；稳定性看机器 [工具卡](index.md#tool-tool.premiere)
+- **AIMIX 智剪**（桌面） — 对话式剪辑、按文稿剪、30条短片、FCP XML/SRT 价格: 点数/订阅；限制: 点数；复杂创作仍要人 [工具卡](index.md#tool-tool.aimix)
+- **Descript**（桌面/云） — 按文本剪、删口癖、自动转录 价格: 订阅；限制: 英文强，中文一般 [工具卡](index.md#tool-tool.descript)
+- **Opus Clip**（云） — 长视频自动切短视频、评分选段 价格: 订阅；限制: 评分不等于叙事；需人工 [工具卡](index.md#tool-tool.opus)
+- **ElevenLabs**（云） — 配音、克隆、多语言 价格: 字符/订阅；限制: 克隆授权；情绪有限；按字符 [工具卡](index.md#tool-tool.elevenlabs)
+- **豆包语音/讯飞**（云） — 中文TTS、配音 价格: 字符/订阅；限制: 音色/情绪按产品；商用条款 [工具卡](index.md#tool-tool.doubao-tts)
+- **HeyGen**（云） — 数字人、口型同步 价格: 订阅；限制: 长台词崩；侧脸/遮挡难；授权标注 [工具卡](index.md#tool-tool.heygen)
+- **Hedra**（云） — 数字人、口型同步 价格: 订阅；限制: 长台词崩；授权标注 [工具卡](index.md#tool-tool.hedra)
+- **LatentSync / Wav2Lip**（本地） — 本地补口型、隐私/批量 价格: 免费；限制: 质量看素材；嘴型可能僵 [工具卡](index.md#tool-tool.latentsync)
+- **Topaz Video AI**（桌面） — 放大、降噪、补帧 价格: 买断/订阅；限制: 贵；过度放大塑料感 [工具卡](index.md#tool-tool.topaz)
 
 ## 操作步骤
 
@@ -218,12 +220,8 @@ Sascha Weber / Pexels [许可 ↗](https://www.pexels.com/license/) [Pexels ↗]
 
 ## 本页口径
 
+口径（工具全景：每一步用什么软件）：本页聚焦按环节选择云端平台、本地前端、剪辑与交付工具；编辑更新于 2026-12-29。围绕「工具全景：每一步用什么软件」核对价格、额度与排队时，仍以 2026-12-18 的核对值为基线、官方页为准；「工具全景：每一步用什么软件」涉及的商用许可与本地实跑状态，以「模型全景」和本地模型许可登记表为唯一真源。
 
-
-- 日期与版本：关于“工具全景：每一步用什么软件”的工具/模型参数，以 2026-12-18 核对的官方公开页和页面卡片为基线；价格、额度、排队与地区可用性会变，执行前再看官方页（下次复核 2027-01-01）。
-- 许可：工具/模型的商用与许可条款以官方页面为准；本页“免费/开源/按官方”只是检索标签，不是授权结论。
-- 复现口径：步骤、提示词、参数、验收清单可复现；平台队列、模型版本、账号额度不可复现，结果按失败表复测。
-- 素材标识：实拍样片标注“非 AI 生成”，官方截图标注“官方公开页”，没有标注的图片属于示意，不是本页实测输出。
 ## 本页下载物
 
 - [路线卡模板.md](../../assets/templates/route-card.md) 把工具链写进路线卡

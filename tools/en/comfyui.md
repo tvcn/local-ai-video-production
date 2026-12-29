@@ -7,6 +7,8 @@ summary: "ComfyUI is a node-based local studio. It is not required to make AI vi
 lang: en
 slug: "tools-comfyui"
 section: "tools"
+formats: [scenery-atmosphere, narrative-short, vertical-drama, music-video, animation-comic, motion-graphics-loop]
+stages: [keyframes, generation]
 type: "ai"
 level: "intermediate"
 deep_minutes: 10
@@ -16,7 +18,7 @@ source_url: "https://ai.tvcn.org/en/tools/comfyui/"
 legacy_path: "/en/tools/comfyui/"
 translation_key: "ai.tools-comfyui"
 hero_eyebrow: "Tools & models / Tool guide"
-updated: 2026-12-18
+updated: 2026-12-29
 review_due: '2027-06-18'
 source_kind: sourced
 last_verified: '2026-12-18'
@@ -114,14 +116,10 @@ Negative: no people, no text, no camera roll, no overexposure, no plastic look.
 | 5s 480p | electricity | 8GB+ offload |
 | 5s 720p | electricity | 16GB+ |
 
-## Page basis
+## Page scope
 
+Scope (ComfyUI for video: install order, first 5s, and when to stop): this page focuses on local ComfyUI workflows, model folders and VRAM housekeeping. Editorially updated on 29 December 2026. When checking prices, quotas or queues for “ComfyUI for video: install order, first 5s, and when to stop”, use the 18 December 2026 check as a baseline and the official page as the live source; commercial licences and local run status for “ComfyUI for video: install order, first 5s, and when to stop” follow the Model Atlas and the local model licence register as the single source of truth.
 
-
-- Date and version: tool and model parameters for “ComfyUI for video: install order, first 5s, and when to stop” rest on official public pages and the cards here, checked 2026-12-18; prices, quotas, queues and regional availability change, so re-check the official page before use (next review 2027-01-01).
-- License: the official page sets the licence and commercial terms for each tool or model; “free / open source / see official” is a finding label, not a licensing conclusion.
-- Reproducibility: the steps, prompts, settings and acceptance checks are reproducible; platform queues, model versions and account quotas are not, so retest against the fix table.
-- Asset labels: “not AI-generated” means real-shot sample, “official public page” means official screenshot, and images without a label are illustrative, not outputs tested on this page.
 ## Downloads
 
 - [ComfyUI setup log](../../assets/templates/en/comfyui-setup.md) Version/VRAM/time
@@ -130,7 +128,7 @@ Negative: no people, no text, no camera roll, no overexposure, no plastic look.
 
 Run Wan/LTX in [/models/wan-ltx/](../../models/zh/wan-ltx.md), or go back to [/en/tools/](index.md) to compare cloud tools.
 
-**相关阅读**
+**Related reading**
 
 - [Model matrix →](../../models/en/index.md)
 - [H3 →](../../models/en/h3.md)
@@ -144,7 +142,7 @@ Common failures are VRAM out-of-memory errors, node-version conflicts and model 
 
 For example, on an 8GB laptop install ComfyUI plus one video node pack, render one 3-second 768p clip from a still image, and watch VRAM peak and runtime; if peak exceeds 7GB or runtime passes 12 minutes, reduce to 2 seconds or switch to a cloud run before building a batch.
 
-**参考来源**（Sources; prices and availability follow the official page.）
+**Sources** (Sources; prices and availability follow the official page.)
 
 - [ComfyUI docs](https://docs.comfy.org/)
 - [Wan 2.2](https://docs.comfy.org/zh/tutorials/video/wan/wan2_2)

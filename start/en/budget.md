@@ -7,6 +7,8 @@ summary: "Do not budget by GPU price. Budget by usable finished seconds: generat
 lang: en
 slug: "start-budget"
 section: "start"
+formats: [narrative-short, scenery-atmosphere, brand-corporate, product-ecommerce, talking-head-ugc, vertical-drama, kids-storybook, animation-comic, music-video, explainer-tutorial, documentary-archive, photo-memoir, motion-graphics-loop, game-tech-trailer, public-service]
+stages: [initiation, generation, delivery]
 type: "ai"
 level: "intermediate"
 deep_minutes: 21
@@ -16,7 +18,7 @@ source_url: "https://ai.tvcn.org/en/start/budget/"
 legacy_path: "/en/start/budget/"
 translation_key: "ai.start-budget"
 hero_eyebrow: "Start here / Decision page"
-updated: 2026-12-18
+updated: 2026-12-29
 review_due: '2027-06-18'
 source_kind: sourced
 last_verified: '2026-12-18'
@@ -40,7 +42,7 @@ Example: a 90s drama at ¥0.80/second, 2.5 retries: 90 × 0.80 × 2.5 = ¥180. A
 
 ## Budget calculator: change the retry factor
 
-| 输入项 | 默认值 |
+| Input | Default |
 | --- | --- |
 | Finished seconds / video | 90 |
 | Price per second (CNY) | 0.80 |
@@ -168,14 +170,10 @@ Usable-second cost = total spend / seconds that reach the cut
 | 24GB local step-up | ¥12,000–20,000 hardware | Electricity ¥1–4/hour |
 | Hybrid | Hardware + ¥200–500/month cloud | Local drafts, cloud finals |
 
-## Page basis
+## Page scope
 
+Scope (Hardware and budget: cloud, local or hybrid): this page focuses on three-tier budget math for cloud, local and hybrid setups. Editorially updated on 29 December 2026. When checking prices, quotas or queues for “Hardware and budget: cloud, local or hybrid”, use the 18 December 2026 check as a baseline and the official page as the live source; commercial licences and local run status for “Hardware and budget: cloud, local or hybrid” follow the Model Atlas and the local model licence register as the single source of truth.
 
-
-- Version and date: “Hardware and budget: cloud, local or hybrid” relies on tool and model parameters checked on 2026-12-18 against official public pages and the cards here; prices, quotas, queues and regional availability vary, so check the official page before executing (next review 2027-01-01).
-- License: each tool or model is governed by its official licence and commercial terms; “free / open source / see official” is a discovery tag, not a licensing conclusion.
-- Reproducibility: steps, prompts, parameters and checklists are reproducible; platform queues, model versions and account quotas are not, so use the fix table to retest results.
-- Asset labels: real-shot samples say “not AI-generated”, official screenshots say “official public page”, and unlabelled images are illustrative, not outputs tested on this page.
 ## Downloads
 
 - [Budget calculator](../../assets/templates/en/budget-calculator.csv) Seconds, price, retries, voice, labor
@@ -184,14 +182,14 @@ Usable-second cost = total spend / seconds that reach the cut
 
 Take the budget to [/en/tools/](../../tools/en/index.md) or [/en/tools/comfyui/](../../tools/en/comfyui.md); if it says delay, stay on cloud.
 
-**相关阅读**
+**Related reading**
 
 - [Starter route →](route.md)
 - [ComfyUI →](../../tools/en/comfyui.md)
 - [Tools →](../../tools/en/index.md)
 - [Models →](../../models/en/index.md)
 
-**参考来源**（Sources; prices and availability follow the official page.）
+**Sources** (Sources; prices and availability follow the official page.)
 
 - [ComfyUI requirements](https://docs.comfy.org/zh/installation/system_requirements)
 - [MiniMax pricing](https://platform.minimaxi.com/docs/guides/pricing-paygo)

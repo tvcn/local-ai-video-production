@@ -9,14 +9,14 @@ pipeline_id: P10
 pipeline_order: 10
 pipeline_slug: documentary-archive
 pipeline_group: narrative
-pipeline_status: spec
+pipeline_status: evidence
 premium_stack: "SeedVR2/SeedVR2 archive photo restoration + BiRefNet cut-outs + restrained LTX-2.5 atmosphere inserts (tier A, under US$10M) + Qwen3-TTS 0.6B narration + quiet ACE-Step 1.5 score."
 zero_stack: "Wan 2.2 5B subtle living inserts + FFmpeg 2.5D parallax + SeedVR2/SeedVR2 + BiRefNet + Qwen3-TTS 0.6B + ACE-Step 1.5; no regional conditions."
 budget_stack: "Tier B uses Wan 2.2 5B + SeedVR2/SeedVR2 + FFmpeg parallax; tier C uses archive photos, 2.5D parallax, narration and subtitles with no video generation."
 license_note: "Log rights and permission for every archive photo, map and clip. SeedVR2 (Apache-2.0), SeedVR2 (BSD-3) and BiRefNet (MIT) are commercially usable. LTX requires under US$10M and AI disclosure; HunyuanVideo 1.5 is outside the EU, UK and South Korea and bans training on outputs. Oral-history consent must allow withdrawal."
 hardware_tier: "A/B/C"
 license_risk: "check"
-updated: "2026-12-28"
+updated: "2026-12-29"
 last_verified: "2026-12-28"
 review_due: '2027-06-28'
 source_kind: sourced
@@ -89,6 +89,6 @@ Example: a four-minute film about 80 years of one street, using 12 archive photo
 - Wan 2.2 repository: https://github.com/Wan-Video/Wan2.2
 - SeedVR2 project: https://github.com/ByteDance-Seed/SeedVR
 - Qwen3-TTS repository: https://github.com/QwenLM/Qwen3-TTS
-- Model and licence register: [Models](/en/models/) · Pipeline hub and selector: [15 pipelines](/en/pipelines/)
+- Model and licence register: [Models](/en/models/) · Pipeline hub and selector: [23 pipelines](/en/pipelines/)
 
-> Status note: this is a station-by-station specification. Candidates, primary picks, fallbacks and gates are set, but a full-film baseline has not yet been run; nothing here claims a completed run. Logs and figures will be added when the run is done.
+> Status note: this page ships local run records and publicly available samples/branches (where the H3 primary is withheld under regional terms, the public branch and note apply; primary samples are 16.8-second evidence cuts by default, with same-frame 5-second A/B and image-model storyboard comparisons; P8 also has an original song); evidence samples are never presented as live footage or full films; full-film and pending boundaries follow this page and the films library.

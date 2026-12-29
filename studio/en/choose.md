@@ -50,6 +50,8 @@ Local AI filmmaking usually fails from a **tier mismatch**, not a weak model: a 
 | **B** | 12–16GB VRAM; Apple silicon 32GB unified | Qwen2.5 7B Q4_K_M (14B tight on 16GB) | 16GB: Qwen-Image 2512 at lower resolution/quantised; 12GB: cloud | Wan 2.2 5B at 576p/720p (Apache-2.0) | Qwen3-TTS 0.6B (CPU), ACE-Step 1.5 (MIT), faster-whisper small |
 | **C** | 8GB, integrated GPU or no dGPU; Apple 16GB | Local Qwen2.5 3B/7B drafts or cloud | Cloud with licence check | Cloud with licence check; editing and sound stay local | Qwen3-TTS (CPU), faster-whisper (CPU), FFmpeg |
 
+> **Measurement status**: among these stacks, only the tier-A RTX 5090 Laptop 24GB reference machine has actual run readings. **Tiers B (12–16GB, Apple 32GB unified memory) and C (8GB and below) are “pending measurement — selection advice only”**: the chooser's output is derived from VRAM budgets and licence terms, not from runs on that hardware, and we publish no timing or peak-VRAM numbers for unmeasured tiers. See the <a href="../../studio/stack/hardware/">hardware page</a> for the read-only check and the pending-measurement note.
+
 **Quality order once past the gate**
 
 - **Video**: LTX-2.5 is the tier-A quality pick (free commercial under about US$10M annual revenue, no direct competition, no regional exclusion, logged in *The Ferry Lamp*); MiniMax H3 for native dialogue and lip-sync where the market allows (not US/EU/UK/Korea, under US$20M revenue, visible “Powered by MiniMax H3” credit; do not use its free terms for releases in those four markets); zero-condition fallback Wan 2.2 5B (Apache-2.0); zero-condition lip-sync alternatives Wan 2.2 S2V-14B and Kandinsky 6.0.

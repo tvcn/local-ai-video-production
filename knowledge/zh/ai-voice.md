@@ -7,6 +7,8 @@ summary: "AI 配音可以省掉录音棚，但口播情绪、专有名词读音�
 lang: zh
 slug: "knowledge-ai-voice"
 section: "knowledge"
+formats: [explainer-tutorial, talking-head-ugc, vertical-drama, documentary-archive, kids-storybook]
+stages: [sound, generation]
 type: "ai"
 level: "beginner"
 deep_minutes: 6
@@ -16,7 +18,7 @@ source_url: "https://ai.tvcn.org/knowledge/ai-voice/"
 legacy_path: "/knowledge/ai-voice/"
 translation_key: "ai.knowledge-ai-voice"
 hero_eyebrow: "工具与模型 / 工具边界"
-updated: 2026-12-18
+updated: 2026-12-29
 review_due: '2027-06-18'
 source_kind: sourced
 last_verified: '2026-12-18'
@@ -50,9 +52,9 @@ meta: ["工具边界","TVCN AI Desk","编辑 2026-12-18"]
 
 ## 这一步用什么工具
 
-- **ElevenLabs**（云） — 配音、克隆、多语言 价格: 字符/订阅；限制: 克隆授权；情绪有限；按字符 [工具卡](../../tools/zh/index.md#tool-tool.elevenlabs) used\_in P09, P14
-- **豆包语音/讯飞**（云） — 中文TTS、配音 价格: 字符/订阅；限制: 音色/情绪按产品；商用条款 [工具卡](../../tools/zh/index.md#tool-tool.doubao-tts) used\_in P09, P14
-- **HeyGen**（云） — 数字人、口型同步 价格: 订阅；限制: 长台词崩；侧脸/遮挡难；授权标注 [工具卡](../../tools/zh/index.md#tool-tool.heygen) used\_in P14
+- **ElevenLabs**（云） — 配音、克隆、多语言 价格: 字符/订阅；限制: 克隆授权；情绪有限；按字符 [工具卡](../../tools/zh/index.md#tool-tool.elevenlabs)
+- **豆包语音/讯飞**（云） — 中文TTS、配音 价格: 字符/订阅；限制: 音色/情绪按产品；商用条款 [工具卡](../../tools/zh/index.md#tool-tool.doubao-tts)
+- **HeyGen**（云） — 数字人、口型同步 价格: 订阅；限制: 长台词崩；侧脸/遮挡难；授权标注 [工具卡](../../tools/zh/index.md#tool-tool.heygen)
 
 ## 这一步用什么模型
 
@@ -104,12 +106,8 @@ meta: ["工具边界","TVCN AI Desk","编辑 2026-12-18"]
 
 ## 本页口径
 
+口径（AI 配音与声音克隆边界：什么能商用，什么别碰）：本页聚焦AI 配音、音色选择、停顿与情绪控制；编辑更新于 2026-12-29。围绕「AI 配音与声音克隆边界：什么能商用，什么别碰」核对价格、额度与排队时，仍以 2026-12-18 的核对值为基线、官方页为准；「AI 配音与声音克隆边界：什么能商用，什么别碰」涉及的商用许可与本地实跑状态，以「模型全景」和本地模型许可登记表为唯一真源。
 
-
-- 版本与日期：本页“AI 配音与声音克隆边界：什么能商用，什么别碰”的工具/模型参数依据 2026-12-18 复核的官方公开页与页面卡片；价格、额度、排队及地区可用性会变，执行前请查官方页（下次复核 2027-01-01）。
-- 许可：工具与模型的许可及商用条款以官方页为准；“免费/开源/按官方”仅是检索标签，不构成授权结论。
-- 复现：步骤、提示词、参数与验收清单可以复现；平台队列、模型版本和账号额度不可复现，结果按失败表复测。
-- 素材标识：标注“非 AI 生成”为实拍样片，标注“官方公开页”为官方截图；未标注图片为示意，不是本页实测输出。
 ## 下一步
 
 配音完成后，去 /drama/audio/ 做口型与环境声，或去 /deliver/export/ 核对导出规格。

@@ -7,6 +7,8 @@ summary: "Three short formats, three different jobs. Pick one, run three shots, 
 lang: en
 slug: "short"
 section: "short"
+formats: [product-ecommerce, talking-head-ugc, narrative-short]
+stages: [initiation, storyboard, keyframes, generation, editing, finish, delivery]
 type: "ai"
 level: "intermediate"
 deep_minutes: 13
@@ -16,7 +18,7 @@ source_url: "https://ai.tvcn.org/en/short/"
 legacy_path: "/en/short/"
 translation_key: "ai.short"
 hero_eyebrow: "Short-form / Format hub"
-updated: 2026-12-18
+updated: 2026-12-29
 review_due: '2027-06-18'
 source_kind: sourced
 last_verified: '2026-12-18'
@@ -129,14 +131,10 @@ Macro shot of the real product label, label fills half the frame, one hand enter
 | One 15s finish | ¥10–50 | Before human edit |
 | Product label shoot | ¥0 | Phone + window light |
 
-## Page basis
+## Page scope
 
+Scope (Short-form AI video: 15s, product and talking-head recipes): this page focuses on task splits for short videos from 15 to 60 seconds. Editorially updated on 29 December 2026. When checking prices, quotas or queues for “Short-form AI video: 15s, product and talking-head recipes”, use the 18 December 2026 check as a baseline and the official page as the live source; commercial licences and local run status for “Short-form AI video: 15s, product and talking-head recipes” follow the Model Atlas and the local model licence register as the single source of truth.
 
-
-- Version and date: for “Short-form AI video: 15s, product and talking-head recipes”, tool and model parameters were checked against official public pages and the cards here on 2026-12-18. Prices, quotas, queues and regional availability change, so re-check the official page before you run it (next review 2027-01-01).
-- License: each tool or model follows its own official licence and commercial terms; “free / open source / see official” is a finding label here, not a licensing conclusion.
-- Reproducibility: steps, prompts, settings and checklists are reproducible; platform queues, model versions and account quotas are not, so retest against the fix table.
-- Asset labels: “not AI-generated” marks real-shot samples; “official public page” marks official screenshots; unlabelled images are illustrative, not outputs tested on this page.
 ## Downloads
 
 - [16-shot list](../../assets/templates/en/16-shot-list.csv) Trim to three shots
@@ -146,7 +144,7 @@ Macro shot of the real product label, label fills half the frame, one hand enter
 
 Read [/en/short/15s/](15s.md) for the full 15s walkthrough, or [/en/deliver/export/](../../deliver/en/export.md) for platform specs.
 
-**相关阅读**
+**Related reading**
 
 - [First 15s →](15s.md)
 - [Demo lab →](../../lab/en/index.md)
@@ -161,7 +159,7 @@ Common failures are warped product labels, hands passing through objects and bra
 
 For example, pick a format before generating: a 15-second teaser (3 shots), a 20-second product demo (4 shots) or a 30-second talking head (1 continuous take plus 2 inserts); write the shot count and one acceptance check for each, then choose the one your reference assets can support.
 
-**参考来源**（Sources; prices and availability follow the official page.）
+**Sources** (Sources; prices and availability follow the official page.)
 
 - [Seedance 2.5](https://www.seedance.tv/zh/seedance-2-5)
 - [Kling 4.0 guide](https://kling.ai/quickstart/kling-4-model-user-guide)

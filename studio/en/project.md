@@ -22,7 +22,7 @@ related: [ai.studio-brief, ai.studio-story, ai.studio-storyboard, ai.studio-down
 
 ## The short version: deliberately small, but story-tight
 
-*The Ferry Lamp* (渡口的灯) is the fixed sample project shared by all ten stations. It has **two characters, one ferry dock, one lamp, ten shots and 50 seconds**: small enough to finish on one 24GB laptop, yet every station has a real problem to solve: story logic, character consistency, continuity, sound stems and licence evidence.
+*The Ferry Lamp* is the fixed sample project shared by all ten stations; the original Chinese title is kept in the bilingual title card. It has **two characters, one ferry dock, one lamp, ten shots and 50 seconds**: small enough to finish on one 24GB laptop, yet every station has a real problem to solve: story logic, character consistency, continuity, sound stems and licence evidence.
 
 - **Logline**: on the night before the new bridge opens, ferryman Lao Zhou lights the ferry lamp one last time; in the storm he waits for Ahai, the young man who has come to take the lamp, and hands it to him.
 - **Three acts**: Keep (0–20 s) → Light (20–40 s) → Handover (40–50 s); five narration lines drive the plot; no dialogue.
@@ -35,7 +35,7 @@ related: [ai.studio-brief, ai.studio-story, ai.studio-storyboard, ai.studio-down
 
 | Item | Spec | Note |
 |---|---|---|
-| Title | 渡口的灯 / The Ferry Lamp | Chinese title “渡 口 的 灯” 0.8–4.0 s; fades out at 49.7 s |
+| Title | The Ferry Lamp | Bilingual opening title card 0.8–4.0 s; fades out at 49.7 s |
 | Aspect / resolution | 16:9 landscape, 1920×1080 | 1280×720 first frames and 1280×704 clips, finished at 1080p |
 | Frame rate / duration | 24 fps, 50.000 s, 1200 frames | 10 shots × 5 s, hard cuts |
 | Sound | Five narration lines, no dialogue; −14.23 LUFS / TP −1.29 dBTP / LRA 6.40 | VO, score, dynamic ambience and ten effects as stems |
@@ -68,11 +68,11 @@ related: [ai.studio-brief, ai.studio-story, ai.studio-storyboard, ai.studio-down
 
 | ID | Shot | In–out | Duration | Text |
 |---|---|---|---|---|
-| VO-1 | S01 | 0.6–4.107 s | 3.507 s | 明天大桥通车，这个渡口就要撤了。 |
-| VO-2 | S02 | 5.8–9.217 s | 3.417 s | 三十年，我每晚都在这儿点一盏灯。 |
-| VO-3 | S04 | 15.5–19.385 s | 3.885 s | 可今晚最后一条船，还没回来。 |
-| VO-4 | S07 | 30.6–33.768 s | 3.168 s | 只要灯还亮着，就有人能找到岸。 |
-| VO-5 | S10 | 45.4–48.7 s | 3.300 s | 桥通了，这盏灯得有人接着点。 |
+| VO-1 | S01 | 0.6–4.107 s | 3.507 s | The bridge opens tomorrow; this ferry will close. |
+| VO-2 | S02 | 5.8–9.217 s | 3.417 s | For thirty years, I have lit a lamp here every night. |
+| VO-3 | S04 | 15.5–19.385 s | 3.885 s | But tonight the last boat has not come back. |
+| VO-4 | S07 | 30.6–33.768 s | 3.168 s | As long as the lamp is lit, someone can find the shore. |
+| VO-5 | S10 | 45.4–48.7 s | 3.300 s | The bridge is open now; someone must keep this lamp going. |
 
 ## Folder tree
 

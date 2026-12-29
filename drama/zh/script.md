@@ -7,6 +7,8 @@ summary: "剧本不是文学，是拍摄指令。完成标准不是\"写完了\"
 lang: zh
 slug: "drama-script"
 section: "drama"
+formats: [vertical-drama]
+stages: [story, script]
 type: "ai"
 level: "beginner"
 deep_minutes: 19
@@ -16,7 +18,7 @@ source_url: "https://ai.tvcn.org/drama/script/"
 legacy_path: "/drama/script/"
 translation_key: "ai.drama-script"
 hero_eyebrow: "短剧 / 任务页"
-updated: 2026-12-18
+updated: 2026-12-29
 review_due: '2027-06-18'
 source_kind: sourced
 last_verified: '2026-12-18'
@@ -154,7 +156,7 @@ logline：女儿想在搬家前问出父亲保留坏收音机的原因，但父�
 
 ## 这一步用什么工具
 
-- **小云雀**（云） — 短剧Agent：剧本→角色→故事板→预演→生成→配音→返工 价格: 按平台；限制: 新平台；复杂镜头仍要人 [工具卡](../../tools/zh/index.md#tool-tool.xiaoyunque) used\_in P04, P05, P06, P25
+- **小云雀**（云） — 短剧Agent：剧本→角色→故事板→预演→生成→配音→返工 价格: 按平台；限制: 新平台；复杂镜头仍要人 [工具卡](../../tools/zh/index.md#tool-tool.xiaoyunque)
 
 ## 操作步骤
 
@@ -236,12 +238,8 @@ logline：女儿想在搬家前问出父亲保留坏收音机的原因，但父�
 
 ## 本页口径
 
+口径（剧本：一句 logline，五段 90 秒）：本页聚焦一句 logline 与五段式 90 秒剧本；编辑更新于 2026-12-29。围绕「剧本：一句 logline，五段 90 秒」核对价格、额度与排队时，仍以 2026-12-18 的核对值为基线、官方页为准；「剧本：一句 logline，五段 90 秒」涉及的商用许可与本地实跑状态，以「模型全景」和本地模型许可登记表为唯一真源。
 
-
-- 复核日期：与“剧本：一句 logline，五段 90 秒”相关的工具/模型参数在 2026-12-18 对照官方公开页和卡片整理；价格、额度、排队与地区可用性可能调整，运行前请重看官方页（下次复核 2027-01-01）。
-- 授权口径：工具与模型能否商用，以各自官方许可页的现行条款为准；本页“免费/开源/按官方”标签只表示检索线索，不等于授权结论。
-- 复现边界：步骤、提示词、参数和验收清单可照着做；平台排队、模型版本与账号额度不可复现，遇到偏差按失败表重测。
-- 图片口径：实拍样片标“非 AI 生成”，官方截图标“官方公开页”，未标注的图片是示意，不代表本页实测输出。
 ## 本页下载物
 
 - [剧本任务记录表.md](../../assets/templates/script-record.md) 前置条件、五段节拍、16 行草案、决策与验收，可重复使用

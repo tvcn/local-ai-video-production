@@ -7,6 +7,8 @@ summary: "剪辑不是把 16 条按顺序拼起来。先粗剪定节奏，再精
 lang: zh
 slug: "drama-edit"
 section: "drama"
+formats: [vertical-drama]
+stages: [editing]
 type: "ai"
 level: "beginner"
 deep_minutes: 18
@@ -16,7 +18,7 @@ source_url: "https://ai.tvcn.org/drama/edit/"
 legacy_path: "/drama/edit/"
 translation_key: "ai.drama-edit"
 hero_eyebrow: "短剧 / 任务页"
-updated: 2026-12-18
+updated: 2026-12-29
 review_due: '2027-06-18'
 source_kind: sourced
 last_verified: '2026-12-18'
@@ -180,9 +182,9 @@ FCM: NON-DROP FRAME
 
 ## 这一步用什么工具
 
-- **剪映专业版**（桌面） — 剪辑、字幕、音频、AI文字成片、智能粗剪、长改短 价格: 免费+会员；限制: 高级AI/素材会员；复杂调色弱 [工具卡](../../tools/zh/index.md#tool-tool.jianying) used\_in P10, P12, P13, P25, P27
-- **小云雀**（云） — 短剧Agent：剧本→角色→故事板→预演→生成→配音→返工 价格: 按平台；限制: 新平台；复杂镜头仍要人 [工具卡](../../tools/zh/index.md#tool-tool.xiaoyunque) used\_in P04, P05, P06, P25
-- **DaVinci Resolve**（桌面） — 专业剪辑、调色、Fairlight音频 价格: 免费版+Studio；限制: 学习曲线；吃硬件 [工具卡](../../tools/zh/index.md#tool-tool.davinci) used\_in P10, P27
+- **剪映专业版**（桌面） — 剪辑、字幕、音频、AI文字成片、智能粗剪、长改短 价格: 免费+会员；限制: 高级AI/素材会员；复杂调色弱 [工具卡](../../tools/zh/index.md#tool-tool.jianying)
+- **小云雀**（云） — 短剧Agent：剧本→角色→故事板→预演→生成→配音→返工 价格: 按平台；限制: 新平台；复杂镜头仍要人 [工具卡](../../tools/zh/index.md#tool-tool.xiaoyunque)
+- **DaVinci Resolve**（桌面） — 专业剪辑、调色、Fairlight音频 价格: 免费版+Studio；限制: 学习曲线；吃硬件 [工具卡](../../tools/zh/index.md#tool-tool.davinci)
 
 ## 操作步骤
 
@@ -231,12 +233,8 @@ FCM: NON-DROP FRAME
 
 ## 本页口径
 
+口径（剪辑：16 条素材，剪成 90 秒）：本页聚焦把 16 条素材剪成 90 秒成片的节奏；编辑更新于 2026-12-29。围绕「剪辑：16 条素材，剪成 90 秒」核对价格、额度与排队时，仍以 2026-12-18 的核对值为基线、官方页为准；「剪辑：16 条素材，剪成 90 秒」涉及的商用许可与本地实跑状态，以「模型全景」和本地模型许可登记表为唯一真源。
 
-
-- 复核日期：与“剪辑：16 条素材，剪成 90 秒”相关的工具/模型参数在 2026-12-18 对照官方公开页和卡片整理；价格、额度、排队与地区可用性可能调整，运行前请重看官方页（下次复核 2027-01-01）。
-- 授权口径：工具与模型能否商用，以各自官方许可页的现行条款为准；本页“免费/开源/按官方”标签只表示检索线索，不等于授权结论。
-- 复现边界：步骤、提示词、参数和验收清单可照着做；平台排队、模型版本与账号额度不可复现，遇到偏差按失败表重测。
-- 图片口径：实拍样片标“非 AI 生成”，官方截图标“官方公开页”，未标注的图片是示意，不代表本页实测输出。
 ## 本页下载物
 
 - [剪辑任务记录.md](../../assets/templates/edit-record.md) 90 秒时间线 + EDL + SRT + 导出预设 + QC/授权记录

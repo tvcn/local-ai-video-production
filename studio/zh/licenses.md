@@ -21,7 +21,7 @@ related: [ai.studio-stack-models, ai.studio-deliver, ai.studio-downloads, ai.stu
 
 ## 先看结论：先过“可免费商用”门槛，再比画质与适配度
 
-许可不是交付前补的一张表，而是**下载模型前就要过的第一关**。顺序固定：**可免费商用**（允许附条件，但必须逐项核对登记）→ 范围内按画质/效果优先 → 同档画质看具体管线适配度、社区口碑与限制更少。Apache-2.0 / MIT / BSD 模型全程保留为零条件降级；非商用/研究许可直接禁用；许可不明或条款冲突的模型暂缓入库。完整选型过程见[本地模型矩阵](/studio/stack/models/)与[15 条本地 AI 视频管线](/pipelines/)。
+许可不是交付前补的一张表，而是**下载模型前就要过的第一关**。顺序固定：**可免费商用**（允许附条件，但必须逐项核对登记）→ 范围内按画质/效果优先 → 同档画质看具体管线适配度、社区口碑与限制更少。Apache-2.0 / MIT / BSD 模型全程保留为零条件降级；非商用/研究许可直接禁用；许可不明或条款冲突的模型暂缓入库。完整选型过程见[本地模型矩阵](/studio/stack/models/)与[23 条本地 AI 视频管线](/pipelines/)。
 
 - **零条件桶（首选降级）**：Apache-2.0 / MIT / BSD / CC0——保留版权与许可声明即可，无营收、地域、署名门槛，如 Qwen-Image 2512、Qwen3-TTS、ACE-Step 1.5（MIT）、Wan 2.2、Kandinsky 6.0（MIT）。
 - **附条件免费商用桶**：LTX-2.5（年营收 <US$10M、不直接竞争、AI 披露）、MiniMax H3（非美欧英韩、年营收 <US$20M、署名 “Powered by MiniMax H3”）、FLUX 3 Klein（年营收 <US$5M、内容审核、AI 披露）、Stable Audio 3（<US$1M、注册登记）、HunyuanVideo 1.5（排除欧盟/英国/韩国）等——逐项登记后可用，条件不满足时换同档零条件模型。
@@ -113,4 +113,4 @@ asset_role,asset_or_model,version_or_file,license,commercial_use,limits_or_notes
 - ACE-Step 官方仓库（MIT）：https://github.com/ace-step/ACE-Step
 - LXGW WenKai 官方仓库（OFL 1.1）：https://github.com/lxgw/LxgwWenKai
 
-下一步：把台账带进[工位 09 交付与归档](/studio/deliver/)，或回看[本地模型矩阵](/studio/stack/models/)与[15 条管线选型](/pipelines/)。
+下一步：把台账带进[工位 09 交付与归档](/studio/deliver/)，或回看[本地模型矩阵](/studio/stack/models/)与[23 条管线选型](/pipelines/)。
