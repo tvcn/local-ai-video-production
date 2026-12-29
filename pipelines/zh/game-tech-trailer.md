@@ -26,7 +26,7 @@ level: intermediate
 hero_eyebrow: "管线 P13 · 游戏 / App / 科技概念预告"
 related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-motion-graphics-loop","ai.pipeline-public-service"]
 ---
-## 先看结论：游戏 / App / 科技概念预告怎么从立项走到交付
+## 先看结论（含适用与不适用）：游戏 / App / 科技概念预告怎么从立项走到交付
 
 游戏与科技预告最容易翻车的地方，是把概念画面剪得像实机，上线后被玩家逐帧打假。正确分工是四类镜头分开标记：实机录屏、真实 UI、概念镜头、图形数据；概念镜头必须持续角标“概念演示”，平台按钮、价格、版本号与上线日期后期再叠。
 
@@ -62,11 +62,11 @@ related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-motion-graphics-loop
 | 08 导出 | faster-whisper；FFmpeg loudnorm；Inkscape/After Effects 等价矢量（默认 Inkscape/Blender）；OFL 字体 | 字幕/卖点/“概念演示”角标 + 平台按钮/预约信息；多比例 | SeedVR2 修复实机录屏 | UI/功能/参数逐项对真实产品；概念角标全程可见；平台按钮/二维码为后期叠加；无商标侵权 |
 | 09 交付 | 归档脚本；实机素材/概念镜头清单；许可台账；decision-log | 六件套 + 实机录屏原文件 + 概念镜头标注清单 + 版本矩阵 | 9:16/1:1 社媒版 | 产品/法务审签；概念/实机分层可查；记录音乐/字体/素材授权；无虚假宣传 |
 
-## 真实样例：怎样判断这条管线做对了
+## 真实样例与案例复盘：怎样判断这条管线做对了
 
 比如一条 45 秒独立游戏预告：0–5 秒黑夜海岛世界观概念镜头（标“概念演示”），5–35 秒实机玩法与 Boss 战录屏，35–42 秒角色概念高潮镜头，42–45 秒上线日期与 Steam 愿望单按钮。共 18 镜；概念镜头用 LTX-2.5 或 Wan 2.2 5B，输出 16:9 与 9:16 两版；所有 UI 按钮与日期后期矢量叠，法务确认无虚假实机。
 
-## 常见失败、错误与修复
+## 失败修复手册：常见失败、错误与修复
 
 | 症状 | 原因 | 先改什么 | 再改什么 |
 | --- | --- | --- | --- |
@@ -83,12 +83,40 @@ related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-motion-graphics-loop
 - [ ] UI 操作与按钮提示真实准确，无假交互
 - [ ] 产品/法务审签留痕，多比例版本完整
 
-## 参考来源与下一步
+## 输入准备清单：开工前必须凑齐的 5 类材料
+
+- **创意与脚本**：用一页 brief 写清成片目标、时长、画幅与必须出现/禁止出现的内容；把下方“验收清单”的指标先抄进 brief。本页样例定位：游戏 / App / 科技概念预告：本地 AI 视频管线（P13）。
+- **参考与素材**：列出参考片、角色/场景参考图、授权实拍或图库；没有授权的素材一律不用，来源与许可写进交付清单。
+- **模型与权重**：按下方“模型与许可核对表”确认本地权重已下载并校验 SHA-256；先准备零条件降级栈（Wan 2.2 5B 概念镜头 + 实机录屏/真实 UI + Qwen-Image 2512 概念板 + Qwen3-TTS 0.6B + ACE-Step 1.5，零附加条件。），主栈被许可或显存卡住时可直接切换。
+- **硬件与工程**：硬件档 A/B/C；先用 5 秒 smoke 验证显存、编码与音频输出，再跑完整分镜/曲目，不要直接全量。
+- **目录与版本**：`game-tech-trailer/brief.md`、`game-tech-trailer/prompts.csv`、`game-tech-trailer/audio/`、`game-tech-trailer/out/`；每次改动用 v1/v2 版本号，不覆盖上一版。
+
+## 路线分支树与选路
+
+- 主样片分支与备选分支见本页上方样片区与管线分支中心。
+
+## 模型与许可核对表
+
+| 档位 | 模型栈 | 何时选它 | 核对要点 |
+| --- | --- | --- | --- |
+| 主选（画质优先） | MiniMax H3 概念镜头主选（地域排除适用：仅限非美欧英韩限定发行，全球公开页不使用；<US$20M；署名）+ LTX-2.5（氛围对照，<US$10M）+ Qwen-Image 2512 概念板 + Qwen3-TTS 0.6B 旁白 + ACE-Step 1.5 史诗/电子配乐。 | 默认首选；显存与时间允许时把画质拉满 | 逐项核对附条件：年营收阈值、强制署名、AI 披露、地域/用途限制；查 `generator/v5/data/local-model-license-registry.json` |
+| 零条件（免费商用最稳） | Wan 2.2 5B 概念镜头 + 实机录屏/真实 UI + Qwen-Image 2512 概念板 + Qwen3-TTS 0.6B + ACE-Step 1.5，零附加条件。 | 发布主体/渠道不满足附条件、或要进 CC BY 4.0 免费素材包时 | 全部 MIT/Apache/CC 兼容，可公开可商用；仍需披露 AI 生成 |
+| B / C 降级 | B 档：Wan 2.2 5B 720p + Blender/Inkscape 图形卖点；C 档：实机录屏 + 图形动效 + 文字卡，不生成概念镜头。 | 显存/耗时不足或需要快速交付 | 降级不降交付底线：保持同规格编码、字幕可读、响度达标 |
+
+**本管线许可登记原文**：LTX 需 <US$10M、不竞争与 AI 披露；FLUX 3 Klein 仅 <US$5M 且需审核/AI 披露；不使用未授权游戏 CG、引擎素材或游戏原声；配乐以 ACE-Step 1.5（MIT）与自制音效为主。
+
+## 模板与复现包：拿到就能跑
+
+- 一键复现包（文本包）：`/repro/P13-game-tech-trailer-repro-pack.zip`，包含 brief、提示词表、验收清单、模板与校验和；音频/视频大文件按 Release 清单单独托管，不进 Git。
+- 复现顺序：解压 → 读 README → 先跑 5 秒 smoke → 对照“验收清单”逐项打勾 → 再按自己的 brief 替换变量，不要改管线骨架。
+- 本页对应的样片与分支真实文件位于 `/pipelines/assets/P13-game-tech-trailer/`（按计划托管在 Release / 静态资源，不进入 Git 仓库）。
+
+## 相关素材与下一步（含参考来源）
 
 - LTX-2.5 许可说明：https://ltx.io/model/license
 - Wan 2.2 官方仓库：https://github.com/Wan-Video/Wan2.2
 - Qwen-Image 2512 模型页：https://huggingface.co/MingLab/Qwen-Image 2512-0.2
 - ACE-Step 官方仓库：https://github.com/ace-step/ACE-Step
-- 模型许可总表：[本地模型与许可见证](/models/) · 管线总入口：[23 条管线与选型器](/pipelines/)
+- 模型许可总表：[本地模型与许可见证](/models/) · 管线总入口：[24 条管线与选型器](/pipelines/)
 
 > 状态说明：本页已附本地实跑记录与可公开样片/分支（H3 主片按地域条款隔离的管线以公开分支与说明为准；主样片默认 16.8 秒标准证据剪辑，另见同首帧 5 秒 A/B 与图像模型分镜对照，P8 另有原创歌曲）；页面不把证据样片写成完整成片或实拍，完整成片与待补边界见本页与成片库标注。

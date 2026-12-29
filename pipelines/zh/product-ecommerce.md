@@ -26,7 +26,7 @@ level: intermediate
 hero_eyebrow: "管线 P3 · 产品展示 / 电商广告"
 related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-brand-corporate","ai.pipeline-talking-head-ugc"]
 ---
-## 先看结论：产品展示 / 电商广告怎么从立项走到交付
+## 先看结论（含适用与不适用）：产品展示 / 电商广告怎么从立项走到交付
 
 产品广告的底线是“瓶子还是那个瓶子、标签一个字都不能变”。本地 AI 的正确位置是补背景、补光线、做受控微动，而不是重画包装；每镜只允许一个动作，失败就退回实拍或静态图加运镜。
 
@@ -62,11 +62,11 @@ related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-brand-corporate","ai
 | 08 导出 | faster-whisper；FFmpeg loudnorm；Inkscape 字卡；SeedVR2/SeedVR2 可选；OFL 字体 | FFmpeg 输出 9:16/1:1/4:5/16:9；字幕/价格/标签矢量叠加；−14 LUFS 或平台值 | SeedVR2 放大产品细节 | 产品字/价格/活动规则逐项人工核；0 错字；0 标签变形；字幕避让平台 UI |
 | 09 交付 | 归档脚本；许可台账；decision-log；平台规格矩阵 | 六件套 + 产品素材授权/实拍源文件 + 多比例版本 + 合规审稿 | 无字幕/多语言版 | 保留产品实拍原图/生成源/成片映射；广告法用词审签留痕；记录生成模型与人工修图范围 |
 
-## 真实样例：怎样判断这条管线做对了
+## 真实样例与案例复盘：怎样判断这条管线做对了
 
 比如一条 15 秒护肤精华广告：0–3 秒滴管滴落微距，3–7 秒瓶身转台 hero，7–11 秒上脸质地特写，11–13 秒成分证据字卡，13–15 秒价格与 CTA。共 8 镜；产品瓶身由实拍图 + Qwen-Image-Edit 2511 只换背景，LTX 只生成滴落与光斑；字幕逐字核对，9:16 与 1:1 两版同时交付。
 
-## 常见失败、错误与修复
+## 失败修复手册：常见失败、错误与修复
 
 | 症状 | 原因 | 先改什么 | 再改什么 |
 | --- | --- | --- | --- |
@@ -83,12 +83,40 @@ related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-brand-corporate","ai
 - [ ] 字幕与平台 UI 不冲突，声音在 −14 LUFS 或平台值
 - [ ] 交付包保留实拍原图与生成源的映射表
 
-## 参考来源与下一步
+## 输入准备清单：开工前必须凑齐的 5 类材料
+
+- **创意与脚本**：用一页 brief 写清成片目标、时长、画幅与必须出现/禁止出现的内容；把下方“验收清单”的指标先抄进 brief。本页样例定位：产品展示 / 电商广告：本地 AI 视频管线（P3）。
+- **参考与素材**：列出参考片、角色/场景参考图、授权实拍或图库；没有授权的素材一律不用，来源与许可写进交付清单。
+- **模型与权重**：按下方“模型与许可核对表”确认本地权重已下载并校验 SHA-256；先准备零条件降级栈（Wan 2.2 5B I2V 做微动 + Qwen-Image 2512/Edit 2511 + Qwen3-TTS 0.6B + ACE-Step 1.5，零附加条件。），主栈被许可或显存卡住时可直接切换。
+- **硬件与工程**：硬件档 A/B/C；先用 5 秒 smoke 验证显存、编码与音频输出，再跑完整分镜/曲目，不要直接全量。
+- **目录与版本**：`product-ecommerce/brief.md`、`product-ecommerce/prompts.csv`、`product-ecommerce/audio/`、`product-ecommerce/out/`；每次改动用 v1/v2 版本号，不覆盖上一版。
+
+## 路线分支树与选路
+
+- 主样片分支与备选分支见本页上方样片区与管线分支中心。
+
+## 模型与许可核对表
+
+| 档位 | 模型栈 | 何时选它 | 核对要点 |
+| --- | --- | --- | --- |
+| 主选（画质优先） | LTX-2.5（A 档，<US$10M）做 hero/微距微动 + 实拍产品图与 Qwen-Image-Edit 2511 场景合成 + Qwen3-TTS 0.6B 口播 + ACE-Step 1.5 配乐。 | 默认首选；显存与时间允许时把画质拉满 | 逐项核对附条件：年营收阈值、强制署名、AI 披露、地域/用途限制；查 `generator/v5/data/local-model-license-registry.json` |
+| 零条件（免费商用最稳） | Wan 2.2 5B I2V 做微动 + Qwen-Image 2512/Edit 2511 + Qwen3-TTS 0.6B + ACE-Step 1.5，零附加条件。 | 发布主体/渠道不满足附条件、或要进 CC BY 4.0 免费素材包时 | 全部 MIT/Apache/CC 兼容，可公开可商用；仍需披露 AI 生成 |
+| B / C 降级 | B 档用 Wan 2.2 5B 720p + FLUX 3 Klein（仅 <US$5M）做多参考；C 档用实拍/静态图 + FFmpeg 运镜 + 2D 动效字卡。 | 显存/耗时不足或需要快速交付 | 降级不降交付底线：保持同规格编码、字幕可读、响度达标 |
+
+**本管线许可登记原文**：FLUX 3 Klein 需主体及关联方年营收 <US$5M、内容审核与 AI 披露；H3-Image 排除美欧英韩且需 <US$20M；MiniMax Music 3 需 <US$20M 并显示 MiniMax-Music3；Stable Audio 3 仅 <US$1M 且需注册。
+
+## 模板与复现包：拿到就能跑
+
+- 一键复现包（文本包）：`/repro/P3-product-ecommerce-repro-pack.zip`，包含 brief、提示词表、验收清单、模板与校验和；音频/视频大文件按 Release 清单单独托管，不进 Git。
+- 复现顺序：解压 → 读 README → 先跑 5 秒 smoke → 对照“验收清单”逐项打勾 → 再按自己的 brief 替换变量，不要改管线骨架。
+- 本页对应的样片与分支真实文件位于 `/pipelines/assets/P3-product-ecommerce/`（按计划托管在 Release / 静态资源，不进入 Git 仓库）。
+
+## 相关素材与下一步（含参考来源）
 
 - LTX-2.5 许可说明：https://ltx.io/model/license
 - FLUX 3 Klein 发布说明：https://bfl.ai/blog/flux-3-image-klein/
 - Qwen-Image 官方仓库：https://github.com/QwenLM/Qwen-Image
 - ACE-Step 官方仓库：https://github.com/ace-step/ACE-Step
-- 模型许可总表：[本地模型与许可见证](/models/) · 管线总入口：[23 条管线与选型器](/pipelines/)
+- 模型许可总表：[本地模型与许可见证](/models/) · 管线总入口：[24 条管线与选型器](/pipelines/)
 
 > 状态说明：本页已附本地实跑记录与可公开样片/分支（H3 主片按地域条款隔离的管线以公开分支与说明为准；主样片默认 16.8 秒标准证据剪辑，另见同首帧 5 秒 A/B 与图像模型分镜对照，P8 另有原创歌曲）；页面不把证据样片写成完整成片或实拍，完整成片与待补边界见本页与成片库标注。

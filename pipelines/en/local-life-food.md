@@ -26,7 +26,7 @@ level: intermediate
 hero_eyebrow: "PIPELINE P19 · LOCAL LIFE, FOOD & STORE VISITS"
 related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-event-highlight","ai.pipeline-property-interior"]
 ---
-## Start with the answer: how the local life, food & store visits pipeline runs from brief to delivery
+## Start with the answer (fit and anti-fit): how the local life, food & store visits pipeline runs from brief to delivery
 
 The fastest way to lose trust is a store video that does not match the shop. Real footage or authorised merchant material must carry storefront, menu, dishes, prices and room; AI only adds abstract intros, seasonal atmosphere, menu motion and clearly labelled illustrative B-roll.
 
@@ -62,11 +62,11 @@ The fastest way to lose trust is a store video that does not match the shop. Rea
 | 08 Finish | FFmpeg; captions; vector price card | 16:9 landscape + 9:16 vertical + cover + SRT | Vertical deal cut only | Captions never cover food/price; keep units, validity and conditions complete |
 | 09 Delivery | Verification sheet; licence ledger; SHA-256 | Film, vertical, cover, captions, store sheet, releases and QC | Multi-store template | Keep merchant-approved version; tag AI illustrative shots and asset sources |
 
-## Worked example: what good looks like
+## Worked example and case review: what good looks like
 
 For a neighbourhood café: shoot six real setups (storefront, bar, pour-over, latte art, signature set, seating). The 15-second deal runs hook (15-yuan breakfast set), pour-over close-up, deal card with hours/location, and map CTA. Wan 2.2 5B adds only one morning-window light transition labelled AI illustrative; no dish is AI-generated.
 
-## What goes wrong and how to fix it
+## Failure repair handbook: what goes wrong and how to fix it
 
 | Symptom | Cause | First fix | Then |
 | --- | --- | --- | --- |
@@ -83,12 +83,40 @@ For a neighbourhood café: shoot six real setups (storefront, bar, pour-over, la
 - [ ] Music/font/trademark rights clear; narration never fakes customer reviews
 - [ ] Landscape/vertical, captions, cover, verification sheet and licence ledger delivered
 
-## Sources and next step
+## Input checklist: five things to gather before you start
+
+- **Idea and script**: write a one-page brief with the goal, duration, aspect ratio and must-have / forbidden elements; copy the Acceptance checklist metrics into the brief first. Sample focus of this page: Local Life, Food & Store Visits: Local AI Video Pipeline (P19).
+- **References and source assets**: list reference films, character/scene reference images, licensed footage or stock; never use unlicensed material, and record source and licence in the delivery sheet.
+- **Models and weights**: confirm local weights are downloaded and SHA-256 checked using the Model and licence check table below; prepare the zero-condition fallback stack (The entire stack uses permissive models and tools with no conditional models; all B-roll is labelled AI illustrative.) so you can switch if the primary stack fails licence or VRAM.
+- **Hardware and engineering**: hardware tier A/B/C; run a 5-second smoke first to verify VRAM, encoding and audio output before a full shot list or cue set.
+- **Folders and versions**: `local-life-food/brief.md`, `local-life-food/prompts.csv`, `local-life-food/audio/`, `local-life-food/out/`; bump v1/v2 on every change and never overwrite a previous cut.
+
+## Route branch tree: which branch to take
+
+- See the sample block above and the branch centre for main and alternate branches.
+
+## Model and licence check table
+
+| Tier | Model stack | When to choose it | What to verify |
+| --- | --- | --- | --- |
+| Primary (quality first) | Real store/dish footage + Qwen-Image 2512 menu and info cards + Wan 2.2 5B zero-condition atmosphere B-roll + Qwen3-TTS 0.6B narration + ACE-Step 1.5 light score + FFmpeg. | Default first choice when VRAM and time allow maximum quality | Check every conditional term: revenue threshold, mandatory credit, AI disclosure, territory/use limits; see `generator/v5/data/local-model-license-registry.json` |
+| Zero-condition (safest free commercial) | The entire stack uses permissive models and tools with no conditional models; all B-roll is labelled AI illustrative. | When the publisher/channel fails a conditional term, or for CC BY 4.0 free packs | MIT/Apache/CC-compatible, public and commercial use allowed; AI disclosure still required |
+| B / C fallback | Tier B uses real footage plus vector info cards only; tier C uses licensed merchant stills with fixed templates and no generated shots. | Low VRAM, tight time or fast turnaround | Never lower the delivery floor: same codec spec, legible captions and compliant loudness |
+
+**Licence registry text for this pipeline**: Store, dishes, menu, trademarks and music need merchant/rightsholder permission; never scrape delivery or review-platform photos. AI only makes labelled illustrative shots and original music; no unlicensed celebrity/influencer likeness; health, alcohol and medical categories need sector ad review.
+
+## Template and repro pack: run it straight away
+
+- One-click repro pack (text): `/repro/P19-local-life-food-repro-pack.zip` with brief, prompt sheet, acceptance checklist, templates and checksums; large audio/video files are hosted separately per the Release manifest and never enter Git.
+- Order: unzip → read README → 5-second smoke → tick the Acceptance checklist → replace variables for your own brief without changing the pipeline skeleton.
+- Real sample and branch files for this page live under `/pipelines/assets/P19-local-life-food/` (hosted on Release / static assets per plan, not in Git).
+
+## Related assets and next step (sources included)
 
 - Qwen-Image repository: https://github.com/QwenLM/Qwen-Image
 - Wan 2.2 repository: https://github.com/Wan-Video/Wan2.2
 - ACE-Step repository: https://github.com/ace-step/ACE-Step
 - Qwen3-TTS repository: https://github.com/QwenLM/Qwen3-TTS
-- Model and licence register: [Models](/en/models/) · Pipeline hub and selector: [23 pipelines](/en/pipelines/)
+- Model and licence register: [Models](/en/models/) · Pipeline hub and selector: [24 pipelines](/en/pipelines/)
 
 > Status note: this pipeline now ships a local 30s concept demo for the fictional shop Dawn Bakery on the Corner plus a 14s vertical deal-concept slice (2026-12-29), upgraded from spec to evidence. Shop name, food visuals, set and price are AI fiction labelled on every frame; it does not impersonate a real visit, queue or health claim and is not a purchase basis. A real store cut awaits merchant-licensed footage.

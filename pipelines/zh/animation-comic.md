@@ -26,7 +26,7 @@ level: intermediate
 hero_eyebrow: "管线 P7 · 动画短片 / 动态漫画"
 related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-kids-storybook","ai.pipeline-music-video"]
 ---
-## 先看结论：动画短片 / 动态漫画怎么从立项走到交付
+## 先看结论（含适用与不适用）：动画短片 / 动态漫画怎么从立项走到交付
 
 动画短片最怕两件事：线条一直沸腾、角色转身就融脸。最稳的本地路线不是让视频模型硬演全身动作，而是用有限动画思维：角色分层、表情换板、局部动效和 Blender 视差；只在氛围镜头和关键动作上借力 AI。
 
@@ -62,11 +62,11 @@ related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-kids-storybook","ai.
 | 08 导出 | faster-whisper；FFmpeg loudnorm；Real-CUGAN（动画放大）；RIFE（可选）；Inkscape 字卡；OFL 字体 | FFmpeg 统一色彩/帧率 + 字幕；1080p | Real-CUGAN 放大；RIFE 补帧 | 检查线条抖动/融脸/多指/颜色漂移；字幕对比清晰；统一描线/纹理 |
 | 09 交付 | 归档脚本；风格圣经；分层源文件；许可台账；decision-log | 六件套 + 角色板/分层文件/动作说明 + 工程文件 | 多语言/竖屏版 | 源文件（PSD/分层 PNG/Blender 工程）随交付；记录 AI 动画范围；不抄未授权画风/IP |
 
-## 真实样例：怎样判断这条管线做对了
+## 真实样例与案例复盘：怎样判断这条管线做对了
 
 比如 2 分 30 秒动态漫画《最后一班车》：3 个角色、5 个场景、36 格/镜。Qwen-Image 2512 出角色锚点 8 张，Qwen-Image-Edit 2511 统一 6 种表情，Qwen-Image-Layered 拆出前景/角色/背景三层；Blender 做 8–12 层视差，Wan 2.2 5B 只做 6 个氛围镜头；线条沸腾镜全部退回静态分层，不让模型硬修脸。
 
-## 常见失败、错误与修复
+## 失败修复手册：常见失败、错误与修复
 
 | 症状 | 原因 | 先改什么 | 再改什么 |
 | --- | --- | --- | --- |
@@ -83,12 +83,40 @@ related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-kids-storybook","ai.
 - [ ] 镜头节奏服务动作，不靠频繁转场
 - [ ] 角色/音乐/画风授权明确，不抄现有 IP
 
-## 参考来源与下一步
+## 输入准备清单：开工前必须凑齐的 5 类材料
+
+- **创意与脚本**：用一页 brief 写清成片目标、时长、画幅与必须出现/禁止出现的内容；把下方“验收清单”的指标先抄进 brief。本页样例定位：动画短片 / 动态漫画：本地 AI 视频管线（P7）。
+- **参考与素材**：列出参考片、角色/场景参考图、授权实拍或图库；没有授权的素材一律不用，来源与许可写进交付清单。
+- **模型与权重**：按下方“模型与许可核对表”确认本地权重已下载并校验 SHA-256；先准备零条件降级栈（Qwen-Image 2512/Edit/Layered + Z-Image Base + Blender + FFmpeg + Wan 2.2 5B + Qwen3-TTS + ACE-Step 1.5，全程零附加条件。），主栈被许可或显存卡住时可直接切换。
+- **硬件与工程**：硬件档 A/B/C；先用 5 秒 smoke 验证显存、编码与音频输出，再跑完整分镜/曲目，不要直接全量。
+- **目录与版本**：`animation-comic/brief.md`、`animation-comic/prompts.csv`、`animation-comic/audio/`、`animation-comic/out/`；每次改动用 v1/v2 版本号，不覆盖上一版。
+
+## 路线分支树与选路
+
+- 主样片分支与备选分支见本页上方样片区与管线分支中心。
+
+## 模型与许可核对表
+
+| 档位 | 模型栈 | 何时选它 | 核对要点 |
+| --- | --- | --- | --- |
+| 主选（画质优先） | Qwen-Image 2512/Edit 2511 角色板 + Qwen-Image-Layered 分层 + Blender 2.5D 合成 + Wan 2.2 5B 局部动效 + Qwen3-TTS + ACE-Step 1.5。 | 默认首选；显存与时间允许时把画质拉满 | 逐项核对附条件：年营收阈值、强制署名、AI 披露、地域/用途限制；查 `generator/v5/data/local-model-license-registry.json` |
+| 零条件（免费商用最稳） | Qwen-Image 2512/Edit/Layered + Z-Image Base + Blender + FFmpeg + Wan 2.2 5B + Qwen3-TTS + ACE-Step 1.5，全程零附加条件。 | 发布主体/渠道不满足附条件、或要进 CC BY 4.0 免费素材包时 | 全部 MIT/Apache/CC 兼容，可公开可商用；仍需披露 AI 生成 |
+| B / C 降级 | B 档：Z-Image Base + 风格 LoRA、Qwen-Image-Layered、Wan 2.2 5B；可选 FLUX 3 Klein（仅 <US$5M）做多参考。C 档：纯 SVG/Blender 2D 动态图形 + 后期口型帧。 | 显存/耗时不足或需要快速交付 | 降级不降交付底线：保持同规格编码、字幕可读、响度达标 |
+
+**本管线许可登记原文**：Qwen-Image 系列、Z-Image、Wan 2.2 5B、ACE-Step 1.5（MIT）均为零条件；FLUX 3 Klein 需 <US$5M 与 AI 披露；LTX 需 <US$10M。角色音色需授权，配乐/音效不得使用未授权动画原声。
+
+## 模板与复现包：拿到就能跑
+
+- 一键复现包（文本包）：`/repro/P7-animation-comic-repro-pack.zip`，包含 brief、提示词表、验收清单、模板与校验和；音频/视频大文件按 Release 清单单独托管，不进 Git。
+- 复现顺序：解压 → 读 README → 先跑 5 秒 smoke → 对照“验收清单”逐项打勾 → 再按自己的 brief 替换变量，不要改管线骨架。
+- 本页对应的样片与分支真实文件位于 `/pipelines/assets/P7-animation-comic/`（按计划托管在 Release / 静态资源，不进入 Git 仓库）。
+
+## 相关素材与下一步（含参考来源）
 
 - Qwen-Image 官方仓库：https://github.com/QwenLM/Qwen-Image
 - Wan 2.2 官方仓库：https://github.com/Wan-Video/Wan2.2
 - ACE-Step 官方仓库：https://github.com/ace-step/ACE-Step
 - FLUX 3 Klein 说明：https://bfl.ai/blog/flux-3-image-klein/
-- 模型许可总表：[本地模型与许可见证](/models/) · 管线总入口：[23 条管线与选型器](/pipelines/)
+- 模型许可总表：[本地模型与许可见证](/models/) · 管线总入口：[24 条管线与选型器](/pipelines/)
 
 > 状态说明：本页已附本地实跑记录与可公开样片/分支（H3 主片按地域条款隔离的管线以公开分支与说明为准；主样片默认 16.8 秒标准证据剪辑，另见同首帧 5 秒 A/B 与图像模型分镜对照，P8 另有原创歌曲）；页面不把证据样片写成完整成片或实拍，完整成片与待补边界见本页与成片库标注。

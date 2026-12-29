@@ -26,7 +26,7 @@ level: intermediate
 hero_eyebrow: "管线 P0 · 叙事短片"
 related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-scenery-atmosphere"]
 ---
-## 先看结论：叙事短片怎么从立项走到交付
+## 先看结论（含适用与不适用）：叙事短片怎么从立项走到交付
 
 叙事短片拼的不是单镜惊艳，而是 50 秒里每一次交接都成立：人物一致、光线连贯、旁白留白、切点落在动作上。本管线以参考机 RTX 5090 Laptop 24GB 实跑过的《渡口的灯》为基线，把“能复现”放在“更花哨”之前。
 
@@ -62,11 +62,11 @@ related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-scenery-atmosphere"]
 | 08 导出 | faster-whisper + 人工字幕；FFmpeg loudnorm；SeedVR2/SeedVR2（可选）；OFL 字体 | FFmpeg 两遍 loudnorm 至 −14 LUFS；SRT；1080p/24fps | SeedVR2 轻度修复（A 档） | 现有 −14.23 LUFS、QC 7/7；字幕逐句人工校对；不加 RIFE 除非有明确帧率需求 |
 | 09 交付 | 归档脚本；许可台账；决策记录；SHA-256 | 六件套 + 许可台账 + 成本日志 + 新 `decision-log.csv` | 多语言字幕版 | 保留 LTX 附条件登记与 AI 披露；归入 `09_delivery`；后续模型升级须重跑 |
 
-## 真实样例：怎样判断这条管线做对了
+## 真实样例与案例复盘：怎样判断这条管线做对了
 
 基线案例《渡口的灯》：参考机 24GB 显存跑完 10 站，关键帧 19 个任务执行 157.8 秒、峰值 23,678 MiB；LTX-2.5 出 25 条 take、执行 1,566.1 秒、峰值 23,936 MiB；成片 50.000 秒、−14.23 LUFS、QC 7/7。比如 S03 首轮首帧人物年龄偏小，立即按人设重出，而不是将就进视频。
 
-## 常见失败、错误与修复
+## 失败修复手册：常见失败、错误与修复
 
 | 症状 | 原因 | 先改什么 | 再改什么 |
 | --- | --- | --- | --- |
@@ -83,12 +83,40 @@ related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-scenery-atmosphere"]
 - [ ] 许可台账写明 LTX-2.5 条件、AI 披露与替换路径
 - [ ] 交付包内含 final.mp4、SRT、封面、QC、台账与源工程
 
-## 参考来源与下一步
+## 输入准备清单：开工前必须凑齐的 5 类材料
+
+- **创意与脚本**：用一页 brief 写清成片目标、时长、画幅与必须出现/禁止出现的内容；把下方“验收清单”的指标先抄进 brief。本页样例定位：叙事短片：本地 AI 视频管线（P0 实跑基线）。
+- **参考与素材**：列出参考片、角色/场景参考图、授权实拍或图库；没有授权的素材一律不用，来源与许可写进交付清单。
+- **模型与权重**：按下方“模型与许可核对表”确认本地权重已下载并校验 SHA-256；先准备零条件降级栈（Wan 2.2 5B + Qwen-Image 2512 + Qwen3-TTS 0.6B + ACE-Step 1.5 + FFmpeg，整条零附加条件。），主栈被许可或显存卡住时可直接切换。
+- **硬件与工程**：硬件档 A/B/C；先用 5 秒 smoke 验证显存、编码与音频输出，再跑完整分镜/曲目，不要直接全量。
+- **目录与版本**：`narrative-short/brief.md`、`narrative-short/prompts.csv`、`narrative-short/audio/`、`narrative-short/out/`；每次改动用 v1/v2 版本号，不覆盖上一版。
+
+## 路线分支树与选路
+
+- 主样片分支与备选分支见本页上方样片区与管线分支中心。
+
+## 模型与许可核对表
+
+| 档位 | 模型栈 | 何时选它 | 核对要点 |
+| --- | --- | --- | --- |
+| 主选（画质优先） | LTX-2.5（A 档，<US$10M）+ Qwen-Image 2512 + Qwen3-TTS 0.6B + ACE-Step 1.5（MIT）+ FFmpeg。 | 默认首选；显存与时间允许时把画质拉满 | 逐项核对附条件：年营收阈值、强制署名、AI 披露、地域/用途限制；查 `generator/v5/data/local-model-license-registry.json` |
+| 零条件（免费商用最稳） | Wan 2.2 5B + Qwen-Image 2512 + Qwen3-TTS 0.6B + ACE-Step 1.5 + FFmpeg，整条零附加条件。 | 发布主体/渠道不满足附条件、或要进 CC BY 4.0 免费素材包时 | 全部 MIT/Apache/CC 兼容，可公开可商用；仍需披露 AI 生成 |
+| B / C 降级 | B 档把 LTX 换成 Wan 2.2 5B 720p；C 档用授权图库/静态图 + FFmpeg 运镜 + 本地声音与剪辑。 | 显存/耗时不足或需要快速交付 | 降级不降交付底线：保持同规格编码、字幕可读、响度达标 |
+
+**本管线许可登记原文**：主片实跑栈登记了 LTX-2.5 附条件条款（合并年营收 <US$10M、不得直接竞争、按要求 AI 披露）；Qwen-Image、Qwen3-TTS、ACE-Step 1.5（MIT）与 faster-whisper 无附加条件；H3 作为同场景 A/B 与原生环境声对照，而非本片主选（无对白叙事）。
+
+## 模板与复现包：拿到就能跑
+
+- 一键复现包（文本包）：`/repro/P0-narrative-short-repro-pack.zip`，包含 brief、提示词表、验收清单、模板与校验和；音频/视频大文件按 Release 清单单独托管，不进 Git。
+- 复现顺序：解压 → 读 README → 先跑 5 秒 smoke → 对照“验收清单”逐项打勾 → 再按自己的 brief 替换变量，不要改管线骨架。
+- 本页对应的样片与分支真实文件位于 `/pipelines/assets/P0-narrative-short/`（按计划托管在 Release / 静态资源，不进入 Git 仓库）。
+
+## 相关素材与下一步（含参考来源）
 
 - LTX-2.5 许可说明：https://ltx.io/model/license
 - Wan 2.2 官方仓库：https://github.com/Wan-Video/Wan2.2
 - Qwen-Image 官方仓库：https://github.com/QwenLM/Qwen-Image
 - ACE-Step 官方仓库：https://github.com/ace-step/ACE-Step
-- 模型许可总表：[本地模型与许可见证](/models/) · 管线总入口：[23 条管线与选型器](/pipelines/)
+- 模型许可总表：[本地模型与许可见证](/models/) · 管线总入口：[24 条管线与选型器](/pipelines/)
 
 > 状态说明：本页基于参考机（RTX 5090 Laptop 24GB）2026-12-27 整片实跑记录整理，实测数字来自 Studio 实跑日志；后续模型或许可变化时须重测并更新 `last_verified`。

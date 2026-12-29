@@ -26,7 +26,7 @@ level: intermediate
 hero_eyebrow: "管线 P15 · 播客 / 访谈 / 圆桌"
 related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-public-service","ai.pipeline-repurpose-clips"]
 ---
-## 先看结论：播客 / 访谈 / 圆桌怎么从立项走到交付
+## 先看结论（含适用与不适用）：播客 / 访谈 / 圆桌怎么从立项走到交付
 
 访谈和圆桌的核心不是画面花哨，而是谁说了什么、有没有断章取义。统一流程是：先锁嘉宾授权和说话人表，再分离/降噪/转写，人工校对专名和数字，最后按章节与钩子输出音频、字幕视频和切片。
 
@@ -62,11 +62,11 @@ related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-public-service","ai.
 | 08 导出 | FFmpeg loudnorm；faster-whisper 字幕；SRT/VTT | 音频 MP3/WAV + 1080p 字幕视频 + 竖屏切片 + 封面 | 音频优先交付，视频作为附加 | 字幕逐句校对；专名/数字零错；视频/音频响度分别达标 |
 | 09 交付 | 归档脚本；许可台账；SHA-256；章节文件 | 分轨音频、最终混音、视频、字幕、切片、封面、许可与 QC | 播客托管用章节 Markdown | 嘉宾授权与模型清单入包；标注 AI 合成片段与真实录音边界 |
 
-## 真实样例：怎样判断这条管线做对了
+## 真实样例与案例复盘：怎样判断这条管线做对了
 
 假设做一期 24 分钟双人访谈：2 位嘉宾均签授权；先出 16 kHz 单声道母带与无损备份，再双路 ASR 校对 12 个专名；剪出 75 秒对话精剪和 3 条 30 秒竖屏切片，分别对应“起步预算”“第一次失败”“给新人的建议”，每条都保留前后句。合成旁白只用于片头 5 秒并在画面标注“AI 合成旁白”。
 
-## 常见失败、错误与修复
+## 失败修复手册：常见失败、错误与修复
 
 | 症状 | 原因 | 先改什么 | 再改什么 |
 | --- | --- | --- | --- |
@@ -83,12 +83,40 @@ related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-public-service","ai.
 - [ ] 音频与视频响度分别达标，无削波
 - [ ] 输出音频、字幕视频、3 条切片、封面、章节与许可台账
 
-## 参考来源与下一步
+## 输入准备清单：开工前必须凑齐的 5 类材料
+
+- **创意与脚本**：用一页 brief 写清成片目标、时长、画幅与必须出现/禁止出现的内容；把下方“验收清单”的指标先抄进 brief。本页样例定位：播客 / 访谈 / 圆桌：本地 AI 视频管线（P15）。
+- **参考与素材**：列出参考片、角色/场景参考图、授权实拍或图库；没有授权的素材一律不用，来源与许可写进交付清单。
+- **模型与权重**：按下方“模型与许可核对表”确认本地权重已下载并校验 SHA-256；先准备零条件降级栈（以上主选栈全部为可免费商用的 Apache-2.0/MIT 模型与工具，不依赖附条件视频模型；封面用 Qwen-Image 2512，图形用 SVG/FFmpeg。），主栈被许可或显存卡住时可直接切换。
+- **硬件与工程**：硬件档 A/B/C；先用 5 秒 smoke 验证显存、编码与音频输出，再跑完整分镜/曲目，不要直接全量。
+- **目录与版本**：`podcast-interview/brief.md`、`podcast-interview/prompts.csv`、`podcast-interview/audio/`、`podcast-interview/out/`；每次改动用 v1/v2 版本号，不覆盖上一版。
+
+## 路线分支树与选路
+
+- 主样片分支与备选分支见本页上方样片区与管线分支中心。
+
+## 模型与许可核对表
+
+| 档位 | 模型栈 | 何时选它 | 核对要点 |
+| --- | --- | --- | --- |
+| 主选（画质优先） | Qwen3-ASR 0.6B + faster-whisper small 双路回核 + Qwen3 14B/8B 做章节与金句候选 + Qwen3-TTS 0.6B CustomVoice（仅用于明示的 AI 旁白/合成分支）+ ACE-Step 1.5 + FFmpeg。 | 默认首选；显存与时间允许时把画质拉满 | 逐项核对附条件：年营收阈值、强制署名、AI 披露、地域/用途限制；查 `generator/v5/data/local-model-license-registry.json` |
+| 零条件（免费商用最稳） | 以上主选栈全部为可免费商用的 Apache-2.0/MIT 模型与工具，不依赖附条件视频模型；封面用 Qwen-Image 2512，图形用 SVG/FFmpeg。 | 发布主体/渠道不满足附条件、或要进 CC BY 4.0 免费素材包时 | 全部 MIT/Apache/CC 兼容，可公开可商用；仍需披露 AI 生成 |
+| B / C 降级 | B 档用 faster-whisper 单路转写 + 手动校对；C 档仅做音频剪辑和静态封面，不做视频合成。 | 显存/耗时不足或需要快速交付 | 降级不降交付底线：保持同规格编码、字幕可读、响度达标 |
+
+**本管线许可登记原文**：Qwen3-ASR、faster-whisper、Qwen3、Qwen3-TTS、ACE-Step 1.5、Qwen-Image 2512 均为宽松许可；嘉宾录音和肖像必须取得书面授权；不得用声音克隆冒充真人；如使用 H3 画面仅限允许市场路径，不进入全球默认页。
+
+## 模板与复现包：拿到就能跑
+
+- 一键复现包（文本包）：`/repro/P15-podcast-interview-repro-pack.zip`，包含 brief、提示词表、验收清单、模板与校验和；音频/视频大文件按 Release 清单单独托管，不进 Git。
+- 复现顺序：解压 → 读 README → 先跑 5 秒 smoke → 对照“验收清单”逐项打勾 → 再按自己的 brief 替换变量，不要改管线骨架。
+- 本页对应的样片与分支真实文件位于 `/pipelines/assets/P15-podcast-interview/`（按计划托管在 Release / 静态资源，不进入 Git 仓库）。
+
+## 相关素材与下一步（含参考来源）
 
 - Qwen3-ASR 仓库：https://github.com/QwenLM/Qwen3-ASR
 - Qwen3-TTS 仓库：https://github.com/QwenLM/Qwen3-TTS
 - faster-whisper 仓库：https://github.com/SYSTRAN/faster-whisper
 - ACE-Step 仓库：https://github.com/ace-step/ACE-Step
-- 模型许可总表：[本地模型与许可见证](/models/) · 管线总入口：[23 条管线与选型器](/pipelines/)
+- 模型许可总表：[本地模型与许可见证](/models/) · 管线总入口：[24 条管线与选型器](/pipelines/)
 
 > 状态说明：本页已补一条本地实跑的 AI 合成多音色圆桌样片（67.5 秒横屏 + 29.8 秒竖屏切片 + 封面 + 双语字幕，2026-12-29），状态由规范稿升为 evidence；三位嘉宾均为内置合成音色的虚构角色，不是真人录音或真人访谈。真实多人录音到位后按同一工位流程替换即可。

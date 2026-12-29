@@ -26,7 +26,7 @@ level: intermediate
 hero_eyebrow: "PIPELINE P11 · PHOTO MEMOIR & FAMILY ALBUM"
 related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-documentary-archive","ai.pipeline-motion-graphics-loop"]
 ---
-## Start with the answer: how the photo memoir & family album pipeline runs from brief to delivery
+## Start with the answer (fit and anti-fit): how the photo memoir & family album pipeline runs from brief to delivery
 
 A family memoir has two non-negotiables: people must look like themselves, and the family should feel moved rather than manipulated. The photos are already the stars; generating faces pushes real memory into the uncanny valley. Keep people as original pixels, use FFmpeg/Ken Burns 2.5D moves and light restoration, and let Wan or LTX animate only backgrounds and non-human details.
 
@@ -62,11 +62,11 @@ A family memoir has two non-negotiables: people must look like themselves, and t
 | 08 Finish | faster-whisper; FFmpeg loudnorm; Inkscape titles and dates; OFL fonts | FFmpeg subtitles and dates + loudness; 1080p or optional 4K | Single-photo SeedVR2 restoration; alternate versions | Never stretch or deform a photo. Names and dates must be exact, old photos carry a restoration note and music rights stay in the ledger. |
 | 09 Delivery | Archive script; originals, restored copies and film as three sets; licence ledger; decision-log | Six deliverables + read-only original backup + restored copies + photo consent table + project files | Print or vertical share versions | Originals are never overwritten; restoration writes new files only. Family verifies names and order before delivery, and a deletion or privacy-withdrawal path must work. |
 
-## Worked example: what good looks like
+## Worked example and case review: what good looks like
 
 Example: a four-minute family album spanning 30 years, opening on a 1988 black-and-white group photo and passing through graduation, a wedding, a birth and a move before returning to today’s family portrait. Eighteen photos average four seconds each. Six old prints are denoised, de-scratched and upscaled 2x; a daughter records nine narration lines; ACE-Step 1.5 writes one piano cue with gentle fades. Deliver 18 originals, six restored copies and the final MP4.
 
-## What goes wrong and how to fix it
+## Failure repair handbook: what goes wrong and how to fix it
 
 | Symptom | Cause | First fix | Then |
 | --- | --- | --- | --- |
@@ -83,12 +83,40 @@ Example: a four-minute family album spanning 30 years, opening on a 1988 black-a
 - [ ] Music and voice rights clear and narration avoids forced sentimentality
 - [ ] Deliver originals, restored copies, film and photo consent log
 
-## Sources and next step
+## Input checklist: five things to gather before you start
+
+- **Idea and script**: write a one-page brief with the goal, duration, aspect ratio and must-have / forbidden elements; copy the Acceptance checklist metrics into the brief first. Sample focus of this page: Photo Memoir & Family Album: Local AI Video Pipeline (P11).
+- **References and source assets**: list reference films, character/scene reference images, licensed footage or stock; never use unlicensed material, and record source and licence in the delivery sheet.
+- **Models and weights**: confirm local weights are downloaded and SHA-256 checked using the Model and licence check table below; prepare the zero-condition fallback stack (FFmpeg 2.5D moves + SeedVR2 + BiRefNet + Qwen3-TTS 0.6B + ACE-Step 1.5; Wan 2.2 5B only animates curtains, leaves or dust motes in backgroun) so you can switch if the primary stack fails licence or VRAM.
+- **Hardware and engineering**: hardware tier A/B/C; run a 5-second smoke first to verify VRAM, encoding and audio output before a full shot list or cue set.
+- **Folders and versions**: `photo-memoir/brief.md`, `photo-memoir/prompts.csv`, `photo-memoir/audio/`, `photo-memoir/out/`; bump v1/v2 on every change and never overwrite a previous cut.
+
+## Route branch tree: which branch to take
+
+- See the sample block above and the branch centre for main and alternate branches.
+
+## Model and licence check table
+
+| Tier | Model stack | When to choose it | What to verify |
+| --- | --- | --- | --- |
+| Primary (quality first) | Original photos + light SeedVR2 restoration + SeedVR2 upscale + BiRefNet cut-outs + FFmpeg 2.5D moves + Qwen3-TTS 0.6B gentle narration + custom ACE-Step 1.5 score. | Default first choice when VRAM and time allow maximum quality | Check every conditional term: revenue threshold, mandatory credit, AI disclosure, territory/use limits; see `generator/v5/data/local-model-license-registry.json` |
+| Zero-condition (safest free commercial) | FFmpeg 2.5D moves + SeedVR2 + BiRefNet + Qwen3-TTS 0.6B + ACE-Step 1.5; Wan 2.2 5B only animates curtains, leaves or dust motes in backgrounds. | When the publisher/channel fails a conditional term, or for CC BY 4.0 free packs | MIT/Apache/CC-compatible, public and commercial use allowed; AI disclosure still required |
+| B / C fallback | Tier B uses SeedVR2 + light SeedVR2 + FFmpeg; tier C builds a photo slideshow with 2D pans and licensed music, no generation at all. | Low VRAM, tight time or fast turnaround | Never lower the delivery floor: same codec spec, legible captions and compliant loudness |
+
+**Licence registry text for this pipeline**: SeedVR2 (Apache-2.0), SeedVR2 (BSD-3), BiRefNet (MIT) and ACE-Step 1.5 (MIT) are commercially usable. Music must be original or licensed; TTS uses an approved voice or the subject’s recorded consent. If LTX is used for backgrounds, it needs under US$10M and AI disclosure.
+
+## Template and repro pack: run it straight away
+
+- One-click repro pack (text): `/repro/P11-photo-memoir-repro-pack.zip` with brief, prompt sheet, acceptance checklist, templates and checksums; large audio/video files are hosted separately per the Release manifest and never enter Git.
+- Order: unzip → read README → 5-second smoke → tick the Acceptance checklist → replace variables for your own brief without changing the pipeline skeleton.
+- Real sample and branch files for this page live under `/pipelines/assets/P11-photo-memoir/` (hosted on Release / static assets per plan, not in Git).
+
+## Related assets and next step (sources included)
 
 - SeedVR2 project: https://github.com/ByteDance-Seed/SeedVR
 - SeedVR2 repository: https://github.com/xinntao/SeedVR2
 - ACE-Step repository: https://github.com/ace-step/ACE-Step
 - Qwen3-TTS repository: https://github.com/QwenLM/Qwen3-TTS
-- Model and licence register: [Models](/en/models/) · Pipeline hub and selector: [23 pipelines](/en/pipelines/)
+- Model and licence register: [Models](/en/models/) · Pipeline hub and selector: [24 pipelines](/en/pipelines/)
 
 > Status note: this page ships local run records and publicly available samples/branches (where the H3 primary is withheld under regional terms, the public branch and note apply; primary samples are 16.8-second evidence cuts by default, with same-frame 5-second A/B and image-model storyboard comparisons; P8 also has an original song); evidence samples are never presented as live footage or full films; full-film and pending boundaries follow this page and the films library.

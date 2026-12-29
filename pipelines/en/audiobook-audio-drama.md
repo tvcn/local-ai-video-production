@@ -26,7 +26,7 @@ level: intermediate
 hero_eyebrow: "PIPELINE P21 · AUDIOBOOK & AUDIO DRAMA"
 related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-property-interior","ai.pipeline-game-stream-vtuber"]
 ---
-## Start with the answer: how the audiobook & audio drama pipeline runs from brief to delivery
+## Start with the answer (fit and anti-fit): how the audiobook & audio drama pipeline runs from brief to delivery
 
 Audio drama has no picture to hide behind: pronunciation, pauses and voice consistency are the whole experience. Clear text copyright and voice rights first, then build chapter and character sheets; after synthesis, ASR-check polyphonic characters, numbers and omissions, and loudness/spot-listen every chapter.
 
@@ -62,11 +62,11 @@ Audio drama has no picture to hide behind: pronunciation, pauses and voice consi
 | 08 Finish | FFmpeg loudnorm; M4B/MP3; VTT/script | Per-chapter audio + collection M4B/MP3 + VTT/script + cover | Per-chapter MP3 | Audiobook/podcast loudness target; chapter markers/metadata complete; no clipping |
 | 09 Delivery | Chapter list; ASR check sheet; licence ledger; SHA-256 | Audio, cover, script, VTT, show notes, QC and AI disclosure | Podcast RSS chapter file | Log voice origins and synthetic scope; never claim human recording |
 
-## Worked example: what good looks like
+## Worked example and case review: what good looks like
 
 For an 8-minute original children story: narrator plus fox and owl voices; audition and lock settings on 0.6B CustomVoice. Qwen3 14B tags speakers and pauses; humans mark 11 polyphones and four numbers. ASR catches two omissions, which are re-synthesised; add light ambience and low theme music, two-pass loudnorm, deliver MP3 + M4B + VTT + cover with AI voice disclosure in show notes.
 
-## What goes wrong and how to fix it
+## Failure repair handbook: what goes wrong and how to fix it
 
 | Symptom | Cause | First fix | Then |
 | --- | --- | --- | --- |
@@ -83,12 +83,40 @@ For an 8-minute original children story: narrator plus fox and owl voices; audit
 - [ ] Cover, chapter metadata, VTT/script and AI-synthesis label present
 - [ ] Chapter audio/collection and show notes complete with per-chapter QC and licence ledger
 
-## Sources and next step
+## Input checklist: five things to gather before you start
+
+- **Idea and script**: write a one-page brief with the goal, duration, aspect ratio and must-have / forbidden elements; copy the Acceptance checklist metrics into the brief first. Sample focus of this page: Audiobook & Audio Drama: Local AI Video Pipeline (P21).
+- **References and source assets**: list reference films, character/scene reference images, licensed footage or stock; never use unlicensed material, and record source and licence in the delivery sheet.
+- **Models and weights**: confirm local weights are downloaded and SHA-256 checked using the Model and licence check table below; prepare the zero-condition fallback stack (All Apache-2.0/MIT or tool licences with no conditional model; SFX can be procedural, CC0 or hand-made.) so you can switch if the primary stack fails licence or VRAM.
+- **Hardware and engineering**: hardware tier A/B/C; run a 5-second smoke first to verify VRAM, encoding and audio output before a full shot list or cue set.
+- **Folders and versions**: `audiobook-audio-drama/brief.md`, `audiobook-audio-drama/prompts.csv`, `audiobook-audio-drama/audio/`, `audiobook-audio-drama/out/`; bump v1/v2 on every change and never overwrite a previous cut.
+
+## Route branch tree: which branch to take
+
+- See the sample block above and the branch centre for main and alternate branches.
+
+## Model and licence check table
+
+| Tier | Model stack | When to choose it | What to verify |
+| --- | --- | --- | --- |
+| Primary (quality first) | Qwen3-TTS 0.6B CustomVoice (validated multi-voice) + Qwen3-TTS 1.7B (upgrade when weights ready) + VoxCPM2/CosyVoice 3 alternatives + Qwen3 14B chapter/dialogue markup + ACE-Step 1.5 + FFmpeg + ASR back-check. | Default first choice when VRAM and time allow maximum quality | Check every conditional term: revenue threshold, mandatory credit, AI disclosure, territory/use limits; see `generator/v5/data/local-model-license-registry.json` |
+| Zero-condition (safest free commercial) | All Apache-2.0/MIT or tool licences with no conditional model; SFX can be procedural, CC0 or hand-made. | When the publisher/channel fails a conditional term, or for CC BY 4.0 free packs | MIT/Apache/CC-compatible, public and commercial use allowed; AI disclosure still required |
+| B / C fallback | Tier B uses one narrator voice plus limited SFX; tier C delivers single-voice reading with chapters only. | Low VRAM, tight time or fast turnaround | Never lower the delivery floor: same codec spec, legible captions and compliant loudness |
+
+**Licence registry text for this pipeline**: Text must be original, public domain or licensed; use built-in/own voices or written-consent clones only; never imitate real actors; music/SFX must be original or commercially licensed; cover/font rights clear; disclose AI voice in show notes and cover.
+
+## Template and repro pack: run it straight away
+
+- One-click repro pack (text): `/repro/P21-audiobook-audio-drama-repro-pack.zip` with brief, prompt sheet, acceptance checklist, templates and checksums; large audio/video files are hosted separately per the Release manifest and never enter Git.
+- Order: unzip → read README → 5-second smoke → tick the Acceptance checklist → replace variables for your own brief without changing the pipeline skeleton.
+- Real sample and branch files for this page live under `/pipelines/assets/P21-audiobook-audio-drama/` (hosted on Release / static assets per plan, not in Git).
+
+## Related assets and next step (sources included)
 
 - Qwen3-TTS repository: https://github.com/QwenLM/Qwen3-TTS
 - Qwen3 repository: https://github.com/QwenLM/Qwen3
 - ACE-Step repository: https://github.com/ace-step/ACE-Step
 - Qwen-Image repository: https://github.com/QwenLM/Qwen-Image
-- Model and licence register: [Models](/en/models/) · Pipeline hub and selector: [23 pipelines](/en/pipelines/)
+- Model and licence register: [Models](/en/models/) · Pipeline hub and selector: [24 pipelines](/en/pipelines/)
 
 > Status note: this pipeline now ships a local ~58s multi-voice sample of Chapter 1 of the original story The Lighthouse Keeper’s Letter (MP4 + standalone MP3 + Chinese captions, 2026-12-29), upgraded from spec to evidence. Narrator Serena, Lin Bo (Uncle_Fu) and Shen He (Vivian) use built-in synthetic voices; the text is original fiction and no real voice is cloned. A full 8-minute multi-chapter edition awaits later production.

@@ -26,7 +26,7 @@ level: intermediate
 hero_eyebrow: "PIPELINE P15 · PODCAST, INTERVIEW & ROUNDTABLE"
 related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-public-service","ai.pipeline-repurpose-clips"]
 ---
-## Start with the answer: how the podcast, interview & roundtable pipeline runs from brief to delivery
+## Start with the answer (fit and anti-fit): how the podcast, interview & roundtable pipeline runs from brief to delivery
 
 Interviews and roundtables live or die on who said what and whether context survives. Lock guest releases and a speaker roster first, then separate, denoise and transcribe, proof proper nouns and numbers, and only then cut audio, subtitled video and clips by chapter and hook.
 
@@ -62,11 +62,11 @@ Interviews and roundtables live or die on who said what and whether context surv
 | 08 Finish | FFmpeg loudnorm; faster-whisper subtitles; SRT/VTT | MP3/WAV audio + 1080p subtitled video + vertical clips + cover | Audio-first delivery, video optional | Line-by-line proofing; zero name/number errors; separate loudness targets |
 | 09 Delivery | Archive script; licence ledger; SHA-256; chapter file | Split audio, final mix, video, subtitles, clips, cover, licences and QC | Chapter Markdown for podcast hosts | Pack releases and model ledger; separate AI synthetic parts from real recording |
 
-## Worked example: what good looks like
+## Worked example and case review: what good looks like
 
 For a 24-minute two-person interview: both guests sign releases; preserve a lossless master and a 16 kHz mono work track; cross-check 12 proper nouns with two ASR passes; cut a 75-second exchange and three 30-second vertical clips on budget, first failure and advice, each keeping the surrounding sentence. Synthetic narration appears only in a 5-second intro, labelled AI narration.
 
-## What goes wrong and how to fix it
+## Failure repair handbook: what goes wrong and how to fix it
 
 | Symptom | Cause | First fix | Then |
 | --- | --- | --- | --- |
@@ -83,12 +83,40 @@ For a 24-minute two-person interview: both guests sign releases; preserve a loss
 - [ ] Audio and video loudness both pass with no clipping
 - [ ] Deliver audio, subtitled video, three clips, cover, chapters and licence ledger
 
-## Sources and next step
+## Input checklist: five things to gather before you start
+
+- **Idea and script**: write a one-page brief with the goal, duration, aspect ratio and must-have / forbidden elements; copy the Acceptance checklist metrics into the brief first. Sample focus of this page: Podcast, Interview & Roundtable: Local AI Video Pipeline (P15).
+- **References and source assets**: list reference films, character/scene reference images, licensed footage or stock; never use unlicensed material, and record source and licence in the delivery sheet.
+- **Models and weights**: confirm local weights are downloaded and SHA-256 checked using the Model and licence check table below; prepare the zero-condition fallback stack (The whole primary stack is free-commercial Apache-2.0/MIT models and tools with no conditional video model; Qwen-Image 2512 covers artwork a) so you can switch if the primary stack fails licence or VRAM.
+- **Hardware and engineering**: hardware tier A/B/C; run a 5-second smoke first to verify VRAM, encoding and audio output before a full shot list or cue set.
+- **Folders and versions**: `podcast-interview/brief.md`, `podcast-interview/prompts.csv`, `podcast-interview/audio/`, `podcast-interview/out/`; bump v1/v2 on every change and never overwrite a previous cut.
+
+## Route branch tree: which branch to take
+
+- See the sample block above and the branch centre for main and alternate branches.
+
+## Model and licence check table
+
+| Tier | Model stack | When to choose it | What to verify |
+| --- | --- | --- | --- |
+| Primary (quality first) | Qwen3-ASR 0.6B plus faster-whisper small cross-check + Qwen3 14B/8B for chapter and pull-quote candidates + Qwen3-TTS 0.6B CustomVoice (clearly labelled AI narration/synthetic branch only) + ACE-Step 1.5 + FFmpeg. | Default first choice when VRAM and time allow maximum quality | Check every conditional term: revenue threshold, mandatory credit, AI disclosure, territory/use limits; see `generator/v5/data/local-model-license-registry.json` |
+| Zero-condition (safest free commercial) | The whole primary stack is free-commercial Apache-2.0/MIT models and tools with no conditional video model; Qwen-Image 2512 covers artwork and SVG/FFmpeg handles graphics. | When the publisher/channel fails a conditional term, or for CC BY 4.0 free packs | MIT/Apache/CC-compatible, public and commercial use allowed; AI disclosure still required |
+| B / C fallback | Tier B uses single-pass faster-whisper plus human proofing; tier C delivers audio-only episodes with static covers. | Low VRAM, tight time or fast turnaround | Never lower the delivery floor: same codec spec, legible captions and compliant loudness |
+
+**Licence registry text for this pipeline**: Qwen3-ASR, faster-whisper, Qwen3, Qwen3-TTS, ACE-Step 1.5 and Qwen-Image 2512 are permissively licensed. Guest audio and portraits need written releases; no voice cloning of real people. Any H3 visuals stay on eligible-market routes only, not global defaults.
+
+## Template and repro pack: run it straight away
+
+- One-click repro pack (text): `/repro/P15-podcast-interview-repro-pack.zip` with brief, prompt sheet, acceptance checklist, templates and checksums; large audio/video files are hosted separately per the Release manifest and never enter Git.
+- Order: unzip → read README → 5-second smoke → tick the Acceptance checklist → replace variables for your own brief without changing the pipeline skeleton.
+- Real sample and branch files for this page live under `/pipelines/assets/P15-podcast-interview/` (hosted on Release / static assets per plan, not in Git).
+
+## Related assets and next step (sources included)
 
 - Qwen3-ASR repository: https://github.com/QwenLM/Qwen3-ASR
 - Qwen3-TTS repository: https://github.com/QwenLM/Qwen3-TTS
 - faster-whisper repository: https://github.com/SYSTRAN/faster-whisper
 - ACE-Step repository: https://github.com/ace-step/ACE-Step
-- Model and licence register: [Models](/en/models/) · Pipeline hub and selector: [23 pipelines](/en/pipelines/)
+- Model and licence register: [Models](/en/models/) · Pipeline hub and selector: [24 pipelines](/en/pipelines/)
 
 > Status note: this pipeline now ships a local AI-synthesised fictional roundtable sample (67.5s horizontal + 29.8s vertical slice, poster and bilingual subtitles, 2026-12-29), upgraded from spec to evidence. All three guests are fictional characters voiced by built-in synthetic voices — not a real recording or interview. A licensed real recording can replace it through the same station workflow.

@@ -26,7 +26,7 @@ level: intermediate
 hero_eyebrow: "PIPELINE P2 · CORPORATE & BRAND FILM"
 related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-scenery-atmosphere","ai.pipeline-product-ecommerce"]
 ---
-## Start with the answer: how the corporate & brand film pipeline runs from brief to delivery
+## Start with the answer (fit and anti-fit): how the corporate & brand film pipeline runs from brief to delivery
 
 The moment a corporate film uses AI to fake employees, customers or factories, trust goes negative. The right split is simple: interviews, credentials, data and real teams come from filming or licensed footage; local AI only supplies unfilmable B-roll, transitions and atmosphere, with every shot tagged in the storyboard.
 
@@ -62,11 +62,11 @@ The moment a corporate film uses AI to fake employees, customers or factories, t
 | 08 Finish | faster-whisper; FFmpeg loudnorm; Inkscape/SVG charts; OFL fonts | Vector overlays + -14 LUFS mix; 30/60/120-second versions | SeedVR2 for old footage restoration | Check every number, credential and client name against approved copy. Deliver wide and vertical cuts and make sure the subtitles make no larger claim than the narration. |
 | 09 Delivery | Archive script; permission log; fact-check sheet; licence ledger; approval record | Six deliverables + fact-check sheet + footage permission table + brand pack | Multi-platform versions | Brand, legal and business owners sign off and the record stays in the pack. Separate AI B-roll from real footage in folders so anyone can audit the mix. |
 
-## Worked example: what good looks like
+## Worked example and case review: what good looks like
 
 Example: a 60-second manufacturing brand film with two customer interviews and one plant-manager interview shot live. AI supplies only four B-roll shots (mist over the campus, a robotic-arm macro, night-shift lights, a distant harbour), four seconds each. Charts are built in SVG. The 30-second cut drops the manager and keeps customer proof, while 30/60/120-second versions ship with every AI shot tagged as atmosphere.
 
-## What goes wrong and how to fix it
+## Failure repair handbook: what goes wrong and how to fix it
 
 | Symptom | Cause | First fix | Then |
 | --- | --- | --- | --- |
@@ -83,12 +83,40 @@ Example: a 60-second manufacturing brand film with two customer interviews and o
 - [ ] 30/60/120-second and landscape/vertical cuts pass brand and legal review
 - [ ] Delivery pack includes fact-check sheet and footage permission log
 
-## Sources and next step
+## Input checklist: five things to gather before you start
+
+- **Idea and script**: write a one-page brief with the goal, duration, aspect ratio and must-have / forbidden elements; copy the Acceptance checklist metrics into the brief first. Sample focus of this page: Corporate & Brand Film: Local AI Video Pipeline (P2).
+- **References and source assets**: list reference films, character/scene reference images, licensed footage or stock; never use unlicensed material, and record source and licence in the delivery sheet.
+- **Models and weights**: confirm local weights are downloaded and SHA-256 checked using the Model and licence check table below; prepare the zero-condition fallback stack (Wan 2.2 5B for B-roll + real interviews or licensed footage + Qwen3-TTS 0.6B + ACE-Step 1.5; zero extra conditions.) so you can switch if the primary stack fails licence or VRAM.
+- **Hardware and engineering**: hardware tier A/B/C; run a 5-second smoke first to verify VRAM, encoding and audio output before a full shot list or cue set.
+- **Folders and versions**: `brand-corporate/brief.md`, `brand-corporate/prompts.csv`, `brand-corporate/audio/`, `brand-corporate/out/`; bump v1/v2 on every change and never overwrite a previous cut.
+
+## Route branch tree: which branch to take
+
+- See the sample block above and the branch centre for main and alternate branches.
+
+## Model and licence check table
+
+| Tier | Model stack | When to choose it | What to verify |
+| --- | --- | --- | --- |
+| Primary (quality first) | LTX-2.5 (tier A, under US$10M) for cinematic B-roll + real interviews or licensed footage + Qwen3-TTS 0.6B narration + ACE-Step 1.5 score. | Default first choice when VRAM and time allow maximum quality | Check every conditional term: revenue threshold, mandatory credit, AI disclosure, territory/use limits; see `generator/v5/data/local-model-license-registry.json` |
+| Zero-condition (safest free commercial) | Wan 2.2 5B for B-roll + real interviews or licensed footage + Qwen3-TTS 0.6B + ACE-Step 1.5; zero extra conditions. | When the publisher/channel fails a conditional term, or for CC BY 4.0 free packs | MIT/Apache/CC-compatible, public and commercial use allowed; AI disclosure still required |
+| B / C fallback | Tier B uses Wan 2.2 5B or HunyuanVideo 1.5 outside Europe/UK/Korea; tier C skips generation and relies on real footage, licensed stock and SVG/Blender data graphics. | Low VRAM, tight time or fast turnaround | Never lower the delivery floor: same codec spec, legible captions and compliant loudness |
+
+**Licence registry text for this pipeline**: Interviews need portrait and voice releases. Use ACE-Step 1.5 (MIT) for score and only approved synthetic voices for narration. LTX needs a non-competition record and AI disclosure; Stable Audio 3 needs under US$1M plus registration.
+
+## Template and repro pack: run it straight away
+
+- One-click repro pack (text): `/repro/P2-brand-corporate-repro-pack.zip` with brief, prompt sheet, acceptance checklist, templates and checksums; large audio/video files are hosted separately per the Release manifest and never enter Git.
+- Order: unzip → read README → 5-second smoke → tick the Acceptance checklist → replace variables for your own brief without changing the pipeline skeleton.
+- Real sample and branch files for this page live under `/pipelines/assets/P2-brand-corporate/` (hosted on Release / static assets per plan, not in Git).
+
+## Related assets and next step (sources included)
 
 - LTX-2.5 licence: https://ltx.io/model/license
 - Wan 2.2 repository: https://github.com/Wan-Video/Wan2.2
 - Qwen3-TTS repository: https://github.com/QwenLM/Qwen3-TTS
 - ACE-Step repository: https://github.com/ace-step/ACE-Step
-- Model and licence register: [Models](/en/models/) · Pipeline hub and selector: [23 pipelines](/en/pipelines/)
+- Model and licence register: [Models](/en/models/) · Pipeline hub and selector: [24 pipelines](/en/pipelines/)
 
 > Status note: this page ships local run records and publicly available samples/branches (where the H3 primary is withheld under regional terms, the public branch and note apply; primary samples are 16.8-second evidence cuts by default, with same-frame 5-second A/B and image-model storyboard comparisons; P8 also has an original song); evidence samples are never presented as live footage or full films; full-film and pending boundaries follow this page and the films library.

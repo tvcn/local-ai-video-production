@@ -26,7 +26,7 @@ level: intermediate
 hero_eyebrow: "管线 P21 · 有声书 / 广播剧 / 音频故事"
 related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-property-interior","ai.pipeline-game-stream-vtuber"]
 ---
-## 先看结论：有声书 / 广播剧 / 音频故事怎么从立项走到交付
+## 先看结论（含适用与不适用）：有声书 / 广播剧 / 音频故事怎么从立项走到交付
 
 音频故事没有画面兜底，读音、停顿和音色一致就是全部体验。先确认文本版权和多音色授权，再做章节表与角色表；合成后必须用 ASR 回核多音字、数字和漏读，逐章做响度与盲听抽检。
 
@@ -62,11 +62,11 @@ related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-property-interior","
 | 08 导出 | FFmpeg loudnorm；M4B/MP3；VTT/文本 | 每章音频 + 合集 M4B/MP3 + VTT/文本 + 封面 | 独立章节 MP3 | 响度按有声书/播客标准；章节标记/元数据齐全；无爆音削波 |
 | 09 交付 | 章节清单；ASR 回核表；许可台账；SHA-256 | 音频、封面、章节稿、VTT、节目说明、QC 与 AI 标识 | 播客 RSS 章节文件 | 记录音色来源和合成范围；不把 AI 合成说成真人录制 |
 
-## 真实样例：怎样判断这条管线做对了
+## 真实样例与案例复盘：怎样判断这条管线做对了
 
 假设做 8 分钟原创儿童故事：旁白 + 小狐狸 + 猫头鹰 3 个音色，先在 0.6B CustomVoice 试听锁定参数；Qwen3 14B 标角色与停顿，人工标出 11 个多音字和 4 个数字；合成后 ASR 回核漏读 2 处并重配该两句；轻环境声 + 低音量主题音乐，两遍 loudnorm，输出 MP3 + M4B + VTT + 封面并在节目说明标“AI 合成配音”。
 
-## 常见失败、错误与修复
+## 失败修复手册：常见失败、错误与修复
 
 | 症状 | 原因 | 先改什么 | 再改什么 |
 | --- | --- | --- | --- |
@@ -83,12 +83,40 @@ related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-property-interior","
 - [ ] 封面、章节元数据、VTT/文本与 AI 合成标识齐全
 - [ ] 章节音频/合集与节目说明完整，保留逐章 QC 与许可台账
 
-## 参考来源与下一步
+## 输入准备清单：开工前必须凑齐的 5 类材料
+
+- **创意与脚本**：用一页 brief 写清成片目标、时长、画幅与必须出现/禁止出现的内容；把下方“验收清单”的指标先抄进 brief。本页样例定位：有声书 / 广播剧 / 音频故事：本地 AI 视频管线（P21）。
+- **参考与素材**：列出参考片、角色/场景参考图、授权实拍或图库；没有授权的素材一律不用，来源与许可写进交付清单。
+- **模型与权重**：按下方“模型与许可核对表”确认本地权重已下载并校验 SHA-256；先准备零条件降级栈（全栈 Apache-2.0/MIT 或工具许可，不依赖附条件模型；音效可用程序化合成/CC0/自制。），主栈被许可或显存卡住时可直接切换。
+- **硬件与工程**：硬件档 A/B/C；先用 5 秒 smoke 验证显存、编码与音频输出，再跑完整分镜/曲目，不要直接全量。
+- **目录与版本**：`audiobook-audio-drama/brief.md`、`audiobook-audio-drama/prompts.csv`、`audiobook-audio-drama/audio/`、`audiobook-audio-drama/out/`；每次改动用 v1/v2 版本号，不覆盖上一版。
+
+## 路线分支树与选路
+
+- 主样片分支与备选分支见本页上方样片区与管线分支中心。
+
+## 模型与许可核对表
+
+| 档位 | 模型栈 | 何时选它 | 核对要点 |
+| --- | --- | --- | --- |
+| 主选（画质优先） | Qwen3-TTS 0.6B CustomVoice（已验证多音色）+ Qwen3-TTS 1.7B（权重就绪后升级）+ VoxCPM2/CosyVoice 3 备选 + Qwen3 14B 分章/对白标注 + ACE-Step 1.5 + FFmpeg + ASR 回核。 | 默认首选；显存与时间允许时把画质拉满 | 逐项核对附条件：年营收阈值、强制署名、AI 披露、地域/用途限制；查 `generator/v5/data/local-model-license-registry.json` |
+| 零条件（免费商用最稳） | 全栈 Apache-2.0/MIT 或工具许可，不依赖附条件模型；音效可用程序化合成/CC0/自制。 | 发布主体/渠道不满足附条件、或要进 CC BY 4.0 免费素材包时 | 全部 MIT/Apache/CC 兼容，可公开可商用；仍需披露 AI 生成 |
+| B / C 降级 | B 档用单一旁白音色 + 少量音效；C 档只做单人朗读 + 章节切分，不做多角色广播剧。 | 显存/耗时不足或需要快速交付 | 降级不降交付底线：保持同规格编码、字幕可读、响度达标 |
+
+**本管线许可登记原文**：文本必须原创、公版或已获授权；角色音色仅使用内置/自配音色或取得书面授权的克隆音色；不模仿真人演员；音乐/音效自制或商用授权；封面字体/图库合规；AI 合成声音须在节目说明与封面标注。
+
+## 模板与复现包：拿到就能跑
+
+- 一键复现包（文本包）：`/repro/P21-audiobook-audio-drama-repro-pack.zip`，包含 brief、提示词表、验收清单、模板与校验和；音频/视频大文件按 Release 清单单独托管，不进 Git。
+- 复现顺序：解压 → 读 README → 先跑 5 秒 smoke → 对照“验收清单”逐项打勾 → 再按自己的 brief 替换变量，不要改管线骨架。
+- 本页对应的样片与分支真实文件位于 `/pipelines/assets/P21-audiobook-audio-drama/`（按计划托管在 Release / 静态资源，不进入 Git 仓库）。
+
+## 相关素材与下一步（含参考来源）
 
 - Qwen3-TTS 仓库：https://github.com/QwenLM/Qwen3-TTS
 - Qwen3 仓库：https://github.com/QwenLM/Qwen3
 - ACE-Step 仓库：https://github.com/ace-step/ACE-Step
 - Qwen-Image 仓库：https://github.com/QwenLM/Qwen-Image
-- 模型许可总表：[本地模型与许可见证](/models/) · 管线总入口：[23 条管线与选型器](/pipelines/)
+- 模型许可总表：[本地模型与许可见证](/models/) · 管线总入口：[24 条管线与选型器](/pipelines/)
 
 > 状态说明：本页已补本地实跑的原创短篇《灯塔看守人的信》第一章约 58 秒多角色样章（MP4 + 独立 MP3 + 中文字幕，2026-12-29），状态由规范稿升为 evidence；旁白 Serena、林伯 Uncle_Fu、沈禾 Vivian 均为内置合成音色，文本为本次原创虚构，未克隆任何真人声音。完整 8 分钟多章节版待后续逐章生产。

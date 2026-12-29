@@ -26,7 +26,7 @@ level: intermediate
 hero_eyebrow: "PIPELINE P6 · KIDS, FAMILY & STORYBOOK"
 related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-vertical-drama","ai.pipeline-animation-comic"]
 ---
-## Start with the answer: how the kids, family & storybook pipeline runs from brief to delivery
+## Start with the answer (fit and anti-fit): how the kids, family & storybook pipeline runs from brief to delivery
 
 Children’s video starts with do no harm: nothing frightening, nothing out of control, nothing copied from someone else’s IP. Visual consistency, small motion and patient shots matter more than spectacle. Wan 2.2 5B low-motion image-to-video is the stable, Apache-2.0 default; LTX is optional for light and atmosphere.
 
@@ -62,11 +62,11 @@ Children’s video starts with do no harm: nothing frightening, nothing out of c
 | 08 Finish | faster-whisper; FFmpeg loudnorm; Inkscape large subtitles or pinyin; SeedVR2/Real-CUGAN; OFL fonts | FFmpeg optional pinyin subtitles, gentle mix, cover; 1080p | Real-CUGAN animation upscale; SeedVR2 light restoration | No flicker. Subtitles are large, short and slow; loudness stays comfortable. Add a brief safety line at the head or tail and obtain parent sign-off. |
 | 09 Delivery | Archive script; child-safety checklist; parent review sheet; licence ledger; decision-log | Six deliverables + story text + character boards + parent review sheet + rights list | English or multilingual edition | Keep safety and value review on file. No unauthorised IP, songs or voices, no child personal data and mark the video as made for children where the platform requires it. |
 
-## Worked example: what good looks like
+## Worked example and case review: what good looks like
 
 Example: a two-minute storybook called The Hedgehog Borrows an Umbrella with four characters, three sets and 22 shots averaging 5.5 seconds, narrated in 26 short lines. Qwen-Image 2512 creates six anchors; Wan 2.2 5B adds only breathing and blinking; Qwen3-TTS 0.6B supplies a warm voice; music sits 24 LUFS low to leave room for narration. A parent checks for flicker, startling sound and no more than 12 characters per subtitle screen.
 
-## What goes wrong and how to fix it
+## Failure repair handbook: what goes wrong and how to fix it
 
 | Symptom | Cause | First fix | Then |
 | --- | --- | --- | --- |
@@ -83,12 +83,40 @@ Example: a two-minute storybook called The Hedgehog Borrows an Umbrella with fou
 - [ ] Gentle loudness with no startling effects
 - [ ] Parent or teacher review sheet signed and private data removed
 
-## Sources and next step
+## Input checklist: five things to gather before you start
+
+- **Idea and script**: write a one-page brief with the goal, duration, aspect ratio and must-have / forbidden elements; copy the Acceptance checklist metrics into the brief first. Sample focus of this page: Kids, Family & Storybook: Local AI Video Pipeline (P6).
+- **References and source assets**: list reference films, character/scene reference images, licensed footage or stock; never use unlicensed material, and record source and licence in the delivery sheet.
+- **Models and weights**: confirm local weights are downloaded and SHA-256 checked using the Model and licence check table below; prepare the zero-condition fallback stack (Wan 2.2 5B + Qwen-Image 2512 + Qwen3-TTS 0.6B + ACE-Step 1.5 + faster-whisper; Apache-2.0/MIT with zero extra conditions end to end.) so you can switch if the primary stack fails licence or VRAM.
+- **Hardware and engineering**: hardware tier A/B/C; run a 5-second smoke first to verify VRAM, encoding and audio output before a full shot list or cue set.
+- **Folders and versions**: `kids-storybook/brief.md`, `kids-storybook/prompts.csv`, `kids-storybook/audio/`, `kids-storybook/out/`; bump v1/v2 on every change and never overwrite a previous cut.
+
+## Route branch tree: which branch to take
+
+- See the sample block above and the branch centre for main and alternate branches.
+
+## Model and licence check table
+
+| Tier | Model stack | When to choose it | What to verify |
+| --- | --- | --- | --- |
+| Primary (quality first) | Wan 2.2 5B low-motion I2V (Apache-2.0) + Qwen-Image 2512 character anchors + Qwen3-TTS 0.6B warm narration + ACE-Step 1.5 light score; optional LTX-2.5 (under US$10M) for atmospheric inserts. | Default first choice when VRAM and time allow maximum quality | Check every conditional term: revenue threshold, mandatory credit, AI disclosure, territory/use limits; see `generator/v5/data/local-model-license-registry.json` |
+| Zero-condition (safest free commercial) | Wan 2.2 5B + Qwen-Image 2512 + Qwen3-TTS 0.6B + ACE-Step 1.5 + faster-whisper; Apache-2.0/MIT with zero extra conditions end to end. | When the publisher/channel fails a conditional term, or for CC BY 4.0 free packs | MIT/Apache/CC-compatible, public and commercial use allowed; AI disclosure still required |
+| B / C fallback | Tier B uses Z-Image Base plus a style LoRA for consistent art and Wan 2.2 5B at 576p/720p; HunyuanVideo 1.5 is an option outside Europe/UK/Korea. Tier C uses still storybook pages, FFmpeg pans, narration and music. | Low VRAM, tight time or fast turnaround | Never lower the delivery floor: same codec spec, legible captions and compliant loudness |
+
+**Licence registry text for this pipeline**: Wan 2.2, Qwen-Image, Qwen3-TTS, ACE-Step 1.5 (MIT) and MOSS-SoundEffect are zero-condition picks. LTX needs under US$10M and AI disclosure; Hunyuan excludes the EU, UK and South Korea. Never use unauthorised cartoon characters, nursery songs or voices.
+
+## Template and repro pack: run it straight away
+
+- One-click repro pack (text): `/repro/P6-kids-storybook-repro-pack.zip` with brief, prompt sheet, acceptance checklist, templates and checksums; large audio/video files are hosted separately per the Release manifest and never enter Git.
+- Order: unzip → read README → 5-second smoke → tick the Acceptance checklist → replace variables for your own brief without changing the pipeline skeleton.
+- Real sample and branch files for this page live under `/pipelines/assets/P6-kids-storybook/` (hosted on Release / static assets per plan, not in Git).
+
+## Related assets and next step (sources included)
 
 - Wan 2.2 repository: https://github.com/Wan-Video/Wan2.2
 - Qwen-Image repository: https://github.com/QwenLM/Qwen-Image
 - Qwen3-TTS repository: https://github.com/QwenLM/Qwen3-TTS
 - ACE-Step repository: https://github.com/ace-step/ACE-Step
-- Model and licence register: [Models](/en/models/) · Pipeline hub and selector: [23 pipelines](/en/pipelines/)
+- Model and licence register: [Models](/en/models/) · Pipeline hub and selector: [24 pipelines](/en/pipelines/)
 
 > Status note: this page ships local run records and publicly available samples/branches (where the H3 primary is withheld under regional terms, the public branch and note apply; primary samples are 16.8-second evidence cuts by default, with same-frame 5-second A/B and image-model storyboard comparisons; P8 also has an original song); evidence samples are never presented as live footage or full films; full-film and pending boundaries follow this page and the films library.

@@ -26,7 +26,7 @@ level: intermediate
 hero_eyebrow: "管线 P10 · 人文纪录 / 历史档案"
 related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-explainer-tutorial","ai.pipeline-photo-memoir"]
 ---
-## 先看结论：人文纪录 / 历史档案怎么从立项走到交付
+## 先看结论（含适用与不适用）：人文纪录 / 历史档案怎么从立项走到交付
 
 历史纪实片最危险的不是画面不好看，而是把生成画面误当成历史现场。正确做法是让档案原件、地图、时间线与授权口述承担事实，AI 只做环境空镜和氛围声音，并在画面与交付清单里始终标明“AI 示意/再现”。
 
@@ -62,11 +62,11 @@ related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-explainer-tutorial",
 | 08 导出 | faster-whisper/Qwen3-ASR；FFmpeg loudnorm；Inkscape 年表/地图/引文；OFL 字体 | 字幕+年代/地点/出处/“AI 示意”角标；1080p | SeedVR2 轻度修复；多语言字幕 | 每个年代/人名/地名/引文可查；AI 示意角标持续可见；口述隐私处理；响度统一 |
 | 09 交付 | 归档脚本；史料来源表；图片授权/口述同意书；许可台账；decision-log | 六件套 + 史料出处表 + 图片版权清单 + 口述同意书 + 修复前后对照 | 展览/课堂版 | 事实核查人签核；争议点记录；AI 示意镜头清单；可撤回的口述授权有机制 |
 
-## 真实样例：怎样判断这条管线做对了
+## 真实样例与案例复盘：怎样判断这条管线做对了
 
 比如一条 4 分钟的《一条街的 80 年》：档案照片 12 张（只修复放大，不重画人物）、口述录音 2 段（已签同意书）、地图 1 张、AI 示意空镜 4 个（雨后路面、老站台灯、树影、河面），每个角标“AI 示意”全程可见。旁白 18 句，其中 11 句带页码/档案号出处；争议的建街年份在字幕并列两种说法。
 
-## 常见失败、错误与修复
+## 失败修复手册：常见失败、错误与修复
 
 | 症状 | 原因 | 先改什么 | 再改什么 |
 | --- | --- | --- | --- |
@@ -83,12 +83,40 @@ related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-explainer-tutorial",
 - [ ] 档案照/地图/音乐版权逐项入账
 - [ ] 事实核查人已签核，争议点有记录
 
-## 参考来源与下一步
+## 输入准备清单：开工前必须凑齐的 5 类材料
+
+- **创意与脚本**：用一页 brief 写清成片目标、时长、画幅与必须出现/禁止出现的内容；把下方“验收清单”的指标先抄进 brief。本页样例定位：人文纪录 / 历史档案：本地 AI 视频管线（P10）。
+- **参考与素材**：列出参考片、角色/场景参考图、授权实拍或图库；没有授权的素材一律不用，来源与许可写进交付清单。
+- **模型与权重**：按下方“模型与许可核对表”确认本地权重已下载并校验 SHA-256；先准备零条件降级栈（Wan 2.2 5B 轻微动态空镜 + FFmpeg 2.5D 视差 + SeedVR2/SeedVR2 + BiRefNet + Qwen3-TTS 0.6B + ACE-Step 1.5，零地域条件。），主栈被许可或显存卡住时可直接切换。
+- **硬件与工程**：硬件档 A/B/C；先用 5 秒 smoke 验证显存、编码与音频输出，再跑完整分镜/曲目，不要直接全量。
+- **目录与版本**：`documentary-archive/brief.md`、`documentary-archive/prompts.csv`、`documentary-archive/audio/`、`documentary-archive/out/`；每次改动用 v1/v2 版本号，不覆盖上一版。
+
+## 路线分支树与选路
+
+- 主样片分支与备选分支见本页上方样片区与管线分支中心。
+
+## 模型与许可核对表
+
+| 档位 | 模型栈 | 何时选它 | 核对要点 |
+| --- | --- | --- | --- |
+| 主选（画质优先） | 档案照 SeedVR2/SeedVR2 修复 + BiRefNet 抠图 + LTX-2.5（A 档，<US$10M）克制氛围空镜 + Qwen3-TTS 0.6B 旁白 + ACE-Step 1.5 低音量配乐。 | 默认首选；显存与时间允许时把画质拉满 | 逐项核对附条件：年营收阈值、强制署名、AI 披露、地域/用途限制；查 `generator/v5/data/local-model-license-registry.json` |
+| 零条件（免费商用最稳） | Wan 2.2 5B 轻微动态空镜 + FFmpeg 2.5D 视差 + SeedVR2/SeedVR2 + BiRefNet + Qwen3-TTS 0.6B + ACE-Step 1.5，零地域条件。 | 发布主体/渠道不满足附条件、或要进 CC BY 4.0 免费素材包时 | 全部 MIT/Apache/CC 兼容，可公开可商用；仍需披露 AI 生成 |
+| B / C 降级 | B 档：Wan 2.2 5B + SeedVR2/SeedVR2 + FFmpeg 视差；C 档：纯档案照 + 2.5D 视差 + 旁白与字幕，无视频生成。 | 显存/耗时不足或需要快速交付 | 降级不降交付底线：保持同规格编码、字幕可读、响度达标 |
+
+**本管线许可登记原文**：档案照片/地图/影像逐件登记版权与授权；SeedVR2（Apache-2.0）、SeedVR2（BSD-3）、BiRefNet（MIT）可商用；LTX 需 <US$10M 与 AI 披露；HunyuanVideo 1.5 仅非欧美且禁训；口述同意书允许撤回。
+
+## 模板与复现包：拿到就能跑
+
+- 一键复现包（文本包）：`/repro/P10-documentary-archive-repro-pack.zip`，包含 brief、提示词表、验收清单、模板与校验和；音频/视频大文件按 Release 清单单独托管，不进 Git。
+- 复现顺序：解压 → 读 README → 先跑 5 秒 smoke → 对照“验收清单”逐项打勾 → 再按自己的 brief 替换变量，不要改管线骨架。
+- 本页对应的样片与分支真实文件位于 `/pipelines/assets/P10-documentary-archive/`（按计划托管在 Release / 静态资源，不进入 Git 仓库）。
+
+## 相关素材与下一步（含参考来源）
 
 - LTX-2.5 许可说明：https://ltx.io/model/license
 - Wan 2.2 官方仓库：https://github.com/Wan-Video/Wan2.2
 - SeedVR2 项目页：https://github.com/ByteDance-Seed/SeedVR
 - Qwen3-TTS 官方仓库：https://github.com/QwenLM/Qwen3-TTS
-- 模型许可总表：[本地模型与许可见证](/models/) · 管线总入口：[23 条管线与选型器](/pipelines/)
+- 模型许可总表：[本地模型与许可见证](/models/) · 管线总入口：[24 条管线与选型器](/pipelines/)
 
 > 状态说明：本页已附本地实跑记录与可公开样片/分支（H3 主片按地域条款隔离的管线以公开分支与说明为准；主样片默认 16.8 秒标准证据剪辑，另见同首帧 5 秒 A/B 与图像模型分镜对照，P8 另有原创歌曲）；页面不把证据样片写成完整成片或实拍，完整成片与待补边界见本页与成片库标注。

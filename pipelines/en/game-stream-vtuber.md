@@ -26,7 +26,7 @@ level: intermediate
 hero_eyebrow: "PIPELINE P22 · GAME HIGHLIGHTS, STREAMS & VIRTUAL PRESENTERS"
 related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-audiobook-audio-drama"]
 ---
-## Start with the answer: how the game highlights, streams & virtual presenters pipeline runs from brief to delivery
+## Start with the answer (fit and anti-fit): how the game highlights, streams & virtual presenters pipeline runs from brief to delivery
 
 Game highlights persuade through real play and real reactions. Clear gameplay/music/stream rights first, locate highlight windows from event logs or audio peaks, human-check play and context, then finish with fast cutting, captions, vertical tracking and virtual-presenter packaging.
 
@@ -62,11 +62,11 @@ Game highlights persuade through real play and real reactions. Clear gameplay/mu
 | 08 Finish | FFmpeg; captions; cover; loudnorm | 16:9 + 9:16 + cover + SRT + release copy | Vertical short only | Captions clear of action/UI; platform bitrate and loudness; state capture/licence source |
 | 09 Delivery | Rights ledger; highlight timecodes; SHA-256; QC | Film, vertical, cover, captions, VO script, sources and AI label | Multi-platform pack | Pack game/music/avatar permissions; never claim official partnership without authorisation |
 
-## Worked example: what good looks like
+## Worked example and case review: what good looks like
 
 For a 40-minute owned replay with event logs: mark six kill/turnaround windows, human-select three 20-35 second highlights. Each gets three factual lines (what happened, why it matters, result) plus a three-second hook. Vertical crops keep health bars and key UI; avatar segment uses an owned illustration with Qwen3-TTS voice only, no fake gameplay/gacha animation, and an end card crediting the game publisher for gameplay footage.
 
-## What goes wrong and how to fix it
+## Failure repair handbook: what goes wrong and how to fix it
 
 | Symptom | Cause | First fix | Then |
 | --- | --- | --- | --- |
@@ -83,12 +83,40 @@ For a 40-minute owned replay with event logs: mark six kill/turnaround windows, 
 - [ ] Music/game audio balanced; copyright and platform policy checked
 - [ ] Landscape/vertical, cover, SRT, VO script, rights ledger and QC delivered
 
-## Sources and next step
+## Input checklist: five things to gather before you start
+
+- **Idea and script**: write a one-page brief with the goal, duration, aspect ratio and must-have / forbidden elements; copy the Acceptance checklist metrics into the brief first. Sample focus of this page: Game Highlights, Streams & Virtual Presenters: Local AI Video Pipeline (P22).
+- **References and source assets**: list reference films, character/scene reference images, licensed footage or stock; never use unlicensed material, and record source and licence in the delivery sheet.
+- **Models and weights**: confirm local weights are downloaded and SHA-256 checked using the Model and licence check table below; prepare the zero-condition fallback stack (Editing, captions, covers and score are permissively licensed; avatar lip-sync only with ready, cleared models such as LongCat-Video-Avatar ) so you can switch if the primary stack fails licence or VRAM.
+- **Hardware and engineering**: hardware tier A/B/C; run a 5-second smoke first to verify VRAM, encoding and audio output before a full shot list or cue set.
+- **Folders and versions**: `game-stream-vtuber/brief.md`, `game-stream-vtuber/prompts.csv`, `game-stream-vtuber/audio/`, `game-stream-vtuber/out/`; bump v1/v2 on every change and never overwrite a previous cut.
+
+## Route branch tree: which branch to take
+
+- See the sample block above and the branch centre for main and alternate branches.
+
+## Model and licence check table
+
+| Tier | Model stack | When to choose it | What to verify |
+| --- | --- | --- | --- |
+| Primary (quality first) | Real screen capture/replay + FFmpeg editing and vertical tracking + Qwen3-ASR/faster-whisper captions + Qwen3 14B/8B highlight candidates and titles + Qwen-Image 2512 covers/title cards + ACE-Step 1.5 original intro (or licensed game audio). | Default first choice when VRAM and time allow maximum quality | Check every conditional term: revenue threshold, mandatory credit, AI disclosure, territory/use limits; see `generator/v5/data/local-model-license-registry.json` |
+| Zero-condition (safest free commercial) | Editing, captions, covers and score are permissively licensed; avatar lip-sync only with ready, cleared models such as LongCat-Video-Avatar 1.6, otherwise no lip-sync is promised. | When the publisher/channel fails a conditional term, or for CC BY 4.0 free packs | MIT/Apache/CC-compatible, public and commercial use allowed; AI disclosure still required |
+| B / C fallback | Tier B uses clip cuts with static captions/covers; tier C is basic gameplay curation and editing without avatar commentary or motion graphics. | Low VRAM, tight time or fast turnaround | Never lower the delivery floor: same codec spec, legible captions and compliant loudness |
+
+**Licence registry text for this pipeline**: Gameplay, stream footage, music and avatar need ownership or permission and must follow publisher content policy; never fake gameplay/records; AI only handles captions, titles, covers, original music and licensed avatar speech; regional-excluded models such as H3 stay off global defaults and the free asset library; label AI/concept shots.
+
+## Template and repro pack: run it straight away
+
+- One-click repro pack (text): `/repro/P22-game-stream-vtuber-repro-pack.zip` with brief, prompt sheet, acceptance checklist, templates and checksums; large audio/video files are hosted separately per the Release manifest and never enter Git.
+- Order: unzip → read README → 5-second smoke → tick the Acceptance checklist → replace variables for your own brief without changing the pipeline skeleton.
+- Real sample and branch files for this page live under `/pipelines/assets/P22-game-stream-vtuber/` (hosted on Release / static assets per plan, not in Git).
+
+## Related assets and next step (sources included)
 
 - FFmpeg official site: https://ffmpeg.org/
 - Qwen3-ASR repository: https://github.com/QwenLM/Qwen3-ASR
 - Qwen-Image repository: https://github.com/QwenLM/Qwen-Image
 - ACE-Step repository: https://github.com/ace-step/ACE-Step
-- Model and licence register: [Models](/en/models/) · Pipeline hub and selector: [23 pipelines](/en/pipelines/)
+- Model and licence register: [Models](/en/models/) · Pipeline hub and selector: [24 pipelines](/en/pipelines/)
 
 > Status note: this pipeline now ships a local ~35s concept presenter segment with original avatar Mira (2026-12-29), upgraded from spec to evidence. The avatar is an original Qwen-Image fictional character and the voice is built-in Vivian; it demonstrates presenting, captions and packaging only, with no gameplay footage and no fabricated records. We do not generate fake gameplay; the 45s highlight awaits owned capture.

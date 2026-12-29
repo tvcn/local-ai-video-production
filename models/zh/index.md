@@ -25,6 +25,8 @@ last_verified: '2026-12-18'
 task: {"产出":"一张选型表：镜头类型→主选/备选/不要；条件→云/本地；质量档→可交/不可交。","时间":"30–45 分钟","花费":"¥0","难度":"零基础可，进阶更有用","不适合":"想要\"总排行榜/唯一答案\"的人；本站不给。"}
 meta: ["知识库","TVCN AI Desk","编辑 2026-12-18"]
 ---
+- 音频模型与四模型无人声纯音乐对比：[/models/audio/](/models/audio/) —— ACE-Step 1.5、MiniMax Music 3、ACE Music V1 Flash、Stable Audio 3 Medium Base 实跑对比。
+
 ## 先分清：视频模型 vs 图像模型
 
 SDXL、SD3.5、FLUX、Seedream、Nano Banana 是图像模型，负责角色卡、关键帧、产品图、风格帧；它们不直接生成视频。视频生成靠 H3、Seedance、Kling、Veo、Runway、LTX、Wan、Hunyuan、Vidu。

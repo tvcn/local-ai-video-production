@@ -26,7 +26,7 @@ level: intermediate
 hero_eyebrow: "PIPELINE P9 · EXPLAINER, TUTORIAL & SCIENCE"
 related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-music-video","ai.pipeline-documentary-archive"]
 ---
-## Start with the answer: how the explainer, tutorial & science pipeline runs from brief to delivery
+## Start with the answer (fit and anti-fit): how the explainer, tutorial & science pipeline runs from brief to delivery
 
 In an explainer the information is the star, not generated imagery. If a model draws formulas, code, numbers or UI, errors scale fast. Build the skeleton from screen recordings and SVG/Inkscape graphics, then use Qwen-Image or Z-Image only for metaphor illustrations and release compute where it matters.
 
@@ -62,11 +62,11 @@ In an explainer the information is the star, not generated imagery. If a model d
 | 08 Finish | faster-whisper/Qwen3-ASR; FFmpeg loudnorm; Inkscape term and citation markers; OFL fonts | Subtitles + glossary + citation markers + version date; 1080p | Multilingual subtitles | Subtitles match narration and formulas, code and numbers are rechecked. Every citation can be reached or looked up, and the version number is updated when the tool changes. |
 | 09 Delivery | Archive script; source and citation list; fact-check sheet; licence ledger; decision-log | Six deliverables + script, citation list, diagram sources and recording masters | Course pack or clips | Keep signed fact-check records, sources with dates, disclaimers and project files so the lesson can be revised rather than rebuilt from scratch. |
 
-## Worked example: what good looks like
+## Worked example and case review: what good looks like
 
 Example: a six-minute Excel pivot-table lesson with 70 percent real screen capture, 15 percent SVG diagrams, 10 percent Qwen-Image 2512 concept art and five percent Wan 2.2 5B transition B-roll. It has seven steps, one knowledge map and one common-mistakes table. Qwen3-TTS 0.6B narrates at about 220 Chinese characters per minute; subtitles include a glossary and the exact Excel version, and the pack ships the script and SVG sources.
 
-## What goes wrong and how to fix it
+## Failure repair handbook: what goes wrong and how to fix it
 
 | Symptom | Cause | First fix | Then |
 | --- | --- | --- | --- |
@@ -83,12 +83,40 @@ Example: a six-minute Excel pivot-table lesson with 70 percent real screen captu
 - [ ] Music stays under narration and each step holds long enough to read
 - [ ] Pack includes script, SVG/chart sources and reference list; regulated topics reviewed
 
-## Sources and next step
+## Input checklist: five things to gather before you start
+
+- **Idea and script**: write a one-page brief with the goal, duration, aspect ratio and must-have / forbidden elements; copy the Acceptance checklist metrics into the brief first. Sample focus of this page: Explainer, Tutorial & Science: Local AI Video Pipeline (P9).
+- **References and source assets**: list reference films, character/scene reference images, licensed footage or stock; never use unlicensed material, and record source and licence in the delivery sheet.
+- **Models and weights**: confirm local weights are downloaded and SHA-256 checked using the Model and licence check table below; prepare the zero-condition fallback stack (Screen capture/SVG/Blender + Qwen-Image 2512 or Z-Image Turbo illustrations + Qwen3-TTS 0.6B + ACE-Step 1.5; zero extra conditions.) so you can switch if the primary stack fails licence or VRAM.
+- **Hardware and engineering**: hardware tier A/B/C; run a 5-second smoke first to verify VRAM, encoding and audio output before a full shot list or cue set.
+- **Folders and versions**: `explainer-tutorial/brief.md`, `explainer-tutorial/prompts.csv`, `explainer-tutorial/audio/`, `explainer-tutorial/out/`; bump v1/v2 on every change and never overwrite a previous cut.
+
+## Route branch tree: which branch to take
+
+- See the sample block above and the branch centre for main and alternate branches.
+
+## Model and licence check table
+
+| Tier | Model stack | When to choose it | What to verify |
+| --- | --- | --- | --- |
+| Primary (quality first) | Real screen capture + Inkscape SVG diagrams + Qwen-Image 2512 concept illustrations + Qwen3-TTS 0.6B narration (CosyVoice 3 for English) + light ACE-Step 1.5 score. | Default first choice when VRAM and time allow maximum quality | Check every conditional term: revenue threshold, mandatory credit, AI disclosure, territory/use limits; see `generator/v5/data/local-model-license-registry.json` |
+| Zero-condition (safest free commercial) | Screen capture/SVG/Blender + Qwen-Image 2512 or Z-Image Turbo illustrations + Qwen3-TTS 0.6B + ACE-Step 1.5; zero extra conditions. | When the publisher/channel fails a conditional term, or for CC BY 4.0 free packs | MIT/Apache/CC-compatible, public and commercial use allowed; AI disclosure still required |
+| B / C fallback | Tier B adds Z-Image Turbo drafts and a few Wan 2.2 5B B-roll shots; tier C uses only screen capture, SVG diagrams, narration and FFmpeg with no video diffusion. | Low VRAM, tight time or fast turnaround | Never lower the delivery floor: same codec spec, legible captions and compliant loudness |
+
+**Licence registry text for this pipeline**: Qwen-Image, Z-Image, Qwen3-TTS, ACE-Step 1.5 (MIT) and MOSS-SoundEffect are zero-condition. Stable Audio 3 requires under US$1M plus registration. Screenshots, charts and paper figures need rights and attribution checks.
+
+## Template and repro pack: run it straight away
+
+- One-click repro pack (text): `/repro/P9-explainer-tutorial-repro-pack.zip` with brief, prompt sheet, acceptance checklist, templates and checksums; large audio/video files are hosted separately per the Release manifest and never enter Git.
+- Order: unzip → read README → 5-second smoke → tick the Acceptance checklist → replace variables for your own brief without changing the pipeline skeleton.
+- Real sample and branch files for this page live under `/pipelines/assets/P9-explainer-tutorial/` (hosted on Release / static assets per plan, not in Git).
+
+## Related assets and next step (sources included)
 
 - Qwen-Image repository: https://github.com/QwenLM/Qwen-Image
 - Qwen3-TTS repository: https://github.com/QwenLM/Qwen3-TTS
 - Wan 2.2 repository: https://github.com/Wan-Video/Wan2.2
 - ACE-Step repository: https://github.com/ace-step/ACE-Step
-- Model and licence register: [Models](/en/models/) · Pipeline hub and selector: [23 pipelines](/en/pipelines/)
+- Model and licence register: [Models](/en/models/) · Pipeline hub and selector: [24 pipelines](/en/pipelines/)
 
 > Status note: this page ships local run records and publicly available samples/branches (where the H3 primary is withheld under regional terms, the public branch and note apply; primary samples are 16.8-second evidence cuts by default, with same-frame 5-second A/B and image-model storyboard comparisons; P8 also has an original song); evidence samples are never presented as live footage or full films; full-film and pending boundaries follow this page and the films library.

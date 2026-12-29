@@ -26,7 +26,7 @@ level: intermediate
 hero_eyebrow: "管线 P6 · 儿童 / 亲子 / 绘本故事"
 related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-vertical-drama","ai.pipeline-animation-comic"]
 ---
-## 先看结论：儿童 / 亲子 / 绘本故事怎么从立项走到交付
+## 先看结论（含适用与不适用）：儿童 / 亲子 / 绘本故事怎么从立项走到交付
 
 儿童内容的第一原则是“不吓人、不失控、不抄袭”。画风统一、动作小、镜头慢比任何炫技都重要；Wan 2.2 5B 的低运动图生视频最稳且 Apache-2.0 零条件，LTX 只用来补光影氛围。角色要圆润、表情温和、同一件衣服从片头穿到片尾。
 
@@ -62,11 +62,11 @@ related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-vertical-drama","ai.
 | 08 导出 | faster-whisper；FFmpeg loudnorm；Inkscape 大字幕/拼音；SeedVR2/Real-CUGAN；OFL 字体 | FFmpeg 字幕（可选拼音）+ 轻柔混音 + 封面；1080p | Real-CUGAN 动画放大；SeedVR2 轻度修复 | 无闪烁画面；字幕大、短、停留久；音量不过响；片头/片尾安全提示；家长审看 |
 | 09 交付 | 归档脚本；儿童安全清单；家长审看表；许可台账；decision-log | 六件套 + 故事文本 + 角色板 + 家长审看单 + 版权清单 | 英文/多语言版 | 价值导向/安全审核留痕；无未授权 IP/音乐；不收集儿童隐私；平台儿童模式标注 |
 
-## 真实样例：怎样判断这条管线做对了
+## 真实样例与案例复盘：怎样判断这条管线做对了
 
 比如 2 分钟绘本《小刺猬借雨伞》：4 个角色、3 个场景、22 镜（平均 5.5 秒），旁白 26 句，每句不超过 15 字。Qwen-Image 2512 先出 6 张锚点；Wan 2.2 5B 只做呼吸与眨眼微动；Qwen3-TTS 0.6B 温柔音色；配乐 −24 LUFS 给旁白让位；家长审看表确认无闪烁、无吓人音效、字幕每屏不超过 12 字后发布。
 
-## 常见失败、错误与修复
+## 失败修复手册：常见失败、错误与修复
 
 | 症状 | 原因 | 先改什么 | 再改什么 |
 | --- | --- | --- | --- |
@@ -83,12 +83,40 @@ related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-vertical-drama","ai.
 - [ ] 响度温和、无突发吓人音效
 - [ ] 家长/老师审看表已签字，隐私信息已移除
 
-## 参考来源与下一步
+## 输入准备清单：开工前必须凑齐的 5 类材料
+
+- **创意与脚本**：用一页 brief 写清成片目标、时长、画幅与必须出现/禁止出现的内容；把下方“验收清单”的指标先抄进 brief。本页样例定位：儿童 / 亲子 / 绘本故事：本地 AI 视频管线（P6）。
+- **参考与素材**：列出参考片、角色/场景参考图、授权实拍或图库；没有授权的素材一律不用，来源与许可写进交付清单。
+- **模型与权重**：按下方“模型与许可核对表”确认本地权重已下载并校验 SHA-256；先准备零条件降级栈（Wan 2.2 5B + Qwen-Image 2512 + Qwen3-TTS 0.6B + ACE-Step 1.5 + faster-whisper，全程 Apache-2.0/MIT 零附加条件。），主栈被许可或显存卡住时可直接切换。
+- **硬件与工程**：硬件档 A/B/C；先用 5 秒 smoke 验证显存、编码与音频输出，再跑完整分镜/曲目，不要直接全量。
+- **目录与版本**：`kids-storybook/brief.md`、`kids-storybook/prompts.csv`、`kids-storybook/audio/`、`kids-storybook/out/`；每次改动用 v1/v2 版本号，不覆盖上一版。
+
+## 路线分支树与选路
+
+- 主样片分支与备选分支见本页上方样片区与管线分支中心。
+
+## 模型与许可核对表
+
+| 档位 | 模型栈 | 何时选它 | 核对要点 |
+| --- | --- | --- | --- |
+| 主选（画质优先） | Wan 2.2 5B 低运动 I2V（Apache-2.0）+ Qwen-Image 2512 角色锚点 + Qwen3-TTS 0.6B 温柔旁白 + ACE-Step 1.5 轻配乐；可选 LTX-2.5（<US$10M）补光影空镜。 | 默认首选；显存与时间允许时把画质拉满 | 逐项核对附条件：年营收阈值、强制署名、AI 披露、地域/用途限制；查 `generator/v5/data/local-model-license-registry.json` |
+| 零条件（免费商用最稳） | Wan 2.2 5B + Qwen-Image 2512 + Qwen3-TTS 0.6B + ACE-Step 1.5 + faster-whisper，全程 Apache-2.0/MIT 零附加条件。 | 发布主体/渠道不满足附条件、或要进 CC BY 4.0 免费素材包时 | 全部 MIT/Apache/CC 兼容，可公开可商用；仍需披露 AI 生成 |
+| B / C 降级 | B 档：Z-Image Base + 风格 LoRA 做统一画风，Wan 2.2 5B 576p/720p；可选 HunyuanVideo 1.5（非欧美）。C 档：静态绘本插画 + FFmpeg 平移缩放 + 旁白音乐。 | 显存/耗时不足或需要快速交付 | 降级不降交付底线：保持同规格编码、字幕可读、响度达标 |
+
+**本管线许可登记原文**：Wan 2.2、Qwen-Image、Qwen3-TTS、ACE-Step 1.5（MIT）、MOSS-SoundEffect 均为零条件；LTX 需 <US$10M 与 AI 披露；Hunyuan 排除 EU/UK/韩国；不使用任何未授权卡通角色、儿歌或配音。
+
+## 模板与复现包：拿到就能跑
+
+- 一键复现包（文本包）：`/repro/P6-kids-storybook-repro-pack.zip`，包含 brief、提示词表、验收清单、模板与校验和；音频/视频大文件按 Release 清单单独托管，不进 Git。
+- 复现顺序：解压 → 读 README → 先跑 5 秒 smoke → 对照“验收清单”逐项打勾 → 再按自己的 brief 替换变量，不要改管线骨架。
+- 本页对应的样片与分支真实文件位于 `/pipelines/assets/P6-kids-storybook/`（按计划托管在 Release / 静态资源，不进入 Git 仓库）。
+
+## 相关素材与下一步（含参考来源）
 
 - Wan 2.2 官方仓库：https://github.com/Wan-Video/Wan2.2
 - Qwen-Image 官方仓库：https://github.com/QwenLM/Qwen-Image
 - Qwen3-TTS 官方仓库：https://github.com/QwenLM/Qwen3-TTS
 - ACE-Step 官方仓库：https://github.com/ace-step/ACE-Step
-- 模型许可总表：[本地模型与许可见证](/models/) · 管线总入口：[23 条管线与选型器](/pipelines/)
+- 模型许可总表：[本地模型与许可见证](/models/) · 管线总入口：[24 条管线与选型器](/pipelines/)
 
 > 状态说明：本页已附本地实跑记录与可公开样片/分支（H3 主片按地域条款隔离的管线以公开分支与说明为准；主样片默认 16.8 秒标准证据剪辑，另见同首帧 5 秒 A/B 与图像模型分镜对照，P8 另有原创歌曲）；页面不把证据样片写成完整成片或实拍，完整成片与待补边界见本页与成片库标注。

@@ -26,7 +26,7 @@ level: intermediate
 hero_eyebrow: "PIPELINE P13 · GAME, APP & TECH CONCEPT TRAILER"
 related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-motion-graphics-loop","ai.pipeline-public-service"]
 ---
-## Start with the answer: how the game, app & tech concept trailer pipeline runs from brief to delivery
+## Start with the answer (fit and anti-fit): how the game, app & tech concept trailer pipeline runs from brief to delivery
 
 Game and tech trailers fail hardest when concept footage is cut to look like gameplay. The safe method is to tag four shot classes separately: real capture, real UI, concept footage and data graphics. Concept shots carry a persistent concept-demo label, while store buttons, prices, versions and dates are overlaid in post.
 
@@ -62,11 +62,11 @@ Game and tech trailers fail hardest when concept footage is cut to look like gam
 | 08 Finish | faster-whisper; FFmpeg loudnorm; Inkscape or Blender vector graphics; OFL fonts | Subtitles, selling points and persistent concept-demo label + platform button and date; multiple ratios | SeedVR2 for soft capture | Check UI, features and specs against the real product. The concept label stays visible for the full shot, buttons and QR codes are overlaid later and trademarks are cleared. |
 | 09 Delivery | Archive script; capture and concept shot list; licence ledger; decision-log | Six deliverables + raw capture files + concept-shot label sheet + version matrix | 9:16 and 1:1 social cuts | Product and legal sign off. Concept and gameplay layers remain auditable; music, font and asset licences are logged and no false claim ships. |
 
-## Worked example: what good looks like
+## Worked example and case review: what good looks like
 
 Example: a 45-second indie game trailer with a five-second night-island world shot labelled concept demo, 30 seconds of real gameplay and boss footage, a seven-second hero concept beat and a three-second release date plus wishlist card, 18 shots in total. Concept shots come from LTX-2.5 or Wan 2.2 5B; both 16:9 and 9:16 are exported, with all buttons and dates overlaid as vectors and legal sign-off confirming no fake gameplay.
 
-## What goes wrong and how to fix it
+## Failure repair handbook: what goes wrong and how to fix it
 
 | Symptom | Cause | First fix | Then |
 | --- | --- | --- | --- |
@@ -83,12 +83,40 @@ Example: a 45-second indie game trailer with a five-second night-island world sh
 - [ ] UI actions and button prompts are real with no fake interaction
 - [ ] Product and legal sign-off recorded; multi-ratio versions complete
 
-## Sources and next step
+## Input checklist: five things to gather before you start
+
+- **Idea and script**: write a one-page brief with the goal, duration, aspect ratio and must-have / forbidden elements; copy the Acceptance checklist metrics into the brief first. Sample focus of this page: Game, App & Tech Concept Trailer: Local AI Video Pipeline (P13).
+- **References and source assets**: list reference films, character/scene reference images, licensed footage or stock; never use unlicensed material, and record source and licence in the delivery sheet.
+- **Models and weights**: confirm local weights are downloaded and SHA-256 checked using the Model and licence check table below; prepare the zero-condition fallback stack (Wan 2.2 5B for concept shots + real capture and UI + Qwen-Image 2512 concept boards + Qwen3-TTS 0.6B + ACE-Step 1.5; zero extra conditions.) so you can switch if the primary stack fails licence or VRAM.
+- **Hardware and engineering**: hardware tier A/B/C; run a 5-second smoke first to verify VRAM, encoding and audio output before a full shot list or cue set.
+- **Folders and versions**: `game-tech-trailer/brief.md`, `game-tech-trailer/prompts.csv`, `game-tech-trailer/audio/`, `game-tech-trailer/out/`; bump v1/v2 on every change and never overwrite a previous cut.
+
+## Route branch tree: which branch to take
+
+- See the sample block above and the branch centre for main and alternate branches.
+
+## Model and licence check table
+
+| Tier | Model stack | When to choose it | What to verify |
+| --- | --- | --- | --- |
+| Primary (quality first) | MiniMax H3 primary for concept shots (US/EU/UK/KR regional exclusions apply: limited release outside those markets only; never on global public pages; under US$20M; credit) + LTX-2.5 atmosphere A/B (under US$10M) + Qwen-Image 2512 concept boards + Qwen3-TTS 0.6B narration + ACE-Step 1.5 trailer music. | Default first choice when VRAM and time allow maximum quality | Check every conditional term: revenue threshold, mandatory credit, AI disclosure, territory/use limits; see `generator/v5/data/local-model-license-registry.json` |
+| Zero-condition (safest free commercial) | Wan 2.2 5B for concept shots + real capture and UI + Qwen-Image 2512 concept boards + Qwen3-TTS 0.6B + ACE-Step 1.5; zero extra conditions. | When the publisher/channel fails a conditional term, or for CC BY 4.0 free packs | MIT/Apache/CC-compatible, public and commercial use allowed; AI disclosure still required |
+| B / C fallback | Tier B adds Wan 2.2 5B at 720p plus Blender/Inkscape selling-point graphics; tier C uses real capture, motion graphics and cards with no generated concept shots. | Low VRAM, tight time or fast turnaround | Never lower the delivery floor: same codec spec, legible captions and compliant loudness |
+
+**Licence registry text for this pipeline**: LTX requires under US$10M, non-competition and AI disclosure. FLUX 3 Klein requires under US$5M plus moderation and AI disclosure. Never reuse unauthorised game CG, engine assets or soundtracks; use ACE-Step 1.5 (MIT) and procedural effects.
+
+## Template and repro pack: run it straight away
+
+- One-click repro pack (text): `/repro/P13-game-tech-trailer-repro-pack.zip` with brief, prompt sheet, acceptance checklist, templates and checksums; large audio/video files are hosted separately per the Release manifest and never enter Git.
+- Order: unzip → read README → 5-second smoke → tick the Acceptance checklist → replace variables for your own brief without changing the pipeline skeleton.
+- Real sample and branch files for this page live under `/pipelines/assets/P13-game-tech-trailer/` (hosted on Release / static assets per plan, not in Git).
+
+## Related assets and next step (sources included)
 
 - LTX-2.5 licence: https://ltx.io/model/license
 - Wan 2.2 repository: https://github.com/Wan-Video/Wan2.2
 - Qwen-Image 2512 model card: https://huggingface.co/MingLab/Qwen-Image 2512-0.2
 - ACE-Step repository: https://github.com/ace-step/ACE-Step
-- Model and licence register: [Models](/en/models/) · Pipeline hub and selector: [23 pipelines](/en/pipelines/)
+- Model and licence register: [Models](/en/models/) · Pipeline hub and selector: [24 pipelines](/en/pipelines/)
 
 > Status note: this page ships local run records and publicly available samples/branches (where the H3 primary is withheld under regional terms, the public branch and note apply; primary samples are 16.8-second evidence cuts by default, with same-frame 5-second A/B and image-model storyboard comparisons; P8 also has an original song); evidence samples are never presented as live footage or full films; full-film and pending boundaries follow this page and the films library.

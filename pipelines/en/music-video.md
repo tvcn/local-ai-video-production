@@ -26,7 +26,7 @@ level: intermediate
 hero_eyebrow: "PIPELINE P8 · MUSIC VIDEO & MUSIC VISUALS"
 related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-animation-comic","ai.pipeline-explainer-tutorial"]
 ---
-## Start with the answer: how the music video & music visuals pipeline runs from brief to delivery
+## Start with the answer (fit and anti-fit): how the music video & music visuals pipeline runs from brief to delivery
 
 A music video is not B-roll laid over someone else’s song: we write and generate the song ourselves, then retell its structure in pictures. Map BPM and sections before choosing the visual motif. From lyrics, composition and vocals to shots, edit, bilingual subtitles and mix, the whole chain runs locally; no ready-made MV or unverified outside track is used.
 
@@ -62,11 +62,11 @@ A music video is not B-roll laid over someone else’s song: we write and genera
 | 08 Finish | Qwen3-ForcedAligner 0.6B (tested on speech); FFmpeg loudnorm; SeedVR2; OFL fonts | FFmpeg bilingual lyric subtitles + grade + loudness; landscape master, vertical 9:16 and lyric version | Qwen3-ASR lyric check; SeedVR2 clarity | Zero lyric typos; spoken subtitle cues within 0.3s, and sung lyric blocks labelled honestly. Restage vertical rather than cropping the master. Use key art for the cover and label AI-generated music and visuals. |
 | 09 Delivery | Archive script; generation record and stems; prompts and seeds; licence ledger; decision-log | Six deliverables + original song stems + generation record + lyric timecode + key visuals and character plates + bilingual versions | Multilingual subtitle versions | No incoming or ready-made MV is processed; this pipeline is self-generated end to end. Backfill each station with actual choices, rejections, measurements and licence evidence. |
 
-## Worked example: what good looks like
+## Worked example and case review: what good looks like
 
 The sample run for this pipeline is the original dream-pop piece Last Tram: ACE-Step 1.5 XL writes and renders a 34-second song (MIT) from original lyrics about a rainy-night tram and city glimmers, and Qwen-Image 2512 produces the 1280×720 rain-streaked tram-window anchor. LTX-2.5 (primary for rainy-night atmosphere) and MiniMax H3 (performance A/B, available by default to the limited non-US/EU/UK/KR operator (never on global public pages) with credit) each render a 5-second shot from the same anchor and brief. The standard cut now live is a 16.8-second evidence edit (2.4 s title + 4.8 s × 2 flagship shots + 2.6 s anchor still + 2.2 s end card) with bilingual narration/subtitles and an excerpt of the original song, plus four branches: English cut, flagship swap, vertical 9:16 and zero-condition stack. On 29 December 2026 a full 48-second cut of Last Tram was finished: 3.5s title card + eight 5s shots (six LTX-2.5 plus two MiniMax H3) + 4.5s end card, with a 48-second ACE-Step 1.5 XL original song (82 bpm, E minor, 18 lyric lines). Qwen3-ForcedAligner 0.6B is installed and tested: it works on spoken VO (10 lines measured), but degenerated on the 48s sung vocal (all-zero or an 11s span for one character), so the film uses five section-block lyric subtitles and explicitly says they are not line-synced. All music, images and subtitles are generated locally; no ready-made MV, outside song or third-party footage is used.
 
-## What goes wrong and how to fix it
+## Failure repair handbook: what goes wrong and how to fix it
 
 | Symptom | Cause | First fix | Then |
 | --- | --- | --- | --- |
@@ -83,13 +83,41 @@ The sample run for this pipeline is the original dream-pop piece Last Tram: ACE-
 - [ ] Music and mix are complete and clear with no unlicensed outside track or sample
 - [ ] Landscape, 9:16 and bilingual lyric versions exported and labelled AI-generated
 
-## Sources and next step
+## Input checklist: five things to gather before you start
+
+- **Idea and script**: write a one-page brief with the goal, duration, aspect ratio and must-have / forbidden elements; copy the Acceptance checklist metrics into the brief first. Sample focus of this page: Music Video & Music Visuals: Local AI Video Pipeline (P8).
+- **References and source assets**: list reference films, character/scene reference images, licensed footage or stock; never use unlicensed material, and record source and licence in the delivery sheet.
+- **Models and weights**: confirm local weights are downloaded and SHA-256 checked using the Model and licence check table below; prepare the zero-condition fallback stack (Wan 2.2 5B + Kandinsky 6.0 (MIT audio-video/lip sync) + Qwen-Image 2512 + ACE-Step 1.5/XL + Qwen3-ForcedAligner; no region or revenue condit) so you can switch if the primary stack fails licence or VRAM.
+- **Hardware and engineering**: hardware tier A/B/C; run a 5-second smoke first to verify VRAM, encoding and audio output before a full shot list or cue set.
+- **Folders and versions**: `music-video/brief.md`, `music-video/prompts.csv`, `music-video/audio/`, `music-video/out/`; bump v1/v2 on every change and never overwrite a previous cut.
+
+## Route branch tree: which branch to take
+
+- See the sample block above and the branch centre for main and alternate branches.
+
+## Model and licence check table
+
+| Tier | Model stack | When to choose it | What to verify |
+| --- | --- | --- | --- |
+| Primary (quality first) | ACE-Step 1.5 XL original song (MIT) + Qwen3-TTS 0.6B lyric read-through + Qwen3-ForcedAligner 0.6B (installed and tested: works for spoken narration, degenerates on the 48s sung vocal, so falls back to labelled section blocks) + Qwen-Image 2512 + LTX-2.5 (atmosphere/concept primary, under US$10M) + MiniMax H3 (performance/sync A/B, limited non-US/EU/UK/KR operator (never on global public pages) default, under US$20M, credit) + FFmpeg beat edits; zero-condition fallback Wan 2.2 5B. | Default first choice when VRAM and time allow maximum quality | Check every conditional term: revenue threshold, mandatory credit, AI disclosure, territory/use limits; see `generator/v5/data/local-model-license-registry.json` |
+| Zero-condition (safest free commercial) | Wan 2.2 5B + Kandinsky 6.0 (MIT audio-video/lip sync) + Qwen-Image 2512 + ACE-Step 1.5/XL + Qwen3-ForcedAligner; no region or revenue conditions. | When the publisher/channel fails a conditional term, or for CC BY 4.0 free packs | MIT/Apache/CC-compatible, public and commercial use allowed; AI disclosure still required |
+| B / C fallback | Tier B pairs Wan 2.2 5B at 720p + Kandinsky 6.0 with the original ACE-Step 1.5 song; tier C builds kinetic lyric typography over Qwen-Image key art with FFmpeg beat cuts and no video diffusion. | Low VRAM, tight time or fast turnaround | Never lower the delivery floor: same codec spec, legible captions and compliant loudness |
+
+**Licence registry text for this pipeline**: Lyrics, arrangement and vocals are generated locally: ACE-Step 1.5 is MIT, HeartMuLa 3B is Apache-2.0, Qwen3-ForcedAligner/Qwen-Image/Qwen3-TTS are Apache-2.0. MiniMax Music 3 requires under US$20M with a visible MiniMax-Music3 credit and AI label. H3 is available by default to the limited non-US/EU/UK/KR operator (never on global public pages), under US$20M with a visible credit. LTX requires under US$10M and non-competition. Dual flagships are chosen by station fit (LTX-2.5 for atmosphere/concept, H3 for performance/sync), all logged in the licence ledger.
+
+## Template and repro pack: run it straight away
+
+- One-click repro pack (text): `/repro/P8-music-video-repro-pack.zip` with brief, prompt sheet, acceptance checklist, templates and checksums; large audio/video files are hosted separately per the Release manifest and never enter Git.
+- Order: unzip → read README → 5-second smoke → tick the Acceptance checklist → replace variables for your own brief without changing the pipeline skeleton.
+- Real sample and branch files for this page live under `/pipelines/assets/P8-music-video/` (hosted on Release / static assets per plan, not in Git).
+
+## Related assets and next step (sources included)
 
 - ACE-Step repository: https://github.com/ace-step/ACE-Step
 - HeartMuLa / heartlib repository: https://github.com/HeartMuLa/heartlib
 - MiniMax Music 3 tutorial: https://docs.comfy.org/tutorials/audio/minimax/minimax-music-3
 - LTX-2.5 licence: https://ltx.io/model/license
 - Qwen-Image repository: https://github.com/QwenLM/Qwen-Image
-- Model and licence register: [Models](/en/models/) · Pipeline hub and selector: [23 pipelines](/en/pipelines/)
+- Model and licence register: [Models](/en/models/) · Pipeline hub and selector: [24 pipelines](/en/pipelines/)
 
 > Status note: this page ships local run records and publicly available samples/branches (where the H3 primary is withheld under regional terms, the public branch and note apply; primary samples are 16.8-second evidence cuts by default, with same-frame 5-second A/B and image-model storyboard comparisons; P8 also has an original song); evidence samples are never presented as live footage or full films; full-film and pending boundaries follow this page and the films library.

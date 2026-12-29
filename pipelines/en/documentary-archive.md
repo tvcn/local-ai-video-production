@@ -26,7 +26,7 @@ level: intermediate
 hero_eyebrow: "PIPELINE P10 · HUMANITIES DOCUMENTARY & ARCHIVE"
 related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-explainer-tutorial","ai.pipeline-photo-memoir"]
 ---
-## Start with the answer: how the humanities documentary & archive pipeline runs from brief to delivery
+## Start with the answer (fit and anti-fit): how the humanities documentary & archive pipeline runs from brief to delivery
 
 The real risk in a history film is not a plain frame; it is letting a generated image pass as historical evidence. Archive originals, maps, timelines and consented oral history carry the facts. Local AI only supplies atmospheric inserts and sound, always labelled as illustrative or re-created in both picture and delivery notes.
 
@@ -62,11 +62,11 @@ The real risk in a history film is not a plain frame; it is letting a generated 
 | 08 Finish | faster-whisper/Qwen3-ASR; FFmpeg loudnorm; Inkscape timelines, maps and quotations; OFL fonts | Subtitles + era, place, source and AI-illustration labels; 1080p | SeedVR2 light restoration; multilingual subtitles | Every date, name, place and quote must be checkable. The AI-illustration label stays visible for the whole shot, oral privacy is protected and loudness is consistent. |
 | 09 Delivery | Archive script; source table; image rights and oral consents; licence ledger; decision-log | Six deliverables + source table + image rights list + oral consents + before-and-after restoration | Exhibition or classroom cut | Fact checker signs off, contested points are documented and AI shots are listed. Keep a working withdrawal process for oral-history consent. |
 
-## Worked example: what good looks like
+## Worked example and case review: what good looks like
 
 Example: a four-minute film about 80 years of one street, using 12 archive photos (restored and upscaled only, never redrawn), two consented oral-history clips, one map and four AI illustration inserts (wet pavement, an old platform lamp, tree shadow, river surface). Each AI shot carries a persistent corner label. Of 18 narration lines, 11 cite an archive page or accession number, and two conflicting founding dates are shown side by side.
 
-## What goes wrong and how to fix it
+## Failure repair handbook: what goes wrong and how to fix it
 
 | Symptom | Cause | First fix | Then |
 | --- | --- | --- | --- |
@@ -83,12 +83,40 @@ Example: a four-minute film about 80 years of one street, using 12 archive photo
 - [ ] Archive photo, map and music rights logged item by item
 - [ ] Fact checker signed off and contested points recorded
 
-## Sources and next step
+## Input checklist: five things to gather before you start
+
+- **Idea and script**: write a one-page brief with the goal, duration, aspect ratio and must-have / forbidden elements; copy the Acceptance checklist metrics into the brief first. Sample focus of this page: Humanities Documentary & Archive: Local AI Video Pipeline (P10).
+- **References and source assets**: list reference films, character/scene reference images, licensed footage or stock; never use unlicensed material, and record source and licence in the delivery sheet.
+- **Models and weights**: confirm local weights are downloaded and SHA-256 checked using the Model and licence check table below; prepare the zero-condition fallback stack (Wan 2.2 5B subtle living inserts + FFmpeg 2.5D parallax + SeedVR2/SeedVR2 + BiRefNet + Qwen3-TTS 0.6B + ACE-Step 1.5; no regional conditions) so you can switch if the primary stack fails licence or VRAM.
+- **Hardware and engineering**: hardware tier A/B/C; run a 5-second smoke first to verify VRAM, encoding and audio output before a full shot list or cue set.
+- **Folders and versions**: `documentary-archive/brief.md`, `documentary-archive/prompts.csv`, `documentary-archive/audio/`, `documentary-archive/out/`; bump v1/v2 on every change and never overwrite a previous cut.
+
+## Route branch tree: which branch to take
+
+- See the sample block above and the branch centre for main and alternate branches.
+
+## Model and licence check table
+
+| Tier | Model stack | When to choose it | What to verify |
+| --- | --- | --- | --- |
+| Primary (quality first) | SeedVR2/SeedVR2 archive photo restoration + BiRefNet cut-outs + restrained LTX-2.5 atmosphere inserts (tier A, under US$10M) + Qwen3-TTS 0.6B narration + quiet ACE-Step 1.5 score. | Default first choice when VRAM and time allow maximum quality | Check every conditional term: revenue threshold, mandatory credit, AI disclosure, territory/use limits; see `generator/v5/data/local-model-license-registry.json` |
+| Zero-condition (safest free commercial) | Wan 2.2 5B subtle living inserts + FFmpeg 2.5D parallax + SeedVR2/SeedVR2 + BiRefNet + Qwen3-TTS 0.6B + ACE-Step 1.5; no regional conditions. | When the publisher/channel fails a conditional term, or for CC BY 4.0 free packs | MIT/Apache/CC-compatible, public and commercial use allowed; AI disclosure still required |
+| B / C fallback | Tier B uses Wan 2.2 5B + SeedVR2/SeedVR2 + FFmpeg parallax; tier C uses archive photos, 2.5D parallax, narration and subtitles with no video generation. | Low VRAM, tight time or fast turnaround | Never lower the delivery floor: same codec spec, legible captions and compliant loudness |
+
+**Licence registry text for this pipeline**: Log rights and permission for every archive photo, map and clip. SeedVR2 (Apache-2.0), SeedVR2 (BSD-3) and BiRefNet (MIT) are commercially usable. LTX requires under US$10M and AI disclosure; HunyuanVideo 1.5 is outside the EU, UK and South Korea and bans training on outputs. Oral-history consent must allow withdrawal.
+
+## Template and repro pack: run it straight away
+
+- One-click repro pack (text): `/repro/P10-documentary-archive-repro-pack.zip` with brief, prompt sheet, acceptance checklist, templates and checksums; large audio/video files are hosted separately per the Release manifest and never enter Git.
+- Order: unzip → read README → 5-second smoke → tick the Acceptance checklist → replace variables for your own brief without changing the pipeline skeleton.
+- Real sample and branch files for this page live under `/pipelines/assets/P10-documentary-archive/` (hosted on Release / static assets per plan, not in Git).
+
+## Related assets and next step (sources included)
 
 - LTX-2.5 licence: https://ltx.io/model/license
 - Wan 2.2 repository: https://github.com/Wan-Video/Wan2.2
 - SeedVR2 project: https://github.com/ByteDance-Seed/SeedVR
 - Qwen3-TTS repository: https://github.com/QwenLM/Qwen3-TTS
-- Model and licence register: [Models](/en/models/) · Pipeline hub and selector: [23 pipelines](/en/pipelines/)
+- Model and licence register: [Models](/en/models/) · Pipeline hub and selector: [24 pipelines](/en/pipelines/)
 
 > Status note: this page ships local run records and publicly available samples/branches (where the H3 primary is withheld under regional terms, the public branch and note apply; primary samples are 16.8-second evidence cuts by default, with same-frame 5-second A/B and image-model storyboard comparisons; P8 also has an original song); evidence samples are never presented as live footage or full films; full-film and pending boundaries follow this page and the films library.

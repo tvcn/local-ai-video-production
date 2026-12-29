@@ -26,7 +26,7 @@ level: intermediate
 hero_eyebrow: "管线 P11 · 照片叙事 / 纪念相册"
 related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-documentary-archive","ai.pipeline-motion-graphics-loop"]
 ---
-## 先看结论：照片叙事 / 纪念相册怎么从立项走到交付
+## 先看结论（含适用与不适用）：照片叙事 / 纪念相册怎么从立项走到交付
 
 家庭纪念片的第一底线是“像本人”，第二底线是“家人看了不掉泪也不尴尬”。照片本身已经是主角，任何生成人脸都会把真实感变成恐怖谷。最稳的本地路线是 FFmpeg/Ken Burns 2.5D 运镜与轻度修复，Wan/LTX 只做背景和非人物环境动效。
 
@@ -62,11 +62,11 @@ related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-documentary-archive"
 | 08 导出 | faster-whisper；FFmpeg loudnorm；Inkscape 标题/日期；OFL 字体 | FFmpeg 字幕/日期 + 响度；1080p/4K 可选 | SeedVR2 单张修复；多版本 | 照片不拉伸不变形；人物名字/结婚日期等零错；老照片标修复说明；音乐授权入账 |
 | 09 交付 | 归档脚本；原图/修复版/成片三套；许可台账；decision-log | 六件套 + 原图只读备份 + 修复版 + 照片授权表 + 工程文件 | 印刷版/竖屏分享版 | 原图永不覆盖；修复只生成新文件；交付前家人复核人名/顺序；删除/隐私撤回可执行 |
 
-## 真实样例：怎样判断这条管线做对了
+## 真实样例与案例复盘：怎样判断这条管线做对了
 
 比如一条 4 分钟的 30 年家庭相册：从 1988 年一张黑白合影开始，经过毕业、婚礼、孩子出生、搬家 4 个节点，最后回到现在的全家福；选 18 张照片，每张平均 4 秒；老照片只做去噪、去划痕与 2 倍放大；旁白 9 句由女儿本人录音；ACE-Step 1.5 生成 1 条钢琴配乐并做淡入淡出；交付原图 18 张、修复版 6 张与成片 MP4。
 
-## 常见失败、错误与修复
+## 失败修复手册：常见失败、错误与修复
 
 | 症状 | 原因 | 先改什么 | 再改什么 |
 | --- | --- | --- | --- |
@@ -83,12 +83,40 @@ related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-documentary-archive"
 - [ ] 音乐与声音授权明确，旁白无假煽情
 - [ ] 交付原图、修复版、成片与照片授权表
 
-## 参考来源与下一步
+## 输入准备清单：开工前必须凑齐的 5 类材料
+
+- **创意与脚本**：用一页 brief 写清成片目标、时长、画幅与必须出现/禁止出现的内容；把下方“验收清单”的指标先抄进 brief。本页样例定位：照片叙事 / 纪念相册：本地 AI 视频管线（P11）。
+- **参考与素材**：列出参考片、角色/场景参考图、授权实拍或图库；没有授权的素材一律不用，来源与许可写进交付清单。
+- **模型与权重**：按下方“模型与许可核对表”确认本地权重已下载并校验 SHA-256；先准备零条件降级栈（FFmpeg 2.5D 运镜 + SeedVR2 + BiRefNet + Qwen3-TTS 0.6B + ACE-Step 1.5；Wan 2.2 5B 仅做窗帘/树叶/光尘等背景微动。），主栈被许可或显存卡住时可直接切换。
+- **硬件与工程**：硬件档 A/B/C；先用 5 秒 smoke 验证显存、编码与音频输出，再跑完整分镜/曲目，不要直接全量。
+- **目录与版本**：`photo-memoir/brief.md`、`photo-memoir/prompts.csv`、`photo-memoir/audio/`、`photo-memoir/out/`；每次改动用 v1/v2 版本号，不覆盖上一版。
+
+## 路线分支树与选路
+
+- 主样片分支与备选分支见本页上方样片区与管线分支中心。
+
+## 模型与许可核对表
+
+| 档位 | 模型栈 | 何时选它 | 核对要点 |
+| --- | --- | --- | --- |
+| 主选（画质优先） | 原照片 + SeedVR2 轻度修复 + SeedVR2 放大 + BiRefNet 抠图 + FFmpeg 2.5D 运镜 + Qwen3-TTS 0.6B 轻旁白 + ACE-Step 1.5 定制配乐。 | 默认首选；显存与时间允许时把画质拉满 | 逐项核对附条件：年营收阈值、强制署名、AI 披露、地域/用途限制；查 `generator/v5/data/local-model-license-registry.json` |
+| 零条件（免费商用最稳） | FFmpeg 2.5D 运镜 + SeedVR2 + BiRefNet + Qwen3-TTS 0.6B + ACE-Step 1.5；Wan 2.2 5B 仅做窗帘/树叶/光尘等背景微动。 | 发布主体/渠道不满足附条件、或要进 CC BY 4.0 免费素材包时 | 全部 MIT/Apache/CC 兼容，可公开可商用；仍需披露 AI 生成 |
+| B / C 降级 | B 档：SeedVR2 + SeedVR2 CPU/轻量 + FFmpeg；C 档：手机/电脑照片幻灯 + 2D 平移动效 + 授权音乐，零生成。 | 显存/耗时不足或需要快速交付 | 降级不降交付底线：保持同规格编码、字幕可读、响度达标 |
+
+**本管线许可登记原文**：SeedVR2（Apache-2.0）、SeedVR2（BSD-3）、BiRefNet（MIT）、ACE-Step 1.5（MIT）可商用；音乐要原创或授权；DeepSeek/Qwen3-TTS 只用已授权音色或本人声音；LTX 若用于背景需 <US$10M 与 AI 披露。
+
+## 模板与复现包：拿到就能跑
+
+- 一键复现包（文本包）：`/repro/P11-photo-memoir-repro-pack.zip`，包含 brief、提示词表、验收清单、模板与校验和；音频/视频大文件按 Release 清单单独托管，不进 Git。
+- 复现顺序：解压 → 读 README → 先跑 5 秒 smoke → 对照“验收清单”逐项打勾 → 再按自己的 brief 替换变量，不要改管线骨架。
+- 本页对应的样片与分支真实文件位于 `/pipelines/assets/P11-photo-memoir/`（按计划托管在 Release / 静态资源，不进入 Git 仓库）。
+
+## 相关素材与下一步（含参考来源）
 
 - SeedVR2 项目页：https://github.com/ByteDance-Seed/SeedVR
 - SeedVR2 官方仓库：https://github.com/xinntao/SeedVR2
 - ACE-Step 官方仓库：https://github.com/ace-step/ACE-Step
 - Qwen3-TTS 官方仓库：https://github.com/QwenLM/Qwen3-TTS
-- 模型许可总表：[本地模型与许可见证](/models/) · 管线总入口：[23 条管线与选型器](/pipelines/)
+- 模型许可总表：[本地模型与许可见证](/models/) · 管线总入口：[24 条管线与选型器](/pipelines/)
 
 > 状态说明：本页已附本地实跑记录与可公开样片/分支（H3 主片按地域条款隔离的管线以公开分支与说明为准；主样片默认 16.8 秒标准证据剪辑，另见同首帧 5 秒 A/B 与图像模型分镜对照，P8 另有原创歌曲）；页面不把证据样片写成完整成片或实拍，完整成片与待补边界见本页与成片库标注。

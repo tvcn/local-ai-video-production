@@ -26,7 +26,7 @@ level: intermediate
 hero_eyebrow: "PIPELINE P17 · MULTILINGUAL DUBBING & LOCALISATION"
 related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-repurpose-clips","ai.pipeline-event-highlight"]
 ---
-## Start with the answer: how the multilingual dubbing & localisation pipeline runs from brief to delivery
+## Start with the answer (fit and anti-fit): how the multilingual dubbing & localisation pipeline runs from brief to delivery
 
 Localisation is not pasting subtitles into a translator. Confirm source and voice rights first, then work in three layers: subtitles keep terminology consistent, dubbing rewrites to the picture timing, and lip-sync needs extra authorisation and real tests. Never claim every language works.
 
@@ -62,11 +62,11 @@ Localisation is not pasting subtitles into a translator. Confirm source and voic
 | 08 Finish | FFmpeg multitrack; loudnorm; SRT/VTT | Per-language subtitle files + mix tracks + optional video | Subtitle pack + dubbing script | Check target loudness, caption line count, encoding and platform compatibility |
 | 09 Delivery | Language sheet; licence ledger; SHA-256 | Source/script/voice/subtitle versions, QC and untested list | Living glossary | Attach AI-synthesis labels and review status; never overstate language coverage |
 
-## Worked example: what good looks like
+## Worked example and case review: what good looks like
 
 For a 45-second owned interview: deliver English subtitles (one native review round), then an English synthetic narration version with ready Qwen3-TTS voice clearly labelled AI narration while keeping the original guest audio separately. If lip-sync is requested, test five seconds first and verify model readiness and regional licences; if it fails, deliver subtitles plus dubbed track only.
 
-## What goes wrong and how to fix it
+## Failure repair handbook: what goes wrong and how to fix it
 
 | Symptom | Cause | First fix | Then |
 | --- | --- | --- | --- |
@@ -83,12 +83,40 @@ For a 45-second owned interview: deliver English subtitles (one native review ro
 - [ ] Only tested languages shipped; untested languages marked pending
 - [ ] Deliver multilingual SRT/VTT, audio/video tracks, glossary, comparison sheet and licence ledger
 
-## Sources and next step
+## Input checklist: five things to gather before you start
+
+- **Idea and script**: write a one-page brief with the goal, duration, aspect ratio and must-have / forbidden elements; copy the Acceptance checklist metrics into the brief first. Sample focus of this page: Multilingual Dubbing & Localisation: Local AI Video Pipeline (P17).
+- **References and source assets**: list reference films, character/scene reference images, licensed footage or stock; never use unlicensed material, and record source and licence in the delivery sheet.
+- **Models and weights**: confirm local weights are downloaded and SHA-256 checked using the Model and licence check table below; prepare the zero-condition fallback stack (All components are Apache-2.0/MIT or commercial-use tools; lip-sync ships only when a licensed, ready model is confirmed, otherwise it is no) so you can switch if the primary stack fails licence or VRAM.
+- **Hardware and engineering**: hardware tier A/B/C; run a 5-second smoke first to verify VRAM, encoding and audio output before a full shot list or cue set.
+- **Folders and versions**: `localization-dubbing/brief.md`, `localization-dubbing/prompts.csv`, `localization-dubbing/audio/`, `localization-dubbing/out/`; bump v1/v2 on every change and never overwrite a previous cut.
+
+## Route branch tree: which branch to take
+
+- See the sample block above and the branch centre for main and alternate branches.
+
+## Model and licence check table
+
+| Tier | Model stack | When to choose it | What to verify |
+| --- | --- | --- | --- |
+| Primary (quality first) | Qwen3 14B/8B translation with glossary constraints + Qwen3-ForcedAligner 0.6B timing alignment + Qwen3-TTS 0.6B/1.7B (ready voices) with CosyVoice 3/VoxCPM2 alternatives + faster-whisper/Qwen3-ASR back-check + FFmpeg. | Default first choice when VRAM and time allow maximum quality | Check every conditional term: revenue threshold, mandatory credit, AI disclosure, territory/use limits; see `generator/v5/data/local-model-license-registry.json` |
+| Zero-condition (safest free commercial) | All components are Apache-2.0/MIT or commercial-use tools; lip-sync ships only when a licensed, ready model is confirmed, otherwise it is not promised. | When the publisher/channel fails a conditional term, or for CC BY 4.0 free packs | MIT/Apache/CC-compatible, public and commercial use allowed; AI disclosure still required |
+| B / C fallback | Tier B delivers multilingual subtitles plus proofed script only; tier C delivers translated text/subtitles with no dubbing or lip-sync. | Low VRAM, tight time or fast turnaround | Never lower the delivery floor: same codec spec, legible captions and compliant loudness |
+
+**Licence registry text for this pipeline**: Source video, script, on-camera and voice rights must cover localisation and redistribution. Synthetic dubbing must not imitate real voices. Regional-excluded models such as H3 can be used for lip-sync only in permitted markets with clearance and never enter the global asset library.
+
+## Template and repro pack: run it straight away
+
+- One-click repro pack (text): `/repro/P17-localization-dubbing-repro-pack.zip` with brief, prompt sheet, acceptance checklist, templates and checksums; large audio/video files are hosted separately per the Release manifest and never enter Git.
+- Order: unzip → read README → 5-second smoke → tick the Acceptance checklist → replace variables for your own brief without changing the pipeline skeleton.
+- Real sample and branch files for this page live under `/pipelines/assets/P17-localization-dubbing/` (hosted on Release / static assets per plan, not in Git).
+
+## Related assets and next step (sources included)
 
 - Qwen3 repository: https://github.com/QwenLM/Qwen3
 - Qwen3-TTS repository: https://github.com/QwenLM/Qwen3-TTS
 - Qwen3-ForcedAligner: https://github.com/QwenLM/Qwen3-ForcedAligner
 - FFmpeg official site: https://ffmpeg.org/
-- Model and licence register: [Models](/en/models/) · Pipeline hub and selector: [23 pipelines](/en/pipelines/)
+- Model and licence register: [Models](/en/models/) · Pipeline hub and selector: [24 pipelines](/en/pipelines/)
 
 > Status note: this pipeline now ships a local English-dub + English-subtitle localisation sample (64s, 2026-12-29), upgraded from spec to evidence. The source is TVCN’s own AI short The Ferry Lamp (alternate ending), with English narration by Qwen3-TTS Aiden. No lip-sync was run; only English is tested and no other language is claimed.

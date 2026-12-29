@@ -26,7 +26,7 @@ level: intermediate
 hero_eyebrow: "PIPELINE P0 · NARRATIVE SHORT FILM"
 related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-scenery-atmosphere"]
 ---
-## Start with the answer: how the narrative short film pipeline runs from brief to delivery
+## Start with the answer (fit and anti-fit): how the narrative short film pipeline runs from brief to delivery
 
 A narrative short succeeds or fails on continuity, not on one flashy frame: the character must hold, the light must carry, the narration must leave room, and cuts must land on action. This pipeline uses the reference-machine run of The Ferry Lamp (50 s, 1920x1080, 24 fps, ten shots) as its baseline.
 
@@ -62,11 +62,11 @@ A narrative short succeeds or fails on continuity, not on one flashy frame: the 
 | 08 Finish | faster-whisper + human subtitle pass; FFmpeg two-pass loudnorm; SeedVR2/SeedVR2 optional; OFL fonts | FFmpeg two-pass loudnorm near -14 LUFS, SRT, 1080p at 24 fps | SeedVR2 light restoration on tier A | Subtitles are proofread line by line, never trusted straight from ASR. The baseline hit -14.23 LUFS and 7/7 QC without frame interpolation. |
 | 09 Delivery | Archive script; licence ledger; decision log; SHA-256 manifest | Six deliverables + licence ledger + cost log + decision-log.csv | Bilingual subtitle edition | Preserve the LTX-2.5 conditional record and AI disclosure in the pack. Any later model upgrade triggers a fresh single-shot test and a new ledger entry. |
 
-## Worked example: what good looks like
+## Worked example and case review: what good looks like
 
 Baseline case: The Ferry Lamp ran all ten stations on a 24 GB laptop GPU. Keyframes took 19 jobs and 157.8 s at a 23,678 MiB peak; LTX-2.5 rendered 25 takes in 1,566.1 s at a 23,936 MiB peak. The final film measured 50.000 s at -14.23 LUFS with 7/7 QC passed. When an early frame for S03 made the ferryman look too young, it was regenerated instead of pushed into video.
 
-## What goes wrong and how to fix it
+## Failure repair handbook: what goes wrong and how to fix it
 
 | Symptom | Cause | First fix | Then |
 | --- | --- | --- | --- |
@@ -83,12 +83,40 @@ Baseline case: The Ferry Lamp ran all ten stations on a 24 GB laptop GPU. Keyfra
 - [ ] Licence ledger records LTX-2.5 conditions, AI disclosure and a fallback path
 - [ ] Delivery pack includes final.mp4, SRT, cover, QC report, ledger and project files
 
-## Sources and next step
+## Input checklist: five things to gather before you start
+
+- **Idea and script**: write a one-page brief with the goal, duration, aspect ratio and must-have / forbidden elements; copy the Acceptance checklist metrics into the brief first. Sample focus of this page: Narrative Short Film: Local AI Video Pipeline (P0 Baseline).
+- **References and source assets**: list reference films, character/scene reference images, licensed footage or stock; never use unlicensed material, and record source and licence in the delivery sheet.
+- **Models and weights**: confirm local weights are downloaded and SHA-256 checked using the Model and licence check table below; prepare the zero-condition fallback stack (Wan 2.2 5B + Qwen-Image 2512 + Qwen3-TTS 0.6B + ACE-Step 1.5 + FFmpeg; zero extra licence conditions end to end.) so you can switch if the primary stack fails licence or VRAM.
+- **Hardware and engineering**: hardware tier A/B/C; run a 5-second smoke first to verify VRAM, encoding and audio output before a full shot list or cue set.
+- **Folders and versions**: `narrative-short/brief.md`, `narrative-short/prompts.csv`, `narrative-short/audio/`, `narrative-short/out/`; bump v1/v2 on every change and never overwrite a previous cut.
+
+## Route branch tree: which branch to take
+
+- See the sample block above and the branch centre for main and alternate branches.
+
+## Model and licence check table
+
+| Tier | Model stack | When to choose it | What to verify |
+| --- | --- | --- | --- |
+| Primary (quality first) | LTX-2.5 (tier A, under US$10M) + Qwen-Image 2512 + Qwen3-TTS 0.6B + ACE-Step 1.5 (MIT) + FFmpeg. | Default first choice when VRAM and time allow maximum quality | Check every conditional term: revenue threshold, mandatory credit, AI disclosure, territory/use limits; see `generator/v5/data/local-model-license-registry.json` |
+| Zero-condition (safest free commercial) | Wan 2.2 5B + Qwen-Image 2512 + Qwen3-TTS 0.6B + ACE-Step 1.5 + FFmpeg; zero extra licence conditions end to end. | When the publisher/channel fails a conditional term, or for CC BY 4.0 free packs | MIT/Apache/CC-compatible, public and commercial use allowed; AI disclosure still required |
+| B / C fallback | Tier B swaps LTX for Wan 2.2 5B at 720p; tier C uses licensed stills or stock plates, FFmpeg moves, local voice and editing. | Low VRAM, tight time or fast turnaround | Never lower the delivery floor: same codec spec, legible captions and compliant loudness |
+
+**Licence registry text for this pipeline**: The baseline logs LTX-2.5 conditional terms (combined annual revenue under US$10M, no direct competition, AI disclosure as required); Qwen-Image, Qwen3-TTS, ACE-Step 1.5 (MIT) and faster-whisper carry no extra conditions. MiniMax H3 is the same-scene A/B and native-ambience alternate rather than the lead, because this film is visual narration with no lip-sync dialogue.
+
+## Template and repro pack: run it straight away
+
+- One-click repro pack (text): `/repro/P0-narrative-short-repro-pack.zip` with brief, prompt sheet, acceptance checklist, templates and checksums; large audio/video files are hosted separately per the Release manifest and never enter Git.
+- Order: unzip → read README → 5-second smoke → tick the Acceptance checklist → replace variables for your own brief without changing the pipeline skeleton.
+- Real sample and branch files for this page live under `/pipelines/assets/P0-narrative-short/` (hosted on Release / static assets per plan, not in Git).
+
+## Related assets and next step (sources included)
 
 - LTX-2.5 licence: https://ltx.io/model/license
 - Wan 2.2 repository: https://github.com/Wan-Video/Wan2.2
 - Qwen-Image repository: https://github.com/QwenLM/Qwen-Image
 - ACE-Step repository: https://github.com/ace-step/ACE-Step
-- Model and licence register: [Models](/en/models/) · Pipeline hub and selector: [23 pipelines](/en/pipelines/)
+- Model and licence register: [Models](/en/models/) · Pipeline hub and selector: [24 pipelines](/en/pipelines/)
 
 > Status note: this page is based on the full reference-machine run (RTX 5090 Laptop 24 GB, 2026-12-27); measured figures come from the Studio run log. Re-test and update last_verified whenever models or licences change.

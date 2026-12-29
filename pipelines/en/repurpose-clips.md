@@ -26,7 +26,7 @@ level: intermediate
 hero_eyebrow: "PIPELINE P16 · LONG-VIDEO & LIVESTREAM RECUTS"
 related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-podcast-interview","ai.pipeline-localization-dubbing"]
 ---
-## Start with the answer: how the long-video & livestream recuts pipeline runs from brief to delivery
+## Start with the answer (fit and anti-fit): how the long-video & livestream recuts pipeline runs from brief to delivery
 
 Clipping is not cutting an arbitrary 30 seconds. The valuable workflow is: confirm you own or are licensed to recut the source, find highlights by complete semantic units rather than keywords, preserve context, track the subject without cutting faces, then unify subtitles, covers and title rules.
 
@@ -62,11 +62,11 @@ Clipping is not cutting an arbitrary 30 seconds. The valuable workflow is: confi
 | 08 Finish | FFmpeg; burned-in or soft subtitles; cover export | 1080x1920 vertical + 16:9 landscape + SRT + cover + title | Vertical-only or landscape-only | Captions in safe area, never over faces; frame rate, bitrate and audio to spec |
 | 09 Delivery | Batch naming; CSV manifest; SHA-256 | Source timecode table + clip pack + covers + rights ledger | Release calendar | Link every clip back to source timecode; log human reviewer and AI assistance |
 
-## Worked example: what good looks like
+## Worked example and case review: what good looks like
 
 For an 18-minute replay with four chapters: generate 30 candidate windows of 20-45 seconds, score for standalone clarity, conclusion and context, keep eight, then human-select five. Export 1080x1920 vertical and 16:9 source framing, keep captions clear of the bottom 12% platform UI, use one cover template and deliver a title-to-transcript comparison sheet.
 
-## What goes wrong and how to fix it
+## Failure repair handbook: what goes wrong and how to fix it
 
 | Symptom | Cause | First fix | Then |
 | --- | --- | --- | --- |
@@ -83,12 +83,40 @@ For an 18-minute replay with four chapters: generate 30 candidate windows of 20-
 - [ ] Batch delivers landscape/vertical, SRT, covers and source-timecode sheet
 - [ ] All hero clips or at least three sampled clips pass cut and text checks
 
-## Sources and next step
+## Input checklist: five things to gather before you start
+
+- **Idea and script**: write a one-page brief with the goal, duration, aspect ratio and must-have / forbidden elements; copy the Acceptance checklist metrics into the brief first. Sample focus of this page: Long-Video & Livestream Recuts: Local AI Video Pipeline (P16).
+- **References and source assets**: list reference films, character/scene reference images, licensed footage or stock; never use unlicensed material, and record source and licence in the delivery sheet.
+- **Models and weights**: confirm local weights are downloaded and SHA-256 checked using the Model and licence check table below; prepare the zero-condition fallback stack (The entire stack uses permissive tools and models with no video diffusion; covers can be pure SVG/FFmpeg.) so you can switch if the primary stack fails licence or VRAM.
+- **Hardware and engineering**: hardware tier A/B/C; run a 5-second smoke first to verify VRAM, encoding and audio output before a full shot list or cue set.
+- **Folders and versions**: `repurpose-clips/brief.md`, `repurpose-clips/prompts.csv`, `repurpose-clips/audio/`, `repurpose-clips/out/`; bump v1/v2 on every change and never overwrite a previous cut.
+
+## Route branch tree: which branch to take
+
+- See the sample block above and the branch centre for main and alternate branches.
+
+## Model and licence check table
+
+| Tier | Model stack | When to choose it | What to verify |
+| --- | --- | --- | --- |
+| Primary (quality first) | faster-whisper small / Qwen3-ASR 0.6B + Qwen3 14B/8B highlight and hook proposals + FFmpeg/OpenCV vertical tracking and cropping + Qwen-Image 2512 covers + rule-based title templates. | Default first choice when VRAM and time allow maximum quality | Check every conditional term: revenue threshold, mandatory credit, AI disclosure, territory/use limits; see `generator/v5/data/local-model-license-registry.json` |
+| Zero-condition (safest free commercial) | The entire stack uses permissive tools and models with no video diffusion; covers can be pure SVG/FFmpeg. | When the publisher/channel fails a conditional term, or for CC BY 4.0 free packs | MIT/Apache/CC-compatible, public and commercial use allowed; AI disclosure still required |
+| B / C fallback | Tier B uses rule-based scoring (chapters, pauses, laughs, keywords) plus human selection without an LLM; tier C uses manual in/out marks and batch FFmpeg cuts. | Low VRAM, tight time or fast turnaround | Never lower the delivery floor: same codec spec, legible captions and compliant loudness |
+
+**Licence registry text for this pipeline**: Own the source or hold explicit recut/adaptation rights; on-camera releases and background music must also be cleared. OpenCV and FFmpeg follow their licences; models are Apache-2.0/MIT. Never commercially redistribute unauthorised third-party streams or films.
+
+## Template and repro pack: run it straight away
+
+- One-click repro pack (text): `/repro/P16-repurpose-clips-repro-pack.zip` with brief, prompt sheet, acceptance checklist, templates and checksums; large audio/video files are hosted separately per the Release manifest and never enter Git.
+- Order: unzip → read README → 5-second smoke → tick the Acceptance checklist → replace variables for your own brief without changing the pipeline skeleton.
+- Real sample and branch files for this page live under `/pipelines/assets/P16-repurpose-clips/` (hosted on Release / static assets per plan, not in Git).
+
+## Related assets and next step (sources included)
 
 - faster-whisper repository: https://github.com/SYSTRAN/faster-whisper
 - Qwen3-ASR repository: https://github.com/QwenLM/Qwen3-ASR
 - FFmpeg official site: https://ffmpeg.org/
 - OpenCV official site: https://opencv.org/
-- Model and licence register: [Models](/en/models/) · Pipeline hub and selector: [23 pipelines](/en/pipelines/)
+- Model and licence register: [Models](/en/models/) · Pipeline hub and selector: [24 pipelines](/en/pipelines/)
 
 > Status note: this pipeline now ships a local vertical recut demo (three 28s vertical hook clips with posters/cards, 2026-12-29), upgraded from spec to evidence. Sources are TVCN’s own AI short films (The Ferry Lamp alternate ending and Echo Post Office episodes 1–2), not a 15-minute livestream; no ASR auto-transcription or automatic highlight detection was run.

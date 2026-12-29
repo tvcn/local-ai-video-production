@@ -26,7 +26,7 @@ level: intermediate
 hero_eyebrow: "PIPELINE P3 · PRODUCT & E-COMMERCE AD"
 related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-brand-corporate","ai.pipeline-talking-head-ugc"]
 ---
-## Start with the answer: how the product & e-commerce ad pipeline runs from brief to delivery
+## Start with the answer (fit and anti-fit): how the product & e-commerce ad pipeline runs from brief to delivery
 
 In product advertising the bottle must remain the same bottle and every label character must survive. Local AI belongs in backgrounds, lighting and tightly controlled micro-motion, not in redrawing packaging. One action per shot; if generation distorts the product, fall back to live plates or stills with camera moves.
 
@@ -62,11 +62,11 @@ In product advertising the bottle must remain the same bottle and every label ch
 | 08 Finish | faster-whisper; FFmpeg loudnorm; Inkscape cards; SeedVR2/SeedVR2 optional; OFL fonts | FFmpeg 9:16, 1:1, 4:5 and 16:9 outputs; vector subtitles, prices and labels; -14 LUFS or platform target | SeedVR2 for product detail upscale | Check every product character and promotion rule by hand: zero typos, zero label warping, subtitles clear of platform UI. Keep colour and loudness consistent across ratios. |
 | 09 Delivery | Archive script; licence ledger; decision-log; platform spec matrix | Six deliverables + product permission and live source files + multi-ratio versions + compliance sign-off | Clean or multilingual subtitle editions | Keep the real-to-generated source map and ad-compliance sign-off. Record which generation model and which human retouching changed each frame. |
 
-## Worked example: what good looks like
+## Worked example and case review: what good looks like
 
 Example: a 15-second serum ad with a three-second dropper macro, a four-second bottle hero, four seconds of texture on skin, two seconds of ingredient proof and a two-second price/CTA card, eight shots in total. The bottle comes from a real plate with Qwen-Image-Edit 2511 changing only the background; LTX generates the droplet and light caustics. Deliver both 9:16 and 1:1 after a character-by-character subtitle check.
 
-## What goes wrong and how to fix it
+## Failure repair handbook: what goes wrong and how to fix it
 
 | Symptom | Cause | First fix | Then |
 | --- | --- | --- | --- |
@@ -83,12 +83,40 @@ Example: a 15-second serum ad with a three-second dropper macro, a four-second b
 - [ ] Subtitles clear platform UI and loudness meets -14 LUFS or platform spec
 - [ ] Delivery pack maps real product plates to generated sources
 
-## Sources and next step
+## Input checklist: five things to gather before you start
+
+- **Idea and script**: write a one-page brief with the goal, duration, aspect ratio and must-have / forbidden elements; copy the Acceptance checklist metrics into the brief first. Sample focus of this page: Product & E-commerce Ad: Local AI Video Pipeline (P3).
+- **References and source assets**: list reference films, character/scene reference images, licensed footage or stock; never use unlicensed material, and record source and licence in the delivery sheet.
+- **Models and weights**: confirm local weights are downloaded and SHA-256 checked using the Model and licence check table below; prepare the zero-condition fallback stack (Wan 2.2 5B I2V for micro-motion + Qwen-Image 2512/Edit 2511 + Qwen3-TTS 0.6B + ACE-Step 1.5; zero extra conditions.) so you can switch if the primary stack fails licence or VRAM.
+- **Hardware and engineering**: hardware tier A/B/C; run a 5-second smoke first to verify VRAM, encoding and audio output before a full shot list or cue set.
+- **Folders and versions**: `product-ecommerce/brief.md`, `product-ecommerce/prompts.csv`, `product-ecommerce/audio/`, `product-ecommerce/out/`; bump v1/v2 on every change and never overwrite a previous cut.
+
+## Route branch tree: which branch to take
+
+- See the sample block above and the branch centre for main and alternate branches.
+
+## Model and licence check table
+
+| Tier | Model stack | When to choose it | What to verify |
+| --- | --- | --- | --- |
+| Primary (quality first) | LTX-2.5 (tier A, under US$10M) for hero and macro micro-motion + real product plates with Qwen-Image-Edit 2511 scene compositing + Qwen3-TTS 0.6B voiceover + ACE-Step 1.5 score. | Default first choice when VRAM and time allow maximum quality | Check every conditional term: revenue threshold, mandatory credit, AI disclosure, territory/use limits; see `generator/v5/data/local-model-license-registry.json` |
+| Zero-condition (safest free commercial) | Wan 2.2 5B I2V for micro-motion + Qwen-Image 2512/Edit 2511 + Qwen3-TTS 0.6B + ACE-Step 1.5; zero extra conditions. | When the publisher/channel fails a conditional term, or for CC BY 4.0 free packs | MIT/Apache/CC-compatible, public and commercial use allowed; AI disclosure still required |
+| B / C fallback | Tier B uses Wan 2.2 5B at 720p plus FLUX 3 Klein only under US$5M for multi-reference work; tier C uses live or still plates, FFmpeg moves and 2D kinetic type. | Low VRAM, tight time or fast turnaround | Never lower the delivery floor: same codec spec, legible captions and compliant loudness |
+
+**Licence registry text for this pipeline**: FLUX 3 Klein needs company plus affiliates under US$5M, content moderation or human review, and AI disclosure. H3-Image excludes the US, EU, UK and South Korea and caps revenue at US$20M. MiniMax Music 3 requires under US$20M with a MiniMax-Music3 credit; Stable Audio 3 requires under US$1M and registration.
+
+## Template and repro pack: run it straight away
+
+- One-click repro pack (text): `/repro/P3-product-ecommerce-repro-pack.zip` with brief, prompt sheet, acceptance checklist, templates and checksums; large audio/video files are hosted separately per the Release manifest and never enter Git.
+- Order: unzip → read README → 5-second smoke → tick the Acceptance checklist → replace variables for your own brief without changing the pipeline skeleton.
+- Real sample and branch files for this page live under `/pipelines/assets/P3-product-ecommerce/` (hosted on Release / static assets per plan, not in Git).
+
+## Related assets and next step (sources included)
 
 - LTX-2.5 licence: https://ltx.io/model/license
 - FLUX 3 Klein announcement: https://bfl.ai/blog/flux-3-image-klein/
 - Qwen-Image repository: https://github.com/QwenLM/Qwen-Image
 - ACE-Step repository: https://github.com/ace-step/ACE-Step
-- Model and licence register: [Models](/en/models/) · Pipeline hub and selector: [23 pipelines](/en/pipelines/)
+- Model and licence register: [Models](/en/models/) · Pipeline hub and selector: [24 pipelines](/en/pipelines/)
 
 > Status note: this page ships local run records and publicly available samples/branches (where the H3 primary is withheld under regional terms, the public branch and note apply; primary samples are 16.8-second evidence cuts by default, with same-frame 5-second A/B and image-model storyboard comparisons; P8 also has an original song); evidence samples are never presented as live footage or full films; full-film and pending boundaries follow this page and the films library.

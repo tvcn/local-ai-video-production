@@ -26,7 +26,7 @@ level: intermediate
 hero_eyebrow: "PIPELINE P4 · TALKING HEAD, AVATAR & UGC"
 related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-product-ecommerce","ai.pipeline-vertical-drama"]
 ---
-## Start with the answer: how the talking head, avatar & ugc pipeline runs from brief to delivery
+## Start with the answer (fit and anti-fit): how the talking head, avatar & ugc pipeline runs from brief to delivery
 
 Talking-head content turns on trust, not on whether a model can move a mouth. Never clone a real face or voice without written permission. Even with permission, lock the voice before the visuals, time the script at four to five Chinese characters or about 2.5 English words per second, and put the hook in the first three seconds.
 
@@ -62,11 +62,11 @@ Talking-head content turns on trust, not on whether a model can move a mouth. Ne
 | 08 Finish | faster-whisper; Qwen3-ASR; FFmpeg loudnorm; Inkscape cards; OFL fonts | faster-whisper subtitles + human pass + emphasised keywords; FFmpeg 9:16 | Qwen3-ASR for difficult audio; SeedVR2 for soft source | Zero subtitle typos; recheck digits, prices and claim words. Cover and title must match the actual content, and ad disclosure must be present where required. |
 | 09 Delivery | Archive script; portrait and voice releases; licence ledger; decision-log | Six deliverables + releases + source media + platform variants | Multilingual subtitle or dub versions | The clone release chain must be auditable. Label avatars where platforms require and keep a takedown or withdrawal process ready. |
 
-## Worked example: what good looks like
+## Worked example and case review: what good looks like
 
 Example: a 45-second kitchen-appliance talk with a three-second hook, seven seconds of presenter trust, three benefits each backed by five seconds of B-roll, then a demo and CTA. The creator signs a voice release and records three Qwen3-TTS 0.6B takes. On the limited non-US/EU/UK/KR route (never on global public pages) with revenue under US$20M, H3 can handle lip sync with a visible credit; for US/EU/UK/KR-targeted releases use Wan 2.2 S2V on filmed presenter footage.
 
-## What goes wrong and how to fix it
+## Failure repair handbook: what goes wrong and how to fix it
 
 | Symptom | Cause | First fix | Then |
 | --- | --- | --- | --- |
@@ -83,12 +83,40 @@ Example: a 45-second kitchen-appliance talk with a three-second hook, seven seco
 - [ ] Avatar or synthetic voice labelled as platforms require
 - [ ] Takedown path, source audio and release copies archived
 
-## Sources and next step
+## Input checklist: five things to gather before you start
+
+- **Idea and script**: write a one-page brief with the goal, duration, aspect ratio and must-have / forbidden elements; copy the Acceptance checklist metrics into the brief first. Sample focus of this page: Talking Head, Avatar & UGC: Local AI Video Pipeline (P4).
+- **References and source assets**: list reference films, character/scene reference images, licensed footage or stock; never use unlicensed material, and record source and licence in the delivery sheet.
+- **Models and weights**: confirm local weights are downloaded and SHA-256 checked using the Model and licence check table below; prepare the zero-condition fallback stack (Wan 2.2 S2V-14B/5B (Apache-2.0, licensed presenter or original synthetic avatar) + Qwen3-TTS 0.6B + ACE-Step 1.5; no regional or revenue con) so you can switch if the primary stack fails licence or VRAM.
+- **Hardware and engineering**: hardware tier A/B/C; run a 5-second smoke first to verify VRAM, encoding and audio output before a full shot list or cue set.
+- **Folders and versions**: `talking-head-ugc/brief.md`, `talking-head-ugc/prompts.csv`, `talking-head-ugc/audio/`, `talking-head-ugc/out/`; bump v1/v2 on every change and never overwrite a previous cut.
+
+## Route branch tree: which branch to take
+
+- See the sample block above and the branch centre for main and alternate branches.
+
+## Model and licence check table
+
+| Tier | Model stack | When to choose it | What to verify |
+| --- | --- | --- | --- |
+| Primary (quality first) | MiniMax H3 primary for talking-head shots (US/EU/UK/KR regional exclusions apply: limited release outside those markets only; never on global public pages; under US$20M; visible “Powered by MiniMax H3” credit) + Qwen-Image 2512 + Qwen3-TTS 0.6B + ACE-Step 1.5; zero-condition fallback Wan 2.2 S2V-14B/5B. | Default first choice when VRAM and time allow maximum quality | Check every conditional term: revenue threshold, mandatory credit, AI disclosure, territory/use limits; see `generator/v5/data/local-model-license-registry.json` |
+| Zero-condition (safest free commercial) | Wan 2.2 S2V-14B/5B (Apache-2.0, licensed presenter or original synthetic avatar) + Qwen3-TTS 0.6B + ACE-Step 1.5; no regional or revenue conditions. | When the publisher/channel fails a conditional term, or for CC BY 4.0 free packs | MIT/Apache/CC-compatible, public and commercial use allowed; AI disclosure still required |
+| B / C fallback | Tier B: Kandinsky 6.0 (MIT, lip sync) or LatentSync 1.6/MuseTalk for re-voicing existing footage; tier C: film a real person on a phone with a teleprompter and edit locally. | Low VRAM, tight time or fast turnaround | Never lower the delivery floor: same codec spec, legible captions and compliant loudness |
+
+**Licence registry text for this pipeline**: H3 is permitted only for a limited release outside the US, EU, UK and South Korea (never on global public pages), under US$20M and with a visible Powered by MiniMax H3 credit. IndexTTS2 needs registration and written commercial authorisation. Voice cloning is limited to people who signed a release; Qwen3-TTS, Wan S2V and Kandinsky 6.0 are zero-condition options.
+
+## Template and repro pack: run it straight away
+
+- One-click repro pack (text): `/repro/P4-talking-head-ugc-repro-pack.zip` with brief, prompt sheet, acceptance checklist, templates and checksums; large audio/video files are hosted separately per the Release manifest and never enter Git.
+- Order: unzip → read README → 5-second smoke → tick the Acceptance checklist → replace variables for your own brief without changing the pipeline skeleton.
+- Real sample and branch files for this page live under `/pipelines/assets/P4-talking-head-ugc/` (hosted on Release / static assets per plan, not in Git).
+
+## Related assets and next step (sources included)
 
 - MiniMax H3 announcement: https://www.minimaxi.com/news/minimax-h3-open-source
 - Wan 2.2 S2V model card: https://huggingface.co/Wan-AI/Wan2.2-S2V-14B
 - Qwen3-TTS repository: https://github.com/QwenLM/Qwen3-TTS
 - Kandinsky repository: https://github.com/kandinskylab/kandinsky-5
-- Model and licence register: [Models](/en/models/) · Pipeline hub and selector: [23 pipelines](/en/pipelines/)
+- Model and licence register: [Models](/en/models/) · Pipeline hub and selector: [24 pipelines](/en/pipelines/)
 
 > Status note: this page ships local run records and publicly available samples/branches (where the H3 primary is withheld under regional terms, the public branch and note apply; primary samples are 16.8-second evidence cuts by default, with same-frame 5-second A/B and image-model storyboard comparisons; P8 also has an original song); evidence samples are never presented as live footage or full films; full-film and pending boundaries follow this page and the films library.

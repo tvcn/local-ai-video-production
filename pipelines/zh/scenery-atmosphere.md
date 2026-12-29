@@ -26,7 +26,7 @@ level: intermediate
 hero_eyebrow: "管线 P1 · 风景 / 氛围 / 旅拍"
 related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-narrative-short","ai.pipeline-brand-corporate"]
 ---
-## 先看结论：风景 / 氛围 / 旅拍怎么从立项走到交付
+## 先看结论（含适用与不适用）：风景 / 氛围 / 旅拍怎么从立项走到交付
 
 风景片没有“主角说台词”来兜底，任何光线跳变、天气冲突或地平线歪斜都会让观众立刻出戏。核心做法是先锁地点与时段，再用少量长镜与呼吸感建立空间，声音承担一半叙事。
 
@@ -62,11 +62,11 @@ related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-narrative-short","ai
 | 08 导出 | faster-whisper；FFmpeg loudnorm；SeedVR2/SeedVR2；RIFE 可选；OFL 字体 | FFmpeg 调色 LUT + 环境声混音 + 可选旁白字幕；1080p/4K | SeedVR2 修复（A）；RIFE 补帧可选 | 统一 LUT/颗粒；地平线/色温/季节一致；片尾留 2 秒余韵 |
 | 09 交付 | 归档脚本；许可台账；decision-log；SHA-256 | 六件套 + 场景锚点/提示词包 + 环境声分层表 | 横竖双版 | 记录 LTX/Hunyuan/Stable 条件；实拍/生成素材分别标注；可复用模板生成系列集 |
 
-## 真实样例：怎样判断这条管线做对了
+## 真实样例与案例复盘：怎样判断这条管线做对了
 
 比如做一条 45 秒的“山谷入夜”：3 个地点锚点、4 类镜头共 9 镜，平均 5 秒；环境声分底噪（溪流 50 秒）、近景（风穿树叶 8 处）、点声（3 次鸟鸣）。A 档主选 LTX-2.5 做 4K 光影；B 档用 Wan 2.2 5B 720p，每镜 2 条 take；成片混音控制在 −16 LUFS，音乐只在第 30 秒后轻入。
 
-## 常见失败、错误与修复
+## 失败修复手册：常见失败、错误与修复
 
 | 症状 | 原因 | 先改什么 | 再改什么 |
 | --- | --- | --- | --- |
@@ -83,12 +83,40 @@ related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-narrative-short","ai
 - [ ] 实拍/生成素材逐镜标注，真实地标已标概念
 - [ ] 输出横竖双版并记录许可条件
 
-## 参考来源与下一步
+## 输入准备清单：开工前必须凑齐的 5 类材料
+
+- **创意与脚本**：用一页 brief 写清成片目标、时长、画幅与必须出现/禁止出现的内容；把下方“验收清单”的指标先抄进 brief。本页样例定位：风景 / 氛围 / 旅拍：本地 AI 视频管线（P1）。
+- **参考与素材**：列出参考片、角色/场景参考图、授权实拍或图库；没有授权的素材一律不用，来源与许可写进交付清单。
+- **模型与权重**：按下方“模型与许可核对表”确认本地权重已下载并校验 SHA-256；先准备零条件降级栈（Wan 2.2 5B + Qwen-Image 2512 + MOSS-SoundEffect/自制环境声 + ACE-Step 1.5，全程零附加条件。），主栈被许可或显存卡住时可直接切换。
+- **硬件与工程**：硬件档 A/B/C；先用 5 秒 smoke 验证显存、编码与音频输出，再跑完整分镜/曲目，不要直接全量。
+- **目录与版本**：`scenery-atmosphere/brief.md`、`scenery-atmosphere/prompts.csv`、`scenery-atmosphere/audio/`、`scenery-atmosphere/out/`；每次改动用 v1/v2 版本号，不覆盖上一版。
+
+## 路线分支树与选路
+
+- 主样片分支与备选分支见本页上方样片区与管线分支中心。
+
+## 模型与许可核对表
+
+| 档位 | 模型栈 | 何时选它 | 核对要点 |
+| --- | --- | --- | --- |
+| 主选（画质优先） | LTX-2.5（A 档，<US$10M）+ Qwen-Image 2512 场景锚点 + MOSS-SoundEffect/自制环境声 + ACE-Step 1.5（可选）。 | 默认首选；显存与时间允许时把画质拉满 | 逐项核对附条件：年营收阈值、强制署名、AI 披露、地域/用途限制；查 `generator/v5/data/local-model-license-registry.json` |
+| 零条件（免费商用最稳） | Wan 2.2 5B + Qwen-Image 2512 + MOSS-SoundEffect/自制环境声 + ACE-Step 1.5，全程零附加条件。 | 发布主体/渠道不满足附条件、或要进 CC BY 4.0 免费素材包时 | 全部 MIT/Apache/CC 兼容，可公开可商用；仍需披露 AI 生成 |
+| B / C 降级 | B 档用 Wan 2.2 5B 720p 或 HunyuanVideo 1.5（仅非欧美发布）；C 档用授权实拍/图库 + FFmpeg 运镜与环境声混音。 | 显存/耗时不足或需要快速交付 | 降级不降交付底线：保持同规格编码、字幕可读、响度达标 |
+
+**本管线许可登记原文**：LTX 需 <US$10M 并做 AI 披露；HunyuanVideo 1.5 排除 EU/UK/韩国且禁止用输出训练其他模型；Stable Audio 3 仅 <US$1M 且需注册；MOSS-SoundEffect 与 ACE-Step 1.5 为零条件首选。
+
+## 模板与复现包：拿到就能跑
+
+- 一键复现包（文本包）：`/repro/P1-scenery-atmosphere-repro-pack.zip`，包含 brief、提示词表、验收清单、模板与校验和；音频/视频大文件按 Release 清单单独托管，不进 Git。
+- 复现顺序：解压 → 读 README → 先跑 5 秒 smoke → 对照“验收清单”逐项打勾 → 再按自己的 brief 替换变量，不要改管线骨架。
+- 本页对应的样片与分支真实文件位于 `/pipelines/assets/P1-scenery-atmosphere/`（按计划托管在 Release / 静态资源，不进入 Git 仓库）。
+
+## 相关素材与下一步（含参考来源）
 
 - LTX-2.5 许可说明：https://ltx.io/model/license
 - Wan 2.2 官方仓库：https://github.com/Wan-Video/Wan2.2
 - HunyuanVideo 1.5 模型页：https://huggingface.co/tencent/HunyuanVideo-1.5
 - Qwen-Image 官方仓库：https://github.com/QwenLM/Qwen-Image
-- 模型许可总表：[本地模型与许可见证](/models/) · 管线总入口：[23 条管线与选型器](/pipelines/)
+- 模型许可总表：[本地模型与许可见证](/models/) · 管线总入口：[24 条管线与选型器](/pipelines/)
 
 > 状态说明：本页已附本地实跑记录与可公开样片/分支（H3 主片按地域条款隔离的管线以公开分支与说明为准；主样片默认 16.8 秒标准证据剪辑，另见同首帧 5 秒 A/B 与图像模型分镜对照，P8 另有原创歌曲）；页面不把证据样片写成完整成片或实拍，完整成片与待补边界见本页与成片库标注。

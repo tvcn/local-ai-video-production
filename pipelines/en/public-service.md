@@ -26,7 +26,7 @@ level: intermediate
 hero_eyebrow: "PIPELINE P14 · PUBLIC SERVICE, SAFETY & POLICY"
 related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-game-tech-trailer"]
 ---
-## Start with the answer: how the public service, safety & policy pipeline runs from brief to delivery
+## Start with the answer (fit and anti-fit): how the public service, safety & policy pipeline runs from brief to delivery
 
 A public-service film that misquotes a law, prints a dead hotline or fakes an official emblem harms the people it meant to help. This pipeline starts with an authoritative-text table and a sign-off chain. Real footage, infographics and consented actors carry the story; AI supplies only atmosphere and concept illustrations, always marked as dramatisation.
 
@@ -62,11 +62,11 @@ A public-service film that misquotes a law, prints a dead hotline or fakes an of
 | 08 Finish | faster-whisper; FFmpeg loudnorm; Inkscape official end card and hotline; OFL fonts | Subtitles + official end card, hotline and QR code + dramatisation label; 1080p/multi-ratio | Qwen3-ASR for hard lines; SeedVR2 restoration of old material | Check every legal reference, agency name, hotline and date against the source. Test QR codes on two phones and keep accessible captions. Multilingual cuts get the same sign-off. |
 | 09 Delivery | Archive script; official-text comparison table; sign-off sheet; licence ledger; decision-log | Six deliverables + policy source comparison + sign-off sheet + asset permissions + dramatisation shot list | Community or school versions | Business, legal and communications approvals stay on file. Recheck hotlines and signatures one last time before release and keep full revision history. |
 
-## Worked example: what good looks like
+## Worked example and case review: what good looks like
 
 Example: a 90-second anti-fraud film with two real segments featuring police and community workers, three consented dramatised shots carrying a persistent dramatisation label, four SVG infographics and three Wan 2.2 5B atmosphere inserts. Eighteen script lines map one-to-one to official text. Captions give the verified hotline and app download steps, the QR code is tested and the closing institutional name and date are checked by legal. Communications, legal and programme owners sign off before release.
 
-## What goes wrong and how to fix it
+## Failure repair handbook: what goes wrong and how to fix it
 
 | Symptom | Cause | First fix | Then |
 | --- | --- | --- | --- |
@@ -83,12 +83,40 @@ Example: a 90-second anti-fraud film with two real segments featuring police and
 - [ ] No fear tactics, stigma or absolute promises
 - [ ] Business, legal and communications sign-off recorded; multilingual versions reviewed too
 
-## Sources and next step
+## Input checklist: five things to gather before you start
+
+- **Idea and script**: write a one-page brief with the goal, duration, aspect ratio and must-have / forbidden elements; copy the Acceptance checklist metrics into the brief first. Sample focus of this page: Public Service, Safety & Policy: Local AI Video Pipeline (P14).
+- **References and source assets**: list reference films, character/scene reference images, licensed footage or stock; never use unlicensed material, and record source and licence in the delivery sheet.
+- **Models and weights**: confirm local weights are downloaded and SHA-256 checked using the Model and licence check table below; prepare the zero-condition fallback stack (Wan 2.2 5B (Apache-2.0) + Qwen3-TTS 0.6B + ACE-Step 1.5 + Inkscape/SVG + licensed live footage; zero extra conditions.) so you can switch if the primary stack fails licence or VRAM.
+- **Hardware and engineering**: hardware tier A/B/C; run a 5-second smoke first to verify VRAM, encoding and audio output before a full shot list or cue set.
+- **Folders and versions**: `public-service/brief.md`, `public-service/prompts.csv`, `public-service/audio/`, `public-service/out/`; bump v1/v2 on every change and never overwrite a previous cut.
+
+## Route branch tree: which branch to take
+
+- See the sample block above and the branch centre for main and alternate branches.
+
+## Model and licence check table
+
+| Tier | Model stack | When to choose it | What to verify |
+| --- | --- | --- | --- |
+| Primary (quality first) | Real footage + Inkscape SVG infographics + Qwen3-TTS 0.6B steady narration + restrained ACE-Step 1.5 score + Wan 2.2 5B dramatised inserts; optional LTX-2.5 under US$10M. | Default first choice when VRAM and time allow maximum quality | Check every conditional term: revenue threshold, mandatory credit, AI disclosure, territory/use limits; see `generator/v5/data/local-model-license-registry.json` |
+| Zero-condition (safest free commercial) | Wan 2.2 5B (Apache-2.0) + Qwen3-TTS 0.6B + ACE-Step 1.5 + Inkscape/SVG + licensed live footage; zero extra conditions. | When the publisher/channel fails a conditional term, or for CC BY 4.0 free packs | MIT/Apache/CC-compatible, public and commercial use allowed; AI disclosure still required |
+| B / C fallback | Tier B uses Wan 2.2 5B + existing institutional footage or stock + SVG infographics; tier C uses infographics, text cards and narration only, ideal for fast multilingual versions. | Low VRAM, tight time or fast turnaround | Never lower the delivery floor: same codec spec, legible captions and compliant loudness |
+
+**Licence registry text for this pipeline**: Wan 2.2, Qwen3-TTS, ACE-Step 1.5 (MIT) and Inkscape are commercially usable; SeedVR2 restoration is Apache-2.0. Never generate official emblems, documents, leader portraits or real institutional scenes. Music, fonts and stock must be licensed.
+
+## Template and repro pack: run it straight away
+
+- One-click repro pack (text): `/repro/P14-public-service-repro-pack.zip` with brief, prompt sheet, acceptance checklist, templates and checksums; large audio/video files are hosted separately per the Release manifest and never enter Git.
+- Order: unzip → read README → 5-second smoke → tick the Acceptance checklist → replace variables for your own brief without changing the pipeline skeleton.
+- Real sample and branch files for this page live under `/pipelines/assets/P14-public-service/` (hosted on Release / static assets per plan, not in Git).
+
+## Related assets and next step (sources included)
 
 - Wan 2.2 repository: https://github.com/Wan-Video/Wan2.2
 - Qwen3-TTS repository: https://github.com/QwenLM/Qwen3-TTS
 - ACE-Step repository: https://github.com/ace-step/ACE-Step
 - SeedVR2 project: https://github.com/ByteDance-Seed/SeedVR
-- Model and licence register: [Models](/en/models/) · Pipeline hub and selector: [23 pipelines](/en/pipelines/)
+- Model and licence register: [Models](/en/models/) · Pipeline hub and selector: [24 pipelines](/en/pipelines/)
 
 > Status note: this page ships local run records and publicly available samples/branches (where the H3 primary is withheld under regional terms, the public branch and note apply; primary samples are 16.8-second evidence cuts by default, with same-frame 5-second A/B and image-model storyboard comparisons; P8 also has an original song); evidence samples are never presented as live footage or full films; full-film and pending boundaries follow this page and the films library.

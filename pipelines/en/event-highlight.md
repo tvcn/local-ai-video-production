@@ -26,7 +26,7 @@ level: intermediate
 hero_eyebrow: "PIPELINE P18 · EVENT, WEDDING & PERFORMANCE HIGHLIGHTS"
 related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-localization-dubbing","ai.pipeline-local-life-food"]
 ---
-## Start with the answer: how the event, wedding & performance highlights pipeline runs from brief to delivery
+## Start with the answer (fit and anti-fit): how the event, wedding & performance highlights pipeline runs from brief to delivery
 
 The baseline for event highlights is documentary truth. The workflow is not generating scenes; it is aligning timecode, audio and emotion across cameras: lock three to five must-keep moments, shape the rise and release with music and live sound, then unify skin tones, loudness and captions.
 
@@ -62,11 +62,11 @@ The baseline for event highlights is documentary truth. The workflow is not gene
 | 08 Finish | FFmpeg loudnorm; captions; colour LUT | 16:9 landscape master + 9:16 vertical; proofed captions | Vertical social cut only | Unify skin tones; remove clipping/black frames/soft shots; filenames carry date-venue-version |
 | 09 Delivery | Asset list; licence ledger; SHA-256; QC sheet | Film, vertical, captions, cover, music licence, guest portrait list | BTS asset pack | Review minors/private shots before release; log music and model licences |
 
-## Worked example: what good looks like
+## Worked example and case review: what good looks like
 
 For a three-hour wedding with two cameras and one wireless mic: sync by clap and lock five must-keep moments (entrance, vows, rings, embrace, applause). Cut a 75-second live-sound version, then add 90 BPM original score via ACE-Step 1.5. Reframe vertical around the subject; proof names and titles in vow captions with Qwen3-ASR; swap unauthorised guest close-ups for backs or soft focus.
 
-## What goes wrong and how to fix it
+## Failure repair handbook: what goes wrong and how to fix it
 
 | Symptom | Cause | First fix | Then |
 | --- | --- | --- | --- |
@@ -83,12 +83,40 @@ For a three-hour wedding with two cameras and one wireless mic: sync by clap and
 - [ ] 45-90 second film, balanced live sound/music, correct caption names
 - [ ] Landscape/vertical or single-camera label, QC sheet, licence ledger and asset list
 
-## Sources and next step
+## Input checklist: five things to gather before you start
+
+- **Idea and script**: write a one-page brief with the goal, duration, aspect ratio and must-have / forbidden elements; copy the Acceptance checklist metrics into the brief first. Sample focus of this page: Event, Wedding & Performance Highlights: Local AI Video Pipeline (P18).
+- **References and source assets**: list reference films, character/scene reference images, licensed footage or stock; never use unlicensed material, and record source and licence in the delivery sheet.
+- **Models and weights**: confirm local weights are downloaded and SHA-256 checked using the Model and licence check table below; prepare the zero-condition fallback stack (No video generation model: editing, sync, colour, captions and music are all local tools and permissive models.) so you can switch if the primary stack fails licence or VRAM.
+- **Hardware and engineering**: hardware tier A/B/C; run a 5-second smoke first to verify VRAM, encoding and audio output before a full shot list or cue set.
+- **Folders and versions**: `event-highlight/brief.md`, `event-highlight/prompts.csv`, `event-highlight/audio/`, `event-highlight/out/`; bump v1/v2 on every change and never overwrite a previous cut.
+
+## Route branch tree: which branch to take
+
+- See the sample block above and the branch centre for main and alternate branches.
+
+## Model and licence check table
+
+| Tier | Model stack | When to choose it | What to verify |
+| --- | --- | --- | --- |
+| Primary (quality first) | FFmpeg multicam sync and edit + human selects + Qwen3-ASR captions and interview transcription + Qwen-Image 2512 title cards + ACE-Step 1.5 original score + FFmpeg loudnorm. | Default first choice when VRAM and time allow maximum quality | Check every conditional term: revenue threshold, mandatory credit, AI disclosure, territory/use limits; see `generator/v5/data/local-model-license-registry.json` |
+| Zero-condition (safest free commercial) | No video generation model: editing, sync, colour, captions and music are all local tools and permissive models. | When the publisher/channel fails a conditional term, or for CC BY 4.0 free packs | MIT/Apache/CC-compatible, public and commercial use allowed; AI disclosure still required |
+| B / C fallback | Tier B uses single-camera/phone footage with simplified sync and live sound only; tier C delivers a 30-second social vertical with a fixed template. | Low VRAM, tight time or fast turnaround | Never lower the delivery floor: same codec spec, legible captions and compliant loudness |
+
+**Licence registry text for this pipeline**: Releases from the venue, performers, guests and guardians of minors are required. Use ACE-Step 1.5 original music or a purchased commercial licence; no uncleared hit songs. AI only handles captions, packaging, original score and assistants, never fake footage or guest testimony.
+
+## Template and repro pack: run it straight away
+
+- One-click repro pack (text): `/repro/P18-event-highlight-repro-pack.zip` with brief, prompt sheet, acceptance checklist, templates and checksums; large audio/video files are hosted separately per the Release manifest and never enter Git.
+- Order: unzip → read README → 5-second smoke → tick the Acceptance checklist → replace variables for your own brief without changing the pipeline skeleton.
+- Real sample and branch files for this page live under `/pipelines/assets/P18-event-highlight/` (hosted on Release / static assets per plan, not in Git).
+
+## Related assets and next step (sources included)
 
 - FFmpeg official site: https://ffmpeg.org/
 - ACE-Step repository: https://github.com/ace-step/ACE-Step
 - Qwen3-ASR repository: https://github.com/QwenLM/Qwen3-ASR
 - Qwen-Image repository: https://github.com/QwenLM/Qwen-Image
-- Model and licence register: [Models](/en/models/) · Pipeline hub and selector: [23 pipelines](/en/pipelines/)
+- Model and licence register: [Models](/en/models/) · Pipeline hub and selector: [24 pipelines](/en/pipelines/)
 
 > Status note: this pipeline now ships a local 48s rain-and-light highlight structure demo (2026-12-29), upgraded from spec to evidence. With no licensed real footage, no wedding people, venue or guests were fabricated; original atmosphere plates, beat cards and original music show the structure. Multicam sync, live audio and a real wedding cut await licensed footage.
