@@ -1,6 +1,6 @@
 ---
 title: "纯器乐配乐 / BGM / LOOP：本地 AI 视频管线（P23）"
-summary: "面向不要人声的配乐、背景床、声标与循环 BGM：同一双语 brief 由 ACE-Step 1.5 XL Turbo、MiniMax Music 3、ACE Music V1 Flash、Stable Audio 3 Medium Base 四套本地模型各跑至少 3 个 seed，经无人声抽检、响度归一、首尾/循环检查与盲测评分后择优交付。"
+summary: "面向不要人声的配乐、背景床、声标与循环 BGM：同一双语 brief 由 ACE-Step 1.5 XL Turbo、MiniMax Music 3、ACE Music V1 Flash、Stable Audio 3 Medium 四套本地模型各跑至少 3 个 seed，经无人声抽检、响度归一、首尾/循环检查与盲测评分后择优交付。"
 lang: zh
 slug: pipeline-instrumental-score
 section: pipelines
@@ -10,15 +10,15 @@ pipeline_order: 23
 pipeline_slug: instrumental-score
 pipeline_group: live-audio
 pipeline_status: evidence
-premium_stack: "ACE-Step 1.5 XL Turbo（MIT，零条件，可进免费素材）+ MiniMax Music 3（附条件）+ ACE Music V1 Flash（附条件）+ Stable Audio 3 Medium Base（附条件）四模型同 brief 盲测；综合最优用于 TVCN 自产样片，零条件分支用于 CC BY 4.0 免费素材。"
+premium_stack: "ACE-Step 1.5 XL Turbo（MIT，零条件，可进免费素材）+ MiniMax Music 3（附条件）+ ACE Music V1 Flash（附条件）+ Stable Audio 3 Medium（附条件）四模型同 brief 盲测；综合最优用于 TVCN 自产样片，零条件分支用于 CC BY 4.0 免费素材。"
 zero_stack: "全程只用 ACE-Step 1.5 XL Turbo（MIT）：8 步 euler/simple、CFG 1、歌词位 [instrumental]，ComfyUI 本地生成；FFmpeg 做响度、裁切、淡入淡出与循环接缝处理。"
 budget_stack: "B 档：单模型 ACE-Step 1.5 出 2–3 个 seed 后人工择一，只交付 48k/24-bit WAV 转 320k MP3；C 档：先用 ffmpeg 从已有合法 BGM 库裁剪循环，不做生成。"
-license_note: "四模型均为免费商用许可（ACE-Step 为 MIT 零条件；MiniMax Music 3 / ACE Music V1 Flash / Stable Audio 3 Medium Base 为附条件社区许可，须逐项满足营收阈值、署名/注册与 AI 披露）。附条件模型输出只用于 TVCN 自产样片与对比页，不进 CC BY 4.0 免费素材包；TVCN 不提供在线生成服务；不得模仿真人歌手或现有版权旋律。"
+license_note: "四模型均为免费商用许可（ACE-Step 为 MIT 零条件；MiniMax Music 3 / ACE Music V1 Flash / Stable Audio 3 Medium 为附条件社区许可，须逐项满足营收阈值、署名/注册与 AI 披露）。附条件模型输出只用于 TVCN 自产样片与对比页，不进 CC BY 4.0 免费素材包；TVCN 不提供在线生成服务；不得模仿真人歌手或现有版权旋律。"
 hardware_tier: "A/B/C"
 license_risk: "check"
-updated: 2026-12-29
-last_verified: '2026-12-29'
-review_due: '2027-06-29'
+updated: 2026-12-30
+last_verified: '2026-12-30'
+review_due: '2027-06-30'
 source_kind: sourced
 translation_status: ai_edited
 deep_minutes: 16
@@ -69,8 +69,8 @@ related: ["ai.studio-voice","ai.pipeline-music-video","ai.pipeline-audiobook-aud
 | 01 故事/结构 | brief | 人工 + Qwen3 14B/8B 仅做结构脑暴 | 写 3 段或 8 小节结构、情绪曲线、卡点 | 结构表（秒点/小节） | 时长与结构匹配；循环版首尾状态一致 | 结构写成散文：必须落到秒点 |
 | 02 剧本/brief | 结构表 | 人工 | 写中英双语 brief：风格、乐器、BPM、调性、混音、禁止项 | `briefs.json` 一条 | 中英同义；明写 instrumental only / no vocals / no lyrics / no speech | 只写“史诗感”没有乐器与 BPM：重写 |
 | 03 分镜/cue | brief | 人工 + 表格 | 标出各段意图（intro/build/peak/outro）与剪辑可用区间 | cue sheet | 每段有入点/出点/用途 | 只给整曲：必须给可剪辑点 |
-| 04 关键帧/参数 | brief、模型清单 | ComfyUI 工作流 | 固定四个工作流：ACE-Step 8 步 euler；MiniMax 30 步 euler cfg1.7；ACE Flash 15 步 ab3；Stable Audio Base 50 步 lcm cfg7 | 参数与 seed 表 | 参数来自官方模板/实测，可复现 | 混用参数导致崩溃：回官方推荐 |
-| 05 声音生成 | brief、seed | ACE-Step 1.5 XL / MiniMax Music 3 / ACE Music V1 Flash / Stable Audio 3 Medium Base | 每模型同 brief 至少 3 seed；记录耗时、请求时长、输出文件 | 候选 FLAC + `runs.json` | 四模型均有候选或如实标失败；seed 固定记录 | 显存不足/节点报错：串行单任务、释放显存、查 `/history` 错误 |
+| 04 关键帧/参数 | brief、模型清单 | ComfyUI 工作流 | 固定四个工作流：ACE-Step 8 步 euler；MiniMax 30 步 euler cfg1.7；ACE Flash 15 步 ab3；Stable Audio 3 Medium 8 步 lcm cfg1 | 参数与 seed 表 | 参数来自官方模板/实测，可复现 | 混用参数导致崩溃：回官方推荐 |
+| 05 声音生成 | brief、seed | ACE-Step 1.5 XL / MiniMax Music 3 / ACE Music V1 Flash / Stable Audio 3 Medium | 每模型同 brief 至少 3 seed；记录耗时、请求时长、输出文件 | 候选 FLAC + `runs.json` | 四模型均有候选或如实标失败；seed 固定记录 | 显存不足/节点报错：串行单任务、释放显存、查 `/history` 错误 |
 | 06 候选筛选 | 候选音频 | faster-whisper small / ffmpeg / Python 频谱 | ASR 回核无语音；检查时长、峰值、削波、静音、循环接缝 | `audio-analysis.json` | ASR 无 speech；母带无削波（raw 峰值/削波另记）；时长误差在容差内（短曲 ±1s、长曲 ±3s） | ASR 把音乐误判成人声：人工听/频谱复核并记“疑似”不直接采用 |
 | 07 剪辑与循环 | 入选候选 | FFmpeg | 裁切、淡入/淡出 50–300ms、循环交叉淡化 80ms、统一响度 | WAV + MP3 + 循环版 | 首尾无爆音；循环接缝 RMS 突变 < 0.5 dB；响度达标 | 直接硬切产生咔哒：用短交叉淡化并重测接缝 |
 | 08 响度/格式 | 剪辑后音频 | FFmpeg loudnorm、ffprobe | 统一到目标 LUFS、真峰值 ≤ −1 dBTP；48 kHz WAV 母带 + 320k MP3 预览 | 交付音频 | 响度/峰值/采样率/声道实测记录 | 单遍 loudnorm 不准：两遍测量再线性归一 |
@@ -83,9 +83,9 @@ related: ["ai.studio-voice","ai.pipeline-music-video","ai.pipeline-audiobook-aud
 | ACE-Step 1.5 XL Turbo (`acestep_v1.5_xl_turbo_bf16.safetensors`) | MIT | 本机已验证（ComfyUI 实跑 + 盲测） | 无 | 无强制模型署名；仍须披露 AI 生成 | 全球公开，可商用 | **可进入 CC BY 4.0 免费素材包** |
 | MiniMax Music 3 (`minimax_music3_dit_int8_convrot.safetensors`) | MiniMax-Music3 Community License | 本机已验证 | 年营收 < US$20M；许可全文无地域排除（旧计划“地域排除”注记已更正） | 显著展示 `MiniMax-Music3`；公开内容披露 AI 生成；托管生成须防侵权 | 仅 TVCN 自产样片与对比页 | 禁止 |
 | ACE Music V1 Flash (`ace_music_v1_flash_int8_convrot.safetensors`) | ACE Music v1 Flash Community License | 本机已验证 | 过去 12 个月营收 < US$500K；超过 30 天内书面通知并另约；无地域排除 | 展示 `ACE Music` 并链接 `https://acemusic.ai`；AI 披露；不得做音乐生成主服务/API；不得训练其他模型；不得模仿真人歌手 | 仅 TVCN 自产样片与对比页 | 禁止 |
-| Stable Audio 3 Medium Base (`stable_audio_3_medium_base.safetensors`) | Stability AI Community License + Gemma Terms | 本机已验证（9,222,116,660 bytes；SHA-256 C443FCC4…24195） | 年营收 < US$1M；商业用途须注册；无地域排除 | 显著展示 `Powered by Stability AI`；AI 披露；T5Gemma 文本编码器受 Gemma Terms（含 3.2 限制）约束 | 仅 TVCN 自产样片与对比页；只做无人声 | 禁止 |
+| Stable Audio 3 Medium (`stable_audio_3_medium.safetensors`) | Stability AI Community License + Gemma Terms | 本机已验证（2026-12-30 按 Medium 重跑；8 步 lcm/simple CFG 1） | 年营收 < US$1M；商业用途须注册；无地域排除 | 显著展示 `Powered by Stability AI`；AI 披露；T5Gemma 文本编码器受 Gemma Terms（含 3.2 限制）约束 | 仅 TVCN 自产样片与对比页；只做无人声 | 禁止 |
 
-**选型口径**：零条件免费素材 → 只用 ACE-Step 1.5 XL Turbo；TVCN 自产样片/教程对比 → 四模型都跑，按场景盲测数据分别推荐，不预先封“总冠军”。**本机已验证**：四个 checkpoint 与节点均于 2026-12-29 加载并实跑 10 秒 smoke；`local-model-readiness.json` 已记录。旧 `stable_audio_3_medium.safetensors`（SHA-256 48D9C65E…）仅保留历史对照，不用于本轮盲测。
+**选型口径**：零条件免费素材 → 只用 ACE-Step 1.5 XL Turbo；TVCN 自产样片/教程对比 → 四模型都跑，按场景盲测数据分别推荐，不预先封“总冠军”。**本机已验证**：四个 checkpoint 与节点均于 2026-12-29 加载并实跑 10 秒 smoke；`local-model-readiness.json` 已记录。2026-12-30 起固定使用 `stable_audio_3_medium.safetensors`（8 步 lcm/simple CFG 1）；2026-12-29 的 Medium Base 数据只归档在 `legacy-medium-base-2026-12-29/` 作为历史，不冒充 Medium。
 
 ## 7. 真实样片与四模型对比
 
@@ -94,20 +94,21 @@ related: ["ai.studio-voice","ai.pipeline-music-video","ai.pipeline-audiobook-aud
 - **数据与页面**：`generator/v5/audio-benchmark/audio-benchmark.json`（生成后的聚合结果）、`/models/audio/` 公开对比页、AI 站 P23 页面的“四模型对比”模块；每模型按盲测择优给出 5 个不同 brief 的入围 demo（不凑数），ACE-Step 的入围/达标结果另做免费 BGM 支线。
 - **边界**：本页只做静态试听与教程，不提供在线生成；附条件模型样本页均标署名与许可，不进免费素材包；若某 brief 的某模型发生人声泄漏或崩坏，在数据中如实标 `rejected` 与原因。
 
-<!-- BENCH-RESULTS -->
-**2026-12-29 实跑结果回填（AI 多维自动检测 + 规则评分，不是真人听感评审）**：四模型 × 10 个 brief × 3 seed = 120 个任务全部实跑，10/10 个 brief 给出最佳候选（共 40 个最佳格）。raw 先记录峰值/削波（如 ACE-Step 16-bit FLAC 顶满 0 dBFS），再统一两遍 loudnorm 到目标响度（-14 或 -16 LUFS，真峰值上限 -1.5 dBTP）入 48kHz/24-bit WAV 母带后检测与试听；评分基于母带，raw 峰值/削波采样数保留在数据中。
 
-- **自动评分总览**：ACE-Step 1.5 XL Turbo（均分 4.74，QC 通过 30/30，ASR 人声命中 0 条）；MiniMax Music 3（均分 4.48，QC 通过 20/30，ASR 人声命中 10 条）；ACE Music V1 Flash（均分 4.51，QC 通过 30/30，ASR 人声命中 0 条）；Stable Audio 3 Medium Base（均分 4.52，QC 通过 30/30，ASR 人声命中 0 条）。
+<!-- BENCH-RESULTS -->
+**2026-12-30 实跑结果回填（无人声四模型：AI 多维自动检测 + 规则评分，不是真人听感评审）**：① ACE-Step 1.5 XL Turbo、② MiniMax Music 3、③ ACE Music V1 Flash、④ **Stable Audio 3 Medium**（`stable_audio_3_medium.safetensors`，8 步 lcm/simple CFG 1）在 B01–B10 共 10 个无人声 brief × 3 seed = 120 个任务全部实跑；本区第 4 模型不使用 Medium Base，2026-12-29 的 Base 旧数据只归档在 `legacy-medium-base-2026-12-29/`。raw 先记录峰值/削波，再统一两遍 loudnorm 到目标响度（片头/广告/活动 -14 LUFS，其余 -16 LUFS，真峰值上限 -1.5 dBTP）入 48kHz/24-bit WAV 母带后检测与试听；评分基于母带。
+
+- **自动评分总览**：ACE-Step 1.5 XL Turbo（均分 4.74，QC 通过 30/30，ASR 人声命中 0 条）；MiniMax Music 3（均分 4.48，QC 通过 21/30，ASR 人声命中 9 条）；ACE Music V1 Flash（均分 4.51，QC 通过 30/30，ASR 人声命中 0 条）；Stable Audio 3 Medium（均分 4.50，QC 通过 30/30，ASR 人声命中 0 条）。
 - **逐 brief 最高分推荐（同 brief 四模型对比，不分总冠军）**：B01 品牌片头 / 声标→ACE-Step 1.5 XL Turbo（4.80）；B02 播客片头 / 片尾→ACE-Step 1.5 XL Turbo（4.74）；B03 课程 / 讲解背景床→ACE-Step 1.5 XL Turbo（4.83）；B04 产品广告配乐→ACE-Step 1.5 XL Turbo（4.80）；B05 纪录 / 人文情绪→ACE-Step 1.5 XL Turbo（4.83）；B06 游戏循环 BGM→ACE-Step 1.5 XL Turbo（4.32）；B07 活动快剪配乐→ACE-Step 1.5 XL Turbo（4.76）；B08 公益宣传配乐→ACE-Step 1.5 XL Turbo（4.73）；B09 有声书 / 冥想氛围床→ACE-Step 1.5 XL Turbo（4.79）；B10 竖屏短剧情绪段→ACE-Step 1.5 XL Turbo（4.76）。
 - **逐 brief 试听、每模型 5 个入围 demo、选型矩阵与许可署名模板**：见 [/models/audio/](/models/audio/)；逐任务指标见 `generator/v5/audio-benchmark/audio-benchmark.json` 与 `audio-analysis.json`；母带记录 `mastering.json`；本地匿名盲测台 `generator/v5/audio-benchmark/blind-test.html`。
-- **免费素材边界**：只有 ACE-Step 1.5（MIT）输出可进 CC BY 4.0 免费素材包；MiniMax Music 3、ACE Music V1 Flash、Stable Audio 3 Medium Base 三套附条件模型输出仅用于 TVCN 自产样片与对比页，0 次进入免费素材包；本页不提供在线生成服务。
+- **免费素材边界**：只有 ACE-Step 1.5（MIT）输出可进 CC BY 4.0 免费素材包；MiniMax Music 3、ACE Music V1 Flash、Stable Audio 3 Medium 三套附条件模型输出仅用于 TVCN 自产样片与对比页，0 次进入免费素材包；本页不提供在线生成服务。
 <!-- /BENCH-RESULTS -->
 
 ## 8. 完整案例复盘：B03 75 秒讲解背景床
 
 - **背景**：微课/讲解视频需要 75 秒低干扰背景床，旁白在中景说话，要求无强旋律、无鼓点冲击、可无缝送入下一段。
 - **输入 brief**：见 `generator/v5/audio-benchmark/briefs.json` 的 B03；中英同义，明确 86 BPM、C 大调、4/4、极简氛围电子、无主导旋律、中频留白、循环友好。
-- **候选与参数**：四模型同 brief 各 3 seed：ACE-Step 8 步 euler/simple CFG1，歌词位 `[instrumental]`；MiniMax 30 步 euler/simple CFG1.7 top_k 50，空歌词；ACE Flash 15 步 ab3/simple CFG1，空歌词；Stable Audio Medium Base 50 步 lcm/simple CFG7，negative 含 vocals/singing/speech 等。
+- **候选与参数**：四模型同 brief 各 3 seed：ACE-Step 8 步 euler/simple CFG1，歌词位 `[instrumental]`；MiniMax 30 步 euler/simple CFG1.7 top_k 50，空歌词；ACE Flash 15 步 ab3/simple CFG1，空歌词；Stable Audio 3 Medium 8 步 lcm/simple CFG1，negative 含 vocals/singing/speech 等。
 - **失败与否决**：raw 先如实记录峰值与削波；统一母带后仍出现明显人声/哼唱、削波（真峰值高于 −1 dBTP）、时长不足、低频糊成一片或主旋律抢旁白者直接 `rejected`；具体每模型被否决曲目与原因记录在 `audio-benchmark.json` 的 `tasks` 与 `scores`。
 - **最终交付**：每模型取该 brief 最高分一曲入对比页；TVCN 自产示例按盲测结果选该用途推荐模型；ACE-Step 若达 QC 标准，截取 15–30 秒干净段落做免费 BGM 候选（单独 QC 后入 M03/M11 包）。
 - **耗时与硬件**：RTX 5090 Laptop 24GB，ComfyUI 0.50.0，单任务串行；实际每任务耗时写在 `runs.json` 的 `elapsedSec`（以实跑为准，不编造）。
@@ -152,7 +153,7 @@ related: ["ai.studio-voice","ai.pipeline-music-video","ai.pipeline-audiobook-aud
 - ACE-Step 1.5 XL Turbo（MIT）：<https://github.com/ace-step/ACE-Step>
 - MiniMax Music 3（MiniMax-Music3 Community License）：<https://huggingface.co/MiniMaxAI/MiniMax-Music3>
 - ACE Music V1 Flash（ACE Music v1 Flash Community License）：<https://huggingface.co/Comfy-Org/ACE-Music-V1-Flash> · <https://acemusic.ai>
-- Stable Audio 3 Medium Base（Stability AI Community License + Gemma Terms）：<https://huggingface.co/stabilityai/stable-audio-3-medium>
+- Stable Audio 3 Medium（Stability AI Community License + Gemma Terms）：<https://huggingface.co/stabilityai/stable-audio-3-medium>
 - 站内四模型对比、逐 brief 试听与许可登记：[/models/audio/](/models/audio/)；模型许可登记表：`generator/v5/data/model-license-registry.json`。
 
 > 状态说明：四模型均于 2026-12-29 在本机加载并通过 10 秒 smoke；全量盲测与聚合数据随本轮本地工作写入，所有时长、响度、耗时与评分均以生成后的实测数据为准；本页不声称真人试听或母语人工审校。

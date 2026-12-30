@@ -25,7 +25,7 @@ last_verified: '2026-12-18'
 task: {"Output":"A one-page model matrix with primary / backup / never for dialogue, action, product.","Time":"30 minutes","Cost":"¥0","Level":"Beginner","Not for":"You want one model to do everything. No model does."}
 meta: ["Model hub","TVCN AI Desk","Edited 2026-12-18"]
 ---
-- Audio models & four-way instrumental comparison: [/en/models/audio/](/en/models/audio/) — ACE-Step 1.5, MiniMax Music 3, ACE Music V1 Flash and Stable Audio 3 Medium Base.
+- Audio models & scoped comparison: [/en/models/audio/](/en/models/audio/) — 3 vocal models (ACE-Step 1.5 / MiniMax Music 3 / ACE Music V1 Flash) + 4 instrumental models (①/②/③ + Stable Audio 3 Medium).
 
 ## By shot type
 

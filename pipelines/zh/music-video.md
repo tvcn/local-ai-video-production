@@ -1,6 +1,6 @@
 ---
 title: "MV / 音乐视觉：本地 AI 视频管线（P8）"
-summary: "音乐与画面全部本地自生成：先用 ACE-Step 1.5 XL（MIT）在本地做原创歌曲，再用 Qwen-Image 2512 定视觉、LTX-2.5（氛围）与 MiniMax H3（表演/同步 A/B，仅限非美欧英韩限定发行（全球公开页不使用）、<US$20M、署名）生成镜头，FFmpeg 完成卡点剪辑与中英字幕；Qwen3-ForcedAligner 0.6B 已在本机安装并实测：对旁白/对白人声有效（10 条 VO 语音跨度已量用），对 48 秒演唱人声退化，因此成片歌词字幕采用 5 段段落块并如实标注，不冒充逐句同步；另已完成 48 秒完整 MV《末班电车》（6 条 LTX-2.5 + 2 条 MiniMax H3）。"
+summary: "音乐与画面全部本地自生成：演唱歌曲用 ① ACE-Step 1.5 XL Turbo、② MiniMax Music 3、③ ACE Music V1 Flash 三模型同词曲各生成候选供对比（P8 有人声三模型；Stable Audio 3 Medium 仅做无人声，不参与人声）；随后用 Qwen3-ForcedAligner 0.6B（已装本机实测：旁白/念白有效，48 秒演唱人声退化，成片回退 5 段歌词块并如实标注）、Qwen-Image 2512/Edit 2511 定视觉、LTX-2.5 或零条件栈按拍点生成镜头，FFmpeg 完成卡点剪辑与中英字幕；不依赖现成 MV 或外部授权歌曲。"
 lang: zh
 slug: pipeline-music-video
 section: pipelines
@@ -10,10 +10,10 @@ pipeline_order: 8
 pipeline_slug: music-video
 pipeline_group: music
 pipeline_status: evidence
-premium_stack: "ACE-Step 1.5 XL（MIT 原创歌曲）+ Qwen3-TTS 0.6B 歌词试读 + Qwen3-ForcedAligner 0.6B（已装本机并实测：旁白/念白有效，48 秒演唱人声退化，回退段落块并如实标注）+ Qwen-Image 2512 + LTX-2.5（氛围/概念主选，<US$10M）+ MiniMax H3（表演/同步 A/B，仅限非美欧英韩限定发行（全球公开页不使用），<US$20M、署名）+ FFmpeg 卡点；零条件降级 Wan 2.2 5B。"
+premium_stack: "氛围/概念向（公开成片首选）：ACE-Step 1.5 XL（MIT 原创歌曲）+ Qwen3-ForcedAligner + Qwen-Image 2512/Edit 2511 + LTX-2.5（A 档，<US$10M，全球无地域排除）+ FFmpeg 卡点；**有人声歌曲先按 ① ACE-Step 1.5 XL Turbo / ② MiniMax Music 3 / ③ ACE Music V1 Flash 三模型同词曲对比选曲**（见 `/models/audio/`），纯器乐分支导流 P23 四模型（含 Stable Audio 3 Medium）；表演/对口型路线见工位 06 的市场分流。"
 zero_stack: "Wan 2.2 5B + Kandinsky 6.0（MIT 音画/口型）+ Qwen-Image 2512 + ACE-Step 1.5/XL + Qwen3-ForcedAligner，零地域与营收条件。"
 budget_stack: "B 档：Wan 2.2 5B 720p + Kandinsky 6.0 + ACE-Step 1.5 生成的原创歌曲对齐；C 档：歌词排版动画 + Qwen-Image 静态主视觉 + FFmpeg 卡点，完全不用视频扩散。"
-license_note: "成片词曲、编曲、人声均由本地模型生成：ACE-Step 1.5 为 MIT，HeartMuLa 3B 为 Apache-2.0，Qwen3-ForcedAligner/Qwen-Image/Qwen3-TTS 为 Apache-2.0；MiniMax Music 3 需 <US$20M 并显著显示 “MiniMax-Music3” 与 AI 标识；H3 仅限非美欧英韩限定发行（全球公开页不使用），需 <US$20M 与显著署名；LTX 需 <US$10M 与非竞争；双旗舰按工位取舍（氛围/概念用 LTX-2.5，表演/同步用 H3），逐项写入许可台账。"
+license_note: "成片词曲、编曲、人声均由本地模型生成：ACE-Step 1.5 为 MIT（唯一可进 CC BY 4.0 免费素材包的模型）；HeartMuLa 3B 为 Apache-2.0，Qwen3-ForcedAligner/Qwen-Image/Qwen3-TTS 为 Apache-2.0；MiniMax Music 3 需 <US$20M 并显著显示 “MiniMax-Music3” 与 AI 标识；ACE Music V1 Flash 需 <US$500K、展示 ACE Music 并链接 https://acemusic.ai、不得做在线生成主服务；Stable Audio 3 Medium 仅做无人声纯器乐（<US$1M、注册并展示 Powered by Stability AI），不参与人声对比且不进免费素材包；H3 需 <US$20M、非美欧英韩、署名；LTX 需 <US$10M 与非竞争；公开站点成片优先用全球可用的 LTX-2.5 或零条件栈，逐项写入许可台账。"
 hardware_tier: "A/B/C"
 license_risk: "check"
 updated: "2026-12-29"
@@ -30,17 +30,17 @@ related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-animation-comic","ai
 
 MV 不是给歌随便配空镜，而是自己写歌、自己生成画面，用画面重述歌曲结构：主歌铺陈、预副歌蓄力、副歌给记忆点。先拆 BPM 与段落，再决定视觉母题；从歌词、曲风、编曲、演唱到镜头、剪辑、字幕、混音全链路本地完成，不接入现成 MV，也不使用来路不明的外部音轨。
 
-- **A 档主选（满足条件）**：ACE-Step 1.5 XL（MIT 原创歌曲）+ Qwen3-TTS 0.6B 歌词试读 + Qwen3-ForcedAligner 0.6B（已装本机并实测：旁白/念白有效，48 秒演唱人声退化，回退段落块并如实标注）+ Qwen-Image 2512 + LTX-2.5（氛围/概念主选，<US$10M）+ MiniMax H3（表演/同步 A/B，仅限非美欧英韩限定发行（全球公开页不使用），<US$20M、署名）+ FFmpeg 卡点；零条件降级 Wan 2.2 5B。
+- **A 档主选（满足条件）**：氛围/概念向（公开成片首选）：ACE-Step 1.5 XL（MIT 原创歌曲）+ Qwen3-ForcedAligner + Qwen-Image 2512/Edit 2511 + LTX-2.5（A 档，<US$10M，全球无地域排除）+ FFmpeg 卡点；**有人声歌曲先按 ① ACE-Step 1.5 XL Turbo / ② MiniMax Music 3 / ③ ACE Music V1 Flash 三模型同词曲对比选曲**（见 `/models/audio/`），纯器乐分支导流 P23 四模型（含 Stable Audio 3 Medium）；表演/对口型路线见工位 06 的市场分流。
 - **零条件降级**：Wan 2.2 5B + Kandinsky 6.0（MIT 音画/口型）+ Qwen-Image 2512 + ACE-Step 1.5/XL + Qwen3-ForcedAligner，零地域与营收条件。
 - **B / C 档路线**：B 档：Wan 2.2 5B 720p + Kandinsky 6.0 + ACE-Step 1.5 生成的原创歌曲对齐；C 档：歌词排版动画 + Qwen-Image 静态主视觉 + FFmpeg 卡点，完全不用视频扩散。
-- **许可与市场提醒**：成片词曲、编曲、人声均由本地模型生成：ACE-Step 1.5 为 MIT，HeartMuLa 3B 为 Apache-2.0，Qwen3-ForcedAligner/Qwen-Image/Qwen3-TTS 为 Apache-2.0；MiniMax Music 3 需 <US$20M 并显著显示 “MiniMax-Music3” 与 AI 标识；H3 仅限非美欧英韩限定发行（全球公开页不使用），需 <US$20M 与显著署名；LTX 需 <US$10M 与非竞争；双旗舰按工位取舍（氛围/概念用 LTX-2.5，表演/同步用 H3），逐项写入许可台账。
+- **许可与市场提醒**：成片词曲、编曲、人声均由本地模型生成：ACE-Step 1.5 为 MIT（唯一可进 CC BY 4.0 免费素材包的模型）；HeartMuLa 3B 为 Apache-2.0，Qwen3-ForcedAligner/Qwen-Image/Qwen3-TTS 为 Apache-2.0；MiniMax Music 3 需 <US$20M 并显著显示 “MiniMax-Music3” 与 AI 标识；ACE Music V1 Flash 需 <US$500K、展示 ACE Music 并链接 https://acemusic.ai、不得做在线生成主服务；Stable Audio 3 Medium 仅做无人声纯器乐（<US$1M、注册并展示 Powered by Stability AI），不参与人声对比且不进免费素材包；H3 需 <US$20M、非美欧英韩、署名；LTX 需 <US$10M 与非竞争；公开站点成片优先用全球可用的 LTX-2.5 或零条件栈，逐项写入许可台账。
 
 **适合**：原创歌曲 MV、歌词视觉、纯音乐概念片、演奏/对唱表演视觉（表演用本地生成角色，不克隆真人）。**不适合**：未确认词曲/录音/演唱授权的翻唱、采样或商用曲库歌曲；精确复刻某支现成 MV。**前提**：词曲/编曲/人声均由本地模型生成并有生成记录；H3 表演镜头在非美欧英韩限定发行路线（全球公开页不使用）（不向美欧英韩定向发行）、<US$20M、署名时使用；双旗舰按工位取舍：氛围/概念用 LTX-2.5，表演/对口型用 H3（<US$20M、署名）；定向美欧英韩时改用 LTX-2.5 或零条件栈。
 
 ## 开工顺序：5 步走到第一条可审片
 
 1. 先定原创歌曲与视觉概念：写主题、曲风、歌词、BPM 与自然时长/画幅；列出本地生成模型和许可台账，不找现成 MV 或外部歌曲。
-2. 用 ACE-Step 1.5/XL 在本地生成原创歌曲（或先出纯音乐再生成人声），保存分轨/提示词/随机种子；旁白/念白用 Qwen3-ForcedAligner 0.6B 量语音跨度；演唱歌词本机实测该对齐器退化，改用段落块或人工听点，不宣称词级 0.2 秒。
+2. 演唱歌曲用 ACE-Step 1.5 XL Turbo / MiniMax Music 3 / ACE Music V1 Flash 三模型在同一份原创歌词与同一 seed 列表上各跑至少 3 个候选，按 `/models/audio/` 的 AI 多维检测 + 规则评分逐 brief 选曲，保留分轨、提示词与随机种子；旁白/念白用 Qwen3-ForcedAligner 0.6B 量语音跨度；演唱歌词本机实测该对齐器退化，改用段落块或人工听点，不宣称词级 0.2 秒。
 3. 听歌拆段并写视觉母题：intro、verse、pre-chorus、chorus、bridge、outro，各段一个画面升级点；分镜标 BPM 与拍点，主歌 2–4 秒/镜、副歌 1–3 秒/镜。
 4. 先用 Qwen-Image 2512/Edit 2511 做 5 张主视觉与 6–10 张角色/歌手参考；氛围/剧情向用 LTX-2.5，表演/对口型用 H3（仅限非美欧英韩限定发行（全球公开页不使用），<US$20M、署名）；零条件路线用 Kandinsky/Wan。
 5. FFmpeg 按拍点切片并混音，副歌前留一拍呼吸；歌词零错字、旁白字幕误差 ≤0.3 秒；演唱歌词按段落块或人工听点并如实标注；输出横屏 master、竖屏 9:16 与中英歌词版，归档生成记录与许可台账。
@@ -56,7 +56,7 @@ MV 不是给歌随便配空镜，而是自己写歌、自己生成画面，用�
 | 02 剧本 | 歌词/概念脚本模板；ACE-Step 1.5/XL 生成原创歌曲；Qwen3；Qwen3-ForcedAligner | 原创歌词 + ACE-Step 1.5 XL（MIT）本地生成整首歌/分轨 + 人工视觉脚本 + Qwen3-ForcedAligner 0.6B（旁白实测；演唱退化回退段落块）| HeartMuLa 3B；MiniMax Music 3（<$20M 且署名）；Qwen3 8B 润色 | 歌词按拍点写，歌曲与分轨本地生成并保存提示词/种子/生成记录；旁白字幕误差≤0.3 秒；演唱段落块如实标注；不使用外部词曲/音轨 |
 | 03 分镜 | 卡拍 shotlist；Qwen3；Qwen2.5 | 手工：主歌 2–4 秒/镜、副歌 1–3 秒/镜、间奏风格化蒙太奇 | Qwen3 8B 润色 | 标记 BPM/拍点/切点；副歌镜头规模/光影升级；同一角色/服装/色调编号 |
 | 04 关键帧 | Qwen-Image 2512；Qwen-Image-Edit 2511；FLUX 3 Klein（<$5M）；MiniMax-H3-Image（非美欧英韩限定地区）；Z-Image Turbo；MOSS-Image | Qwen-Image 2512 主视觉/角色板 + Qwen-Image-Edit 2511 统一形象 | FLUX 3 Klein（<$5M，多参考）；H3-Image（非美欧英韩限定地区/高配）；Z-Image Turbo 草图 | 视觉统一优先；先做 5 张主视觉+歌手/角色 6–10 张参考；不抄袭现成 MV 镜头/明星肖像 |
-| 05 声音 | ACE-Step 1.5/XL；HeartMuLa 3B；MiniMax Music 3（<$20M）；Stable Audio 3（<$1M）；MOSS-SoundEffect；Qwen3-ASR/ForcedAligner；Qwen3-TTS（少量念白） | **全原创**：ACE-Step 1.5 XL（MIT）生成本地原创歌曲与分轨；音效 MOSS/自制；旁白/念白用 ForcedAligner 量跨度，演唱歌词按段落块或人工听点 | HeartMuLa 3B（Apache-2.0）；MiniMax Music 3（满足条件且要整歌）；Qwen3-TTS 少量念白 | 不要外部授权歌曲；歌曲、人声、伴奏全部本地生成并留存提示词/种子/分轨；若需整歌人声且 <$20M + 署名，可考虑 Music 3；必须留生成记录与许可台账 |
+| 05 声音 | ACE-Step 1.5/XL；MiniMax Music 3（<$20M）；ACE Music V1 Flash（<$500K）；Stable Audio 3 Medium（仅无人声器乐，<$1M）；HeartMuLa 3B；MOSS-SoundEffect；Qwen3-ASR/ForcedAligner；Qwen3-TTS（少量念白） | **全原创**：ACE-Step 1.5 XL（MIT）生成本地原创歌曲与分轨；有人声歌曲用 ACE-Step 1.5 XL Turbo / MiniMax Music 3 / ACE Music V1 Flash 三模型同词曲生成候选对比；音效 MOSS/自制；旁白/念白用 ForcedAligner 量跨度 | HeartMuLa 3B（Apache-2.0）；MiniMax Music 3 或 ACE Music V1 Flash（满足条件且要整歌）；Qwen3-TTS 少量念白 | 不要外部授权歌曲；歌曲、人声、伴奏全部本地生成并留存提示词/种子/分轨；三模型同词曲跑 3 seed 对比（见 `/models/audio/`），Stable Audio 3 Medium 仅无人声；必须留生成记录与许可台账 |
 | 06 镜头生成 | LTX-2.5；MiniMax H3；Kandinsky 6.0；Wan 2.2 5B；LongCat-Video；Ovi；Wan 2.2 S2V（表演对口型） | **氛围/概念向主选**：LTX-2.5（A，<$10M，全球无地域排除）；**表演/对口型主选**：MiniMax H3（<$20M、仅限非美欧英韩限定发行（全球公开页不使用）、署名） | Kandinsky 6.0（MIT 音画/口型）；Wan 2.2 5B（零条件/B）；LongCat-Video（MIT 长镜高配）；Ovi（Apache 音画备选） | 双旗舰按工位取舍：氛围/概念用 LTX-2.5，人物对唱/口型表演用 H3（<US$20M、署名）；定向美欧英韩发行时改用 LTX-2.5 或零条件栈；无对白表演镜头不要硬上口型模型；全片画面本地生成，不混用现成 MV 镜头 |
 | 07 剪辑 | FFmpeg；DaVinci Resolve 可选（调色，非默认）；Kdenlive/Shotcut；Blender（可选） | FFmpeg 按拍点切片 + 本地生成原创歌曲/分轨对齐混音 | Resolve 调色（可选）；Kdenlive 精剪 | 镜头切点落在拍点/重音；副歌前留一拍呼吸；全片色板统一；不遮人声；只使用本地生成音乐 |
 | 08 导出 | Qwen3-ForcedAligner 0.6B（旁白实测）；FFmpeg loudnorm；SeedVR2；OFL 字体 | FFmpeg 中英歌词字幕 + 调色 + 响度；出 master 横屏 + 竖屏 9:16 + 歌词版 | Qwen3-ASR 歌词核对；SeedVR2 清晰化 | 歌词零错字；旁白字幕对齐，演唱段落块如实标注；竖屏重构而非直接裁切；封面用主视觉；标注 AI 生成音乐与画面 |
@@ -104,6 +104,15 @@ MV 不是给歌随便配空镜，而是自己写歌、自己生成画面，用�
 | B / C 降级 | B 档：Wan 2.2 5B 720p + Kandinsky 6.0 + ACE-Step 1.5 生成的原创歌曲对齐；C 档：歌词排版动画 + Qwen-Image 静态主视觉 + FFmpeg 卡点，完全不用视频扩散。 | 显存/耗时不足或需要快速交付 | 降级不降交付底线：保持同规格编码、字幕可读、响度达标 |
 
 **本管线许可登记原文**：成片词曲、编曲、人声均由本地模型生成：ACE-Step 1.5 为 MIT，HeartMuLa 3B 为 Apache-2.0，Qwen3-ForcedAligner/Qwen-Image/Qwen3-TTS 为 Apache-2.0；MiniMax Music 3 需 <US$20M 并显著显示 “MiniMax-Music3” 与 AI 标识；H3 仅限非美欧英韩限定发行（全球公开页不使用），需 <US$20M 与显著署名；LTX 需 <US$10M 与非竞争；双旗舰按工位取舍（氛围/概念用 LTX-2.5，表演/同步用 H3），逐项写入许可台账。
+
+<!-- VOCAL-BENCH-RESULTS -->
+**2026-12-30 实跑结果回填（有人声歌曲三模型：AI 多维自动检测 + 规则评分，不是真人听感评审）**：① ACE-Step 1.5 XL Turbo、② MiniMax Music 3、③ ACE Music V1 Flash 在 V01–V08 共 8 个原创歌曲 brief × 3 seed = **72 个任务全部实跑**，同一份原创歌词、同曲风/BPM/结构/目标时长；ASR/歌词回核检查咬字与漏词，失败 take 如实保留。**Stable Audio 3 Medium 只做无人声纯器乐，不参与本区人声对比**（无人声四模型 B01–B10 见 [P23](/pipelines/instrumental-score/)）。
+
+- **自动评分总览（人声表现 + 歌曲结构与记忆点 + 共用 6 维）**：ACE-Step 1.5 XL Turbo（均分 4.47，QC 通过 20/24，ASR 未检出/异常 4 条）；MiniMax Music 3（均分 4.53，QC 通过 24/24，ASR 未检出/异常 0 条）；ACE Music V1 Flash（均分 4.45，QC 通过 23/24，ASR 未检出/异常 1 条）。
+- **逐 brief 最高分推荐（同 brief 三模型对比，不分总冠军）**：V01 流行抒情→MiniMax Music 3（4.58）；V02 校园 / 民谣→MiniMax Music 3（4.54）；V03 国风 / 古风→ACE-Step 1.5 XL Turbo（4.65）；V04 摇滚 / 燃向→MiniMax Music 3（4.56）；V05 电子 / 舞曲→MiniMax Music 3（4.50）；V06 儿童 / 绘本→MiniMax Music 3（4.48）；V07 品牌广告歌 / Jingle（中英双语）→MiniMax Music 3（4.54）；V08 公益 / 纪念主题曲→ACE Music V1 Flash（4.50）。
+- **逐 brief 试听、每模型 5 个入围 demo、选型矩阵与许可署名模板**：见 [/models/audio/](/models/audio/)；逐任务指标见 `generator/v5/audio-benchmark/audio-benchmark.json`、`audio-analysis-vocal.json`；母带记录 `mastering-vocal.json`；本地匿名盲测台 `generator/v5/audio-benchmark/blind-test-vocal.html`。
+- **许可边界**：只有 ACE-Step 1.5（MIT）输出可进 CC BY 4.0 免费素材包；MiniMax Music 3、ACE Music V1 Flash 两套附条件模型输出仅用于 TVCN 自产样片与对比页，0 次进入免费素材包；不得模仿真人歌手或现有版权旋律。
+<!-- /VOCAL-BENCH-RESULTS -->
 
 ## 模板与复现包：拿到就能跑
 

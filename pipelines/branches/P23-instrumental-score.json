@@ -8,7 +8,7 @@
       "id": "main",
       "labelZh": "四模型 B04 产品广告配乐 · 40 秒实跑证据样片",
       "labelEn": "Four-model B04 product-ad score · 40s evidence sample",
-      "model": "ACE-Step 1.5 XL Turbo + MiniMax Music 3 + ACE Music V1 Flash + Stable Audio 3 Medium Base / Qwen-Image 2512 / FFmpeg",
+      "model": "ACE-Step 1.5 XL Turbo + MiniMax Music 3 + ACE Music V1 Flash + Stable Audio 3 Medium / Qwen-Image 2512 / FFmpeg",
       "format": "16:9 · 1280×720 · 40s",
       "status": "ready",
       "file": "/pipelines/assets/P23-instrumental-score/main.mp4",
@@ -17,5 +17,5 @@
       "notesEn": "P23 evidence sample (40s): the visual is an original zero-condition Qwen-Image 2512 studio image (no people, text or brands) with model/licence captions overlaid; audio is the first 10s of each model's best B04 master (0.4s fades), not the full 30s cue and not a human listening verdict; all content is labelled AI-generated."
     }
   ],
-  "updatedAt": "2026-12-29"
+  "updatedAt": "2026-12-30"
 }

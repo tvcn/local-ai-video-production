@@ -1,6 +1,6 @@
 ---
 title: "Instrumental Score / BGM / LOOP: Local AI Video Pipeline (P23)"
-summary: "For music without vocals: score, background beds, sonic idents and looping BGM. One bilingual brief runs through four local models — ACE-Step 1.5 XL Turbo, MiniMax Music 3, ACE Music V1 Flash and Stable Audio 3 Medium Base — with at least three seeds each, then passes no-vocal checks, loudness normalisation, edge/loop tests and a scored blind comparison."
+summary: "For music without vocals: score, background beds, sonic idents and looping BGM. One bilingual brief runs through four local models — ACE-Step 1.5 XL Turbo, MiniMax Music 3, ACE Music V1 Flash and Stable Audio 3 Medium — with at least three seeds each, then passes no-vocal checks, loudness normalisation, edge/loop tests and a scored blind comparison."
 lang: en
 slug: pipeline-instrumental-score
 section: pipelines
@@ -10,15 +10,15 @@ pipeline_order: 23
 pipeline_slug: instrumental-score
 pipeline_group: live-audio
 pipeline_status: evidence
-premium_stack: "Four-model blind test on the same brief: ACE-Step 1.5 XL Turbo (MIT, zero-condition, eligible for free packs) + MiniMax Music 3 (conditional) + ACE Music V1 Flash (conditional) + Stable Audio 3 Medium Base (conditional); the best model per use goes to TVCN's own samples, while only the zero-condition branch feeds CC BY 4.0 free assets."
+premium_stack: "Four-model blind test on the same brief: ACE-Step 1.5 XL Turbo (MIT, zero-condition, eligible for free packs) + MiniMax Music 3 (conditional) + ACE Music V1 Flash (conditional) + Stable Audio 3 Medium (conditional); the best model per use goes to TVCN's own samples, while only the zero-condition branch feeds CC BY 4.0 free assets."
 zero_stack: "ACE-Step 1.5 XL Turbo (MIT) only: 8-step euler/simple, CFG 1, lyrics slot [instrumental], generated locally in ComfyUI; FFmpeg handles loudness, trimming, fades and loop seams."
 budget_stack: "Tier B: single-model ACE-Step 1.5 with 2–3 seeds and manual selection, delivering 48k/24-bit WAV plus 320k MP3; Tier C: trim loops from an already licensed BGM library with ffmpeg and skip generation."
-license_note: "All four models permit free commercial use under conditions (ACE-Step is MIT with no extra conditions; MiniMax Music 3 / ACE Music V1 Flash / Stable Audio 3 Medium Base are conditional community licences with revenue thresholds, credit/registration and AI disclosure). Conditional-model output is used only in TVCN's own samples and comparison pages and never enters the CC BY 4.0 free asset packs; TVCN offers no online generation service; never imitate real singers or copyrighted melodies."
+license_note: "All four models permit free commercial use under conditions (ACE-Step is MIT with no extra conditions; MiniMax Music 3 / ACE Music V1 Flash / Stable Audio 3 Medium are conditional community licences with revenue thresholds, credit/registration and AI disclosure). Conditional-model output is used only in TVCN's own samples and comparison pages and never enters the CC BY 4.0 free asset packs; TVCN offers no online generation service; never imitate real singers or copyrighted melodies."
 hardware_tier: "A/B/C"
 license_risk: "check"
-updated: 2026-12-29
-last_verified: '2026-12-29'
-review_due: '2027-06-29'
+updated: 2026-12-30
+last_verified: '2026-12-30'
+review_due: '2027-06-30'
 source_kind: sourced
 translation_status: ai_edited
 deep_minutes: 16
@@ -69,8 +69,8 @@ related: ["ai.studio-voice","ai.pipeline-music-video","ai.pipeline-audiobook-aud
 | 01 Story/structure | Brief | Human + Qwen3 14B/8B for structure brainstorm only | Write 3-part or 8-bar structure, emotion curve, sync points | Structure sheet (seconds/bars) | Duration matches structure; loop ends in the same state | Vague prose: force second-level timestamps |
 | 02 Script/brief | Structure sheet | Human | Write bilingual brief: style, instruments, BPM, key, mix, exclusions | One entry in `briefs.json` | Chinese/English equivalent; explicitly instrumental only / no vocals / no lyrics / no speech | “Epic” without instruments or BPM: rewrite |
 | 03 Storyboard/cue | Brief | Human + spreadsheet | Mark section intent (intro/build/peak/outro) and usable edit ranges | Cue sheet | Every section has in/out/use | Whole-track only: must provide edit points |
-| 04 Keyframes/params | Brief, model list | ComfyUI workflows | Fix four workflows: ACE-Step 8-step euler; MiniMax 30-step euler cfg1.7; ACE Flash 15-step ab3; Stable Audio Base 50-step lcm cfg7 | Param and seed sheet | Parameters from official templates or local tests; reproducible | Mixed params crash: return to official defaults |
-| 05 Audio generation | Brief, seed | ACE-Step 1.5 XL / MiniMax Music 3 / ACE Music V1 Flash / Stable Audio 3 Medium Base | At least 3 seeds per model on the same brief; record runtime and files | Candidate FLAC + `runs.json` | Every model has candidates or an honest failure note; seeds fixed | OOM/node errors: run one task at a time, free VRAM, inspect `/history` |
+| 04 Keyframes/params | Brief, model list | ComfyUI workflows | Fix four workflows: ACE-Step 8-step euler; MiniMax 30-step euler cfg1.7; ACE Flash 15-step ab3; Stable Audio 3 Medium 8-step lcm cfg1 | Param and seed sheet | Parameters from official templates or local tests; reproducible | Mixed params crash: return to official defaults |
+| 05 Audio generation | Brief, seed | ACE-Step 1.5 XL / MiniMax Music 3 / ACE Music V1 Flash / Stable Audio 3 Medium | At least 3 seeds per model on the same brief; record runtime and files | Candidate FLAC + `runs.json` | Every model has candidates or an honest failure note; seeds fixed | OOM/node errors: run one task at a time, free VRAM, inspect `/history` |
 | 06 Candidate screening | Candidate audio | faster-whisper small / ffmpeg / spectrum checks | ASR must find no speech; check duration, peak, clipping, silence, loop seam | `audio-benchmark.json` | ASR reports no speech; no clipping; duration tolerance ±1s short / ±3s long | ASR flags music as speech: listen/check spectrum, mark uncertain, do not ship blindly |
 | 07 Editing & looping | Selected candidates | FFmpeg | Trim, 50–300ms fades, 80ms loop crossfade, loudness normalisation | WAV + MP3 + loop version | No edge clicks; loop-seam RMS jump < 0.5 dB; loudness on target | Hard cuts click: crossfade briefly and retest seam |
 | 08 Loudness/format | Edited audio | FFmpeg loudnorm, ffprobe | Normalise to target LUFS, true peak ≤ −1 dBTP; 48 kHz WAV master + 320k MP3 preview | Delivery audio | Measured loudness/peak/sample-rate/channels logged | Single-pass loudnorm drifts: two-pass measure then linear normalise |
@@ -83,9 +83,9 @@ related: ["ai.studio-voice","ai.pipeline-music-video","ai.pipeline-audiobook-aud
 | ACE-Step 1.5 XL Turbo (`acestep_v1.5_xl_turbo_bf16.safetensors`) | MIT | Verified locally (ComfyUI run + benchmark) | None | No mandatory model credit; disclose AI generation | Global public, commercial use | **Eligible for CC BY 4.0 free packs** |
 | MiniMax Music 3 (`minimax_music3_dit_int8_convrot.safetensors`) | MiniMax-Music3 Community License | Verified locally | Annual revenue < US$20M; no geographic exclusion in the licence text (old plan note corrected) | Prominently show `MiniMax-Music3`; disclose AI generation; hosted generation needs safeguards | TVCN own samples and comparison pages only | Not allowed |
 | ACE Music V1 Flash (`ace_music_v1_flash_int8_convrot.safetensors`) | ACE Music v1 Flash Community License | Verified locally | Trailing 12-month revenue < US$500K; notify within 30 days and renegotiate above; no geographic exclusion | Show `ACE Music` linked to `https://acemusic.ai`; AI disclosure; no music-generation-first service/API; no training other models; no real-singer imitation | TVCN own samples and comparison pages only | Not allowed |
-| Stable Audio 3 Medium Base (`stable_audio_3_medium_base.safetensors`) | Stability AI Community License + Gemma Terms | Verified locally (9,222,116,660 bytes; SHA-256 C443FCC4…24195) | Annual revenue < US$1M; commercial registration required; no geographic exclusion | Prominently show `Powered by Stability AI`; AI disclosure; T5Gemma encoder subject to Gemma Terms (incl. 3.2 restrictions) | TVCN own samples and comparison pages only; instrumental only | Not allowed |
+| Stable Audio 3 Medium (`stable_audio_3_medium.safetensors`) | Stability AI Community License + Gemma Terms | Verified locally (re-run with Medium on 2026-12-30; 8-step lcm/simple CFG 1) | Annual revenue < US$1M; commercial registration required; no geographic exclusion | Prominently show `Powered by Stability AI`; AI disclosure; T5Gemma encoder subject to Gemma Terms (incl. 3.2 restrictions) | TVCN own samples and comparison pages only; instrumental only | Not allowed |
 
-**Routing rule**: zero-condition free packs use ACE-Step 1.5 XL Turbo only; TVCN's own samples and tutorials run all four models and recommend per use from blind-test data, without a pre-crowned overall winner. **Local verification**: all four checkpoints and nodes loaded and passed a 10-second smoke on 2026-12-29; `local-model-readiness.json` records it. The legacy `stable_audio_3_medium.safetensors` (SHA-256 48D9C65E…) is kept for historical comparison only.
+**Routing rule**: zero-condition free packs use ACE-Step 1.5 XL Turbo only; TVCN's own samples and tutorials run all four models and recommend per use from blind-test data, without a pre-crowned overall winner. **Local verification**: all four checkpoints and nodes loaded and passed a 10-second smoke on 2026-12-29; `local-model-readiness.json` records it. From 2026-12-30 the fixed checkpoint is `stable_audio_3_medium.safetensors` (8-step lcm/simple CFG 1); the 2026-12-29 Medium Base run is archived under `legacy-medium-base-2026-12-29/` as history only.
 
 ## 7. Real samples and four-model comparison
 
@@ -94,20 +94,21 @@ related: ["ai.studio-voice","ai.pipeline-music-video","ai.pipeline-audiobook-aud
 - **Data and pages**: `generator/v5/audio-benchmark/audio-benchmark.json` (aggregated measured results), `/models/audio/` public comparison page, and the “four-model comparison” module on the P23 page. Each model gets five shortlisted demos across different briefs where scores justify them; ACE-Step's qualifying results also feed the free BGM branch.
 - **Boundary**: static listening and teaching only, no online generation; conditional-model sample pages display credits and licence conditions and never enter free packs; any brief/model with vocal leakage or breakdown is recorded as `rejected` with the reason.
 
-<!-- BENCH-RESULTS -->
-**Measured results added 2026-12-29 (AI multi-dimensional automated checks + rule-based scoring, not a human listening panel)**: four models × 10 briefs × 3 seeds = 120 runs completed; 10/10 briefs have a best candidate (40 best cells). Raw outputs were first logged for peak/clipping (e.g. ACE-Step 16-bit FLAC hitting 0 dBFS), then mastered uniformly with two-pass loudnorm (-14 or -16 LUFS, true-peak cap -1.5 dBTP) to 48 kHz/24-bit WAV before analysis and previews; scores use the master while raw peaks/clipped samples stay in the data.
 
-- **Automated score overview**: ACE-Step 1.5 XL Turbo (avg 4.74, QC pass 30/30, ASR speech flags 0); MiniMax Music 3 (avg 4.48, QC pass 20/30, ASR speech flags 10); ACE Music V1 Flash (avg 4.51, QC pass 30/30, ASR speech flags 0); Stable Audio 3 Medium Base (avg 4.52, QC pass 30/30, ASR speech flags 0).
+<!-- BENCH-RESULTS -->
+**Measured results added 2026-12-30 (instrumental four-model: AI multi-dimensional automated checks + rule-based scoring, not a human listening panel)**: ① ACE-Step 1.5 XL Turbo, ② MiniMax Music 3, ③ ACE Music V1 Flash and ④ **Stable Audio 3 Medium** (`stable_audio_3_medium.safetensors`, 8 steps lcm/simple CFG 1) completed B01–B10 = 10 briefs × 3 seeds = 120 runs; the 4th model is not Medium Base — the 2026-12-29 Base run stays archived under `legacy-medium-base-2026-12-29/`. Raw outputs were first logged for peak/clipping, then mastered uniformly with two-pass loudnorm (-14 LUFS for stings/ads/events, -16 LUFS for others, true-peak cap -1.5 dBTP) to 48 kHz/24-bit WAV before analysis and previews; scores use the master.
+
+- **Automated score overview**: ACE-Step 1.5 XL Turbo (avg 4.74, QC pass 30/30, ASR speech flags 0); MiniMax Music 3 (avg 4.48, QC pass 21/30, ASR speech flags 9); ACE Music V1 Flash (avg 4.51, QC pass 30/30, ASR speech flags 0); Stable Audio 3 Medium (avg 4.50, QC pass 30/30, ASR speech flags 0).
 - **Top model per brief (compared within the same brief, no overall champion)**: B01 Brand opening sting→ACE-Step 1.5 XL Turbo (4.80); B02 Podcast opener / closer→ACE-Step 1.5 XL Turbo (4.74); B03 Explainer background bed→ACE-Step 1.5 XL Turbo (4.83); B04 Product ad score→ACE-Step 1.5 XL Turbo (4.80); B05 Documentary emotional cue→ACE-Step 1.5 XL Turbo (4.83); B06 Game loop BGM→ACE-Step 1.5 XL Turbo (4.32); B07 Event recap score→ACE-Step 1.5 XL Turbo (4.76); B08 Public-good campaign score→ACE-Step 1.5 XL Turbo (4.73); B09 Audiobook / meditation ambient bed→ACE-Step 1.5 XL Turbo (4.79); B10 Vertical drama tension cue→ACE-Step 1.5 XL Turbo (4.76).
 - **Per-brief listening, five shortlisted demos per model, selection matrix and credit templates**: see [/en/models/audio/](/en/models/audio/); per-task metrics in `generator/v5/audio-benchmark/audio-benchmark.json` and `audio-analysis.json`; mastering log `mastering.json`; local anonymous blind console `generator/v5/audio-benchmark/blind-test.html`.
-- **Free-pack boundary**: only ACE-Step 1.5 (MIT) output may enter CC BY 4.0 free packs; MiniMax Music 3, ACE Music V1 Flash and Stable Audio 3 Medium Base outputs appear only in TVCN self-produced samples and this comparison (0 entries in free packs); no online generation service is offered.
+- **Free-pack boundary**: only ACE-Step 1.5 (MIT) output may enter CC BY 4.0 free packs; MiniMax Music 3, ACE Music V1 Flash and Stable Audio 3 Medium outputs appear only in TVCN self-produced samples and this comparison (0 entries in free packs); no online generation service is offered.
 <!-- /BENCH-RESULTS -->
 
 ## 8. Case study: B03 75-second explainer bed
 
 - **Background**: a micro-lesson needs a 75-second low-distraction bed with narration in the midrange; no strong melody or drum impacts, ready to hand over to the next section.
 - **Brief**: B03 in `generator/v5/audio-benchmark/briefs.json`; bilingual, 86 BPM, C major, 4/4, minimal ambient electronic, no dominant lead melody, midrange pocket, loop-friendly.
-- **Candidates and parameters**: all four models × three seeds: ACE-Step 8-step euler/simple CFG1, lyrics `[instrumental]`; MiniMax 30-step euler/simple CFG1.7 top_k 50, empty lyrics; ACE Flash 15-step ab3/simple CFG1, empty lyrics; Stable Audio Base 50-step lcm/simple CFG7, negative includes vocals/singing/speech.
+- **Candidates and parameters**: all four models × three seeds: ACE-Step 8-step euler/simple CFG1, lyrics `[instrumental]`; MiniMax 30-step euler/simple CFG1.7 top_k 50, empty lyrics; ACE Flash 15-step ab3/simple CFG1, empty lyrics; Stable Audio 3 Medium 8-step lcm/simple CFG1, negative includes vocals/singing/speech.
 - **Rejections**: raw peak/clipping is logged first; after uniform mastering, obvious vocals/humming, clipping (true peak above −1 dBTP), short duration, muddy low-mids or a lead fighting narration are marked `rejected`; per-track reasons live in `audio-benchmark.json`.
 - **Delivery**: each model's top-scoring take for B03 enters the comparison page; TVCN samples follow the use-case recommendation; ACE-Step takes that pass QC may be trimmed to 15–30s clean segments as free BGM candidates for M03/M11 packs after separate QC.
 - **Runtime and hardware**: RTX 5090 Laptop 24GB, ComfyUI 0.50.0, serial runs; actual per-task seconds are recorded in `runs.json` `elapsedSec`.
@@ -152,7 +153,7 @@ related: ["ai.studio-voice","ai.pipeline-music-video","ai.pipeline-audiobook-aud
 - ACE-Step 1.5 XL Turbo (MIT): <https://github.com/ace-step/ACE-Step>
 - MiniMax Music 3 (MiniMax-Music3 Community License): <https://huggingface.co/MiniMaxAI/MiniMax-Music3>
 - ACE Music V1 Flash (ACE Music v1 Flash Community License): <https://huggingface.co/Comfy-Org/ACE-Music-V1-Flash> · <https://acemusic.ai>
-- Stable Audio 3 Medium Base (Stability AI Community License + Gemma Terms): <https://huggingface.co/stabilityai/stable-audio-3-medium>
+- Stable Audio 3 Medium (Stability AI Community License + Gemma Terms): <https://huggingface.co/stabilityai/stable-audio-3-medium>
 - On-site four-model comparison, per-brief listening and licence registry: [/en/models/audio/](/en/models/audio/); model licence registry: `generator/v5/data/model-license-registry.json`.
 
 > Status note: all four models loaded and passed a 10-second smoke locally on 2026-12-29; the full blind-test and aggregated data are written during this local round, and all durations, loudness, runtimes and scores come from post-generation measurements. This page does not claim human listening panels or native-speaker editorial sign-off.

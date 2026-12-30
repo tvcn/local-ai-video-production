@@ -1,6 +1,6 @@
 {
  "schemaVersion": "1.0",
- "updatedAt": "2026-12-29",
+ "updatedAt": "2026-12-30",
  "policy": "本地 AI 视频/图像/音频生产模型第一门槛是“可免费商用”：允许年营收、地域、署名、AI 标识、注册等附条件，但必须逐项登记并在成片前核对；在可免费商用范围内按画质/效果优先；同档画质再按具体管线适配度与社区口碑取舍，并公开候选、取舍与落选原因。完全无附加条件的 Apache-2.0/MIT/BSD/CC0 优先作零条件降级；非商用/研究许可禁用，许可不明或条款冲突暂缓入库。工具软件（FFmpeg、Blender、Inkscape 等）单列为工具桶，不按模型条款管理。",
  "counts": {
   "pipelines": 23,
@@ -294,8 +294,8 @@
     "FLUX 3 Klein",
     "Z-Image Base"
    ],
-   "licenseNoteZh": "LTX-2.5（<US$10M、非竞争、AI 披露）+ MiniMax H3（<US$20M、署名）+ ACE-Step 1.5（MIT）+ Qwen-Image 2512 / Qwen3-TTS / Qwen3-ForcedAligner（Apache-2.0）。",
-   "licenseNoteEn": "LTX-2.5 (under US$10M, non-competing, AI disclosure) + MiniMax H3 (under US$20M, credit) + ACE-Step 1.5 (MIT) + Qwen-Image 2512 / Qwen3-TTS / Qwen3-ForcedAligner (Apache-2.0)."
+   "licenseNoteZh": "成片词曲、编曲、人声均由本地模型生成：ACE-Step 1.5 为 MIT（唯一可进 CC BY 4.0 免费素材包的模型）；HeartMuLa 3B 为 Apache-2.0，Qwen3-ForcedAligner/Qwen-Image/Qwen3-TTS 为 Apache-2.0；MiniMax Music 3 需 <US$20M 并显著显示 “MiniMax-Music3” 与 AI 标识；ACE Music V1 Flash 需 <US$500K、展示 ACE Music 并链接 https://acemusic.ai、不得做在线生成主服务；Stable Audio 3 Medium 仅做无人声纯器乐（<US$1M、注册并展示 Powered by Stability AI），不参与人声对比且不进免费素材包；H3 需 <US$20M、非美欧英韩、署名；LTX 需 <US$10M 与非竞争；公开站点成片优先用全球可用的 LTX-2.5 或零条件栈，逐项写入许可台账。",
+   "licenseNoteEn": "Lyrics, arrangement and vocals are generated locally: ACE-Step 1.5 is MIT (the only model eligible for CC BY 4.0 free packs); HeartMuLa 3B is Apache-2.0, Qwen3-ForcedAligner/Qwen-Image/Qwen3-TTS are Apache-2.0. MiniMax Music 3 requires under US$20M with a visible MiniMax-Music3 credit and AI label. ACE Music V1 Flash requires under US$500K, ACE Music credit linked to https://acemusic.ai and no generation-first online service. Stable Audio 3 Medium is instrumental-only (under US$1M, register and display Powered by Stability AI), not part of the vocal comparison and not allowed in free packs. H3 requires under US$20M outside the US, EU, UK and South Korea with credit. LTX requires under US$10M and non-competition. Public samples prefer globally usable LTX-2.5 or the zero-condition stack, all logged in the licence ledger."
   },
   {
    "id": "P9",
@@ -725,7 +725,7 @@
    "titleZh": "四模型无人声配乐盲测：10 个 brief × 4 模型 × 3 seed",
    "titleEn": "Four-Model Instrumental Blind Test: 10 briefs × 4 models × 3 seeds",
    "status": "sample_ready",
-   "primaryVideo": "ACE-Step 1.5 XL Turbo + MiniMax Music 3 + ACE Music V1 Flash + Stable Audio 3 Medium Base",
+   "primaryVideo": "ACE-Step 1.5 XL Turbo + MiniMax Music 3 + ACE Music V1 Flash + Stable Audio 3 Medium",
    "pathZh": "/pipelines/instrumental-score/",
    "pathEn": "/en/pipelines/instrumental-score/",
    "sampleReady": true,
@@ -740,8 +740,8 @@
     "FLUX 3 Klein",
     "Z-Image Base"
    ],
-   "licenseNoteZh": "ACE-Step 1.5 为 MIT 零条件，可进免费素材包；MiniMax Music 3 须展示 MiniMax-Music3、年营收 < US$20M；ACE Music V1 Flash 须展示 ACE Music 并链接 acemusic.ai、年营收 < US$500K、不得做生成主服务；Stable Audio 3 Medium Base 须展示 Powered by Stability AI、年营收 < US$1M、注册并遵守 Gemma Terms。附条件模型样本不进免费素材包。",
-   "licenseNoteEn": "ACE-Step 1.5 is MIT and eligible for free packs; MiniMax Music 3 requires MiniMax-Music3 credit and revenue < US$20M; ACE Music V1 Flash requires ACE Music credit linked to acemusic.ai, revenue < US$500K and no generation-first service; Stable Audio 3 Medium Base requires Powered by Stability AI, revenue < US$1M, registration and Gemma Terms. Conditional-model samples stay out of free packs.",
+   "licenseNoteZh": "ACE-Step 1.5 为 MIT 零条件，可进免费素材包；MiniMax Music 3 须展示 MiniMax-Music3、年营收 < US$20M；ACE Music V1 Flash 须展示 ACE Music 并链接 acemusic.ai、年营收 < US$500K、不得做生成主服务；Stable Audio 3 Medium 须展示 Powered by Stability AI、年营收 < US$1M、注册并遵守 Gemma Terms。附条件模型样本不进免费素材包。",
+   "licenseNoteEn": "ACE-Step 1.5 is MIT and eligible for free packs; MiniMax Music 3 requires MiniMax-Music3 credit and revenue < US$20M; ACE Music V1 Flash requires ACE Music credit linked to acemusic.ai, revenue < US$500K and no generation-first service; Stable Audio 3 Medium requires Powered by Stability AI, revenue < US$1M, registration and Gemma Terms. Conditional-model samples stay out of free packs.",
    "sampleTitleZh": "四模型无人声配乐盲测：B04 产品广告配乐四段对照",
    "sampleTitleEn": "Four-Model Instrumental Blind Test: B04 Product-Ad Score Excerpts",
    "durationSec": 40.02
