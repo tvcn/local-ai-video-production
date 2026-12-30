@@ -36,10 +36,10 @@ meta: ["音频模型与分场景对比", "TVCN AI Desk", "编辑 2026-12-30"]
 
 | 模型 | 对比归属 | 许可 | 实跑配置 | 强制署名 / 条件 | 公开与免费素材边界 |
 | --- | --- | --- | --- | --- | --- |
-| **ACE-Step 1.5 XL Turbo** | 有人声 ✅ / 无人声 ✅ | [MIT](https://github.com/ace-step/ACE-Step) | 有人声：8 步 · euler/simple · CFG 1 · 原创歌词 + language=zh/en；无人声：同参数 · 歌词位 [instrumental]；权重 `acestep_v1.5_xl_turbo_bf16.safetensors` | 零条件：可免费商用、可公开、可进入 CC BY 4.0 免费素材包；无强制模型署名（仍须 AI 生成披露）。 | 全球公开，可商用，可进免费素材包 |
-| **MiniMax Music 3**（展示名 `MiniMax-Music3`） | 有人声 ✅ / 无人声 ✅ | [MiniMax-Music3 Community License](https://huggingface.co/MiniMaxAI/MiniMax-Music3) | 有人声：30 步 · euler/simple · CFG 1.7 · top_k 50 · 原创歌词；无人声：同参数 · 空歌词；权重 `minimax_music3_dit_int8_convrot.safetensors` | 年营收 < US$20M；页面显著展示 <strong>MiniMax-Music3</strong>；公开内容披露 AI 生成；不提供在线生成服务（TVCN 仅做静态样片）。无地域排除。 | 仅 TVCN 自产样片与对比页；不进 CC BY 4.0 免费素材包 |
-| **ACE Music V1 Flash**（展示名 `ACE Music`） | 有人声 ✅ / 无人声 ✅ | [ACE Music v1 Flash Community License](https://huggingface.co/Comfy-Org/ACE-Music-V1-Flash) | 有人声：15 步 · ab3/simple · CFG 1 · 原创歌词；无人声：同参数 · 空歌词；权重 `ace_music_v1_flash_int8_convrot.safetensors` | 过去 12 个月营收 < US$500K；展示 <strong>ACE Music</strong> 并链接 <a href="https://acemusic.ai" target="_blank" rel="noopener">https://acemusic.ai</a>；不得做音乐生成主服务/API/SDK；不得训练其他模型；不得模仿真实歌手；无地域排除。 | 仅 TVCN 自产样片与对比页；不进 CC BY 4.0 免费素材包 |
-| **Stable Audio 3 Medium**（展示名 `Powered by Stability AI`） | 有人声 ❌ / 无人声 ✅（第 4 模型） | [Stability AI Community License + Gemma Terms](https://huggingface.co/stabilityai/stable-audio-3-medium) | 8 步 · lcm/simple · CFG 1 · negative 禁 vocals/singing/speech；仅无人声纯器乐（不参与人声对比）；权重 `stable_audio_3_medium.safetensors` | 年营收 < US$1M；商业用途须向 Stability AI 注册；显著展示 <strong>Powered by Stability AI</strong> 并披露 AI 生成；T5Gemma 文本编码器受 Gemma Terms 约束；无地域排除。 | 仅 TVCN 自产样片与对比页；不进 CC BY 4.0 免费素材包；仅无人声纯器乐，第 4 模型 checkpoint 为 stable_audio_3_medium.safetensors（不使用 Medium Base） |
+| **ACE-Step 1.5 XL Turbo** | 支持人声 / 支持纯音乐 | [MIT](https://github.com/ace-step/ACE-Step) | 有人声：8 步 · euler/simple · CFG 1 · 原创歌词 + language=zh/en；无人声：同参数 · 歌词位 [instrumental]；权重 `acestep_v1.5_xl_turbo_bf16.safetensors` | 零条件：可免费商用、可公开、可进入 CC BY 4.0 免费素材包；无强制模型署名（仍须 AI 生成披露）。 | 全球公开，可商用，可进免费素材包 |
+| **MiniMax Music 3**（展示名 `MiniMax-Music3`） | 支持人声 / 支持纯音乐 | [MiniMax-Music3 Community License](https://huggingface.co/MiniMaxAI/MiniMax-Music3) | 有人声：30 步 · euler/simple · CFG 1.7 · top_k 50 · 原创歌词；无人声：同参数 · 空歌词；权重 `minimax_music3_dit_int8_convrot.safetensors` | 年营收 < US$20M；页面显著展示 <strong>MiniMax-Music3</strong>；公开内容披露 AI 生成；不提供在线生成服务（TVCN 仅做静态样片）。无地域排除。 | 仅 TVCN 自产样片与对比页；不进 CC BY 4.0 免费素材包 |
+| **ACE Music V1 Flash**（展示名 `ACE Music`） | 支持人声 / 支持纯音乐 | [ACE Music v1 Flash Community License](https://huggingface.co/Comfy-Org/ACE-Music-V1-Flash) | 有人声：15 步 · ab3/simple · CFG 1 · 原创歌词；无人声：同参数 · 空歌词；权重 `ace_music_v1_flash_int8_convrot.safetensors` | 过去 12 个月营收 < US$500K；展示 <strong>ACE Music</strong> 并链接 <a href="https://acemusic.ai" target="_blank" rel="noopener">https://acemusic.ai</a>；不得做音乐生成主服务/API/SDK；不得训练其他模型；不得模仿真实歌手；无地域排除。 | 仅 TVCN 自产样片与对比页；不进 CC BY 4.0 免费素材包 |
+| **Stable Audio 3 Medium**（展示名 `Powered by Stability AI`） | 不支持人声 / 支持纯音乐（第 4 模型） | [Stability AI Community License + Gemma Terms](https://huggingface.co/stabilityai/stable-audio-3-medium) | 8 步 · lcm/simple · CFG 1 · negative 禁 vocals/singing/speech；仅无人声纯器乐（不参与人声对比）；权重 `stable_audio_3_medium.safetensors` | 年营收 < US$1M；商业用途须向 Stability AI 注册；显著展示 <strong>Powered by Stability AI</strong> 并披露 AI 生成；T5Gemma 文本编码器受 Gemma Terms 约束；无地域排除。 | 仅 TVCN 自产样片与对比页；不进 CC BY 4.0 免费素材包；仅无人声纯器乐，第 4 模型 checkpoint 为 stable_audio_3_medium.safetensors（不使用 Medium Base） |
 
 ## 一、有人声歌曲三模型对比（P8：① ACE-Step 1.5 XL Turbo / ② MiniMax Music 3 / ③ ACE Music V1 Flash）
 
@@ -47,9 +47,9 @@ meta: ["音频模型与分场景对比", "TVCN AI Desk", "编辑 2026-12-30"]
 
 | 模型 | 许可 | 平均总分（0–5） | 平均单任务耗时 (s) | ASR 未检出/异常 | QC 通过任务 | 免费素材包 |
 | --- | --- | --- | --- | --- | --- | --- |
-| ACE-Step 1.5 XL Turbo | MIT | 4.47 | 9.50 | 4 | 20/24 | ✅ 可进免费素材包 |
-| MiniMax Music 3 | MiniMax-Music3 Community License | 4.53 | 55.00 | 0 | 24/24 | ❌ 不进免费素材包 |
-| ACE Music V1 Flash | ACE Music v1 Flash Community License | 4.45 | 17.10 | 1 | 23/24 | ❌ 不进免费素材包 |
+| ACE-Step 1.5 XL Turbo | MIT | 4.47 | 9.50 | 4 | 20/24 | 可进免费素材包 |
+| MiniMax Music 3 | MiniMax-Music3 Community License | 4.53 | 55.00 | 0 | 24/24 | 不进免费素材包 |
+| ACE Music V1 Flash | ACE Music v1 Flash Community License | 4.45 | 17.10 | 1 | 23/24 | 不进免费素材包 |
 
 - **ACE-Step 1.5 XL Turbo**：零条件首选：8 个有人声 brief 全部可进免费素材包；8/8 过 QC，ASR 未检出 4 条；在 V03 为同 brief 最高分。MIT 无强制模型署名，是免费歌曲素材的唯一来源。
 - **MiniMax Music 3**：附条件候选：8/8 过 QC，ASR 未检出 0 条；在 V01、V02、V04、V05、V06、V07 上为同 brief 最高分。仅用于 TVCN 自产样片/对比页；商用前核对营收阈值与署名，不进免费素材包。
@@ -93,9 +93,9 @@ meta: ["音频模型与分场景对比", "TVCN AI Desk", "编辑 2026-12-30"]
 
 | 模型 | 最佳 seed | 总分 | QC | 时长 (s) | 母带 LUFS | 真峰值 (dBTP) | ASR 人声 (s) | 歌词回核 | 人声表现分 | 耗时 (s) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| ACE-Step 1.5 XL Turbo | 6307 | 4.56 | ✅ | 60.00 | -14.00 | -2.20 | 23.41 | 30%（17/57） | 3.34 | 8.00 |
-| MiniMax Music 3 | 6307 | 4.58 | ✅ | 59.99 | -14.30 | -1.40 | 51.91 | 77%（44/57） | 4.50 | 56.50 |
-| ACE Music V1 Flash | 5203 | 4.54 | ✅ | 60.00 | -14.10 | -1.50 | 49.79 | 58%（33/57） | 4.25 | 16.00 |
+| ACE-Step 1.5 XL Turbo | 6307 | 4.56 | 通过 | 60.00 | -14.00 | -2.20 | 23.41 | 30%（17/57） | 3.34 | 8.00 |
+| MiniMax Music 3 | 6307 | 4.58 | 通过 | 59.99 | -14.30 | -1.40 | 51.91 | 77%（44/57） | 4.50 | 56.50 |
+| ACE Music V1 Flash | 5203 | 4.54 | 通过 | 60.00 | -14.10 | -1.50 | 49.79 | 58%（33/57） | 4.25 | 16.00 |
 
 <div class="audio-demo"><strong>ACE-Step 1.5 XL Turbo</strong> · seed 6307<br><audio controls preload="none" src="/assets/audio-demos/acestep/v01-6307.mp3"></audio></div>
 
@@ -132,9 +132,9 @@ meta: ["音频模型与分场景对比", "TVCN AI Desk", "编辑 2026-12-30"]
 
 | 模型 | 最佳 seed | 总分 | QC | 时长 (s) | 母带 LUFS | 真峰值 (dBTP) | ASR 人声 (s) | 歌词回核 | 人声表现分 | 耗时 (s) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| ACE-Step 1.5 XL Turbo | 4101 | 4.47 | ✅ | 75.00 | -13.90 | -1.50 | 61.44 | 18%（16/89） | 3.33 | 8.00 |
-| MiniMax Music 3 | 6307 | 4.54 | ✅ | 74.99 | -13.90 | -1.40 | 70.77 | 75%（67/89） | 4.48 | 72.20 |
-| ACE Music V1 Flash | 5203 | 4.53 | ✅ | 75.00 | -13.90 | -1.60 | 74.58 | 70%（62/89） | 4.41 | 20.10 |
+| ACE-Step 1.5 XL Turbo | 4101 | 4.47 | 通过 | 75.00 | -13.90 | -1.50 | 61.44 | 18%（16/89） | 3.33 | 8.00 |
+| MiniMax Music 3 | 6307 | 4.54 | 通过 | 74.99 | -13.90 | -1.40 | 70.77 | 75%（67/89） | 4.48 | 72.20 |
+| ACE Music V1 Flash | 5203 | 4.53 | 通过 | 75.00 | -13.90 | -1.60 | 74.58 | 70%（62/89） | 4.41 | 20.10 |
 
 <div class="audio-demo"><strong>ACE-Step 1.5 XL Turbo</strong> · seed 4101<br><audio controls preload="none" src="/assets/audio-demos/acestep/v02-4101.mp3"></audio></div>
 
@@ -171,9 +171,9 @@ meta: ["音频模型与分场景对比", "TVCN AI Desk", "编辑 2026-12-30"]
 
 | 模型 | 最佳 seed | 总分 | QC | 时长 (s) | 母带 LUFS | 真峰值 (dBTP) | ASR 人声 (s) | 歌词回核 | 人声表现分 | 耗时 (s) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| ACE-Step 1.5 XL Turbo | 5203 | 4.65 | ✅ | 75.00 | -13.80 | -1.50 | 27.16 | 33%（30/91） | 3.28 | 12.00 |
-| MiniMax Music 3 | 6307 | 4.51 | ✅ | 74.99 | -14.00 | -1.40 | 47.99 | 39%（35/91） | 4.00 | 72.20 |
-| ACE Music V1 Flash | 6307 | 4.51 | ✅ | 75.00 | -13.90 | -1.50 | 41.82 | 34%（31/91） | 3.94 | 20.10 |
+| ACE-Step 1.5 XL Turbo | 5203 | 4.65 | 通过 | 75.00 | -13.80 | -1.50 | 27.16 | 33%（30/91） | 3.28 | 12.00 |
+| MiniMax Music 3 | 6307 | 4.51 | 通过 | 74.99 | -14.00 | -1.40 | 47.99 | 39%（35/91） | 4.00 | 72.20 |
+| ACE Music V1 Flash | 6307 | 4.51 | 通过 | 75.00 | -13.90 | -1.50 | 41.82 | 34%（31/91） | 3.94 | 20.10 |
 
 <div class="audio-demo"><strong>ACE-Step 1.5 XL Turbo</strong> · seed 5203<br><audio controls preload="none" src="/assets/audio-demos/acestep/v03-5203.mp3"></audio></div>
 
@@ -204,9 +204,9 @@ meta: ["音频模型与分场景对比", "TVCN AI Desk", "编辑 2026-12-30"]
 
 | 模型 | 最佳 seed | 总分 | QC | 时长 (s) | 母带 LUFS | 真峰值 (dBTP) | ASR 人声 (s) | 歌词回核 | 人声表现分 | 耗时 (s) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| ACE-Step 1.5 XL Turbo | 6307 | 4.54 | ✅ | 60.00 | -13.90 | -2.80 | 17.52 | 25%（19/76） | 2.73 | 8.00 |
-| MiniMax Music 3 | 4101 | 4.56 | ✅ | 59.99 | -13.90 | -1.50 | 44.30 | 67%（51/76） | 4.37 | 52.20 |
-| ACE Music V1 Flash | 5203 | 4.22 | ✅ | 60.00 | -14.00 | -1.50 | 25.63 | 12%（9/76） | 2.83 | 16.10 |
+| ACE-Step 1.5 XL Turbo | 6307 | 4.54 | 通过 | 60.00 | -13.90 | -2.80 | 17.52 | 25%（19/76） | 2.73 | 8.00 |
+| MiniMax Music 3 | 4101 | 4.56 | 通过 | 59.99 | -13.90 | -1.50 | 44.30 | 67%（51/76） | 4.37 | 52.20 |
+| ACE Music V1 Flash | 5203 | 4.22 | 通过 | 60.00 | -14.00 | -1.50 | 25.63 | 12%（9/76） | 2.83 | 16.10 |
 
 <div class="audio-demo"><strong>ACE-Step 1.5 XL Turbo</strong> · seed 6307<br><audio controls preload="none" src="/assets/audio-demos/acestep/v04-6307.mp3"></audio></div>
 
@@ -235,9 +235,9 @@ No more time for goodbye</div></details>
 
 | 模型 | 最佳 seed | 总分 | QC | 时长 (s) | 母带 LUFS | 真峰值 (dBTP) | ASR 人声 (s) | 歌词回核 | 人声表现分 | 耗时 (s) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| ACE-Step 1.5 XL Turbo | 5203 | 4.40 | ✅ | 60.00 | -14.00 | -2.00 | 14.48 | 24%（9/38） | 2.54 | 8.00 |
-| MiniMax Music 3 | 4101 | 4.50 | ✅ | 59.99 | -14.00 | -1.30 | 38.01 | 29%（11/38） | 3.88 | 48.10 |
-| ACE Music V1 Flash | 4101 | 4.41 | ✅ | 60.00 | -14.00 | -1.50 | 35.12 | 40%（15/38） | 4.01 | 16.00 |
+| ACE-Step 1.5 XL Turbo | 5203 | 4.40 | 通过 | 60.00 | -14.00 | -2.00 | 14.48 | 24%（9/38） | 2.54 | 8.00 |
+| MiniMax Music 3 | 4101 | 4.50 | 通过 | 59.99 | -14.00 | -1.30 | 38.01 | 29%（11/38） | 3.88 | 48.10 |
+| ACE Music V1 Flash | 4101 | 4.41 | 通过 | 60.00 | -14.00 | -1.50 | 35.12 | 40%（15/38） | 4.01 | 16.00 |
 
 <div class="audio-demo"><strong>ACE-Step 1.5 XL Turbo</strong> · seed 5203<br><audio controls preload="none" src="/assets/audio-demos/acestep/v05-5203.mp3"></audio></div>
 
@@ -264,9 +264,9 @@ No more time for goodbye</div></details>
 
 | 模型 | 最佳 seed | 总分 | QC | 时长 (s) | 母带 LUFS | 真峰值 (dBTP) | ASR 人声 (s) | 歌词回核 | 人声表现分 | 耗时 (s) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| ACE-Step 1.5 XL Turbo | 5203 | 4.40 | ✅ | 30.00 | -14.00 | -1.50 | 8.64 | 0%（0/38） | 2.19 | 4.00 |
-| MiniMax Music 3 | 5203 | 4.48 | ✅ | 29.99 | -13.80 | -1.50 | 23.32 | 53%（20/38） | 3.78 | 28.10 |
-| ACE Music V1 Flash | 6307 | 4.46 | ✅ | 30.00 | -14.00 | -1.50 | 18.91 | 29%（11/38） | 3.88 | 12.10 |
+| ACE-Step 1.5 XL Turbo | 5203 | 4.40 | 通过 | 30.00 | -14.00 | -1.50 | 8.64 | 0%（0/38） | 2.19 | 4.00 |
+| MiniMax Music 3 | 5203 | 4.48 | 通过 | 29.99 | -13.80 | -1.50 | 23.32 | 53%（20/38） | 3.78 | 28.10 |
+| ACE Music V1 Flash | 6307 | 4.46 | 通过 | 30.00 | -14.00 | -1.50 | 18.91 | 29%（11/38） | 3.88 | 12.10 |
 
 <div class="audio-demo"><strong>ACE-Step 1.5 XL Turbo</strong> · seed 5203<br><audio controls preload="none" src="/assets/audio-demos/acestep/v06-5203.mp3"></audio></div>
 
@@ -293,9 +293,9 @@ Tomorrow's wide and bright and free
 
 | 模型 | 最佳 seed | 总分 | QC | 时长 (s) | 母带 LUFS | 真峰值 (dBTP) | ASR 人声 (s) | 歌词回核 | 人声表现分 | 耗时 (s) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| ACE-Step 1.5 XL Turbo | 4101 | 4.26 | ✅ | 30.00 | -13.80 | -3.20 | 1.22 | 1%（1/48） | 1.36 | 16.10 |
-| MiniMax Music 3 | 6307 | 4.54 | ✅ | 29.99 | -14.00 | -1.50 | 19.77 | 53%（29/48） | 4.19 | 24.10 |
-| ACE Music V1 Flash | 6307 | 4.42 | ✅ | 30.00 | -14.00 | -1.50 | 17.43 | 34%（26/48） | 3.54 | 12.10 |
+| ACE-Step 1.5 XL Turbo | 4101 | 4.26 | 通过 | 30.00 | -13.80 | -3.20 | 1.22 | 1%（1/48） | 1.36 | 16.10 |
+| MiniMax Music 3 | 6307 | 4.54 | 通过 | 29.99 | -14.00 | -1.50 | 19.77 | 53%（29/48） | 4.19 | 24.10 |
+| ACE Music V1 Flash | 6307 | 4.42 | 通过 | 30.00 | -14.00 | -1.50 | 17.43 | 34%（26/48） | 3.54 | 12.10 |
 
 <div class="audio-demo"><strong>ACE-Step 1.5 XL Turbo</strong> · seed 4101<br><audio controls preload="none" src="/assets/audio-demos/acestep/v07-4101.mp3"></audio></div>
 
@@ -332,9 +332,9 @@ Tomorrow's wide and bright and free
 
 | 模型 | 最佳 seed | 总分 | QC | 时长 (s) | 母带 LUFS | 真峰值 (dBTP) | ASR 人声 (s) | 歌词回核 | 人声表现分 | 耗时 (s) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| ACE-Step 1.5 XL Turbo | 6307 | 4.49 | ✅ | 75.00 | -14.10 | -1.50 | 42.75 | 12%（10/85） | 3.25 | 12.10 |
-| MiniMax Music 3 | 6307 | 4.49 | ✅ | 74.99 | -13.90 | -1.50 | 73.75 | 48%（41/85） | 4.13 | 72.20 |
-| ACE Music V1 Flash | 6307 | 4.50 | ✅ | 75.00 | -13.80 | -1.50 | 68.58 | 56%（48/85） | 4.23 | 20.00 |
+| ACE-Step 1.5 XL Turbo | 6307 | 4.49 | 通过 | 75.00 | -14.10 | -1.50 | 42.75 | 12%（10/85） | 3.25 | 12.10 |
+| MiniMax Music 3 | 6307 | 4.49 | 通过 | 74.99 | -13.90 | -1.50 | 73.75 | 48%（41/85） | 4.13 | 72.20 |
+| ACE Music V1 Flash | 6307 | 4.50 | 通过 | 75.00 | -13.80 | -1.50 | 68.58 | 56%（48/85） | 4.23 | 20.00 |
 
 <div class="audio-demo"><strong>ACE-Step 1.5 XL Turbo</strong> · seed 6307<br><audio controls preload="none" src="/assets/audio-demos/acestep/v08-6307.mp3"></audio></div>
 
@@ -350,10 +350,10 @@ Tomorrow's wide and bright and free
 
 | 模型 | 许可 | 平均总分（0–5） | 平均单任务耗时 (s) | ASR 人声命中任务 | QC 通过任务 | 免费素材包 |
 | --- | --- | --- | --- | --- | --- | --- |
-| ACE-Step 1.5 XL Turbo | MIT | 4.74 | 8.70 | 0 | 30/30 | ✅ 可进免费素材包 |
-| MiniMax Music 3（`MiniMax-Music3`） | MiniMax-Music3 Community License | 4.48 | 43.10 | 9 | 21/30 | ❌ 不进免费素材包 |
-| ACE Music V1 Flash（`ACE Music`） | ACE Music v1 Flash Community License | 4.51 | 17.80 | 0 | 30/30 | ❌ 不进免费素材包 |
-| Stable Audio 3 Medium（`Powered by Stability AI`） | Stability AI Community License + Gemma Terms | 4.50 | 4.70 | 0 | 30/30 | ❌ 不进免费素材包 |
+| ACE-Step 1.5 XL Turbo | MIT | 4.74 | 8.70 | 0 | 30/30 | 可进免费素材包 |
+| MiniMax Music 3（`MiniMax-Music3`） | MiniMax-Music3 Community License | 4.48 | 43.10 | 9 | 21/30 | 不进免费素材包 |
+| ACE Music V1 Flash（`ACE Music`） | ACE Music v1 Flash Community License | 4.51 | 17.80 | 0 | 30/30 | 不进免费素材包 |
+| Stable Audio 3 Medium（`Powered by Stability AI`） | Stability AI Community License + Gemma Terms | 4.50 | 4.70 | 0 | 30/30 | 不进免费素材包 |
 
 - **ACE-Step 1.5 XL Turbo**：零条件首选：10 个无人声 brief 全部可进免费素材包；10/10 过 QC，ASR 人声命中 0 条。适合作为默认基线与 CC BY 4.0 免费 BGM 来源。
 - **MiniMax Music 3**：附条件候选：9/10 过 QC，ASR 人声命中 9 条；在 无单项第一 上为同 brief 最高分。仅用于 TVCN 自产样片/对比页，商用前核对营收阈值与署名，不进免费素材包。
@@ -385,10 +385,10 @@ Tomorrow's wide and bright and free
 
 | 模型 | 最佳 seed | 总分 | QC | 时长 (s) | 母带 LUFS | 真峰值 (dBTP) | raw 峰值 (dBFS) / 削波采样 | ASR 人声 (s) | 耗时 (s) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| ACE-Step 1.5 XL Turbo | 4101 | 4.80 | ✅ | 12.00 | -14.00 | -2.30 | 0.00 / 222 | 0.00 | 8.10 |
-| MiniMax Music 3 | 4101 | 4.58 | ✅ | 11.99 | -14.30 | -1.80 | 0.00 / 8 | 0.00 | 16.10 |
-| ACE Music V1 Flash | 5203 | 4.52 | ✅ | 12.00 | -13.80 | -1.50 | 0.00 / 2 | 0.00 | 8.00 |
-| Stable Audio 3 Medium | 4101 | 4.58 | ✅ | 11.98 | -14.00 | -2.00 | -0.03 / 0 | 0.00 | 8.10 |
+| ACE-Step 1.5 XL Turbo | 4101 | 4.80 | 通过 | 12.00 | -14.00 | -2.30 | 0.00 / 222 | 0.00 | 8.10 |
+| MiniMax Music 3 | 4101 | 4.58 | 通过 | 11.99 | -14.30 | -1.80 | 0.00 / 8 | 0.00 | 16.10 |
+| ACE Music V1 Flash | 5203 | 4.52 | 通过 | 12.00 | -13.80 | -1.50 | 0.00 / 2 | 0.00 | 8.00 |
+| Stable Audio 3 Medium | 4101 | 4.58 | 通过 | 11.98 | -14.00 | -2.00 | -0.03 / 0 | 0.00 | 8.10 |
 
 <div class="audio-demo"><strong>ACE-Step 1.5 XL Turbo</strong> · seed 4101<br><audio controls preload="none" src="/assets/audio-demos/acestep/b01-4101.mp3"></audio></div>
 
@@ -406,10 +406,10 @@ Tomorrow's wide and bright and free
 
 | 模型 | 最佳 seed | 总分 | QC | 时长 (s) | 母带 LUFS | 真峰值 (dBTP) | raw 峰值 (dBFS) / 削波采样 | ASR 人声 (s) | 耗时 (s) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| ACE-Step 1.5 XL Turbo | 4101 | 4.74 | ✅ | 20.00 | -14.20 | -1.50 | 0.00 / 55 | 0.00 | 4.00 |
-| MiniMax Music 3 | 4101 | 4.52 | ✅ | 19.99 | -13.80 | -1.40 | 0.00 / 2 | 0.00 | 20.10 |
-| ACE Music V1 Flash | 4101 | 4.48 | ✅ | 20.00 | -14.00 | -1.50 | 0.00 / 94 | 0.00 | 12.00 |
-| Stable Audio 3 Medium | 4101 | 4.52 | ✅ | 19.97 | -14.30 | -1.50 | 0.00 / 39 | 0.00 | 4.00 |
+| ACE-Step 1.5 XL Turbo | 4101 | 4.74 | 通过 | 20.00 | -14.20 | -1.50 | 0.00 / 55 | 0.00 | 4.00 |
+| MiniMax Music 3 | 4101 | 4.52 | 通过 | 19.99 | -13.80 | -1.40 | 0.00 / 2 | 0.00 | 20.10 |
+| ACE Music V1 Flash | 4101 | 4.48 | 通过 | 20.00 | -14.00 | -1.50 | 0.00 / 94 | 0.00 | 12.00 |
+| Stable Audio 3 Medium | 4101 | 4.52 | 通过 | 19.97 | -14.30 | -1.50 | 0.00 / 39 | 0.00 | 4.00 |
 
 <div class="audio-demo"><strong>ACE-Step 1.5 XL Turbo</strong> · seed 4101<br><audio controls preload="none" src="/assets/audio-demos/acestep/b02-4101.mp3"></audio></div>
 
@@ -427,10 +427,10 @@ Tomorrow's wide and bright and free
 
 | 模型 | 最佳 seed | 总分 | QC | 时长 (s) | 母带 LUFS | 真峰值 (dBTP) | raw 峰值 (dBFS) / 削波采样 | ASR 人声 (s) | 耗时 (s) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| ACE-Step 1.5 XL Turbo | 4101 | 4.83 | ✅ | 75.00 | -15.90 | -3.60 | 0.00 / 5 | 0.00 | 8.00 |
-| MiniMax Music 3 | 5203 | 4.66 | ✅ | 74.99 | -16.10 | -1.50 | -0.36 / 0 | 4.80 | 60.10 |
-| ACE Music V1 Flash | 4101 | 4.53 | ✅ | 75.00 | -16.00 | -1.50 | -5.95 / 0 | 0.00 | 20.60 |
-| Stable Audio 3 Medium | 4101 | 4.51 | ✅ | 74.95 | -16.00 | -3.00 | -0.67 / 0 | 0.00 | 4.00 |
+| ACE-Step 1.5 XL Turbo | 4101 | 4.83 | 通过 | 75.00 | -15.90 | -3.60 | 0.00 / 5 | 0.00 | 8.00 |
+| MiniMax Music 3 | 5203 | 4.66 | 通过 | 74.99 | -16.10 | -1.50 | -0.36 / 0 | 4.80 | 60.10 |
+| ACE Music V1 Flash | 4101 | 4.53 | 通过 | 75.00 | -16.00 | -1.50 | -5.95 / 0 | 0.00 | 20.60 |
+| Stable Audio 3 Medium | 4101 | 4.51 | 通过 | 74.95 | -16.00 | -3.00 | -0.67 / 0 | 0.00 | 4.00 |
 
 <div class="audio-demo"><strong>ACE-Step 1.5 XL Turbo</strong> · seed 4101<br><audio controls preload="none" src="/assets/audio-demos/acestep/b03-4101.mp3"></audio></div>
 
@@ -448,10 +448,10 @@ Tomorrow's wide and bright and free
 
 | 模型 | 最佳 seed | 总分 | QC | 时长 (s) | 母带 LUFS | 真峰值 (dBTP) | raw 峰值 (dBFS) / 削波采样 | ASR 人声 (s) | 耗时 (s) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| ACE-Step 1.5 XL Turbo | 5203 | 4.80 | ✅ | 30.00 | -14.00 | -2.70 | 0.00 / 32 | 0.00 | 4.00 |
-| MiniMax Music 3 | 4101 | 4.58 | ✅ | 29.99 | -14.50 | -1.40 | 0.00 / 1 | 0.00 | 20.50 |
-| ACE Music V1 Flash | 6307 | 4.58 | ✅ | 30.00 | -13.80 | -1.40 | 0.00 / 17 | 0.00 | 12.10 |
-| Stable Audio 3 Medium | 5203 | 4.48 | ✅ | 30.00 | -14.10 | -1.40 | -2.23 / 0 | 0.00 | 4.00 |
+| ACE-Step 1.5 XL Turbo | 5203 | 4.80 | 通过 | 30.00 | -14.00 | -2.70 | 0.00 / 32 | 0.00 | 4.00 |
+| MiniMax Music 3 | 4101 | 4.58 | 通过 | 29.99 | -14.50 | -1.40 | 0.00 / 1 | 0.00 | 20.50 |
+| ACE Music V1 Flash | 6307 | 4.58 | 通过 | 30.00 | -13.80 | -1.40 | 0.00 / 17 | 0.00 | 12.10 |
+| Stable Audio 3 Medium | 5203 | 4.48 | 通过 | 30.00 | -14.10 | -1.40 | -2.23 / 0 | 0.00 | 4.00 |
 
 <div class="audio-demo"><strong>ACE-Step 1.5 XL Turbo</strong> · seed 5203<br><audio controls preload="none" src="/assets/audio-demos/acestep/b04-5203.mp3"></audio></div>
 
@@ -469,10 +469,10 @@ Tomorrow's wide and bright and free
 
 | 模型 | 最佳 seed | 总分 | QC | 时长 (s) | 母带 LUFS | 真峰值 (dBTP) | raw 峰值 (dBFS) / 削波采样 | ASR 人声 (s) | 耗时 (s) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| ACE-Step 1.5 XL Turbo | 4101 | 4.83 | ✅ | 90.00 | -15.90 | -1.50 | -0.09 / 0 | 0.00 | 12.10 |
-| MiniMax Music 3 | 5203 | 3.84 | ❌ | 89.99 | -16.00 | -1.50 | -0.46 / 0 | 12.34 | 52.10 |
-| ACE Music V1 Flash | 5203 | 4.66 | ✅ | 90.00 | -16.00 | -2.10 | 0.00 / 34 | 0.00 | 24.10 |
-| Stable Audio 3 Medium | 5203 | 4.61 | ✅ | 90.00 | -15.70 | -1.50 | -0.42 / 0 | 0.00 | 4.00 |
+| ACE-Step 1.5 XL Turbo | 4101 | 4.83 | 通过 | 90.00 | -15.90 | -1.50 | -0.09 / 0 | 0.00 | 12.10 |
+| MiniMax Music 3 | 5203 | 3.84 | 未通过 | 89.99 | -16.00 | -1.50 | -0.46 / 0 | 12.34 | 52.10 |
+| ACE Music V1 Flash | 5203 | 4.66 | 通过 | 90.00 | -16.00 | -2.10 | 0.00 / 34 | 0.00 | 24.10 |
+| Stable Audio 3 Medium | 5203 | 4.61 | 通过 | 90.00 | -15.70 | -1.50 | -0.42 / 0 | 0.00 | 4.00 |
 
 <div class="audio-demo"><strong>ACE-Step 1.5 XL Turbo</strong> · seed 4101<br><audio controls preload="none" src="/assets/audio-demos/acestep/b05-4101.mp3"></audio></div>
 
@@ -492,10 +492,10 @@ Tomorrow's wide and bright and free
 
 | 模型 | 最佳 seed | 总分 | QC | 时长 (s) | 母带 LUFS | 真峰值 (dBTP) | raw 峰值 (dBFS) / 削波采样 | ASR 人声 (s) | 耗时 (s) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| ACE-Step 1.5 XL Turbo | 4101 | 4.32 | ✅ | 30.00 | -16.00 | -8.00 | -3.03 / 0 | 0.00 | 8.20 |
-| MiniMax Music 3 | 5203 | 4.14 | ✅ | 29.99 | -16.00 | -1.50 | -0.01 / 0 | 0.00 | 28.10 |
-| ACE Music V1 Flash | 6307 | 4.10 | ✅ | 30.00 | -16.00 | -2.00 | -0.17 / 0 | 0.00 | 12.10 |
-| Stable Audio 3 Medium | 4101 | 4.10 | ✅ | 30.00 | -16.00 | -1.50 | 0.00 / 18 | 0.00 | 4.00 |
+| ACE-Step 1.5 XL Turbo | 4101 | 4.32 | 通过 | 30.00 | -16.00 | -8.00 | -3.03 / 0 | 0.00 | 8.20 |
+| MiniMax Music 3 | 5203 | 4.14 | 通过 | 29.99 | -16.00 | -1.50 | -0.01 / 0 | 0.00 | 28.10 |
+| ACE Music V1 Flash | 6307 | 4.10 | 通过 | 30.00 | -16.00 | -2.00 | -0.17 / 0 | 0.00 | 12.10 |
+| Stable Audio 3 Medium | 4101 | 4.10 | 通过 | 30.00 | -16.00 | -1.50 | 0.00 / 18 | 0.00 | 4.00 |
 
 <div class="audio-demo"><strong>ACE-Step 1.5 XL Turbo</strong> · seed 4101<br><audio controls preload="none" src="/assets/audio-demos/acestep/b06-4101.mp3"></audio></div>
 
@@ -513,10 +513,10 @@ Tomorrow's wide and bright and free
 
 | 模型 | 最佳 seed | 总分 | QC | 时长 (s) | 母带 LUFS | 真峰值 (dBTP) | raw 峰值 (dBFS) / 削波采样 | ASR 人声 (s) | 耗时 (s) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| ACE-Step 1.5 XL Turbo | 4101 | 4.76 | ✅ | 50.00 | -14.00 | -2.20 | 0.00 / 42 | 0.00 | 8.00 |
-| MiniMax Music 3 | 4101 | 4.58 | ✅ | 49.99 | -14.20 | -1.40 | -0.01 / 0 | 0.00 | 36.10 |
-| ACE Music V1 Flash | 5203 | 4.52 | ✅ | 50.00 | -13.90 | -1.50 | -1.25 / 0 | 0.00 | 16.10 |
-| Stable Audio 3 Medium | 6307 | 4.48 | ✅ | 49.97 | -13.70 | -1.30 | 0.00 / 31 | 0.00 | 4.00 |
+| ACE-Step 1.5 XL Turbo | 4101 | 4.76 | 通过 | 50.00 | -14.00 | -2.20 | 0.00 / 42 | 0.00 | 8.00 |
+| MiniMax Music 3 | 4101 | 4.58 | 通过 | 49.99 | -14.20 | -1.40 | -0.01 / 0 | 0.00 | 36.10 |
+| ACE Music V1 Flash | 5203 | 4.52 | 通过 | 50.00 | -13.90 | -1.50 | -1.25 / 0 | 0.00 | 16.10 |
+| Stable Audio 3 Medium | 6307 | 4.48 | 通过 | 49.97 | -13.70 | -1.30 | 0.00 / 31 | 0.00 | 4.00 |
 
 <div class="audio-demo"><strong>ACE-Step 1.5 XL Turbo</strong> · seed 4101<br><audio controls preload="none" src="/assets/audio-demos/acestep/b07-4101.mp3"></audio></div>
 
@@ -534,10 +534,10 @@ Tomorrow's wide and bright and free
 
 | 模型 | 最佳 seed | 总分 | QC | 时长 (s) | 母带 LUFS | 真峰值 (dBTP) | raw 峰值 (dBFS) / 削波采样 | ASR 人声 (s) | 耗时 (s) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| ACE-Step 1.5 XL Turbo | 5203 | 4.73 | ✅ | 60.00 | -16.10 | -1.50 | -4.37 / 0 | 0.00 | 8.00 |
-| MiniMax Music 3 | 5203 | 4.66 | ✅ | 59.99 | -15.80 | -2.80 | 0.00 / 3 | 0.00 | 56.20 |
-| ACE Music V1 Flash | 5203 | 4.66 | ✅ | 60.00 | -15.90 | -2.20 | -0.81 / 0 | 0.00 | 16.10 |
-| Stable Audio 3 Medium | 5203 | 4.66 | ✅ | 60.00 | -16.00 | -2.60 | -3.40 / 0 | 0.00 | 4.00 |
+| ACE-Step 1.5 XL Turbo | 5203 | 4.73 | 通过 | 60.00 | -16.10 | -1.50 | -4.37 / 0 | 0.00 | 8.00 |
+| MiniMax Music 3 | 5203 | 4.66 | 通过 | 59.99 | -15.80 | -2.80 | 0.00 / 3 | 0.00 | 56.20 |
+| ACE Music V1 Flash | 5203 | 4.66 | 通过 | 60.00 | -15.90 | -2.20 | -0.81 / 0 | 0.00 | 16.10 |
+| Stable Audio 3 Medium | 5203 | 4.66 | 通过 | 60.00 | -16.00 | -2.60 | -3.40 / 0 | 0.00 | 4.00 |
 
 <div class="audio-demo"><strong>ACE-Step 1.5 XL Turbo</strong> · seed 5203<br><audio controls preload="none" src="/assets/audio-demos/acestep/b08-5203.mp3"></audio></div>
 
@@ -555,10 +555,10 @@ Tomorrow's wide and bright and free
 
 | 模型 | 最佳 seed | 总分 | QC | 时长 (s) | 母带 LUFS | 真峰值 (dBTP) | raw 峰值 (dBFS) / 削波采样 | ASR 人声 (s) | 耗时 (s) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| ACE-Step 1.5 XL Turbo | 5203 | 4.79 | ✅ | 180.00 | -16.40 | -1.50 | 0.00 / 24927 | 0.00 | 20.20 |
-| MiniMax Music 3 | 5203 | 4.66 | ✅ | 179.99 | -15.70 | -1.50 | -0.08 / 0 | 0.00 | 128.40 |
-| ACE Music V1 Flash | 4101 | 4.61 | ✅ | 180.00 | -16.00 | -1.70 | -0.04 / 0 | 0.00 | 40.50 |
-| Stable Audio 3 Medium | 6307 | 4.61 | ✅ | 180.00 | -16.00 | -3.10 | -6.12 / 0 | 0.00 | 8.00 |
+| ACE-Step 1.5 XL Turbo | 5203 | 4.79 | 通过 | 180.00 | -16.40 | -1.50 | 0.00 / 24927 | 0.00 | 20.20 |
+| MiniMax Music 3 | 5203 | 4.66 | 通过 | 179.99 | -15.70 | -1.50 | -0.08 / 0 | 0.00 | 128.40 |
+| ACE Music V1 Flash | 4101 | 4.61 | 通过 | 180.00 | -16.00 | -1.70 | -0.04 / 0 | 0.00 | 40.50 |
+| Stable Audio 3 Medium | 6307 | 4.61 | 通过 | 180.00 | -16.00 | -3.10 | -6.12 / 0 | 0.00 | 8.00 |
 
 <div class="audio-demo"><strong>ACE-Step 1.5 XL Turbo</strong> · seed 5203<br><audio controls preload="none" src="/assets/audio-demos/acestep/b09-5203.mp3"></audio></div>
 
@@ -576,10 +576,10 @@ Tomorrow's wide and bright and free
 
 | 模型 | 最佳 seed | 总分 | QC | 时长 (s) | 母带 LUFS | 真峰值 (dBTP) | raw 峰值 (dBFS) / 削波采样 | ASR 人声 (s) | 耗时 (s) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| ACE-Step 1.5 XL Turbo | 4101 | 4.76 | ✅ | 40.00 | -16.00 | -3.10 | -5.61 / 0 | 0.00 | 8.00 |
-| MiniMax Music 3 | 4101 | 4.58 | ✅ | 40.00 | -16.10 | -1.50 | -2.65 / 0 | 0.00 | 36.10 |
-| ACE Music V1 Flash | 6307 | 4.48 | ✅ | 40.00 | -16.00 | -3.60 | 0.00 / 598 | 0.00 | 16.00 |
-| Stable Audio 3 Medium | 4101 | 4.46 | ✅ | 40.03 | -16.10 | -1.50 | -1.60 / 0 | 0.00 | 4.00 |
+| ACE-Step 1.5 XL Turbo | 4101 | 4.76 | 通过 | 40.00 | -16.00 | -3.10 | -5.61 / 0 | 0.00 | 8.00 |
+| MiniMax Music 3 | 4101 | 4.58 | 通过 | 40.00 | -16.10 | -1.50 | -2.65 / 0 | 0.00 | 36.10 |
+| ACE Music V1 Flash | 6307 | 4.48 | 通过 | 40.00 | -16.00 | -3.60 | 0.00 / 598 | 0.00 | 16.00 |
+| Stable Audio 3 Medium | 4101 | 4.46 | 通过 | 40.03 | -16.10 | -1.50 | -1.60 / 0 | 0.00 | 4.00 |
 
 <div class="audio-demo"><strong>ACE-Step 1.5 XL Turbo</strong> · seed 4101<br><audio controls preload="none" src="/assets/audio-demos/acestep/b10-4101.mp3"></audio></div>
 

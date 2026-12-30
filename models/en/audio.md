@@ -36,10 +36,10 @@ meta: ["Audio models & scoped comparison", "TVCN AI Desk", "Edited 2026-12-30"]
 
 | Model | Comparison scope | Licence | Run config | Mandatory credit / conditions | Public & free-pack boundary |
 | --- | --- | --- | --- | --- | --- |
-| **ACE-Step 1.5 XL Turbo** | Vocal ✅ / Instrumental ✅ | [MIT](https://github.com/ace-step/ACE-Step) | Vocal: 8 steps · euler/simple · CFG 1 · original lyrics + language=zh/en; instrumental: same params · lyrics slot [instrumental]; weights `acestep_v1.5_xl_turbo_bf16.safetensors` | Zero-condition: free commercial use, public samples and CC BY 4.0 free packs; no mandatory model credit (AI disclosure still required). | Global public use, commercial use, eligible for free packs |
-| **MiniMax Music 3** (display `MiniMax-Music3`) | Vocal ✅ / Instrumental ✅ | [MiniMax-Music3 Community License](https://huggingface.co/MiniMaxAI/MiniMax-Music3) | Vocal: 30 steps · euler/simple · CFG 1.7 · top_k 50 · original lyrics; instrumental: same params · empty lyrics; weights `minimax_music3_dit_int8_convrot.safetensors` | Annual revenue < US$20M; prominently display <strong>MiniMax-Music3</strong>; disclose AI generation; no online generation service (TVCN publishes static samples only). No geographic exclusion. | TVCN self-produced samples and comparison pages only; never in CC BY 4.0 free packs |
-| **ACE Music V1 Flash** (display `ACE Music`) | Vocal ✅ / Instrumental ✅ | [ACE Music v1 Flash Community License](https://huggingface.co/Comfy-Org/ACE-Music-V1-Flash) | Vocal: 15 steps · ab3/simple · CFG 1 · original lyrics; instrumental: same params · empty lyrics; weights `ace_music_v1_flash_int8_convrot.safetensors` | Trailing-12-month revenue < US$500K; display <strong>ACE Music</strong> linked to <a href="https://acemusic.ai" target="_blank" rel="noopener">https://acemusic.ai</a>; no generation-first online service/API/SDK; no training other models; no imitating real singers; no geographic exclusion. | TVCN self-produced samples and comparison pages only; never in CC BY 4.0 free packs |
-| **Stable Audio 3 Medium** (display `Powered by Stability AI`) | Vocal ❌ / Instrumental ✅ (4th model) | [Stability AI Community License + Gemma Terms](https://huggingface.co/stabilityai/stable-audio-3-medium) | 8 steps · lcm/simple · CFG 1 · negative bans vocals/singing/speech; instrumental only (not part of vocal comparison); weights `stable_audio_3_medium.safetensors` | Annual revenue < US$1M; commercial use requires Stability AI registration; prominently display <strong>Powered by Stability AI</strong> and disclose AI generation; T5Gemma text encoder subject to Gemma Terms; no geographic exclusion. | TVCN self-produced samples and comparison pages only; never in CC BY 4.0 free packs; instrumental only; 4th-model checkpoint is stable_audio_3_medium.safetensors (not Medium Base) |
+| **ACE-Step 1.5 XL Turbo** | Vocal: supported / Instrumental: supported | [MIT](https://github.com/ace-step/ACE-Step) | Vocal: 8 steps · euler/simple · CFG 1 · original lyrics + language=zh/en; instrumental: same params · lyrics slot [instrumental]; weights `acestep_v1.5_xl_turbo_bf16.safetensors` | Zero-condition: free commercial use, public samples and CC BY 4.0 free packs; no mandatory model credit (AI disclosure still required). | Global public use, commercial use, eligible for free packs |
+| **MiniMax Music 3** (display `MiniMax-Music3`) | Vocal: supported / Instrumental: supported | [MiniMax-Music3 Community License](https://huggingface.co/MiniMaxAI/MiniMax-Music3) | Vocal: 30 steps · euler/simple · CFG 1.7 · top_k 50 · original lyrics; instrumental: same params · empty lyrics; weights `minimax_music3_dit_int8_convrot.safetensors` | Annual revenue < US$20M; prominently display <strong>MiniMax-Music3</strong>; disclose AI generation; no online generation service (TVCN publishes static samples only). No geographic exclusion. | TVCN self-produced samples and comparison pages only; never in CC BY 4.0 free packs |
+| **ACE Music V1 Flash** (display `ACE Music`) | Vocal: supported / Instrumental: supported | [ACE Music v1 Flash Community License](https://huggingface.co/Comfy-Org/ACE-Music-V1-Flash) | Vocal: 15 steps · ab3/simple · CFG 1 · original lyrics; instrumental: same params · empty lyrics; weights `ace_music_v1_flash_int8_convrot.safetensors` | Trailing-12-month revenue < US$500K; display <strong>ACE Music</strong> linked to <a href="https://acemusic.ai" target="_blank" rel="noopener">https://acemusic.ai</a>; no generation-first online service/API/SDK; no training other models; no imitating real singers; no geographic exclusion. | TVCN self-produced samples and comparison pages only; never in CC BY 4.0 free packs |
+| **Stable Audio 3 Medium** (display `Powered by Stability AI`) | Vocal: not supported / Instrumental: supported (4th model) | [Stability AI Community License + Gemma Terms](https://huggingface.co/stabilityai/stable-audio-3-medium) | 8 steps · lcm/simple · CFG 1 · negative bans vocals/singing/speech; instrumental only (not part of vocal comparison); weights `stable_audio_3_medium.safetensors` | Annual revenue < US$1M; commercial use requires Stability AI registration; prominently display <strong>Powered by Stability AI</strong> and disclose AI generation; T5Gemma text encoder subject to Gemma Terms; no geographic exclusion. | TVCN self-produced samples and comparison pages only; never in CC BY 4.0 free packs; instrumental only; 4th-model checkpoint is stable_audio_3_medium.safetensors (not Medium Base) |
 
 ## I. Vocal songs — three-model comparison (P8: ① ACE-Step 1.5 XL Turbo / ② MiniMax Music 3 / ③ ACE Music V1 Flash)
 
@@ -47,9 +47,9 @@ meta: ["Audio models & scoped comparison", "TVCN AI Desk", "Edited 2026-12-30"]
 
 | Model | Licence | Avg score (0–5) | Avg task time (s) | ASR missed/anomalous | QC-passed tasks | Free packs |
 | --- | --- | --- | --- | --- | --- | --- |
-| ACE-Step 1.5 XL Turbo | MIT | 4.47 | 9.50 | 4 | 20/24 | ✅ Eligible |
-| MiniMax Music 3 | MiniMax-Music3 Community License | 4.53 | 55.00 | 0 | 24/24 | ❌ Not allowed |
-| ACE Music V1 Flash | ACE Music v1 Flash Community License | 4.45 | 17.10 | 1 | 23/24 | ❌ Not allowed |
+| ACE-Step 1.5 XL Turbo | MIT | 4.47 | 9.50 | 4 | 20/24 | Eligible |
+| MiniMax Music 3 | MiniMax-Music3 Community License | 4.53 | 55.00 | 0 | 24/24 | Not allowed |
+| ACE Music V1 Flash | ACE Music v1 Flash Community License | 4.45 | 17.10 | 1 | 23/24 | Not allowed |
 
 - **ACE-Step 1.5 XL Turbo**: Zero-condition default: all 8 vocal briefs are free-pack eligible; 8/8 pass QC, 4 ASR misses; top for V03. MIT with no mandatory model credit — the only source for free-pack vocal assets.
 - **MiniMax Music 3**: Conditional candidate: 8/8 pass QC, 0 ASR misses; top for V01, V02, V04, V05, V06, V07. TVCN self-produced samples/comparison only; check revenue threshold and credit before commercial use; never in free packs.
@@ -80,9 +80,9 @@ meta: ["Audio models & scoped comparison", "TVCN AI Desk", "Edited 2026-12-30"]
 
 | Model | Best seed | Score | QC | Dur (s) | Master LUFS | True peak (dBTP) | ASR vocals (s) | Lyric recall | Vocal perf | Time (s) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| ACE-Step 1.5 XL Turbo | 6307 | 4.56 | ✅ | 60.00 | -14.00 | -2.20 | 23.41 | 30% (17/57) | 3.34 | 8.00 |
-| MiniMax Music 3 | 6307 | 4.58 | ✅ | 59.99 | -14.30 | -1.40 | 51.91 | 77% (44/57) | 4.50 | 56.50 |
-| ACE Music V1 Flash | 5203 | 4.54 | ✅ | 60.00 | -14.10 | -1.50 | 49.79 | 58% (33/57) | 4.25 | 16.00 |
+| ACE-Step 1.5 XL Turbo | 6307 | 4.56 | Pass | 60.00 | -14.00 | -2.20 | 23.41 | 30% (17/57) | 3.34 | 8.00 |
+| MiniMax Music 3 | 6307 | 4.58 | Pass | 59.99 | -14.30 | -1.40 | 51.91 | 77% (44/57) | 4.50 | 56.50 |
+| ACE Music V1 Flash | 5203 | 4.54 | Pass | 60.00 | -14.10 | -1.50 | 49.79 | 58% (33/57) | 4.25 | 16.00 |
 
 <div class="audio-demo"><strong>ACE-Step 1.5 XL Turbo</strong> · seed 6307<br><audio controls preload="none" src="/assets/audio-demos/acestep/v01-6307.mp3"></audio></div>
 
@@ -100,9 +100,9 @@ meta: ["Audio models & scoped comparison", "TVCN AI Desk", "Edited 2026-12-30"]
 
 | Model | Best seed | Score | QC | Dur (s) | Master LUFS | True peak (dBTP) | ASR vocals (s) | Lyric recall | Vocal perf | Time (s) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| ACE-Step 1.5 XL Turbo | 4101 | 4.47 | ✅ | 75.00 | -13.90 | -1.50 | 61.44 | 18% (16/89) | 3.33 | 8.00 |
-| MiniMax Music 3 | 6307 | 4.54 | ✅ | 74.99 | -13.90 | -1.40 | 70.77 | 75% (67/89) | 4.48 | 72.20 |
-| ACE Music V1 Flash | 5203 | 4.53 | ✅ | 75.00 | -13.90 | -1.60 | 74.58 | 70% (62/89) | 4.41 | 20.10 |
+| ACE-Step 1.5 XL Turbo | 4101 | 4.47 | Pass | 75.00 | -13.90 | -1.50 | 61.44 | 18% (16/89) | 3.33 | 8.00 |
+| MiniMax Music 3 | 6307 | 4.54 | Pass | 74.99 | -13.90 | -1.40 | 70.77 | 75% (67/89) | 4.48 | 72.20 |
+| ACE Music V1 Flash | 5203 | 4.53 | Pass | 75.00 | -13.90 | -1.60 | 74.58 | 70% (62/89) | 4.41 | 20.10 |
 
 <div class="audio-demo"><strong>ACE-Step 1.5 XL Turbo</strong> · seed 4101<br><audio controls preload="none" src="/assets/audio-demos/acestep/v02-4101.mp3"></audio></div>
 
@@ -120,9 +120,9 @@ meta: ["Audio models & scoped comparison", "TVCN AI Desk", "Edited 2026-12-30"]
 
 | Model | Best seed | Score | QC | Dur (s) | Master LUFS | True peak (dBTP) | ASR vocals (s) | Lyric recall | Vocal perf | Time (s) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| ACE-Step 1.5 XL Turbo | 5203 | 4.65 | ✅ | 75.00 | -13.80 | -1.50 | 27.16 | 33% (30/91) | 3.28 | 12.00 |
-| MiniMax Music 3 | 6307 | 4.51 | ✅ | 74.99 | -14.00 | -1.40 | 47.99 | 39% (35/91) | 4.00 | 72.20 |
-| ACE Music V1 Flash | 6307 | 4.51 | ✅ | 75.00 | -13.90 | -1.50 | 41.82 | 34% (31/91) | 3.94 | 20.10 |
+| ACE-Step 1.5 XL Turbo | 5203 | 4.65 | Pass | 75.00 | -13.80 | -1.50 | 27.16 | 33% (30/91) | 3.28 | 12.00 |
+| MiniMax Music 3 | 6307 | 4.51 | Pass | 74.99 | -14.00 | -1.40 | 47.99 | 39% (35/91) | 4.00 | 72.20 |
+| ACE Music V1 Flash | 6307 | 4.51 | Pass | 75.00 | -13.90 | -1.50 | 41.82 | 34% (31/91) | 3.94 | 20.10 |
 
 <div class="audio-demo"><strong>ACE-Step 1.5 XL Turbo</strong> · seed 5203<br><audio controls preload="none" src="/assets/audio-demos/acestep/v03-5203.mp3"></audio></div>
 
@@ -140,9 +140,9 @@ meta: ["Audio models & scoped comparison", "TVCN AI Desk", "Edited 2026-12-30"]
 
 | Model | Best seed | Score | QC | Dur (s) | Master LUFS | True peak (dBTP) | ASR vocals (s) | Lyric recall | Vocal perf | Time (s) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| ACE-Step 1.5 XL Turbo | 6307 | 4.54 | ✅ | 60.00 | -13.90 | -2.80 | 17.52 | 25% (19/76) | 2.73 | 8.00 |
-| MiniMax Music 3 | 4101 | 4.56 | ✅ | 59.99 | -13.90 | -1.50 | 44.30 | 67% (51/76) | 4.37 | 52.20 |
-| ACE Music V1 Flash | 5203 | 4.22 | ✅ | 60.00 | -14.00 | -1.50 | 25.63 | 12% (9/76) | 2.83 | 16.10 |
+| ACE-Step 1.5 XL Turbo | 6307 | 4.54 | Pass | 60.00 | -13.90 | -2.80 | 17.52 | 25% (19/76) | 2.73 | 8.00 |
+| MiniMax Music 3 | 4101 | 4.56 | Pass | 59.99 | -13.90 | -1.50 | 44.30 | 67% (51/76) | 4.37 | 52.20 |
+| ACE Music V1 Flash | 5203 | 4.22 | Pass | 60.00 | -14.00 | -1.50 | 25.63 | 12% (9/76) | 2.83 | 16.10 |
 
 <div class="audio-demo"><strong>ACE-Step 1.5 XL Turbo</strong> · seed 6307<br><audio controls preload="none" src="/assets/audio-demos/acestep/v04-6307.mp3"></audio></div>
 
@@ -160,9 +160,9 @@ meta: ["Audio models & scoped comparison", "TVCN AI Desk", "Edited 2026-12-30"]
 
 | Model | Best seed | Score | QC | Dur (s) | Master LUFS | True peak (dBTP) | ASR vocals (s) | Lyric recall | Vocal perf | Time (s) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| ACE-Step 1.5 XL Turbo | 5203 | 4.40 | ✅ | 60.00 | -14.00 | -2.00 | 14.48 | 24% (9/38) | 2.54 | 8.00 |
-| MiniMax Music 3 | 4101 | 4.50 | ✅ | 59.99 | -14.00 | -1.30 | 38.01 | 29% (11/38) | 3.88 | 48.10 |
-| ACE Music V1 Flash | 4101 | 4.41 | ✅ | 60.00 | -14.00 | -1.50 | 35.12 | 40% (15/38) | 4.01 | 16.00 |
+| ACE-Step 1.5 XL Turbo | 5203 | 4.40 | Pass | 60.00 | -14.00 | -2.00 | 14.48 | 24% (9/38) | 2.54 | 8.00 |
+| MiniMax Music 3 | 4101 | 4.50 | Pass | 59.99 | -14.00 | -1.30 | 38.01 | 29% (11/38) | 3.88 | 48.10 |
+| ACE Music V1 Flash | 4101 | 4.41 | Pass | 60.00 | -14.00 | -1.50 | 35.12 | 40% (15/38) | 4.01 | 16.00 |
 
 <div class="audio-demo"><strong>ACE-Step 1.5 XL Turbo</strong> · seed 5203<br><audio controls preload="none" src="/assets/audio-demos/acestep/v05-5203.mp3"></audio></div>
 
@@ -180,9 +180,9 @@ meta: ["Audio models & scoped comparison", "TVCN AI Desk", "Edited 2026-12-30"]
 
 | Model | Best seed | Score | QC | Dur (s) | Master LUFS | True peak (dBTP) | ASR vocals (s) | Lyric recall | Vocal perf | Time (s) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| ACE-Step 1.5 XL Turbo | 5203 | 4.40 | ✅ | 30.00 | -14.00 | -1.50 | 8.64 | 0% (0/38) | 2.19 | 4.00 |
-| MiniMax Music 3 | 5203 | 4.48 | ✅ | 29.99 | -13.80 | -1.50 | 23.32 | 53% (20/38) | 3.78 | 28.10 |
-| ACE Music V1 Flash | 6307 | 4.46 | ✅ | 30.00 | -14.00 | -1.50 | 18.91 | 29% (11/38) | 3.88 | 12.10 |
+| ACE-Step 1.5 XL Turbo | 5203 | 4.40 | Pass | 30.00 | -14.00 | -1.50 | 8.64 | 0% (0/38) | 2.19 | 4.00 |
+| MiniMax Music 3 | 5203 | 4.48 | Pass | 29.99 | -13.80 | -1.50 | 23.32 | 53% (20/38) | 3.78 | 28.10 |
+| ACE Music V1 Flash | 6307 | 4.46 | Pass | 30.00 | -14.00 | -1.50 | 18.91 | 29% (11/38) | 3.88 | 12.10 |
 
 <div class="audio-demo"><strong>ACE-Step 1.5 XL Turbo</strong> · seed 5203<br><audio controls preload="none" src="/assets/audio-demos/acestep/v06-5203.mp3"></audio></div>
 
@@ -200,9 +200,9 @@ meta: ["Audio models & scoped comparison", "TVCN AI Desk", "Edited 2026-12-30"]
 
 | Model | Best seed | Score | QC | Dur (s) | Master LUFS | True peak (dBTP) | ASR vocals (s) | Lyric recall | Vocal perf | Time (s) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| ACE-Step 1.5 XL Turbo | 4101 | 4.26 | ✅ | 30.00 | -13.80 | -3.20 | 1.22 | 1% (1/48) | 1.36 | 16.10 |
-| MiniMax Music 3 | 6307 | 4.54 | ✅ | 29.99 | -14.00 | -1.50 | 19.77 | 53% (29/48) | 4.19 | 24.10 |
-| ACE Music V1 Flash | 6307 | 4.42 | ✅ | 30.00 | -14.00 | -1.50 | 17.43 | 34% (26/48) | 3.54 | 12.10 |
+| ACE-Step 1.5 XL Turbo | 4101 | 4.26 | Pass | 30.00 | -13.80 | -3.20 | 1.22 | 1% (1/48) | 1.36 | 16.10 |
+| MiniMax Music 3 | 6307 | 4.54 | Pass | 29.99 | -14.00 | -1.50 | 19.77 | 53% (29/48) | 4.19 | 24.10 |
+| ACE Music V1 Flash | 6307 | 4.42 | Pass | 30.00 | -14.00 | -1.50 | 17.43 | 34% (26/48) | 3.54 | 12.10 |
 
 <div class="audio-demo"><strong>ACE-Step 1.5 XL Turbo</strong> · seed 4101<br><audio controls preload="none" src="/assets/audio-demos/acestep/v07-4101.mp3"></audio></div>
 
@@ -220,9 +220,9 @@ meta: ["Audio models & scoped comparison", "TVCN AI Desk", "Edited 2026-12-30"]
 
 | Model | Best seed | Score | QC | Dur (s) | Master LUFS | True peak (dBTP) | ASR vocals (s) | Lyric recall | Vocal perf | Time (s) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| ACE-Step 1.5 XL Turbo | 6307 | 4.49 | ✅ | 75.00 | -14.10 | -1.50 | 42.75 | 12% (10/85) | 3.25 | 12.10 |
-| MiniMax Music 3 | 6307 | 4.49 | ✅ | 74.99 | -13.90 | -1.50 | 73.75 | 48% (41/85) | 4.13 | 72.20 |
-| ACE Music V1 Flash | 6307 | 4.50 | ✅ | 75.00 | -13.80 | -1.50 | 68.58 | 56% (48/85) | 4.23 | 20.00 |
+| ACE-Step 1.5 XL Turbo | 6307 | 4.49 | Pass | 75.00 | -14.10 | -1.50 | 42.75 | 12% (10/85) | 3.25 | 12.10 |
+| MiniMax Music 3 | 6307 | 4.49 | Pass | 74.99 | -13.90 | -1.50 | 73.75 | 48% (41/85) | 4.13 | 72.20 |
+| ACE Music V1 Flash | 6307 | 4.50 | Pass | 75.00 | -13.80 | -1.50 | 68.58 | 56% (48/85) | 4.23 | 20.00 |
 
 <div class="audio-demo"><strong>ACE-Step 1.5 XL Turbo</strong> · seed 6307<br><audio controls preload="none" src="/assets/audio-demos/acestep/v08-6307.mp3"></audio></div>
 
@@ -238,10 +238,10 @@ meta: ["Audio models & scoped comparison", "TVCN AI Desk", "Edited 2026-12-30"]
 
 | Model | Licence | Avg score (0–5) | Avg task time (s) | ASR speech-flagged tasks | QC-passed tasks | Free packs |
 | --- | --- | --- | --- | --- | --- | --- |
-| ACE-Step 1.5 XL Turbo | MIT | 4.74 | 8.70 | 0 | 30/30 | ✅ Eligible |
-| MiniMax Music 3 (display `MiniMax-Music3`) | MiniMax-Music3 Community License | 4.48 | 43.10 | 9 | 21/30 | ❌ Not allowed |
-| ACE Music V1 Flash (display `ACE Music`) | ACE Music v1 Flash Community License | 4.51 | 17.80 | 0 | 30/30 | ❌ Not allowed |
-| Stable Audio 3 Medium (display `Powered by Stability AI`) | Stability AI Community License + Gemma Terms | 4.50 | 4.70 | 0 | 30/30 | ❌ Not allowed |
+| ACE-Step 1.5 XL Turbo | MIT | 4.74 | 8.70 | 0 | 30/30 | Eligible |
+| MiniMax Music 3 (display `MiniMax-Music3`) | MiniMax-Music3 Community License | 4.48 | 43.10 | 9 | 21/30 | Not allowed |
+| ACE Music V1 Flash (display `ACE Music`) | ACE Music v1 Flash Community License | 4.51 | 17.80 | 0 | 30/30 | Not allowed |
+| Stable Audio 3 Medium (display `Powered by Stability AI`) | Stability AI Community License + Gemma Terms | 4.50 | 4.70 | 0 | 30/30 | Not allowed |
 
 - **ACE-Step 1.5 XL Turbo**: Zero-condition default: all 10 instrumental briefs are free-pack eligible; 10/10 pass QC, 0 ASR speech flags. The baseline and the only source for CC BY 4.0 free BGM.
 - **MiniMax Music 3**: Conditional candidate: 9/10 pass QC, 9 ASR speech flags; top for no first place. TVCN self-produced samples only: check revenue threshold and credit before commercial use; never in free packs.
@@ -273,10 +273,10 @@ meta: ["Audio models & scoped comparison", "TVCN AI Desk", "Edited 2026-12-30"]
 
 | Model | Best seed | Score | QC | Dur (s) | Master LUFS | True peak (dBTP) | Raw peak (dBFS) / clipped samples | ASR speech (s) | Time (s) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| ACE-Step 1.5 XL Turbo | 4101 | 4.80 | ✅ | 12.00 | -14.00 | -2.30 | 0.00 / 222 | 0.00 | 8.10 |
-| MiniMax Music 3 | 4101 | 4.58 | ✅ | 11.99 | -14.30 | -1.80 | 0.00 / 8 | 0.00 | 16.10 |
-| ACE Music V1 Flash | 5203 | 4.52 | ✅ | 12.00 | -13.80 | -1.50 | 0.00 / 2 | 0.00 | 8.00 |
-| Stable Audio 3 Medium | 4101 | 4.58 | ✅ | 11.98 | -14.00 | -2.00 | -0.03 / 0 | 0.00 | 8.10 |
+| ACE-Step 1.5 XL Turbo | 4101 | 4.80 | Pass | 12.00 | -14.00 | -2.30 | 0.00 / 222 | 0.00 | 8.10 |
+| MiniMax Music 3 | 4101 | 4.58 | Pass | 11.99 | -14.30 | -1.80 | 0.00 / 8 | 0.00 | 16.10 |
+| ACE Music V1 Flash | 5203 | 4.52 | Pass | 12.00 | -13.80 | -1.50 | 0.00 / 2 | 0.00 | 8.00 |
+| Stable Audio 3 Medium | 4101 | 4.58 | Pass | 11.98 | -14.00 | -2.00 | -0.03 / 0 | 0.00 | 8.10 |
 
 <div class="audio-demo"><strong>ACE-Step 1.5 XL Turbo</strong> · seed 4101<br><audio controls preload="none" src="/assets/audio-demos/acestep/b01-4101.mp3"></audio></div>
 
@@ -294,10 +294,10 @@ meta: ["Audio models & scoped comparison", "TVCN AI Desk", "Edited 2026-12-30"]
 
 | Model | Best seed | Score | QC | Dur (s) | Master LUFS | True peak (dBTP) | Raw peak (dBFS) / clipped samples | ASR speech (s) | Time (s) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| ACE-Step 1.5 XL Turbo | 4101 | 4.74 | ✅ | 20.00 | -14.20 | -1.50 | 0.00 / 55 | 0.00 | 4.00 |
-| MiniMax Music 3 | 4101 | 4.52 | ✅ | 19.99 | -13.80 | -1.40 | 0.00 / 2 | 0.00 | 20.10 |
-| ACE Music V1 Flash | 4101 | 4.48 | ✅ | 20.00 | -14.00 | -1.50 | 0.00 / 94 | 0.00 | 12.00 |
-| Stable Audio 3 Medium | 4101 | 4.52 | ✅ | 19.97 | -14.30 | -1.50 | 0.00 / 39 | 0.00 | 4.00 |
+| ACE-Step 1.5 XL Turbo | 4101 | 4.74 | Pass | 20.00 | -14.20 | -1.50 | 0.00 / 55 | 0.00 | 4.00 |
+| MiniMax Music 3 | 4101 | 4.52 | Pass | 19.99 | -13.80 | -1.40 | 0.00 / 2 | 0.00 | 20.10 |
+| ACE Music V1 Flash | 4101 | 4.48 | Pass | 20.00 | -14.00 | -1.50 | 0.00 / 94 | 0.00 | 12.00 |
+| Stable Audio 3 Medium | 4101 | 4.52 | Pass | 19.97 | -14.30 | -1.50 | 0.00 / 39 | 0.00 | 4.00 |
 
 <div class="audio-demo"><strong>ACE-Step 1.5 XL Turbo</strong> · seed 4101<br><audio controls preload="none" src="/assets/audio-demos/acestep/b02-4101.mp3"></audio></div>
 
@@ -315,10 +315,10 @@ meta: ["Audio models & scoped comparison", "TVCN AI Desk", "Edited 2026-12-30"]
 
 | Model | Best seed | Score | QC | Dur (s) | Master LUFS | True peak (dBTP) | Raw peak (dBFS) / clipped samples | ASR speech (s) | Time (s) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| ACE-Step 1.5 XL Turbo | 4101 | 4.83 | ✅ | 75.00 | -15.90 | -3.60 | 0.00 / 5 | 0.00 | 8.00 |
-| MiniMax Music 3 | 5203 | 4.66 | ✅ | 74.99 | -16.10 | -1.50 | -0.36 / 0 | 4.80 | 60.10 |
-| ACE Music V1 Flash | 4101 | 4.53 | ✅ | 75.00 | -16.00 | -1.50 | -5.95 / 0 | 0.00 | 20.60 |
-| Stable Audio 3 Medium | 4101 | 4.51 | ✅ | 74.95 | -16.00 | -3.00 | -0.67 / 0 | 0.00 | 4.00 |
+| ACE-Step 1.5 XL Turbo | 4101 | 4.83 | Pass | 75.00 | -15.90 | -3.60 | 0.00 / 5 | 0.00 | 8.00 |
+| MiniMax Music 3 | 5203 | 4.66 | Pass | 74.99 | -16.10 | -1.50 | -0.36 / 0 | 4.80 | 60.10 |
+| ACE Music V1 Flash | 4101 | 4.53 | Pass | 75.00 | -16.00 | -1.50 | -5.95 / 0 | 0.00 | 20.60 |
+| Stable Audio 3 Medium | 4101 | 4.51 | Pass | 74.95 | -16.00 | -3.00 | -0.67 / 0 | 0.00 | 4.00 |
 
 <div class="audio-demo"><strong>ACE-Step 1.5 XL Turbo</strong> · seed 4101<br><audio controls preload="none" src="/assets/audio-demos/acestep/b03-4101.mp3"></audio></div>
 
@@ -336,10 +336,10 @@ meta: ["Audio models & scoped comparison", "TVCN AI Desk", "Edited 2026-12-30"]
 
 | Model | Best seed | Score | QC | Dur (s) | Master LUFS | True peak (dBTP) | Raw peak (dBFS) / clipped samples | ASR speech (s) | Time (s) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| ACE-Step 1.5 XL Turbo | 5203 | 4.80 | ✅ | 30.00 | -14.00 | -2.70 | 0.00 / 32 | 0.00 | 4.00 |
-| MiniMax Music 3 | 4101 | 4.58 | ✅ | 29.99 | -14.50 | -1.40 | 0.00 / 1 | 0.00 | 20.50 |
-| ACE Music V1 Flash | 6307 | 4.58 | ✅ | 30.00 | -13.80 | -1.40 | 0.00 / 17 | 0.00 | 12.10 |
-| Stable Audio 3 Medium | 5203 | 4.48 | ✅ | 30.00 | -14.10 | -1.40 | -2.23 / 0 | 0.00 | 4.00 |
+| ACE-Step 1.5 XL Turbo | 5203 | 4.80 | Pass | 30.00 | -14.00 | -2.70 | 0.00 / 32 | 0.00 | 4.00 |
+| MiniMax Music 3 | 4101 | 4.58 | Pass | 29.99 | -14.50 | -1.40 | 0.00 / 1 | 0.00 | 20.50 |
+| ACE Music V1 Flash | 6307 | 4.58 | Pass | 30.00 | -13.80 | -1.40 | 0.00 / 17 | 0.00 | 12.10 |
+| Stable Audio 3 Medium | 5203 | 4.48 | Pass | 30.00 | -14.10 | -1.40 | -2.23 / 0 | 0.00 | 4.00 |
 
 <div class="audio-demo"><strong>ACE-Step 1.5 XL Turbo</strong> · seed 5203<br><audio controls preload="none" src="/assets/audio-demos/acestep/b04-5203.mp3"></audio></div>
 
@@ -357,10 +357,10 @@ meta: ["Audio models & scoped comparison", "TVCN AI Desk", "Edited 2026-12-30"]
 
 | Model | Best seed | Score | QC | Dur (s) | Master LUFS | True peak (dBTP) | Raw peak (dBFS) / clipped samples | ASR speech (s) | Time (s) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| ACE-Step 1.5 XL Turbo | 4101 | 4.83 | ✅ | 90.00 | -15.90 | -1.50 | -0.09 / 0 | 0.00 | 12.10 |
-| MiniMax Music 3 | 5203 | 3.84 | ❌ | 89.99 | -16.00 | -1.50 | -0.46 / 0 | 12.34 | 52.10 |
-| ACE Music V1 Flash | 5203 | 4.66 | ✅ | 90.00 | -16.00 | -2.10 | 0.00 / 34 | 0.00 | 24.10 |
-| Stable Audio 3 Medium | 5203 | 4.61 | ✅ | 90.00 | -15.70 | -1.50 | -0.42 / 0 | 0.00 | 4.00 |
+| ACE-Step 1.5 XL Turbo | 4101 | 4.83 | Pass | 90.00 | -15.90 | -1.50 | -0.09 / 0 | 0.00 | 12.10 |
+| MiniMax Music 3 | 5203 | 3.84 | Fail | 89.99 | -16.00 | -1.50 | -0.46 / 0 | 12.34 | 52.10 |
+| ACE Music V1 Flash | 5203 | 4.66 | Pass | 90.00 | -16.00 | -2.10 | 0.00 / 34 | 0.00 | 24.10 |
+| Stable Audio 3 Medium | 5203 | 4.61 | Pass | 90.00 | -15.70 | -1.50 | -0.42 / 0 | 0.00 | 4.00 |
 
 <div class="audio-demo"><strong>ACE-Step 1.5 XL Turbo</strong> · seed 4101<br><audio controls preload="none" src="/assets/audio-demos/acestep/b05-4101.mp3"></audio></div>
 
@@ -380,10 +380,10 @@ meta: ["Audio models & scoped comparison", "TVCN AI Desk", "Edited 2026-12-30"]
 
 | Model | Best seed | Score | QC | Dur (s) | Master LUFS | True peak (dBTP) | Raw peak (dBFS) / clipped samples | ASR speech (s) | Time (s) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| ACE-Step 1.5 XL Turbo | 4101 | 4.32 | ✅ | 30.00 | -16.00 | -8.00 | -3.03 / 0 | 0.00 | 8.20 |
-| MiniMax Music 3 | 5203 | 4.14 | ✅ | 29.99 | -16.00 | -1.50 | -0.01 / 0 | 0.00 | 28.10 |
-| ACE Music V1 Flash | 6307 | 4.10 | ✅ | 30.00 | -16.00 | -2.00 | -0.17 / 0 | 0.00 | 12.10 |
-| Stable Audio 3 Medium | 4101 | 4.10 | ✅ | 30.00 | -16.00 | -1.50 | 0.00 / 18 | 0.00 | 4.00 |
+| ACE-Step 1.5 XL Turbo | 4101 | 4.32 | Pass | 30.00 | -16.00 | -8.00 | -3.03 / 0 | 0.00 | 8.20 |
+| MiniMax Music 3 | 5203 | 4.14 | Pass | 29.99 | -16.00 | -1.50 | -0.01 / 0 | 0.00 | 28.10 |
+| ACE Music V1 Flash | 6307 | 4.10 | Pass | 30.00 | -16.00 | -2.00 | -0.17 / 0 | 0.00 | 12.10 |
+| Stable Audio 3 Medium | 4101 | 4.10 | Pass | 30.00 | -16.00 | -1.50 | 0.00 / 18 | 0.00 | 4.00 |
 
 <div class="audio-demo"><strong>ACE-Step 1.5 XL Turbo</strong> · seed 4101<br><audio controls preload="none" src="/assets/audio-demos/acestep/b06-4101.mp3"></audio></div>
 
@@ -401,10 +401,10 @@ meta: ["Audio models & scoped comparison", "TVCN AI Desk", "Edited 2026-12-30"]
 
 | Model | Best seed | Score | QC | Dur (s) | Master LUFS | True peak (dBTP) | Raw peak (dBFS) / clipped samples | ASR speech (s) | Time (s) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| ACE-Step 1.5 XL Turbo | 4101 | 4.76 | ✅ | 50.00 | -14.00 | -2.20 | 0.00 / 42 | 0.00 | 8.00 |
-| MiniMax Music 3 | 4101 | 4.58 | ✅ | 49.99 | -14.20 | -1.40 | -0.01 / 0 | 0.00 | 36.10 |
-| ACE Music V1 Flash | 5203 | 4.52 | ✅ | 50.00 | -13.90 | -1.50 | -1.25 / 0 | 0.00 | 16.10 |
-| Stable Audio 3 Medium | 6307 | 4.48 | ✅ | 49.97 | -13.70 | -1.30 | 0.00 / 31 | 0.00 | 4.00 |
+| ACE-Step 1.5 XL Turbo | 4101 | 4.76 | Pass | 50.00 | -14.00 | -2.20 | 0.00 / 42 | 0.00 | 8.00 |
+| MiniMax Music 3 | 4101 | 4.58 | Pass | 49.99 | -14.20 | -1.40 | -0.01 / 0 | 0.00 | 36.10 |
+| ACE Music V1 Flash | 5203 | 4.52 | Pass | 50.00 | -13.90 | -1.50 | -1.25 / 0 | 0.00 | 16.10 |
+| Stable Audio 3 Medium | 6307 | 4.48 | Pass | 49.97 | -13.70 | -1.30 | 0.00 / 31 | 0.00 | 4.00 |
 
 <div class="audio-demo"><strong>ACE-Step 1.5 XL Turbo</strong> · seed 4101<br><audio controls preload="none" src="/assets/audio-demos/acestep/b07-4101.mp3"></audio></div>
 
@@ -422,10 +422,10 @@ meta: ["Audio models & scoped comparison", "TVCN AI Desk", "Edited 2026-12-30"]
 
 | Model | Best seed | Score | QC | Dur (s) | Master LUFS | True peak (dBTP) | Raw peak (dBFS) / clipped samples | ASR speech (s) | Time (s) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| ACE-Step 1.5 XL Turbo | 5203 | 4.73 | ✅ | 60.00 | -16.10 | -1.50 | -4.37 / 0 | 0.00 | 8.00 |
-| MiniMax Music 3 | 5203 | 4.66 | ✅ | 59.99 | -15.80 | -2.80 | 0.00 / 3 | 0.00 | 56.20 |
-| ACE Music V1 Flash | 5203 | 4.66 | ✅ | 60.00 | -15.90 | -2.20 | -0.81 / 0 | 0.00 | 16.10 |
-| Stable Audio 3 Medium | 5203 | 4.66 | ✅ | 60.00 | -16.00 | -2.60 | -3.40 / 0 | 0.00 | 4.00 |
+| ACE-Step 1.5 XL Turbo | 5203 | 4.73 | Pass | 60.00 | -16.10 | -1.50 | -4.37 / 0 | 0.00 | 8.00 |
+| MiniMax Music 3 | 5203 | 4.66 | Pass | 59.99 | -15.80 | -2.80 | 0.00 / 3 | 0.00 | 56.20 |
+| ACE Music V1 Flash | 5203 | 4.66 | Pass | 60.00 | -15.90 | -2.20 | -0.81 / 0 | 0.00 | 16.10 |
+| Stable Audio 3 Medium | 5203 | 4.66 | Pass | 60.00 | -16.00 | -2.60 | -3.40 / 0 | 0.00 | 4.00 |
 
 <div class="audio-demo"><strong>ACE-Step 1.5 XL Turbo</strong> · seed 5203<br><audio controls preload="none" src="/assets/audio-demos/acestep/b08-5203.mp3"></audio></div>
 
@@ -443,10 +443,10 @@ meta: ["Audio models & scoped comparison", "TVCN AI Desk", "Edited 2026-12-30"]
 
 | Model | Best seed | Score | QC | Dur (s) | Master LUFS | True peak (dBTP) | Raw peak (dBFS) / clipped samples | ASR speech (s) | Time (s) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| ACE-Step 1.5 XL Turbo | 5203 | 4.79 | ✅ | 180.00 | -16.40 | -1.50 | 0.00 / 24927 | 0.00 | 20.20 |
-| MiniMax Music 3 | 5203 | 4.66 | ✅ | 179.99 | -15.70 | -1.50 | -0.08 / 0 | 0.00 | 128.40 |
-| ACE Music V1 Flash | 4101 | 4.61 | ✅ | 180.00 | -16.00 | -1.70 | -0.04 / 0 | 0.00 | 40.50 |
-| Stable Audio 3 Medium | 6307 | 4.61 | ✅ | 180.00 | -16.00 | -3.10 | -6.12 / 0 | 0.00 | 8.00 |
+| ACE-Step 1.5 XL Turbo | 5203 | 4.79 | Pass | 180.00 | -16.40 | -1.50 | 0.00 / 24927 | 0.00 | 20.20 |
+| MiniMax Music 3 | 5203 | 4.66 | Pass | 179.99 | -15.70 | -1.50 | -0.08 / 0 | 0.00 | 128.40 |
+| ACE Music V1 Flash | 4101 | 4.61 | Pass | 180.00 | -16.00 | -1.70 | -0.04 / 0 | 0.00 | 40.50 |
+| Stable Audio 3 Medium | 6307 | 4.61 | Pass | 180.00 | -16.00 | -3.10 | -6.12 / 0 | 0.00 | 8.00 |
 
 <div class="audio-demo"><strong>ACE-Step 1.5 XL Turbo</strong> · seed 5203<br><audio controls preload="none" src="/assets/audio-demos/acestep/b09-5203.mp3"></audio></div>
 
@@ -464,10 +464,10 @@ meta: ["Audio models & scoped comparison", "TVCN AI Desk", "Edited 2026-12-30"]
 
 | Model | Best seed | Score | QC | Dur (s) | Master LUFS | True peak (dBTP) | Raw peak (dBFS) / clipped samples | ASR speech (s) | Time (s) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| ACE-Step 1.5 XL Turbo | 4101 | 4.76 | ✅ | 40.00 | -16.00 | -3.10 | -5.61 / 0 | 0.00 | 8.00 |
-| MiniMax Music 3 | 4101 | 4.58 | ✅ | 40.00 | -16.10 | -1.50 | -2.65 / 0 | 0.00 | 36.10 |
-| ACE Music V1 Flash | 6307 | 4.48 | ✅ | 40.00 | -16.00 | -3.60 | 0.00 / 598 | 0.00 | 16.00 |
-| Stable Audio 3 Medium | 4101 | 4.46 | ✅ | 40.03 | -16.10 | -1.50 | -1.60 / 0 | 0.00 | 4.00 |
+| ACE-Step 1.5 XL Turbo | 4101 | 4.76 | Pass | 40.00 | -16.00 | -3.10 | -5.61 / 0 | 0.00 | 8.00 |
+| MiniMax Music 3 | 4101 | 4.58 | Pass | 40.00 | -16.10 | -1.50 | -2.65 / 0 | 0.00 | 36.10 |
+| ACE Music V1 Flash | 6307 | 4.48 | Pass | 40.00 | -16.00 | -3.60 | 0.00 / 598 | 0.00 | 16.00 |
+| Stable Audio 3 Medium | 4101 | 4.46 | Pass | 40.03 | -16.10 | -1.50 | -1.60 / 0 | 0.00 | 4.00 |
 
 <div class="audio-demo"><strong>ACE-Step 1.5 XL Turbo</strong> · seed 4101<br><audio controls preload="none" src="/assets/audio-demos/acestep/b10-4101.mp3"></audio></div>
 

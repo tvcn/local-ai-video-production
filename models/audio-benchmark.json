@@ -1,6 +1,6 @@
 {
   "schemaVersion": "2.0",
-  "generatedAt": "2026-12-30T03:24:06.193Z",
+  "generatedAt": "2026-12-30T16:09:57.176Z",
   "note": "分场景音乐模型对比：有人声三模型（V01–V08 × 3 模型 × 3 seed = 72 候选）+ 无人声四模型（B01–B10 × 4 模型 × 3 seed = 120 候选，第 4 模型固定 Stable Audio 3 Medium，checkpoint stable_audio_3_medium.safetensors）；两区分别排名、不混榜。",
   "method": {
     "vocalBriefs": 8,
