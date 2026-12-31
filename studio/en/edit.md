@@ -23,7 +23,7 @@ task: {"output":"A 50-second rough cut edit_v1.mp4, render-cut.log and edit-note
 related: [ai.studio-video, ai.studio-finish, ai.studio-voice, ai.studio-storyboard]
 ---
 
-## The short version: a rough cut only answers three questions
+## 1. Station goal: a rough cut only answers three questions
 
 Order, duration, rhythm. A rough cut is not a final cut, not a grade and not a subtitle pass. It simply puts the ten chosen shots on the timeline in order so you can judge whether 50 seconds works.
 
@@ -34,8 +34,7 @@ Order, duration, rhythm. A rough cut is not a final cut, not a grade and not a s
 
 **Not for**: people who want to colour-grade, add transitions and burn subtitles while rough-cutting. Make the ten joins stand up first.
 
-## Inputs and pre-flight
-
+## 2. Pre-flight check
 | Input | Where from | If missing |
 |---|---|---|
 | `06_takes/good/S01.mp4 … S10.mp4` | [Station 06](/en/studio/video/) | Nothing to cut |
@@ -43,8 +42,15 @@ Order, duration, rhythm. A rough cut is not a final cut, not a grade and not a s
 | `render-cut.mjs` | `assets/studio/scripts/` | Manual cuts risk wrong frames and runtime |
 | Output folder | `07_edit/` | Versions and logs mix up |
 
-## Local route (main path)
+## 3. Inputs & downloads
 
+Put these inputs in the project folder before starting; templates and the full pack live on [Downloads](/en/studio/downloads/). For free B-roll, plates and source keyframes, start from the [CC BY 4.0 asset library](https://res.tvcn.org/en/ai-assets/).
+
+- Ten good takes from 06_takes/good/S01–S10.mp4
+- 10 cut points from timeline.json
+- 07-edit-timeline.csv and render-cut.mjs
+
+## 4. Step-by-step: local route (main path)
 1. **Check `timeline.json`**: ten shots; cut points `[0,5,10,15,20,25,30,35,40,45,50]`; 1920×1080 at 24 fps; total 50.000 s.
 2. **Check good clips**: `06_takes/good/` has `S01.mp4 … S10.mp4`, named exactly by shot ID.
 3. **Run the script**: `node scripts/render-cut.mjs --timeline timeline.json --shots 06_takes/good --out 07_edit/edit_v1.mp4`, keep `render-cut.log`.
@@ -64,7 +70,7 @@ node scripts/render-cut.mjs `
 ffmpeg -y -ss 2.5 -i 07_edit/edit_v1.mp4 -frames:v 1 07_edit/check_02.5s.png
 ```
 
-## Copyable checking prompt
+## 5. Parameters & prompts: Copyable checking prompt
 
 ```text
 Here is a 50-second landscape shot list (10 rows, 5 seconds each). Check three things and return a table:
@@ -98,8 +104,14 @@ Output `edit_v1.mp4`: 1920×1080, 24 fps, 50.000 s, no audio track.
 
 <figure class="studio-figure"><img src="/assets/studio/sample/evidence/07-edit-timeline.jpg" alt="Contact sheet of ten frames at 2.5 seconds from each shot of the final film, S01 to S10 in order" width="1936" height="444" loading="lazy" decoding="async"><figcaption>Station 07 check: one midpoint frame from each of the ten shots (S01–S10) to verify order and joins. <span class="media-credit">AI-generated · reference-machine sample</span></figcaption></figure>
 
-## Acceptance checklist
+## 6. Outputs & file tree
 
+When this station is done, at least these files should exist in the project folder (same names as the Ferry Lamp project):
+
+- `07_edit/edit_v1.mp4`: 50.000 s rough cut
+- `07_edit/render-cut.log, edit-notes.md`
+
+## 7. Acceptance checklist
 - [ ] `timeline.json` has ten shots, ten cut points, 1920×1080, 24 fps matching the shot list
 - [ ] Five VO lines and ten SFX fall inside their shots in `timeline.json`
 - [ ] `06_takes/good/` has ten clips named `S01.mp4 … S10.mp4`
@@ -108,8 +120,7 @@ Output `edit_v1.mp4`: 1920×1080, 24 fps, 50.000 s, no audio track.
 - [ ] `render-cut.log` kept with command and timing
 - [ ] No shot duration changed or effects added during rough cut
 
-## Common failures and fixes
-
+## 8. Common failures and fixes
 | Symptom | Cause | Fix first | Then |
 |---|---|---|---|
 | Film is 49 or 51 s | One source take is 5.04 s and not trimmed | Check the script trims by `duration_s` | Verify 5 s per shot in `timeline.json` and rerun |
@@ -118,19 +129,34 @@ Output `edit_v1.mp4`: 1920×1080, 24 fps, 50.000 s, no audio track.
 | A character jumps pose at a cut | Wrong take copied into `good/` | Check `good/S0X.mp4` against `take-selection.json` | Replace the clip and rerun |
 | A shot is black or frozen | Corrupt or short source take | Check duration and frames with `ffprobe` | Regenerate one take at Station 06 |
 
-## Cost and time
-
+## 9. Time & resources
 | Item | Reference |
 |---|---|
 | 50 s 1080p24 render | 14.4 s |
 | Inspect joins and take notes | About 10 minutes |
 | Money | 0 CNY |
 
-## Sources and next step
-
+## 10. Next steps & links: sources and next step
 - FFmpeg documentation: https://ffmpeg.org/
 - ffprobe documentation: https://ffmpeg.org/ffprobe.html
 - DaVinci Resolve (optional GUI): https://www.blackmagicdesign.com/products/davinciresolve
 - Kdenlive (optional GUI): https://kdenlive.org/
 
 Next: [Station 08 Finish](/en/studio/finish/) — turn the rough cut into `final.mp4`, `final.srt` and `qc.md`.
+
+<!-- station-template-v1 -->
+
+## 11. Version & evidence
+
+- Reference-machine run 2026-12-27: Node + FFmpeg render-cut.mjs took 14.4 s; 10 hard-cut shots total 50.000 s.
+- Templates and pack v2.2.0 (2026-12-27); this page is AI-assisted editing; reference machine RTX 5090 Laptop 24 GB / Windows.
+- Evidence on this page comes only from mainline B (The Ferry Lamp) reference run on 2026-12-27 (L3). Mainlines A product spot (P3), C talking-head/UGC (P4) and D vertical drama (P5) have no full 10-station run yet; B’s numbers are never borrowed for them.
+
+## 12. Download this station’s files
+
+Download the templates, full pack or matching Ferry Lamp sample files for this station; hashes are noted next to each link.
+
+- [07-edit-timeline.csv (station template)](/assets/studio/templates/en/07-edit-timeline.csv)
+- [timeline.json (10-shot timeline)](/assets/studio/sample/timeline.json)
+- [final.mp4 (50 s final film)](/assets/studio/sample/final.mp4)
+- [local-ai-film-pack.zip (pack v2.2.0)](/assets/studio/downloads/local-ai-film-pack.zip)

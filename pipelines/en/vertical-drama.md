@@ -47,7 +47,7 @@ A serial lives or dies on two questions: do viewers recognise the same character
 
 ## Station-by-station selection (candidates, primary, fallback, reason and acceptance)
 
-> How to read this: the primary pick assumes the publisher revenue tier and release market satisfy its conditional licence. If not, go straight to the fallback rather than shipping first and fixing rights later. Do not leave a station until the last column says what passing looks like.
+> How to read this (Vertical Micro-Drama Series): the primary pick assumes the publisher revenue tier and release market satisfy its conditional licence. For Vertical Micro-Drama Series, if not, go straight to the fallback rather than shipping first and fixing rights later. For Vertical Micro-Drama Series, do not leave a station until the last column says what passing looks like.
 
 | Station | Candidate shortlist | Primary for this pipeline | Fallback / downgrade | Why, and what to accept |
 | --- | --- | --- | --- | --- |
@@ -85,15 +85,15 @@ Example: a 12-episode, 90-second vertical mystery with three leads and four stan
 
 ## Input checklist: five things to gather before you start
 
-- **Idea and script**: write a one-page brief with the goal, duration, aspect ratio and must-have / forbidden elements; copy the Acceptance checklist metrics into the brief first. Sample focus of this page: Vertical Micro-Drama Series: Local AI Video Pipeline (P5).
-- **References and source assets**: list reference films, character/scene reference images, licensed footage or stock; never use unlicensed material, and record source and licence in the delivery sheet.
+- **Idea and script**: for Vertical Micro-Drama Series, write a one-page brief with the goal, duration, aspect ratio and must-have / forbidden elements; copy the Acceptance checklist metrics into the brief first. Sample focus of this page: Vertical Micro-Drama Series: Local AI Video Pipeline (P5).
+- **References and source assets**: for Vertical Micro-Drama Series, list reference films, character/scene reference images, licensed footage or stock; never use unlicensed material, and record source and licence in the delivery sheet.
 - **Models and weights**: confirm local weights are downloaded and SHA-256 checked using the Model and licence check table below; prepare the zero-condition fallback stack (Wan 2.2 S2V-14B/5B (Apache-2.0) + Qwen-Image 2512 + Qwen3-TTS 0.6B + ACE-Step 1.5; use this route (or LTX-2.5) for US/EU/UK/KR-targeted rele) so you can switch if the primary stack fails licence or VRAM.
-- **Hardware and engineering**: hardware tier A/B/C; run a 5-second smoke first to verify VRAM, encoding and audio output before a full shot list or cue set.
+- **Hardware and engineering**: for Vertical Micro-Drama Series, hardware tier A/B/C; run a 5-second smoke first to verify VRAM, encoding and audio output before a full shot list or cue set.
 - **Folders and versions**: `vertical-drama/brief.md`, `vertical-drama/prompts.csv`, `vertical-drama/audio/`, `vertical-drama/out/`; bump v1/v2 on every change and never overwrite a previous cut.
 
 ## Route branch tree: which branch to take
 
-- See the sample block above and the branch centre for main and alternate branches.
+- For Vertical Micro-Drama Series, see the sample block above and the branch centre for main and alternate branches.
 
 ## Model and licence check table
 
@@ -108,7 +108,7 @@ Example: a 12-episode, 90-second vertical mystery with three leads and four stan
 ## Template and repro pack: run it straight away
 
 - One-click repro pack (text): `/repro/P5-vertical-drama-repro-pack.zip` with brief, prompt sheet, acceptance checklist, templates and checksums; large audio/video files are hosted separately per the Release manifest and never enter Git.
-- Order: unzip → read README → 5-second smoke → tick the Acceptance checklist → replace variables for your own brief without changing the pipeline skeleton.
+- Order for Vertical Micro-Drama Series: unzip → read README → 5-second smoke → tick the Acceptance checklist → replace variables for your own brief without changing the pipeline skeleton.
 - Real sample and branch files for this page live under `/pipelines/assets/P5-vertical-drama/` (hosted on Release / static assets per plan, not in Git).
 
 ## Related assets and next step (sources included)
@@ -117,6 +117,5 @@ Example: a 12-episode, 90-second vertical mystery with three leads and four stan
 - Kandinsky repository: https://github.com/kandinskylab/kandinsky-5
 - Qwen-Image repository: https://github.com/QwenLM/Qwen-Image
 - LTX-2.5 licence: https://ltx.io/model/license
-- Model and licence register: [Models](/en/models/) · Pipeline hub and selector: [24 pipelines](/en/pipelines/)
-
-> Status note: this page ships local run records and publicly available samples/branches (where the H3 primary is withheld under regional terms, the public branch and note apply; primary samples are 16.8-second evidence cuts by default, with same-frame 5-second A/B and image-model storyboard comparisons; P8 also has an original song); evidence samples are never presented as live footage or full films; full-film and pending boundaries follow this page and the films library.
+- Model and licence register: [Models](/en/models/) · Pipeline hub and selector: [24 pipelines](/en/pipelines/) — Vertical Micro-Drama Series
+> Status note (Vertical Micro-Drama Series): this page ships local run records and publicly available samples/branches (where the H3 primary is withheld under regional terms, the public branch and note apply; primary samples are 16.8-second evidence cuts by default, with same-frame 5-second A/B and image-model storyboard comparisons; P8 also has an original song); evidence samples are never presented as live footage or full films; full-film and pending boundaries follow this page and the films library.

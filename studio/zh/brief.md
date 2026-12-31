@@ -23,7 +23,7 @@ task: {"产出":"project-brief.md、hardware-log.md、license-ledger.csv 初版"
 related: [ai.studio-project, ai.studio-choose, ai.studio-stack-licenses, ai.studio-story]
 ---
 
-## 先看结论：立项只干三件事
+## 1. 本工位目标：立项只干三件事
 
 把**交付规格**（多长、什么画幅、交哪些文件）、**范围红线**（几个角色、几个场景、不做什么）和**授权与预算**（是否商用、钱花在哪、每个软件与权重的许可）写成三张纸，再进入 01 故事。
 
@@ -33,8 +33,7 @@ related: [ai.studio-project, ai.studio-choose, ai.studio-stack-licenses, ai.stud
 
 **不适合谁**：打算“先做出来再说”、不接受任何范围约束的人。没有红线的项目，镜头数和返工都会失控。
 
-## 输入与前置检查
-
+## 2. 开工前检查
 | 输入 | 从哪里来 | 没有会怎样 |
 |---|---|---|
 | 交付规格草稿 | 客户 Brief 或自己的一句话 | 无法判断 10 镜是否够用、要不要拆成三幕 |
@@ -43,8 +42,15 @@ related: [ai.studio-project, ai.studio-choose, ai.studio-stack-licenses, ai.stud
 | 目标平台 | 发布渠道 | 画幅、时长、码率没有依据 |
 | 模板 | [下载页](/studio/downloads/)：`00-project-brief.md`、`10-license-ledger.csv` | 格式不统一，后面不好对照 |
 
-## 本地路线（主栏）
+## 3. 输入与下载
 
+开工前先把这些输入放进项目目录；模板与整包放在 [资料包下载](/studio/downloads/)，免费素材可先用 [CC BY 4.0 素材库](https://res.tvcn.org/ai-assets/) 的空镜、背景底和源关键帧。
+
+- 一句话创意、用途与发布渠道
+- 成片规格：时长 / 画幅 / 帧率 / 是否需要旁白
+- 是否商用；若商用，先查模型许可门槛并建台账
+
+## 4. 逐步操作：本地路线（主栏）
 1. **建目录**：按[样板项目](/studio/project/)的 00–10 结构建好 `ferry-lamp-film/`，把 `00-project-brief.md` 复制成 `01_brief/project-brief.md`。
 2. **跑只读自检**：Windows 运行 `powershell -ExecutionPolicy Bypass -File .\check-local-ai.ps1`，macOS / Linux 运行 `bash ./check-local-ai.sh`；把输出原样贴进 `00_brief/hardware-log.md`。
 3. **填交付规格与红线**：画幅 16:9、1920×1080、24fps、50 秒、10 镜 × 5 秒；2 个角色（老周、阿海）、2 个场景板（黄昏渡口 / 暴雨渡口）、1 个核心道具（黄铜煤油防风灯）；明确“不做口型、不做可读文字、不做多人调度”。
@@ -66,7 +72,7 @@ related: [ai.studio-project, ai.studio-choose, ai.studio-stack-licenses, ai.stud
   <figcaption>图 1 · 立项的三道门：三张纸齐了才进 01 <span class="media-credit">TVCN 原创图解 · CC BY-SA 4.0</span></figcaption>
 </figure>
 
-## 可复制提示词 / 模板
+## 5. 参数与提示词：可复制提示词 / 模板
 
 **提示词 A · 让本地 LLM 挑 Brief 的矛盾（变量：`{Brief}`）**
 
@@ -105,8 +111,14 @@ Brief：{粘贴 project-brief.md}
 - **台账初版**：Qwen-Image 2512（Apache-2.0）、Qwen3-TTS 0.6B CustomVoice（Apache-2.0）、ACE-Step 1.5 turbo（MIT）、faster-whisper small（MIT）、LXGW WenKai Medium（OFL 1.1）；LTX-2.5（附条件免费商用：<US$10M、不直接竞争、AI 披露）；MiniMax H3 本片未使用（若用于非美欧英韩发布且营收 <US$20M，须署名 “Powered by MiniMax H3”）。
 - **耗时**：立项准备未单独计时；产出 3 个文件。
 
-## 验收清单
+## 6. 输出与文件树
 
+本工位结束后，项目目录里应至少出现这些文件（文件名与《渡口的灯》工程一致）：
+
+- `00_brief/project-brief.md`：一句话、规格、三幕、角色、许可门槛
+- `license-ledger.csv`：模型 / 工具 / 许可 / 条件 / 结论
+
+## 7. 验收清单
 - [ ] `project-brief.md` 写清了画幅、分辨率、帧率、时长、镜头数（10 镜 × 5 秒）与 6 件交付物
 - [ ] 红线里写明了角色数（2）、场景板数（2）、道具数（1）和“不做”的 3 件事
 - [ ] `hardware-log.md` 有系统、CPU、内存、显卡、显存、磁盘、工具版本七项
@@ -117,8 +129,7 @@ Brief：{粘贴 project-brief.md}
 - [ ] 验收口径至少 5 条，且每条都能用“是 / 否”判断
 - [ ] Brief 末尾有版本号与日期，变更记录表已建好
 
-## 常见失败与修复
-
+## 8. 常见失败与修复
 | 症状 | 原因 | 先改什么 | 再改什么 |
 |---|---|---|---|
 | 做到第 6 镜发现时长超了 10 秒 | Brief 没写“总时长 ±1 秒” | 回 Brief 补时长硬指标 | 按分镜表压缩单镜时长，而不是加镜头 |
@@ -127,8 +138,7 @@ Brief：{粘贴 project-brief.md}
 | 台账只有软件，忘了声音与字体 | 不知道“声音、字体也算一项” | 补一行“旁白音色”“字幕字体”和授权方式 | 查平台对 AI 配音的标注要求 |
 | 客户中途加需求，工期失控 | 没有变更记录和“默认不做”条款 | 把新需求写进变更记录并评估工时 | 超出红线就重新报价或砍镜头 |
 
-## 成本与耗时
-
+## 9. 耗时与资源
 | 项 | 参考值 |
 |---|---|
 | 填 Brief | 10 分钟 |
@@ -137,10 +147,25 @@ Brief：{粘贴 project-brief.md}
 | 让本地 LLM 挑矛盾（可选） | 2–3 分钟、约 0.2GB 显存占用 |
 | 《渡口的灯》制作前准备 | 未单独计时（并入各工位） |
 
-## 参考来源与下一步
-
+## 10. 下一步与关联：参考来源与下一步
 - 本页面用到的许可原文：https://github.com/comfyanonymous/ComfyUI/blob/master/LICENSE
 - FFmpeg 官方许可说明（LGPL / GPL 与可选组件）：https://ffmpeg.org/legal.html
 - Qwen-Image 官方仓库（Apache-2.0）：https://github.com/QwenLM/Qwen-Image
 
 下一步：[工位 01 故事](/studio/story/)，把 Brief 里的 50 秒拆成十拍、写 5 句旁白。
+
+<!-- station-template-v1 -->
+
+## 11. 版本与证据
+
+- 参考机 2026-12-27 实跑：本工位为人工立案约 30 分钟，产出被 01–09 全部工位引用。
+- 模板与资料包 v2.2.0（2026-12-27）；本页为 AI 辅助编辑，参考机为 RTX 5090 Laptop 24GB / Windows。
+- 本页证据只来自主线 B《渡口的灯》参考机 2026-12-27 实跑（L3）；主线 A 产品短片（P3）、C 口播/UGC（P4）、D 竖屏短剧（P5）尚无 10 站完整实跑，不把 B 的数据挪用到它们身上。
+
+## 12. 下载本工位文件
+
+直接下载本工位用到的模板、整包或《渡口的灯》对应样例文件；哈希写在链接旁的说明里。
+
+- [00-project-brief.md（本工位模板）](/assets/studio/templates/zh/00-project-brief.md)
+- [local-ai-film-pack.zip（资料包 v2.2.0）](/assets/studio/downloads/local-ai-film-pack.zip)
+- [local-ai-film-pack.zip.sha256](/assets/studio/downloads/local-ai-film-pack.zip.sha256)

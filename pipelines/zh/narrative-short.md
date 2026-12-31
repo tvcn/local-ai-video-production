@@ -47,7 +47,7 @@ related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-scenery-atmosphere"]
 
 ## 10 个工位逐站选型（候选 → 主选 → 备选 → 理由与验收）
 
-> 读法：主选前提默认是发布主体年营收与分发市场满足该模型的附条件许可；不满足就直接走备选/降级，不要先出片再补授权。每个工位结束后，用最后一列写清“什么算过关”再进入下一站。
+> 读法（叙事短片）：主选前提默认是发布主体年营收与分发市场满足该模型的附条件许可；不满足就直接走备选/降级，不要先出片再补授权。做叙事短片时，每个工位结束后，用最后一列写清“什么算过关”再进入下一站。
 
 | 工位 | 候选短名单 | 本管线主选 | 备选 / 降级 | 理由与验收 |
 | --- | --- | --- | --- | --- |
@@ -85,15 +85,15 @@ related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-scenery-atmosphere"]
 
 ## 输入准备清单：开工前必须凑齐的 5 类材料
 
-- **创意与脚本**：用一页 brief 写清成片目标、时长、画幅与必须出现/禁止出现的内容；把下方“验收清单”的指标先抄进 brief。本页样例定位：叙事短片：本地 AI 视频管线（P0 实跑基线）。
-- **参考与素材**：列出参考片、角色/场景参考图、授权实拍或图库；没有授权的素材一律不用，来源与许可写进交付清单。
+- **创意与脚本**：做叙事短片时，先用一页 brief 写清成片目标、时长、画幅与必须出现/禁止出现的内容；把下方“验收清单”的指标先抄进 brief。本页样例定位：叙事短片：本地 AI 视频管线（P0 实跑基线）。
+- **参考与素材**：叙事短片要列出参考片、角色/场景参考图、授权实拍或图库；没有授权的素材一律不用，来源与许可写进交付清单。
 - **模型与权重**：按下方“模型与许可核对表”确认本地权重已下载并校验 SHA-256；先准备零条件降级栈（Wan 2.2 5B + Qwen-Image 2512 + Qwen3-TTS 0.6B + ACE-Step 1.5 + FFmpeg，整条零附加条件。），主栈被许可或显存卡住时可直接切换。
-- **硬件与工程**：硬件档 A/B/C；先用 5 秒 smoke 验证显存、编码与音频输出，再跑完整分镜/曲目，不要直接全量。
+- **硬件与工程**：硬件档 A/B/C；叙事短片先用 5 秒 smoke 验证显存、编码与音频输出，再跑完整分镜/曲目，不要直接全量。
 - **目录与版本**：`narrative-short/brief.md`、`narrative-short/prompts.csv`、`narrative-short/audio/`、`narrative-short/out/`；每次改动用 v1/v2 版本号，不覆盖上一版。
 
 ## 路线分支树与选路
 
-- 主样片分支与备选分支见本页上方样片区与管线分支中心。
+- 叙事短片的主样片分支与备选分支见本页上方样片区与管线分支中心。
 
 ## 模型与许可核对表
 
@@ -108,7 +108,7 @@ related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-scenery-atmosphere"]
 ## 模板与复现包：拿到就能跑
 
 - 一键复现包（文本包）：`/repro/P0-narrative-short-repro-pack.zip`，包含 brief、提示词表、验收清单、模板与校验和；音频/视频大文件按 Release 清单单独托管，不进 Git。
-- 复现顺序：解压 → 读 README → 先跑 5 秒 smoke → 对照“验收清单”逐项打勾 → 再按自己的 brief 替换变量，不要改管线骨架。
+- 叙事短片复现顺序：解压 → 读 README → 先跑 5 秒 smoke → 对照“验收清单”逐项打勾 → 再按自己的 brief 替换变量，不要改管线骨架。
 - 本页对应的样片与分支真实文件位于 `/pipelines/assets/P0-narrative-short/`（按计划托管在 Release / 静态资源，不进入 Git 仓库）。
 
 ## 相关素材与下一步（含参考来源）
@@ -117,6 +117,5 @@ related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-scenery-atmosphere"]
 - Wan 2.2 官方仓库：https://github.com/Wan-Video/Wan2.2
 - Qwen-Image 官方仓库：https://github.com/QwenLM/Qwen-Image
 - ACE-Step 官方仓库：https://github.com/ace-step/ACE-Step
-- 模型许可总表：[本地模型与许可见证](/models/) · 管线总入口：[24 条管线与选型器](/pipelines/)
-
+- 模型许可总表：[本地模型与许可见证](/models/) · 管线总入口：[24 条管线与选型器](/pipelines/)（叙事短片）
 > 状态说明：本页基于参考机（RTX 5090 Laptop 24GB）2026-12-27 整片实跑记录整理，实测数字来自 Studio 实跑日志；后续模型或许可变化时须重测并更新 `last_verified`。

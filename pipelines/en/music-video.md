@@ -47,7 +47,7 @@ A music video is not B-roll laid over someone else’s song: we write and genera
 
 ## Station-by-station selection (candidates, primary, fallback, reason and acceptance)
 
-> How to read this: the primary pick assumes the publisher revenue tier and release market satisfy its conditional licence. If not, go straight to the fallback rather than shipping first and fixing rights later. Do not leave a station until the last column says what passing looks like.
+> How to read this (Music Video & Music Visuals): the primary pick assumes the publisher revenue tier and release market satisfy its conditional licence. For Music Video & Music Visuals, if not, go straight to the fallback rather than shipping first and fixing rights later. For Music Video & Music Visuals, do not leave a station until the last column says what passing looks like.
 
 | Station | Candidate shortlist | Primary for this pipeline | Fallback / downgrade | Why, and what to accept |
 | --- | --- | --- | --- | --- |
@@ -85,15 +85,15 @@ The sample run for this pipeline is the original dream-pop piece Last Tram: ACE-
 
 ## Input checklist: five things to gather before you start
 
-- **Idea and script**: write a one-page brief with the goal, duration, aspect ratio and must-have / forbidden elements; copy the Acceptance checklist metrics into the brief first. Sample focus of this page: Music Video & Music Visuals: Local AI Video Pipeline (P8).
-- **References and source assets**: list reference films, character/scene reference images, licensed footage or stock; never use unlicensed material, and record source and licence in the delivery sheet.
+- **Idea and script**: for Music Video & Music Visuals, write a one-page brief with the goal, duration, aspect ratio and must-have / forbidden elements; copy the Acceptance checklist metrics into the brief first. Sample focus of this page: Music Video & Music Visuals: Local AI Video Pipeline (P8).
+- **References and source assets**: for Music Video & Music Visuals, list reference films, character/scene reference images, licensed footage or stock; never use unlicensed material, and record source and licence in the delivery sheet.
 - **Models and weights**: confirm local weights are downloaded and SHA-256 checked using the Model and licence check table below; prepare the zero-condition fallback stack (Wan 2.2 5B + Kandinsky 6.0 (MIT audio-video/lip sync) + Qwen-Image 2512 + ACE-Step 1.5/XL + Qwen3-ForcedAligner; no region or revenue condit) so you can switch if the primary stack fails licence or VRAM.
-- **Hardware and engineering**: hardware tier A/B/C; run a 5-second smoke first to verify VRAM, encoding and audio output before a full shot list or cue set.
+- **Hardware and engineering**: for Music Video & Music Visuals, hardware tier A/B/C; run a 5-second smoke first to verify VRAM, encoding and audio output before a full shot list or cue set.
 - **Folders and versions**: `music-video/brief.md`, `music-video/prompts.csv`, `music-video/audio/`, `music-video/out/`; bump v1/v2 on every change and never overwrite a previous cut.
 
 ## Route branch tree: which branch to take
 
-- See the sample block above and the branch centre for main and alternate branches.
+- For Music Video & Music Visuals, see the sample block above and the branch centre for main and alternate branches.
 
 ## Model and licence check table
 
@@ -117,7 +117,7 @@ The sample run for this pipeline is the original dream-pop piece Last Tram: ACE-
 ## Template and repro pack: run it straight away
 
 - One-click repro pack (text): `/repro/P8-music-video-repro-pack.zip` with brief, prompt sheet, acceptance checklist, templates and checksums; large audio/video files are hosted separately per the Release manifest and never enter Git.
-- Order: unzip → read README → 5-second smoke → tick the Acceptance checklist → replace variables for your own brief without changing the pipeline skeleton.
+- Order for Music Video & Music Visuals: unzip → read README → 5-second smoke → tick the Acceptance checklist → replace variables for your own brief without changing the pipeline skeleton.
 - Real sample and branch files for this page live under `/pipelines/assets/P8-music-video/` (hosted on Release / static assets per plan, not in Git).
 
 ## Related assets and next step (sources included)
@@ -127,6 +127,5 @@ The sample run for this pipeline is the original dream-pop piece Last Tram: ACE-
 - MiniMax Music 3 tutorial: https://docs.comfy.org/tutorials/audio/minimax/minimax-music-3
 - LTX-2.5 licence: https://ltx.io/model/license
 - Qwen-Image repository: https://github.com/QwenLM/Qwen-Image
-- Model and licence register: [Models](/en/models/) · Pipeline hub and selector: [24 pipelines](/en/pipelines/)
-
-> Status note: this page ships local run records and publicly available samples/branches (where the H3 primary is withheld under regional terms, the public branch and note apply; primary samples are 16.8-second evidence cuts by default, with same-frame 5-second A/B and image-model storyboard comparisons; P8 also has an original song); evidence samples are never presented as live footage or full films; full-film and pending boundaries follow this page and the films library.
+- Model and licence register: [Models](/en/models/) · Pipeline hub and selector: [24 pipelines](/en/pipelines/) — Music Video & Music Visuals
+> Status note (Music Video & Music Visuals): this page ships local run records and publicly available samples/branches (where the H3 primary is withheld under regional terms, the public branch and note apply; primary samples are 16.8-second evidence cuts by default, with same-frame 5-second A/B and image-model storyboard comparisons; P8 also has an original song); evidence samples are never presented as live footage or full films; full-film and pending boundaries follow this page and the films library.

@@ -23,7 +23,7 @@ task: {"output":"shotlist.csv (10 rows × 11 columns), storyboard.md and timelin
 related: [ai.studio-script, ai.studio-keyframes, ai.studio-video, ai.studio-downloads]
 ---
 
-## The short version: if it is not in the row, it will not be in the film
+## 1. Station goal: if it is not in the row, it will not be in the film
 
 A storyboard for AI filmmaking is not a sketch; it is a production contract. Every row has to tell the keyframe artist, the video generator and the editor the same thing. For a 50-second film, use **10 rows × 11 columns** and one machine-readable timeline.
 
@@ -35,8 +35,7 @@ The 11 columns: `shot_id, start_s, end_s, duration_s, scale, move, beat, keyfram
 
 **Not for**: people who want to improvise shots during generation. Changing a row later means regenerating keyframes and takes.
 
-## Inputs and pre-flight
-
+## 2. Pre-flight check
 | Input | Where from | If missing |
 |---|---|---|
 | Three-scene script | [Station 02](/en/studio/script/) | No event or narration per row |
@@ -44,8 +43,15 @@ The 11 columns: `shot_id, start_s, end_s, duration_s, scale, move, beat, keyfram
 | Character and prop rules | Brief | Shots contradict continuity |
 | Timeline template | [Downloads](/en/studio/downloads/) | No single source of truth |
 
-## Local route (main path)
+## 3. Inputs & downloads
 
+Put these inputs in the project folder before starting; templates and the full pack live on [Downloads](/en/studio/downloads/). For free B-roll, plates and source keyframes, start from the [CC BY 4.0 asset library](https://res.tvcn.org/en/ai-assets/).
+
+- Three scenes and narration table from 02_script/script.md
+- 03-storyboard templates (shotlist.csv and timeline.json)
+- Film spec: 50 s / 10 shots / 24 fps
+
+## 4. Step-by-step: local route (main path)
 1. **Create the header row.** Use exactly the 11 column names above; lowercase with underscores so scripts can read them.
 2. **Fill one row per beat.** Time: start at 0, add 5 each row. Scale: wide, medium, close-up, over-shoulder, medium-close. Move: slow push-in, static with slight drift, static, slow truck, slow pull-back.
 3. **Bind files and quotas.** `keyframe` names the final first-frame file; `video_takes` is 3 or 2; S03's column notes the no-people rule.
@@ -53,7 +59,7 @@ The 11 columns: `shot_id, start_s, end_s, duration_s, scale, move, beat, keyfram
 5. **Check the arithmetic.** Sum durations = 50; every VO starts and ends inside its own shot; every SFX start is inside its shot; no shot has two main actions.
 6. **Write `storyboard.md`**: three head jumps (S04→S05, S06→S07, S09→S10), risk shots and the take plan.
 
-## Copyable checking prompt
+## 5. Parameters & prompts: Copyable checking prompt
 
 ```text
 You are a continuity checker. Here is a 10-row shot list for a 50-second landscape film. Return a table listing only problems: (1) rows where start + duration ≠ end; (2) total duration ≠ 50.00 s; (3) narration that starts or ends outside its own shot; (4) shots with more than one main action; (5) missing take quota or missing keyframe file. Do not rewrite the story.
@@ -81,8 +87,14 @@ You are a continuity checker. Here is a 10-row shot list for a 50-second landsca
   <figcaption>Figure 1 · Ten rows × five seconds: every later station reads the same cut grid <span class="media-credit">Original TVCN diagram · CC BY-SA 4.0</span></figcaption>
 </figure>
 
-## Acceptance checklist
+## 6. Outputs & file tree
 
+When this station is done, at least these files should exist in the project folder (same names as the Ferry Lamp project):
+
+- `03_storyboard/shotlist.csv`: 10 rows × 11 columns
+- `timeline.json`: 10-shot timing, narration, cut points
+
+## 7. Acceptance checklist
 - [ ] CSV has 10 data rows and exactly the 11 named columns
 - [ ] Duration sum = 50.00 s; cut points 0/5/10/15/20/25/30/35/40/45/50
 - [ ] Five VO lines and ten SFX fall inside their own shots
@@ -91,8 +103,7 @@ You are a continuity checker. Here is a 10-row shot list for a 50-second landsca
 - [ ] `timeline.json` matches the CSV row by row
 - [ ] `storyboard.md` lists the three key jumps and risk shots
 
-## Common failures and fixes
-
+## 8. Common failures and fixes
 | Symptom | Cause | Fix first | Then |
 |---|---|---|---|
 | Total adds to 51 seconds | A row uses 6 s while the grid is 5 s | Split the action into two rows or cut a beat | Re-sum all durations in the CSV |
@@ -101,18 +112,32 @@ You are a continuity checker. Here is a 10-row shot list for a 50-second landsca
 | Voice starts after the cut | VO in point copied without checking the next shot | Move the in point inside the shot | Re-check the narration table and timeline |
 | CSV and timeline diverge | Two hand-edited copies | Make `timeline.json` the only source | Regenerate tables from the JSON |
 
-## Cost and time
-
+## 9. Time & resources
 | Item | Reference |
 |---|---|
 | Shot list and timeline | About 20 minutes |
 | Money | 0 CNY |
 | First-round take budget | 24 takes + 1 rerun = 25 |
 
-## Sources and next step
-
+## 10. Next steps & links: sources and next step
 - Studio shotlist template: [Downloads](/en/studio/downloads/)
 - JSON format reference: https://www.json.org/
 - CSV format reference (RFC 4180): https://www.rfc-editor.org/rfc/rfc4180
 
 Next: [Station 04 Keyframes](/en/studio/keyframes/) — turn 5 boards and 10 first frames into consistent characters.
+
+<!-- station-template-v1 -->
+
+## 11. Version & evidence
+
+- Reference-machine run 2026-12-27: about 20 min; first quota 24 takes plus one S03 reroll.
+- Templates and pack v2.2.0 (2026-12-27); this page is AI-assisted editing; reference machine RTX 5090 Laptop 24 GB / Windows.
+- Evidence on this page comes only from mainline B (The Ferry Lamp) reference run on 2026-12-27 (L3). Mainlines A product spot (P3), C talking-head/UGC (P4) and D vertical drama (P5) have no full 10-station run yet; B’s numbers are never borrowed for them.
+
+## 12. Download this station’s files
+
+Download the templates, full pack or matching Ferry Lamp sample files for this station; hashes are noted next to each link.
+
+- [03-shotlist.csv (station template)](/assets/studio/templates/en/03-shotlist.csv)
+- [timeline.json (10-shot timeline)](/assets/studio/sample/timeline.json)
+- [ferry-lamp-sample-kit.zip (The Ferry Lamp sample kit)](/assets/studio/downloads/ferry-lamp-sample-kit.zip)

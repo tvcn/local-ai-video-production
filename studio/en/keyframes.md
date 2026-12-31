@@ -23,7 +23,7 @@ task: {"output":"5 reference boards, 10 first frames at 1280×720, q1/q2 candida
 related: [ai.studio-storyboard, ai.studio-video, ai.studio-stack-models, ai.studio-stack-licenses]
 ---
 
-## The short version: boards first, ten frames second, four reruns third
+## 1. Station goal: boards first, ten frames second, four reruns third
 
 Keyframes decide whether the film holds together. If Lao Zhou wears glasses in one frame or the storm dock has two lamps, no video model can fix it. Station 04 therefore does **one thing**: lock identity and setting, then render ten landscape first frames.
 
@@ -36,8 +36,7 @@ Keyframes decide whether the film holds together. If Lao Zhou wears glasses in o
 
 **Not for**: people who skip the boards and go straight to batch sampling; fixing a character later costs ten times more.
 
-## Inputs and pre-flight
-
+## 2. Pre-flight check
 | Input | Where from | If missing |
 |---|---|---|
 | Ten-row shot list | [Station 03](/en/studio/storyboard/) | Unknown frames and anchors |
@@ -45,8 +44,15 @@ Keyframes decide whether the film holds together. If Lao Zhou wears glasses in o
 | Workflow and runner | `workflows/qwen-image-2512-t2i-1280x720.json`, `scripts/run-comfy-workflow.mjs` | Can't submit tasks or log seeds |
 | Output folders | `04_keyframes/boards`, `04_keyframes/final`, `10_logs/` | Candidates and finals mix up |
 
-## Local route (main path)
+## 3. Inputs & downloads
 
+Put these inputs in the project folder before starting; templates and the full pack live on [Downloads](/en/studio/downloads/). For free B-roll, plates and source keyframes, start from the [CC BY 4.0 asset library](https://res.tvcn.org/en/ai-assets/).
+
+- 03_storyboard/shotlist.csv and timeline.json
+- 04-character-sheet.md character and scene board template
+- 06-prompt-pack.md and Qwen-Image 2512 (Apache-2.0)
+
+## 4. Step-by-step: local route (main path)
 1. **Start ComfyUI** on `127.0.0.1:8188` and confirm the workflow loads.
 2. **Render five boards** with seeds 20261231 (Lao Zhou t1), 20261232 (Lao Zhou t2), 20261231 (Ahai), 20261231 (dusk dock), 20261231 (storm dock). Record prompt, seed, elapsed and peak VRAM in `keyframes-log.jsonl`.
 3. **Pick the identity anchors**: Lao Zhou t2 because the face is lean and weathered, no glasses, no beard, navy jacket and grey towel read clearly; reject t1 if the beard is heavier.
@@ -66,7 +72,7 @@ node scripts/run-comfy-workflow.mjs workflows/qwen-image-2512-t2i-1280x720.json 
   --seed 20262255 --prefix studio/v2_kf_s04_q2 --out out/keyframes
 ```
 
-## Copyable prompts
+## 5. Parameters & prompts: Copyable prompts
 
 ```text-zh-CN
 [Character anchor · Lao Zhou]
@@ -103,8 +109,15 @@ node scripts/run-comfy-workflow.mjs workflows/qwen-image-2512-t2i-1280x720.json 
 
 <figure class="studio-figure"><img src="/assets/studio/sample/evidence/04-keyframes.jpg" alt="Contact sheet of Qwen-Image 2512 first frames for the ten shots, including q1 and q2 candidates for S03, S04, S05 and S10" width="1200" height="600" loading="lazy" decoding="async"><figcaption>Ten final first frames plus the rejected q1 candidates: the four reruns fixed glasses, extra lamps, faces and age. <span class="media-credit">AI-generated · reference-machine sample</span></figcaption></figure>
 
-## Acceptance checklist
+## 6. Outputs & file tree
 
+When this station is done, at least these files should exist in the project folder (same names as the Ferry Lamp project):
+
+- `04_keyframes/boards/: 5 character and scene boards`
+- `04_keyframes/final/S01–S10.png: 10 chosen first frames`
+- `04_keyframes/q1/, q2/: reroll candidates`: 4 this run
+
+## 7. Acceptance checklist
 - [ ] Five boards exist and at least one identity anchor per character is chosen
 - [ ] Ten final first frames at 1280×720, named `shot_s01_final.png … shot_s10_final.png`
 - [ ] Lao Zhou: no glasses, no beard, grey short hair, navy jacket, grey towel in every shot
@@ -114,8 +127,7 @@ node scripts/run-comfy-workflow.mjs workflows/qwen-image-2512-t2i-1280x720.json 
 - [ ] `keyframe-selection.json` records chosen candidate, seed and reason
 - [ ] Model licence is Apache-2.0 / MIT or otherwise cleared; no non-commercial weights used
 
-## Common failures and fixes
-
+## 8. Common failures and fixes
 | Symptom | Cause | Fix first | Then |
 |---|---|---|---|
 | Lao Zhou gets glasses or a beard | Negative prompt lacks the Chinese terms for glasses/beard, or q1 reused | Add “no glasses, no beard” to the positive prompt and “glasses, beard” to the negative | Rerun only that shot's keyframe; do not rerun the whole set |
@@ -124,8 +136,7 @@ node scripts/run-comfy-workflow.mjs workflows/qwen-image-2512-t2i-1280x720.json 
 | Faces drift between S01 and S05 | No character board used | Go back to the anchor board and copy its exact description | Use back view or over-shoulder where possible |
 | 24GB card runs out of memory | Image workflow and another workflow resident | Close idle ComfyUI workflows | Lower resolution or use a quantised build; record peak_vram_mib |
 
-## Cost and time
-
+## 9. Time & resources
 | Item | Reference |
 |---|---|
 | 19 tasks on RTX 5090 Laptop 24GB | 157.8 s execution + 21,993.8 s queue |
@@ -133,11 +144,27 @@ node scripts/run-comfy-workflow.mjs workflows/qwen-image-2512-t2i-1280x720.json 
 | Peak VRAM | 23,678 MiB |
 | Money | 0 CNY |
 
-## Sources and next step
-
+## 10. Next steps & links: sources and next step
 - Qwen-Image official repository: https://github.com/QwenLM/Qwen-Image
 - ComfyUI documentation: https://docs.comfy.org/
 - Apache License 2.0: https://www.apache.org/licenses/LICENSE-2.0
 - Reference run: [Reference run](/en/studio/run/)
 
 Next: [Station 05 Voice](/en/studio/voice/) — narrate, score and sound the film, or go to [Station 06 Video](/en/studio/video/) to animate these ten frames.
+
+<!-- station-template-v1 -->
+
+## 11. Version & evidence
+
+- Reference-machine run 2026-12-27: 19 Qwen-Image 2512 jobs (5 boards + 10 first frames + 4 rerolls), 157.8 s GPU execution, 23,678 MiB peak VRAM.
+- Templates and pack v2.2.0 (2026-12-27); this page is AI-assisted editing; reference machine RTX 5090 Laptop 24 GB / Windows.
+- Evidence on this page comes only from mainline B (The Ferry Lamp) reference run on 2026-12-27 (L3). Mainlines A product spot (P3), C talking-head/UGC (P4) and D vertical drama (P5) have no full 10-station run yet; B’s numbers are never borrowed for them.
+
+## 12. Download this station’s files
+
+Download the templates, full pack or matching Ferry Lamp sample files for this station; hashes are noted next to each link.
+
+- [04-character-sheet.md (station template)](/assets/studio/templates/en/04-character-sheet.md)
+- [06-prompt-pack.md (station template)](/assets/studio/templates/en/06-prompt-pack.md)
+- [ferry-lamp-sample-kit.zip (The Ferry Lamp sample kit)](/assets/studio/downloads/ferry-lamp-sample-kit.zip)
+- [local-ai-film-pack.zip (pack v2.2.0)](/assets/studio/downloads/local-ai-film-pack.zip)

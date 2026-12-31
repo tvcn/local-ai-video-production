@@ -47,7 +47,7 @@ The fastest way to lose trust is a store video that does not match the shop. Rea
 
 ## Station-by-station selection (candidates, primary, fallback, reason and acceptance)
 
-> How to read this: the primary pick assumes the publisher revenue tier and release market satisfy its conditional licence. If not, go straight to the fallback rather than shipping first and fixing rights later. Do not leave a station until the last column says what passing looks like.
+> How to read this (Local Life, Food & Store Visits): the primary pick assumes the publisher revenue tier and release market satisfy its conditional licence. For Local Life, Food & Store Visits, if not, go straight to the fallback rather than shipping first and fixing rights later. For Local Life, Food & Store Visits, do not leave a station until the last column says what passing looks like.
 
 | Station | Candidate shortlist | Primary for this pipeline | Fallback / downgrade | Why, and what to accept |
 | --- | --- | --- | --- | --- |
@@ -85,15 +85,15 @@ For a neighbourhood café: shoot six real setups (storefront, bar, pour-over, la
 
 ## Input checklist: five things to gather before you start
 
-- **Idea and script**: write a one-page brief with the goal, duration, aspect ratio and must-have / forbidden elements; copy the Acceptance checklist metrics into the brief first. Sample focus of this page: Local Life, Food & Store Visits: Local AI Video Pipeline (P19).
-- **References and source assets**: list reference films, character/scene reference images, licensed footage or stock; never use unlicensed material, and record source and licence in the delivery sheet.
+- **Idea and script**: for Local Life, Food & Store Visits, write a one-page brief with the goal, duration, aspect ratio and must-have / forbidden elements; copy the Acceptance checklist metrics into the brief first. Sample focus of this page: Local Life, Food & Store Visits: Local AI Video Pipeline (P19).
+- **References and source assets**: for Local Life, Food & Store Visits, list reference films, character/scene reference images, licensed footage or stock; never use unlicensed material, and record source and licence in the delivery sheet.
 - **Models and weights**: confirm local weights are downloaded and SHA-256 checked using the Model and licence check table below; prepare the zero-condition fallback stack (The entire stack uses permissive models and tools with no conditional models; all B-roll is labelled AI illustrative.) so you can switch if the primary stack fails licence or VRAM.
-- **Hardware and engineering**: hardware tier A/B/C; run a 5-second smoke first to verify VRAM, encoding and audio output before a full shot list or cue set.
+- **Hardware and engineering**: for Local Life, Food & Store Visits, hardware tier A/B/C; run a 5-second smoke first to verify VRAM, encoding and audio output before a full shot list or cue set.
 - **Folders and versions**: `local-life-food/brief.md`, `local-life-food/prompts.csv`, `local-life-food/audio/`, `local-life-food/out/`; bump v1/v2 on every change and never overwrite a previous cut.
 
 ## Route branch tree: which branch to take
 
-- See the sample block above and the branch centre for main and alternate branches.
+- For Local Life, Food & Store Visits, see the sample block above and the branch centre for main and alternate branches.
 
 ## Model and licence check table
 
@@ -108,7 +108,7 @@ For a neighbourhood café: shoot six real setups (storefront, bar, pour-over, la
 ## Template and repro pack: run it straight away
 
 - One-click repro pack (text): `/repro/P19-local-life-food-repro-pack.zip` with brief, prompt sheet, acceptance checklist, templates and checksums; large audio/video files are hosted separately per the Release manifest and never enter Git.
-- Order: unzip → read README → 5-second smoke → tick the Acceptance checklist → replace variables for your own brief without changing the pipeline skeleton.
+- Order for Local Life, Food & Store Visits: unzip → read README → 5-second smoke → tick the Acceptance checklist → replace variables for your own brief without changing the pipeline skeleton.
 - Real sample and branch files for this page live under `/pipelines/assets/P19-local-life-food/` (hosted on Release / static assets per plan, not in Git).
 
 ## Related assets and next step (sources included)
@@ -117,6 +117,5 @@ For a neighbourhood café: shoot six real setups (storefront, bar, pour-over, la
 - Wan 2.2 repository: https://github.com/Wan-Video/Wan2.2
 - ACE-Step repository: https://github.com/ace-step/ACE-Step
 - Qwen3-TTS repository: https://github.com/QwenLM/Qwen3-TTS
-- Model and licence register: [Models](/en/models/) · Pipeline hub and selector: [24 pipelines](/en/pipelines/)
-
+- Model and licence register: [Models](/en/models/) · Pipeline hub and selector: [24 pipelines](/en/pipelines/) — Local Life, Food & Store Visits
 > Status note: this pipeline now ships a local 30s concept demo for the fictional shop Dawn Bakery on the Corner plus a 14s vertical deal-concept slice (2026-12-29), upgraded from spec to evidence. Shop name, food visuals, set and price are AI fiction labelled on every frame; it does not impersonate a real visit, queue or health claim and is not a purchase basis. A real store cut awaits merchant-licensed footage.

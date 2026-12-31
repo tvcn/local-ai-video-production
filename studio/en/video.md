@@ -23,7 +23,7 @@ task: {"output":"Ten chosen clips, 25 candidate takes and shot-log.csv / takes-l
 related: [ai.studio-keyframes, ai.studio-edit, ai.studio-stack-models, ai.studio-benchmarks]
 ---
 
-## The short version: licence gate first, quality second
+## 1. Station goal: licence gate first, quality second
 
 Video generation is the most expensive and most licence-sensitive step. The selection order cannot be reversed: **first the free-commercial gate** (conditions such as revenue caps, territory limits, credit or AI disclosure are allowed only when checked and logged), **then quality and output within that pool**, **then pipeline fit, community reputation and fewer conditions at equal quality**; Apache-2.0 / MIT models stay available as zero-condition fallbacks.
 
@@ -33,8 +33,7 @@ Video generation is the most expensive and most licence-sensitive step. The sele
 
 **Not for**: people who expect the first take to be final, or who skip the licence and publish outputs of a non-commercial model.
 
-## Inputs and pre-flight
-
+## 2. Pre-flight check
 | Input | Where from | If missing |
 |---|---|---|
 | Ten first frames | [Station 04](/en/studio/keyframes/) | No starting image for I2V |
@@ -42,8 +41,15 @@ Video generation is the most expensive and most licence-sensitive step. The sele
 | Five narration durations | [Station 05](/en/studio/voice/) | Pacing mismatches |
 | Output folders | `06_takes/raw`, `06_takes/good`, `10_logs` | Candidates and finals mix up |
 
-## Local route (main path)
+## 3. Inputs & downloads
 
+Put these inputs in the project folder before starting; templates and the full pack live on [Downloads](/en/studio/downloads/). For free B-roll, plates and source keyframes, start from the [CC BY 4.0 asset library](https://res.tvcn.org/en/ai-assets/).
+
+- 04_keyframes/final/S01–S10.png and boards
+- 5 s per shot from 03_storyboard/timeline.json
+- 06-prompt-pack.md and the logged licence ledger
+
+## 4. Step-by-step: local route (main path)
 1. **Confirm workflow and model**: `workflows/ltx25-i2v-1280x704-5s.json` (1280×704, 121 frames, 24 fps); check licence and VRAM (reference peak 23,936 MiB).
 2. **Run the first round of 24 takes**: 3 each for S01/S06/S07/S10, 2 each for the other six. Log seed, `elapsed_s`, `queue_s` and `peak_vram_mib` for every take in `takes-log.jsonl`.
 3. **Inspect 3–5 frames per take** (for example 0.5 s, 2.5 s, 4.6 s): check face and hand drift, composition, lamp exposure, unwanted people.
@@ -60,7 +66,7 @@ node scripts/run-comfy-workflow.mjs workflows/ltx25-i2v-1280x704-5s.json `
   --seed 20261535 --length 121 --prefix studio/v2_s01_take3 --out out/takes
 ```
 
-## Copyable prompts
+## 5. Parameters & prompts: Copyable prompts
 
 ```text
 [Shot motion prompt template]
@@ -113,8 +119,14 @@ person, human figure, face, old man, man, headscarf, shawl, hands, glasses, bear
 
 <figure class="studio-figure"><img src="/assets/studio/sample/evidence/06-takes-mid.jpg" alt="Contact sheet of all 25 LTX-2.5 takes at 2.6 seconds, in shot and take order, including the S03 no-people rerun and failed takes" width="1940" height="1116" loading="lazy" decoding="async"><figcaption>Station 06 output: 25 LTX-2.5 takes at the 2.6 s midpoint, including rejected versions and the failed S03 takes. <span class="media-credit">AI-generated · reference-machine sample</span></figcaption></figure>
 
-## Acceptance checklist
+## 6. Outputs & file tree
 
+When this station is done, at least these files should exist in the project folder (same names as the Ferry Lamp project):
+
+- `06_takes/raw/: 25 raw takes`: 24 first round + 1 S03 reroll
+- `06_takes/good/S01–S10.mp4: 10 chosen good takes after frame review`
+
+## 7. Acceptance checklist
 - [ ] `takes-log.jsonl` logs model, seed, elapsed, queue, peak VRAM and status for every take
 - [ ] First-round quota matches the shot list (3/2/2/2/2/3/3/2/2/3); S03 rerun has its own entry
 - [ ] At least 3 frames inspected per take; selection and rejection reasons written
@@ -123,8 +135,7 @@ person, human figure, face, old man, man, headscarf, shawl, hands, glasses, bear
 - [ ] All 25 raw takes kept for traceability
 - [ ] Video model licence logged; no non-commercial or research model; H3 outputs not public
 
-## Common failures and fixes
-
+## 8. Common failures and fixes
 | Symptom | Cause | Fix first | Then |
 |---|---|---|---|
 | A lamp close-up grows a strange old man | Prompt says close-up but not “no people”; negative lacks person terms | Sync the source prompt to “only the brass lamp on the post, no people” | Add shot-specific negatives and rerun that one shot once |
@@ -133,8 +144,7 @@ person, human figure, face, old man, man, headscarf, shawl, hands, glasses, bear
 | One take takes minutes to finish | Shared queue wait counted as model speed | Log `queue_s` separately from `elapsed_s` | Schedule batches away from long jobs |
 | A better-looking model is non-commercial | Looking only at quality | Read the model card and licence | Use Wan 2.2 or another in-gate model |
 
-## Cost and time
-
+## 9. Time & resources
 | Item | Reference |
 |---|---|
 | 25 LTX-2.5 takes | 1,566.1 s (about 26.1 min) compute |
@@ -143,10 +153,25 @@ person, human figure, face, old man, man, headscarf, shawl, hands, glasses, bear
 | Peak VRAM | 23,936 MiB |
 | Selection by hand | About 30–40 min (not separately timed) |
 
-## Sources and next step
-
+## 10. Next steps & links: sources and next step
 - Wan 2.2 (Apache-2.0 fallback): https://github.com/Wan-Video/Wan2.2
 - ComfyUI documentation: https://docs.comfy.org/
 - ComfyUI repository: https://github.com/comfyanonymous/ComfyUI
 
 Next: [Station 07 Edit](/en/studio/edit/) — hard-cut the ten good shots into a 50-second rough cut.
+
+<!-- station-template-v1 -->
+
+## 11. Version & evidence
+
+- Reference-machine run 2026-12-27: 25 LTX-2.5 takes (conditional, logged), 1,566.1 s GPU execution, 23,936 MiB peak VRAM; Wan 2.2 5B zero-condition fallback not run.
+- Templates and pack v2.2.0 (2026-12-27); this page is AI-assisted editing; reference machine RTX 5090 Laptop 24 GB / Windows.
+- Evidence on this page comes only from mainline B (The Ferry Lamp) reference run on 2026-12-27 (L3). Mainlines A product spot (P3), C talking-head/UGC (P4) and D vertical drama (P5) have no full 10-station run yet; B’s numbers are never borrowed for them.
+
+## 12. Download this station’s files
+
+Download the templates, full pack or matching Ferry Lamp sample files for this station; hashes are noted next to each link.
+
+- [06-prompt-pack.md (station template)](/assets/studio/templates/en/06-prompt-pack.md)
+- [ferry-lamp-sample-kit.zip (The Ferry Lamp sample kit)](/assets/studio/downloads/ferry-lamp-sample-kit.zip)
+- [local-ai-film-pack.zip (pack v2.2.0)](/assets/studio/downloads/local-ai-film-pack.zip)

@@ -23,7 +23,7 @@ task: {"产出":"story-beats.md（十拍表 + 三幕）、logline.txt、5 句旁
 related: [ai.studio-brief, ai.studio-script, ai.studio-benchmarks, ai.studio-stack-models]
 ---
 
-## 先看结论：模型负责“给结构、挑毛病”，结局必须你来定
+## 1. 本工位目标：模型负责“给结构、挑毛病”，结局必须你来定
 
 先把 50 秒压成**三幕、十拍、五句旁白**：每一拍只干一件事，5 句旁白只在关键信息点出现，其余 5 镜留画面与声音呼吸。
 
@@ -33,8 +33,7 @@ related: [ai.studio-brief, ai.studio-script, ai.studio-benchmarks, ai.studio-sta
 
 **不适合谁**：想让模型替你定结局、或者不愿意自己改第二稿的人。AI 给的第一稿通常“每拍都对、但每拍都不疼”。
 
-## 输入与前置检查
-
+## 2. 开工前检查
 | 输入 | 从哪里来 | 没有会怎样 |
 |---|---|---|
 | `01_brief/project-brief.md` | 工位 00 | 不知道 50 秒要装什么、红线在哪 |
@@ -42,8 +41,15 @@ related: [ai.studio-brief, ai.studio-script, ai.studio-benchmarks, ai.studio-sta
 | 运行目录 | `ferry-lamp-film/10_logs/` 已建 | 提示词、seed、输出没处记 |
 | 时长与镜头配额 | 50 秒 / 10 镜 / 5 句旁白 | 写到第 8 拍才发现装不下 |
 
-## 本地路线（主栏）
+## 3. 输入与下载
 
+开工前先把这些输入放进项目目录；模板与整包放在 [资料包下载](/studio/downloads/)，免费素材可先用 [CC BY 4.0 素材库](https://res.tvcn.org/ai-assets/) 的空镜、背景底和源关键帧。
+
+- 00_brief/project-brief.md 中的规格与许可门槛
+- 三幕结构模板 01-story-beats.md
+- 参考机实测：主样片人工定稿，未调用 LLM
+
+## 4. 逐步操作：本地路线（主栏）
 1. **先手写一句话**：用“谁 + 要什么 + 挡着什么 + 最后交出去什么”写出 Logline；先不要写“讲述……的温情故事”这类主题词。
 2. **列三幕与十拍**：按 0–20s / 20–40s / 40–50s 分三幕，每拍先写时间窗（每拍 5 秒）和“观众此刻的问题”。
 3. **可选：让本地 LLM 扩写或挑错**：`ollama run qwen2.5:14b-instruct`（B/C 档用 7B），温度 0.6，只输入 Brief 与 Logline，要求“不新增角色与场景、不改结局”。把 seed 与原始输出记进 `10_logs/story-runs.jsonl`。
@@ -66,6 +72,13 @@ related: [ai.studio-brief, ai.studio-script, ai.studio-benchmarks, ai.studio-sta
   <img src="/assets/studio/diagrams/station-story.svg" alt="工位 01 故事：三幕十拍，从守到灯到交，五句旁白只落在关键信息点" width="960" height="380" loading="lazy" decoding="async">
   <figcaption>图 1 · 50 秒不是“更长的短片”：三幕十拍，旁白只点题不解释 <span class="media-credit">TVCN 原创图解 · CC BY-SA 4.0</span></figcaption>
 </figure>
+
+## 5. 参数与提示词
+
+- 结局：老周把灯交给阿海
+- 三幕：守 0–20s / 灯 20–40s / 交 40–50s
+- 旁白：5 句、零对白、每句只讲一个信息
+- 禁用：旁白替观众总结情绪或复述画面
 
 ## 完整代入例：《渡口的灯》
 
@@ -96,8 +109,13 @@ related: [ai.studio-brief, ai.studio-script, ai.studio-benchmarks, ai.studio-sta
 
 **人工做的事**：把初稿里的“回忆三十年”压成“擦灯”一个动作；删掉解释性旁白，只留五句推动信息；把“他下定决心”改成“双手挡风护火点灯”；让结尾落在一老一少并立望桥，而不是喊口号。主样片本轮**未调用 LLM**，故事由人工与既有素材直接定稿，页面不写“LLM 实跑”。
 
-## 验收清单
+## 6. 输出与文件树
 
+本工位结束后，项目目录里应至少出现这些文件（文件名与《渡口的灯》工程一致）：
+
+- `01_story/story-beats.md`：三幕十拍、5 句旁白、阻力与交接
+
+## 7. 验收清单
 - [ ] 十拍齐全、每拍恰好 5 秒，三幕边界清楚（0–20 / 20–40 / 40–50）
 - [ ] 每拍只有一句看得见的画面描述，没有心理活动与抽象词
 - [ ] 没有新增角色、场景、道具；全片两人一灯
@@ -106,8 +124,7 @@ related: [ai.studio-brief, ai.studio-script, ai.studio-benchmarks, ai.studio-sta
 - [ ] 结局由人定稿，没有被 LLM 改掉
 - [ ] 如调用 LLM，`story-runs.jsonl` 记录了模型、温度、seed 与原始输出；没调用就如实写“未调用”
 
-## 常见失败与修复
-
+## 8. 常见失败与修复
 | 症状 | 原因 | 先改什么 | 再改什么 |
 |---|---|---|---|
 | 十拍像十个并列的漂亮镜头 | 没有“目标—阻碍—转折—交接” | 先补 Logline 的“要什么、挡着什么、交什么” | 把不推动情节的拍并入相邻拍 |
@@ -115,8 +132,7 @@ related: [ai.studio-brief, ai.studio-script, ai.studio-benchmarks, ai.studio-sta
 | 10 拍装不满 50 秒 / 装不下 | 每拍时长没写死 | 规定每拍 5 秒、一镜一拍 | 改事件密度，不加镜头 |
 | LLM 总想加新角色或闪回 | 提示词没写“不改结局、不加角色” | 把红线写进系统提示 | 换更小模型或直接人工定稿 |
 
-## 成本与耗时
-
+## 9. 耗时与资源
 | 项 | 参考值 |
 |---|---|
 | 手写 Logline 与三幕 | 5 分钟 |
@@ -124,9 +140,23 @@ related: [ai.studio-brief, ai.studio-script, ai.studio-benchmarks, ai.studio-sta
 | 人工压十拍 + 写 5 句旁白 | 10–15 分钟 |
 | 《渡口的灯》本轮 | 未单独计时；未调用 LLM |
 
-## 参考来源与下一步
-
+## 10. 下一步与关联：参考来源与下一步
 - Ollama 官方文档与模型库：https://ollama.com/library/qwen2.5
 - Qwen2.5 官方仓库：https://github.com/QwenLM/Qwen2.5
 
 下一步：[工位 02 剧本](/studio/script/)，把十拍写成可拍的分场、5 句旁白时间码与 5 张字幕卡。
+
+<!-- station-template-v1 -->
+
+## 11. 版本与证据
+
+- 参考机 2026-12-27 实跑：人工定稿约 30 分钟，未调用 LLM；成片字幕 5 句全部来自本工位。
+- 模板与资料包 v2.2.0（2026-12-27）；本页为 AI 辅助编辑，参考机为 RTX 5090 Laptop 24GB / Windows。
+- 本页证据只来自主线 B《渡口的灯》参考机 2026-12-27 实跑（L3）；主线 A 产品短片（P3）、C 口播/UGC（P4）、D 竖屏短剧（P5）尚无 10 站完整实跑，不把 B 的数据挪用到它们身上。
+
+## 12. 下载本工位文件
+
+直接下载本工位用到的模板、整包或《渡口的灯》对应样例文件；哈希写在链接旁的说明里。
+
+- [01-story-beats.md（本工位模板）](/assets/studio/templates/zh/01-story-beats.md)
+- [ferry-lamp-sample-kit.zip（《渡口的灯》样例包）](/assets/studio/downloads/ferry-lamp-sample-kit.zip)

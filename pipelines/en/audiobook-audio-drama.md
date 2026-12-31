@@ -47,7 +47,7 @@ Audio drama has no picture to hide behind: pronunciation, pauses and voice consi
 
 ## Station-by-station selection (candidates, primary, fallback, reason and acceptance)
 
-> How to read this: the primary pick assumes the publisher revenue tier and release market satisfy its conditional licence. If not, go straight to the fallback rather than shipping first and fixing rights later. Do not leave a station until the last column says what passing looks like.
+> How to read this (Audiobook & Audio Drama): the primary pick assumes the publisher revenue tier and release market satisfy its conditional licence. For Audiobook & Audio Drama, if not, go straight to the fallback rather than shipping first and fixing rights later. For Audiobook & Audio Drama, do not leave a station until the last column says what passing looks like.
 
 | Station | Candidate shortlist | Primary for this pipeline | Fallback / downgrade | Why, and what to accept |
 | --- | --- | --- | --- | --- |
@@ -85,15 +85,15 @@ For an 8-minute original children story: narrator plus fox and owl voices; audit
 
 ## Input checklist: five things to gather before you start
 
-- **Idea and script**: write a one-page brief with the goal, duration, aspect ratio and must-have / forbidden elements; copy the Acceptance checklist metrics into the brief first. Sample focus of this page: Audiobook & Audio Drama: Local AI Video Pipeline (P21).
-- **References and source assets**: list reference films, character/scene reference images, licensed footage or stock; never use unlicensed material, and record source and licence in the delivery sheet.
+- **Idea and script**: for Audiobook & Audio Drama, write a one-page brief with the goal, duration, aspect ratio and must-have / forbidden elements; copy the Acceptance checklist metrics into the brief first. Sample focus of this page: Audiobook & Audio Drama: Local AI Video Pipeline (P21).
+- **References and source assets**: for Audiobook & Audio Drama, list reference films, character/scene reference images, licensed footage or stock; never use unlicensed material, and record source and licence in the delivery sheet.
 - **Models and weights**: confirm local weights are downloaded and SHA-256 checked using the Model and licence check table below; prepare the zero-condition fallback stack (All Apache-2.0/MIT or tool licences with no conditional model; SFX can be procedural, CC0 or hand-made.) so you can switch if the primary stack fails licence or VRAM.
-- **Hardware and engineering**: hardware tier A/B/C; run a 5-second smoke first to verify VRAM, encoding and audio output before a full shot list or cue set.
+- **Hardware and engineering**: for Audiobook & Audio Drama, hardware tier A/B/C; run a 5-second smoke first to verify VRAM, encoding and audio output before a full shot list or cue set.
 - **Folders and versions**: `audiobook-audio-drama/brief.md`, `audiobook-audio-drama/prompts.csv`, `audiobook-audio-drama/audio/`, `audiobook-audio-drama/out/`; bump v1/v2 on every change and never overwrite a previous cut.
 
 ## Route branch tree: which branch to take
 
-- See the sample block above and the branch centre for main and alternate branches.
+- For Audiobook & Audio Drama, see the sample block above and the branch centre for main and alternate branches.
 
 ## Model and licence check table
 
@@ -108,7 +108,7 @@ For an 8-minute original children story: narrator plus fox and owl voices; audit
 ## Template and repro pack: run it straight away
 
 - One-click repro pack (text): `/repro/P21-audiobook-audio-drama-repro-pack.zip` with brief, prompt sheet, acceptance checklist, templates and checksums; large audio/video files are hosted separately per the Release manifest and never enter Git.
-- Order: unzip → read README → 5-second smoke → tick the Acceptance checklist → replace variables for your own brief without changing the pipeline skeleton.
+- Order for Audiobook & Audio Drama: unzip → read README → 5-second smoke → tick the Acceptance checklist → replace variables for your own brief without changing the pipeline skeleton.
 - Real sample and branch files for this page live under `/pipelines/assets/P21-audiobook-audio-drama/` (hosted on Release / static assets per plan, not in Git).
 
 ## Related assets and next step (sources included)
@@ -117,6 +117,5 @@ For an 8-minute original children story: narrator plus fox and owl voices; audit
 - Qwen3 repository: https://github.com/QwenLM/Qwen3
 - ACE-Step repository: https://github.com/ace-step/ACE-Step
 - Qwen-Image repository: https://github.com/QwenLM/Qwen-Image
-- Model and licence register: [Models](/en/models/) · Pipeline hub and selector: [24 pipelines](/en/pipelines/)
-
+- Model and licence register: [Models](/en/models/) · Pipeline hub and selector: [24 pipelines](/en/pipelines/) — Audiobook & Audio Drama
 > Status note: this pipeline now ships a local ~58s multi-voice sample of Chapter 1 of the original story The Lighthouse Keeper’s Letter (MP4 + standalone MP3 + Chinese captions, 2026-12-29), upgraded from spec to evidence. Narrator Serena, Lin Bo (Uncle_Fu) and Shen He (Vivian) use built-in synthetic voices; the text is original fiction and no real voice is cloned. A full 8-minute multi-chapter edition awaits later production.

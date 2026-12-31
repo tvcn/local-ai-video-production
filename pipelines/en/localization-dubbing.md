@@ -47,7 +47,7 @@ Localisation is not pasting subtitles into a translator. Confirm source and voic
 
 ## Station-by-station selection (candidates, primary, fallback, reason and acceptance)
 
-> How to read this: the primary pick assumes the publisher revenue tier and release market satisfy its conditional licence. If not, go straight to the fallback rather than shipping first and fixing rights later. Do not leave a station until the last column says what passing looks like.
+> How to read this (Multilingual Dubbing & Localisation): the primary pick assumes the publisher revenue tier and release market satisfy its conditional licence. For Multilingual Dubbing & Localisation, if not, go straight to the fallback rather than shipping first and fixing rights later. For Multilingual Dubbing & Localisation, do not leave a station until the last column says what passing looks like.
 
 | Station | Candidate shortlist | Primary for this pipeline | Fallback / downgrade | Why, and what to accept |
 | --- | --- | --- | --- | --- |
@@ -85,15 +85,15 @@ For a 45-second owned interview: deliver English subtitles (one native review ro
 
 ## Input checklist: five things to gather before you start
 
-- **Idea and script**: write a one-page brief with the goal, duration, aspect ratio and must-have / forbidden elements; copy the Acceptance checklist metrics into the brief first. Sample focus of this page: Multilingual Dubbing & Localisation: Local AI Video Pipeline (P17).
-- **References and source assets**: list reference films, character/scene reference images, licensed footage or stock; never use unlicensed material, and record source and licence in the delivery sheet.
+- **Idea and script**: for Multilingual Dubbing & Localisation, write a one-page brief with the goal, duration, aspect ratio and must-have / forbidden elements; copy the Acceptance checklist metrics into the brief first. Sample focus of this page: Multilingual Dubbing & Localisation: Local AI Video Pipeline (P17).
+- **References and source assets**: for Multilingual Dubbing & Localisation, list reference films, character/scene reference images, licensed footage or stock; never use unlicensed material, and record source and licence in the delivery sheet.
 - **Models and weights**: confirm local weights are downloaded and SHA-256 checked using the Model and licence check table below; prepare the zero-condition fallback stack (All components are Apache-2.0/MIT or commercial-use tools; lip-sync ships only when a licensed, ready model is confirmed, otherwise it is no) so you can switch if the primary stack fails licence or VRAM.
-- **Hardware and engineering**: hardware tier A/B/C; run a 5-second smoke first to verify VRAM, encoding and audio output before a full shot list or cue set.
+- **Hardware and engineering**: for Multilingual Dubbing & Localisation, hardware tier A/B/C; run a 5-second smoke first to verify VRAM, encoding and audio output before a full shot list or cue set.
 - **Folders and versions**: `localization-dubbing/brief.md`, `localization-dubbing/prompts.csv`, `localization-dubbing/audio/`, `localization-dubbing/out/`; bump v1/v2 on every change and never overwrite a previous cut.
 
 ## Route branch tree: which branch to take
 
-- See the sample block above and the branch centre for main and alternate branches.
+- For Multilingual Dubbing & Localisation, see the sample block above and the branch centre for main and alternate branches.
 
 ## Model and licence check table
 
@@ -108,7 +108,7 @@ For a 45-second owned interview: deliver English subtitles (one native review ro
 ## Template and repro pack: run it straight away
 
 - One-click repro pack (text): `/repro/P17-localization-dubbing-repro-pack.zip` with brief, prompt sheet, acceptance checklist, templates and checksums; large audio/video files are hosted separately per the Release manifest and never enter Git.
-- Order: unzip → read README → 5-second smoke → tick the Acceptance checklist → replace variables for your own brief without changing the pipeline skeleton.
+- Order for Multilingual Dubbing & Localisation: unzip → read README → 5-second smoke → tick the Acceptance checklist → replace variables for your own brief without changing the pipeline skeleton.
 - Real sample and branch files for this page live under `/pipelines/assets/P17-localization-dubbing/` (hosted on Release / static assets per plan, not in Git).
 
 ## Related assets and next step (sources included)
@@ -117,6 +117,5 @@ For a 45-second owned interview: deliver English subtitles (one native review ro
 - Qwen3-TTS repository: https://github.com/QwenLM/Qwen3-TTS
 - Qwen3-ForcedAligner: https://github.com/QwenLM/Qwen3-ForcedAligner
 - FFmpeg official site: https://ffmpeg.org/
-- Model and licence register: [Models](/en/models/) · Pipeline hub and selector: [24 pipelines](/en/pipelines/)
-
+- Model and licence register: [Models](/en/models/) · Pipeline hub and selector: [24 pipelines](/en/pipelines/) — Multilingual Dubbing & Localisation
 > Status note: this pipeline now ships a local English-dub + English-subtitle localisation sample (64s, 2026-12-29), upgraded from spec to evidence. The source is TVCN’s own AI short The Ferry Lamp (alternate ending), with English narration by Qwen3-TTS Aiden. No lip-sync was run; only English is tested and no other language is claimed.

@@ -23,7 +23,7 @@ task: {"产出":"shotlist.csv（10 行 × 11 列）、storyboard.md（分镜说�
 related: [ai.studio-script, ai.studio-keyframes, ai.studio-video, ai.studio-downloads]
 ---
 
-## 先看结论：分镜表是后面所有生成的“施工图”
+## 1. 本工位目标：分镜表是后面所有生成的“施工图”
 
 分镜表不是给导演看的文档，而是 04 关键帧、06 视频、05 声音、07 剪辑共用的**同一张施工图**。一行一个镜头，所有数字都能被脚本读到、被验收清单逐条勾。
 
@@ -33,8 +33,7 @@ related: [ai.studio-script, ai.studio-keyframes, ai.studio-video, ai.studio-down
 
 **不适合谁**：想边生成边改分镜、不写清时长直接开抽卡的人。后面每崩一镜，都会回到这张表上补窟窿。
 
-## 输入与前置检查
-
+## 2. 开工前检查
 | 输入 | 从哪里来 | 没有会怎样 |
 |---|---|---|
 | `02_script/script.md` | 工位 02 | 不知道每镜要拍什么动作与旁白 |
@@ -42,8 +41,15 @@ related: [ai.studio-script, ai.studio-keyframes, ai.studio-video, ai.studio-down
 | 首帧与 take 配额规则 | 本页模板 `03-shotlist.csv` | 06 工位批量生成没有配额，选片靠运气 |
 | 声音摆位表 | `05-audio-cue.md` / `timeline.json` | 音效与动作对不齐，混音时返工 |
 
-## 本地路线（主栏）
+## 3. 输入与下载
 
+开工前先把这些输入放进项目目录；模板与整包放在 [资料包下载](/studio/downloads/)，免费素材可先用 [CC BY 4.0 素材库](https://res.tvcn.org/ai-assets/) 的空镜、背景底和源关键帧。
+
+- 02_script/script.md 三场剧本与旁白表
+- 03-storyboard 模板（shotlist.csv 与 timeline.json）
+- 成片规格：50 秒 / 10 镜 / 24fps
+
+## 4. 逐步操作：本地路线（主栏）
 1. **先填硬字段**：`shot_id`（S01–S10）、`start_s` / `end_s` / `duration_s`（每镜 5 秒）、`scale`（景别）、`move`（运镜）、`beat`（拍点）。
 2. **再填生成字段**：`keyframe`（首帧文件名）、`video_takes`（3 或 2）、`key_visual`（一句话写死识别锚点：谁、在哪、灯在哪、在做什么）。
 3. **最后填声音字段**：`voice_over` 只写有旁白的镜（S01/S02/S04/S07/S10），其余留空；音效写在 `audio-cue` 与 `timeline.json`，不塞进画面提示词。
@@ -69,6 +75,13 @@ related: [ai.studio-script, ai.studio-keyframes, ai.studio-video, ai.studio-down
   <figcaption>图 1 · 分镜表 10 行 × 11 列：首帧、take 配额、关键画面与旁白必须在同一张表里 <span class="media-credit">TVCN 原创图解 · CC BY-SA 4.0</span></figcaption>
 </figure>
 
+## 5. 参数与提示词
+
+- 总时长 50.000 秒，每镜 5.000 秒
+- 每镜一个动作、一个镜头运动
+- 首帧 prompt 写清人物、服装、场景、光与画幅
+- timeline.json 是唯一时间真源，改时长先改它
+
 ## 完整代入例：《渡口的灯》10 行分镜（精简版）
 
 | 镜号 | 起止 | 景别 / 运镜 | 拍点 | 关键画面 | take | 旁白 |
@@ -88,8 +101,14 @@ related: [ai.studio-script, ai.studio-keyframes, ai.studio-video, ai.studio-down
 - take 配额：3+2+2+2+2+3+3+2+2+3 = **24 条首轮**；S03 因首轮 t1/t2 出现陌生老人，重跑 t3，合计 **25 条**。
 - 声音摆位：10 个动作音效（S01 挂灯、S02 擦布、S03 风起+雷、S04 缆绳、S06 火柴+灯焰、S08 船碰+脚步、S09 提环）；5 句旁白只落 S01/S02/S04/S07/S10。
 
-## 验收清单
+## 6. 输出与文件树
 
+本工位结束后，项目目录里应至少出现这些文件（文件名与《渡口的灯》工程一致）：
+
+- `03_storyboard/shotlist.csv`：10 行 × 11 列
+- `timeline.json`：10 镜时间、旁白、切点
+
+## 7. 验收清单
 - [ ] 10 行齐全，每行 11 列没有空硬字段
 - [ ] 起止秒首尾相接，总时长正好 50.00 秒，每镜 5 秒
 - [ ] 每镜只有 1 个主动作，关键画面写清“谁 + 在哪 + 灯在哪”
@@ -98,8 +117,7 @@ related: [ai.studio-script, ai.studio-keyframes, ai.studio-video, ai.studio-down
 - [ ] 首帧文件名与 04 工位产物一一对应
 - [ ] 无人物镜头（S03、S05 前景规则）在关键画面里写明限制
 
-## 常见失败与修复
-
+## 8. 常见失败与修复
 | 症状 | 原因 | 先改什么 | 再改什么 |
 |---|---|---|---|
 | 生成到 S06 才发现总长不是 50 秒 | 某镜被写成了 4 秒或 6 秒 | 回表格把每镜改回 5 秒并重新求和 | 同步 `timeline.json` 与 `05-audio-cue.md` |
@@ -107,17 +125,31 @@ related: [ai.studio-script, ai.studio-keyframes, ai.studio-video, ai.studio-down
 | S03 凭空多出陌生人 | 表里没写“无人物”，06 负向词也没补 | 在 `key_visual` 写死“仅木桩马灯、无人物” | 06 工位给该镜单独加人物负向词并重跑 |
 | 旁白列写了时间码却对不上 | 分镜表与 `timeline.json` 两处手改 | 以 `timeline.json` 为唯一真源回填表格 | 跑时间线一致性检查 |
 
-## 成本与耗时
-
+## 9. 耗时与资源
 | 项 | 参考值 |
 |---|---|
 | 填 10 行分镜表 | 15 分钟 |
 | 本地 LLM 查漏（可选） | 1–2 分钟 |
 | 《渡口的灯》本轮 | 未单独计时；shotlist 10 行 × 11 列定稿 |
 
-## 参考来源与下一步
-
+## 10. 下一步与关联：参考来源与下一步
 - 本地 LLM 漏项检查（与工位 01–03 共用）：Qwen2.5 官方仓库 https://github.com/QwenLM/Qwen2.5
 - Wan 2.2 官方仓库（零条件兜底视频模型，Apache-2.0）：https://github.com/Wan-Video/Wan2.2
 
 下一步：[工位 04 定妆与关键帧](/studio/keyframes/)，先定老周、阿海与两个渡口场景板，再出 10 张首帧。
+
+<!-- station-template-v1 -->
+
+## 11. 版本与证据
+
+- 参考机 2026-12-27 实跑：约 20 分钟，首轮配额 24 条 take + S03 重跑 1 条。
+- 模板与资料包 v2.2.0（2026-12-27）；本页为 AI 辅助编辑，参考机为 RTX 5090 Laptop 24GB / Windows。
+- 本页证据只来自主线 B《渡口的灯》参考机 2026-12-27 实跑（L3）；主线 A 产品短片（P3）、C 口播/UGC（P4）、D 竖屏短剧（P5）尚无 10 站完整实跑，不把 B 的数据挪用到它们身上。
+
+## 12. 下载本工位文件
+
+直接下载本工位用到的模板、整包或《渡口的灯》对应样例文件；哈希写在链接旁的说明里。
+
+- [03-shotlist.csv（本工位模板）](/assets/studio/templates/zh/03-shotlist.csv)
+- [timeline.json（10 镜时间线）](/assets/studio/sample/timeline.json)
+- [ferry-lamp-sample-kit.zip（《渡口的灯》样例包）](/assets/studio/downloads/ferry-lamp-sample-kit.zip)

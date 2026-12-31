@@ -23,7 +23,7 @@ task: {"output":"script.md (three scenes, narration timecodes, subtitle cards) a
 related: [ai.studio-story, ai.studio-storyboard, ai.studio-voice, ai.studio-brief]
 ---
 
-## The short version: a script you can actually shoot in 50 seconds
+## 1. Station goal: a script you can actually shoot in 50 seconds
 
 The script is where a story stops being an idea and becomes production instructions. For *The Ferry Lamp* it has exactly three scenes, five narration lines, five subtitle cards and three visual prompts. No dialogue, no stage directions that need a crew, no shot longer than 5 seconds.
 
@@ -34,8 +34,7 @@ The script is where a story stops being an idea and becomes production instructi
 
 **Not for**: scripts built on abstract emotions, heavy dialogue or actions that need more than 5 seconds.
 
-## Inputs and pre-flight
-
+## 2. Pre-flight check
 | Input | Where from | If missing |
 |---|---|---|
 | Ten-beat table | [Station 01 Story](/en/studio/story/) | No scene list |
@@ -43,15 +42,22 @@ The script is where a story stops being an idea and becomes production instructi
 | Timing grid | `timeline.json` cut points: 0/5/10/…/50 | Subtitles drift |
 | Character names | Brief: Lao Zhou, Ahai | Inconsistent prompts |
 
-## Local route (main path)
+## 3. Inputs & downloads
 
+Put these inputs in the project folder before starting; templates and the full pack live on [Downloads](/en/studio/downloads/). For free B-roll, plates and source keyframes, start from the [CC BY 4.0 asset library](https://res.tvcn.org/en/ai-assets/).
+
+- Ten beats and 5 narration lines from 01_story/story-beats.md
+- Three-scene template 02-script.md
+- Draft timing: target duration per scene
+
+## 4. Step-by-step: local route (main path)
 1. **Group ten beats into scenes.** Scene 1 dusk ferry dock: S01–S03. Scene 2 storm night: S04–S09. Scene 3 dawn: S10. Write one paragraph per scene describing location, weather, who is in frame and what changes.
 2. **Write the narration table in two columns**: `narration.md` (plain Chinese lines) and the script table with in/out time, duration and shot number.
 3. **Set subtitle cards from narration.** In point = narration in point; out point = narration out + 0.12 s. Example: VO-1 0.6–4.107 s → SUB-1 0.600–4.227 s.
 4. **Draft three visual prompts**: one for the keyframes, one for video motion, one negative list. Keep each prompt to one action and one camera move.
 5. **Read the whole script aloud.** Every line must finish before its shot ends; if not, cut words. Then hand off to storyboard: each scene becomes rows in `shotlist.csv`.
 
-## Copyable prompts
+## 5. Parameters & prompts: Copyable prompts
 
 ```text-zh-CN
 [Scene paragraph prompt]
@@ -108,8 +114,13 @@ Given the narration table (in, out, text), add 0.12 s to each out point and outp
   <figcaption>Figure 1 · Three scenes, five VO lines, five subtitle cards derived from the same timecodes <span class="media-credit">Original TVCN diagram · CC BY-SA 4.0</span></figcaption>
 </figure>
 
-## Acceptance checklist
+## 6. Outputs & file tree
 
+When this station is done, at least these files should exist in the project folder (same names as the Ferry Lamp project):
+
+- `02_script/script.md`: three scenes, narration table, prompt drafts
+
+## 7. Acceptance checklist
 - [ ] Three scenes cover S01–S10 with no missing shot
 - [ ] Five narration lines recorded in `narration.md` and in the script table
 - [ ] Each narration line < 4 s; all five fit inside their own shots
@@ -117,8 +128,7 @@ Given the narration table (in, out, text), add 0.12 s to each out point and outp
 - [ ] Three prompt drafts exist: keyframe, motion, negative
 - [ ] No dialogue, no readable text, no extra character introduced
 
-## Common failures and fixes
-
+## 8. Common failures and fixes
 | Symptom | Cause | Fix first | Then |
 |---|---|---|---|
 | Subtitle disappears before the voice ends | Out point copied from a guessed duration | Use measured TTS duration from the script table | Regenerate `final.srt` from `timeline.json` |
@@ -126,18 +136,31 @@ Given the narration table (in, out, text), add 0.12 s to each out point and outp
 | Scene 2 feels like one long blur | Six shots with no change in goal | Split into obstacle, discovery, decision, turn, landing, handover | Give each shot one distinct event |
 | Prompt asks for two things at once | Camera move plus complex action | Keep one camera move and one main action | Move the second action to another shot |
 
-## Cost and time
-
+## 9. Time & resources
 | Item | Reference |
 |---|---|
 | Script and narration table | 15–20 minutes |
 | Money | 0 CNY |
 | GPU | None required for this station |
 
-## Sources and next step
-
+## 10. Next steps & links: sources and next step
 - Final Cut-style script formatting guide: https://www.desktop-documentaries.com/screenplay-format.html
 - Qwen2.5 official repository: https://github.com/QwenLM/Qwen2.5
 - Subtitle timing reference (SRT): https://en.wikipedia.org/wiki/SubRip
 
 Next: [Station 03 Storyboard](/en/studio/storyboard/) — turn the script into a 10-row shotlist with take quotas.
+
+<!-- station-template-v1 -->
+
+## 11. Version & evidence
+
+- Reference-machine run 2026-12-27: text template about 20 min; the narration table feeds station 05 directly.
+- Templates and pack v2.2.0 (2026-12-27); this page is AI-assisted editing; reference machine RTX 5090 Laptop 24 GB / Windows.
+- Evidence on this page comes only from mainline B (The Ferry Lamp) reference run on 2026-12-27 (L3). Mainlines A product spot (P3), C talking-head/UGC (P4) and D vertical drama (P5) have no full 10-station run yet; B’s numbers are never borrowed for them.
+
+## 12. Download this station’s files
+
+Download the templates, full pack or matching Ferry Lamp sample files for this station; hashes are noted next to each link.
+
+- [02-script.md (station template)](/assets/studio/templates/en/02-script.md)
+- [ferry-lamp-sample-kit.zip (The Ferry Lamp sample kit)](/assets/studio/downloads/ferry-lamp-sample-kit.zip)

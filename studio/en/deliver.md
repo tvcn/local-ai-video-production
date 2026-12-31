@@ -23,7 +23,7 @@ task: {"output":"Delivery zip, README, manifest.json, SHA256SUMS.txt, license-le
 related: [ai.studio-finish, ai.studio-downloads, ai.studio-stack-licenses, ai.studio-stack-models]
 ---
 
-## The short version: delivery is not “send the video”
+## 1. Station goal: delivery is not “send the video”
 
 A delivery pack answers three questions: **what the film is (specs + hashes), how to make it again (scripts + logs + timeline), and whether it can be used commercially (licence ledger)**.
 
@@ -33,8 +33,7 @@ A delivery pack answers three questions: **what the film is (specs + hashes), ho
 
 **Not for**: people who send only `final.mp4` with no timeline, logs or licence notes.
 
-## Inputs and pre-flight
-
+## 2. Pre-flight check
 | Input | Where from | If missing |
 |---|---|---|
 | `08_finish/` film, subtitles, poster, cover, QC | [Station 08](/en/studio/finish/) | Nothing to deliver |
@@ -42,8 +41,15 @@ A delivery pack answers three questions: **what the film is (specs + hashes), ho
 | `license-ledger.csv` | Filled at each station | Cannot declare commercial use |
 | Archive command | PowerShell `Compress-Archive` or `tar` | Loose files go missing |
 
-## Local route (main path)
+## 3. Inputs & downloads
 
+Put these inputs in the project folder before starting; templates and the full pack live on [Downloads](/en/studio/downloads/). For free B-roll, plates and source keyframes, start from the [CC BY 4.0 asset library](https://res.tvcn.org/en/ai-assets/).
+
+- Final film, subtitles, poster and QC report under 08_finish/
+- license-ledger.csv and 09-cost-time-log.csv
+- timeline.json and the run logs
+
+## 4. Step-by-step: local route (main path)
 1. **Freeze the version**: confirm `qc.md` is 7/7 and record the film SHA-256. After freezing, any rerender gets a new date/version and a new manifest.
 2. **Write `README.md`**: one-line pitch, film specs, ten-shot list, take selection, licence summary, reference measurements, the six reproduction commands and known minor flaws (for example the faint glasses-like frame in S10's far background was kept).
 3. **Write `manifest.json`**: `project`, `version`, `generated_at`, `files` (path / bytes / sha256), `deliverables` index of six items, `license_summary`; also write `SHA256SUMS.txt` as standard `sha256  path` lines.
@@ -64,7 +70,7 @@ Compress-Archive -Path 00_brief,01_story,02_script,03_storyboard,04_keyframes,05
 (Get-FileHash 09_delivery\ferry-lamp-delivery-20261227.zip -Algorithm SHA256).Hash.ToLower()
 ```
 
-## Copyable manifest template
+## 5. Parameters & prompts: Copyable manifest template
 
 ```json
 {
@@ -119,8 +125,15 @@ Compress-Archive -Path 00_brief,01_story,02_script,03_storyboard,04_keyframes,05
 
 **Six evidence images**: `04-boards.jpg`, `04-keyframes.jpg`, `05-audio-waveforms.jpg`, `06-takes-mid.jpg`, `07-edit-timeline.jpg`, `08-final-poster.jpg`.
 
-## Acceptance checklist
+## 6. Outputs & file tree
 
+When this station is done, at least these files should exist in the project folder (same names as the Ferry Lamp project):
+
+- `09_delivery/ferry-lamp-delivery-20261227.zip`: 75,133,118 B
+- `09_delivery/manifest.json, SHA256SUMS.txt`
+- `09_delivery/evidence/`: QC, logs, licence ledger
+
+## 7. Acceptance checklist
 - [ ] Folders 00–09 plus `10_logs/` exist; all required files in `required-files.txt` are present
 - [ ] Six deliverables exist and are the same version
 - [ ] `manifest.json` and `SHA256SUMS.txt` cover every delivered file and recompute identically
@@ -130,8 +143,7 @@ Compress-Archive -Path 00_brief,01_story,02_script,03_storyboard,04_keyframes,05
 - [ ] README states specs, ten-shot selection, six reproduction commands and known flaws
 - [ ] Six evidence images present and real, not fabricated
 
-## Common failures and fixes
-
+## 8. Common failures and fixes
 | Symptom | Cause | Fix first | Then |
 |---|---|---|---|
 | Receiver says hashes do not match | Zip recompressed or `SHA256SUMS.txt` is stale | Check files inside the zip against the list | Regenerate manifest and recompute the zip hash |
@@ -140,8 +152,7 @@ Compress-Archive -Path 00_brief,01_story,02_script,03_storyboard,04_keyframes,05
 | Film rerendered but manifest not updated | Hashes not recomputed | Recompute bytes and SHA-256 | Rezip and update manifest, sums and README |
 | Starter pack file count differs from manifest | Files added or removed without repacking | Rerun the pack script | Sync manifest `files` count and version, retest |
 
-## Cost and time
-
+## 9. Time & resources
 | Item | Reference |
 |---|---|
 | README, manifest, ledger check | About 15 min |
@@ -150,11 +161,29 @@ Compress-Archive -Path 00_brief,01_story,02_script,03_storyboard,04_keyframes,05
 | Peak VRAM | 23,936 MiB (LTX stage, on the RTX 5090 Laptop 24GB reference machine) |
 | Money | 0 CNY |
 
-## Sources and next step
-
+## 10. Next steps & links: sources and next step
 - GNU coreutils `sha256sum`: https://www.gnu.org/software/coreutils/manual/html_node/sha2-utilities.html
 - Microsoft Learn `Get-FileHash`: https://learn.microsoft.com/powershell/module/microsoft.powershell.utility/get-filehash
 - SIL Open Font License 1.1: https://openfontlicense.org/
 - Apache License 2.0: https://www.apache.org/licenses/LICENSE-2.0
 
 Next: [Downloads and sample kits](/en/studio/downloads/), or return to the [Studio hub](/en/studio/) and start your own project with the templates.
+
+<!-- station-template-v1 -->
+
+## 11. Version & evidence
+
+- Reference-machine run 2026-12-27: delivery zip 75,133,118 bytes packed from the 10 stations; public downloads are sample-kit (31,626,359 B) and pack v2.2.0.
+- Templates and pack v2.2.0 (2026-12-27); this page is AI-assisted editing; reference machine RTX 5090 Laptop 24 GB / Windows.
+- Evidence on this page comes only from mainline B (The Ferry Lamp) reference run on 2026-12-27 (L3). Mainlines A product spot (P3), C talking-head/UGC (P4) and D vertical drama (P5) have no full 10-station run yet; B’s numbers are never borrowed for them.
+
+## 12. Download this station’s files
+
+Download the templates, full pack or matching Ferry Lamp sample files for this station; hashes are noted next to each link.
+
+- [09-cost-time-log.csv (station template)](/assets/studio/templates/en/09-cost-time-log.csv)
+- [10-license-ledger.csv (station template)](/assets/studio/templates/en/10-license-ledger.csv)
+- [11-archive-manifest.md (station template)](/assets/studio/templates/en/11-archive-manifest.md)
+- [ferry-lamp-sample-kit.zip (The Ferry Lamp sample kit)](/assets/studio/downloads/ferry-lamp-sample-kit.zip)
+- [ferry-lamp-sample-kit.zip.sha256](/assets/studio/downloads/ferry-lamp-sample-kit.zip.sha256)
+- [local-ai-film-pack.zip (pack v2.2.0)](/assets/studio/downloads/local-ai-film-pack.zip)

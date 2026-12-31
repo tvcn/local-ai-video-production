@@ -23,7 +23,7 @@ task: {"产出":"50 秒粗剪 edit_v1.mp4、render-cut.log 与 edit-notes.md","�
 related: [ai.studio-video, ai.studio-finish, ai.studio-voice, ai.studio-storyboard]
 ---
 
-## 先看结论：粗剪只解决“顺序、时长、节奏”三件事
+## 1. 本工位目标：粗剪只解决“顺序、时长、节奏”三件事
 
 粗剪不是“精剪”，更不是调色和加字幕。它只做一件事：**按时间线把 10 条选中的镜头按顺序接起来，看 50 秒节奏成不成立**。
 
@@ -33,8 +33,7 @@ related: [ai.studio-video, ai.studio-finish, ai.studio-voice, ai.studio-storyboa
 
 **不适合谁**：边剪边调色加转场特效、把粗剪当终稿的人。先让 10 个接点站得住，再谈锦上添花。
 
-## 输入与前置检查
-
+## 2. 开工前检查
 | 输入 | 从哪里来 | 没有会怎样 |
 |---|---|---|
 | `06_takes/good/S01.mp4 … S10.mp4` | 工位 06 | 没有 10 条定选镜头可拼 |
@@ -42,8 +41,15 @@ related: [ai.studio-video, ai.studio-finish, ai.studio-voice, ai.studio-storyboa
 | `render-cut.mjs` | `assets/studio/scripts/` | 手动剪 10 段容易错帧、错总长 |
 | 输出目录 | `07_edit/` | 粗剪版本与日志混在一起，无法复现 |
 
-## 本地路线（主栏）
+## 3. 输入与下载
 
+开工前先把这些输入放进项目目录；模板与整包放在 [资料包下载](/studio/downloads/)，免费素材可先用 [CC BY 4.0 素材库](https://res.tvcn.org/ai-assets/) 的空镜、背景底和源关键帧。
+
+- 06_takes/good/S01–S10.mp4 十条 good
+- timeline.json 的 10 个切点
+- 07-edit-timeline.csv 与 render-cut.mjs
+
+## 4. 逐步操作：本地路线（主栏）
 1. **核对 `timeline.json`**：`shots` 10 条，`cut_points_s` 应为 `[0,5,10,15,20,25,30,35,40,45,50]`；`grade` 为 `1920×1080 / 24fps`；总长 `50.000` 秒。
 2. **确认 good 镜头**：`06_takes/good/` 下有 `S01.mp4 … S10.mp4` 共 10 条，文件名与镜号一致（选片脚本负责从 raw 复制成标准名）。
 3. **跑脚本**：`node scripts/render-cut.mjs --timeline timeline.json --shots 06_takes/good --out 07_edit/edit_v1.mp4`，把日志写到 `07_edit/render-cut.log`。
@@ -64,7 +70,7 @@ node scripts/render-cut.mjs `
 ffmpeg -y -ss 2.5 -i 07_edit/edit_v1.mp4 -frames:v 1 07_edit/check_02.5s.png
 ```
 
-## 可复制提示词 / 模板
+## 5. 参数与提示词：可复制提示词 / 模板
 
 **时间线核对提示（变量：`{10 行分镜}`）**
 
@@ -101,8 +107,14 @@ ffmpeg -y -ss 2.5 -i 07_edit/edit_v1.mp4 -frames:v 1 07_edit/check_02.5s.png
 
 <figure class="studio-figure"><img src="/assets/studio/sample/evidence/07-edit-timeline.jpg" alt="成片 10 镜时间线抽帧 5×2 联系表，每镜 2.5 秒处" width="1936" height="444" loading="lazy" decoding="async"><figcaption>07 工位检查：成片 10 镜各取 2.5 秒中间帧（S01–S10，从左到右、从上到下），核对镜头顺序与接点。 <span class="media-credit">AI 生成 · 参考机实跑主样片</span></figcaption></figure>
 
-## 验收清单
+## 6. 输出与文件树
 
+本工位结束后，项目目录里应至少出现这些文件（文件名与《渡口的灯》工程一致）：
+
+- `07_edit/edit_v1.mp4`：50.000 秒粗剪
+- `07_edit/render-cut.log、edit-notes.md`
+
+## 7. 验收清单
 - [ ] `timeline.json` 的 10 镜、10 个切点、1920×1080、24fps 与分镜表一致
 - [ ] `timeline.json` 里 5 句旁白与 10 个音效起点均在对应镜头内
 - [ ] `06_takes/good/` 10 条齐全，命名 `S01.mp4 … S10.mp4`
@@ -111,8 +123,7 @@ ffmpeg -y -ss 2.5 -i 07_edit/edit_v1.mp4 -frames:v 1 07_edit/check_02.5s.png
 - [ ] `render-cut.log` 留档，命令与耗时可复现
 - [ ] 没有在粗剪里偷偷改镜头时长或加特效
 
-## 常见失败与修复
-
+## 8. 常见失败与修复
 | 症状 | 原因 | 先改什么 | 再改什么 |
 |---|---|---|---|
 | 成片只有 49 秒或 51 秒 | 某条源 take 时长不是 5 秒（121 帧 = 5.04s 被切整） | 检查 `render-cut.mjs` 是否按 `duration_s` 精确截断 | 回 `timeline.json` 核对每镜 5 秒并重跑脚本 |
@@ -121,19 +132,34 @@ ffmpeg -y -ss 2.5 -i 07_edit/edit_v1.mp4 -frames:v 1 07_edit/check_02.5s.png
 | 接点处人物突然跳姿势 | 两条 take 不是同一镜选出的，或首尾帧差太多 | 检查 `good/S0X.mp4` 是否选片复制错 | 回 06 工位换一条 take 再剪 |
 | 某镜黑场 / 卡住 | 源 take 损坏或时长不足 | 用 `ffprobe` 看源片时长与帧数 | 回 06 重出该镜 1 条 take |
 
-## 成本与耗时
-
+## 9. 耗时与资源
 | 项 | 参考值 |
 |---|---|
 | 参考机 `render-cut.mjs` 渲染 50 秒 1080p24 | 14.4 秒 |
 | 人工看接点写笔记 | 10 分钟 |
 | 花费 | 0 元 |
 
-## 参考来源与下一步
-
+## 10. 下一步与关联：参考来源与下一步
 - FFmpeg 官方文档：https://ffmpeg.org/
 - `ffprobe` 文档：https://ffmpeg.org/ffprobe.html
 - DaVinci Resolve 官方页面（可选 GUI）：https://www.blackmagicdesign.com/products/davinciresolve
 - Kdenlive 官方站点（可选 GUI）：https://kdenlive.org/
 
 下一步：[工位 08 字幕、混音与导出](/studio/finish/)，把粗剪变成 `final.mp4`、`final.srt` 和 `qc.md`。
+
+<!-- station-template-v1 -->
+
+## 11. 版本与证据
+
+- 参考机 2026-12-27 实跑：Node + FFmpeg render-cut.mjs 粗剪耗时 14.4 秒，10 镜硬切 50.000 秒。
+- 模板与资料包 v2.2.0（2026-12-27）；本页为 AI 辅助编辑，参考机为 RTX 5090 Laptop 24GB / Windows。
+- 本页证据只来自主线 B《渡口的灯》参考机 2026-12-27 实跑（L3）；主线 A 产品短片（P3）、C 口播/UGC（P4）、D 竖屏短剧（P5）尚无 10 站完整实跑，不把 B 的数据挪用到它们身上。
+
+## 12. 下载本工位文件
+
+直接下载本工位用到的模板、整包或《渡口的灯》对应样例文件；哈希写在链接旁的说明里。
+
+- [07-edit-timeline.csv（本工位模板）](/assets/studio/templates/zh/07-edit-timeline.csv)
+- [timeline.json（10 镜时间线）](/assets/studio/sample/timeline.json)
+- [final.mp4（50 秒成片）](/assets/studio/sample/final.mp4)
+- [local-ai-film-pack.zip（资料包 v2.2.0）](/assets/studio/downloads/local-ai-film-pack.zip)

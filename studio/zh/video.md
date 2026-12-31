@@ -23,7 +23,7 @@ task: {"产出":"10 条选中镜头（good/S01–S10.mp4）+ 25 条候选 take +
 related: [ai.studio-keyframes, ai.studio-edit, ai.studio-stack-models, ai.studio-benchmarks]
 ---
 
-## 先看结论：先过许可门槛，再谈质量
+## 1. 本工位目标：先过许可门槛，再谈质量
 
 视频模型是整条管线最贵的一步，也是许可最容易踩坑的一步。选型顺序不能反：**第一关是“可免费商用”**（允许年营收、地域、署名、AI 标识等附条件，但必须逐项核对登记）；**过门槛后在范围内画质/效果优先**；**同档看管线适配度、社区口碑与限制更少**，Apache-2.0 / MIT 模型留作零条件降级。
 
@@ -33,8 +33,7 @@ related: [ai.studio-keyframes, ai.studio-edit, ai.studio-stack-models, ai.studio
 
 **不适合谁**：想一镜一抽就过、不愿多出 take 做对比的人；以及不看许可原文就把模型输出拿去商用的人。
 
-## 输入与前置检查
-
+## 2. 开工前检查
 | 输入 | 从哪里来 | 没有会怎样 |
 |---|---|---|
 | 10 张首帧 | `04_keyframes/final/shot_s01_final.png …` | 图生视频没有起点 |
@@ -42,8 +41,15 @@ related: [ai.studio-keyframes, ai.studio-edit, ai.studio-stack-models, ai.studio
 | 5 句旁白时长 | `05_audio/vo_1.wav …` | 镜头节奏和旁白对不上 |
 | 输出目录 | `06_takes/raw/`、`06_takes/good/`、`10_logs/` | 候选与选中混在一起，返工时找不到原始 take |
 
-## 本地路线（主栏）
+## 3. 输入与下载
 
+开工前先把这些输入放进项目目录；模板与整包放在 [资料包下载](/studio/downloads/)，免费素材可先用 [CC BY 4.0 素材库](https://res.tvcn.org/ai-assets/) 的空镜、背景底和源关键帧。
+
+- 04_keyframes/final/S01–S10.png 与角色场景板
+- 03_storyboard/timeline.json 的每镜 5 秒
+- 06-prompt-pack.md 与已登记的许可台账
+
+## 4. 逐步操作：本地路线（主栏）
 1. **确认工作流与模型**：`workflows/ltx25-i2v-1280x704-5s.json`（1280×704 / 121 帧 / 24 fps）；先确认模型许可与显存（参考机峰值 23,936 MiB）。
 2. **批量出首轮 24 条**：S01/S06/S07/S10 各 3 条，其余 6 镜各 2 条；每条记录 seed、`elapsed_s`、`queue_s`、`peak_vram_mib` 到 `takes-log.jsonl`。
 3. **逐镜抽 3–5 帧**（0.5s / 2.5s / 4.6s 等）：先看有没有人物脸/手漂移、构图偏移、灯焰过曝；把“为什么选它/为什么弃它”写进 `shot-log.csv`。
@@ -64,7 +70,7 @@ node scripts/run-comfy-workflow.mjs workflows/ltx25-i2v-1280x704-5s.json `
 # node scripts/run-comfy-workflow.mjs workflows/wan22-ti2v-5b-i2v-720p-5s.json --image <首帧> --prompt "<镜头提示词>" --seed <seed> --out out/takes
 ```
 
-## 可复制提示词 / 模板
+## 5. 参数与提示词：可复制提示词 / 模板
 
 ```text
 [镜头视频提示词模板]
@@ -117,8 +123,14 @@ node scripts/run-comfy-workflow.mjs workflows/ltx25-i2v-1280x704-5s.json `
 
 <figure class="studio-figure"><img src="/assets/studio/sample/evidence/06-takes-mid.jpg" alt="LTX-2.5 全部 25 条 take 的 2.6 秒中间帧联系表，按镜头与 take 顺序排列，含 S03 无人物重跑与失败版本" width="1940" height="1116" loading="lazy" decoding="async"><figcaption>06 工位产物：25 条 LTX-2.5 take 的 2.6 秒中间帧，包含未选中的版本与 S03 失败 take。 <span class="media-credit">AI 生成 · 参考机实跑主样片</span></figcaption></figure>
 
-## 验收清单
+## 6. 输出与文件树
 
+本工位结束后，项目目录里应至少出现这些文件（文件名与《渡口的灯》工程一致）：
+
+- `06_takes/raw/：25 条原始 take`：首轮 24 + S03 重跑 1
+- `06_takes/good/S01–S10.mp4：逐镜抽帧选优后的 10 条 good`
+
+## 7. 验收清单
 - [ ] `takes-log.jsonl` 每条都有模型、seed、耗时、排队、峰值显存与状态
 - [ ] 首轮 24 条配额与分镜表一致（3/2/2/2/2/3/3/2/2/3）；S03 重跑单独有 1 条记录
 - [ ] 每镜至少抽看 3 帧，选片理由与淘汰原因写进 `shot-log.csv` / `take-selection.json`
@@ -127,8 +139,7 @@ node scripts/run-comfy-workflow.mjs workflows/ltx25-i2v-1280x704-5s.json `
 - [ ] 25 条 raw take 全部保留可追溯，不删除失败版本
 - [ ] 视频模型许可已登记；非商用/研究许可模型未进管线；H3 输出未公开、未入成片
 
-## 常见失败与修复
-
+## 8. 常见失败与修复
 | 症状 | 原因 | 先改什么 | 再改什么 |
 |---|---|---|---|
 | 不该有人的镜头长出陌生老人 | 提示词写“特写”但没说无人物，且负向词没加人物专项 | 把内容源同步成“仅木桩马灯、无人物” | 加专项负向词，只重跑这一镜 1 条 take |
@@ -137,8 +148,7 @@ node scripts/run-comfy-workflow.mjs workflows/ltx25-i2v-1280x704-5s.json `
 | 单条等很久，以为生成慢 | 把共享队列等待算进执行耗时 | 日志分开记 `queue_s` 与 `elapsed_s` | 排任务时避开长任务高峰 |
 | 想用非商用模型出更好的镜头 | 只看画质不看许可 | 查模型卡原文，非商用/研究许可直接排除 | 改用 Apache-2.0 的 Wan 2.2 或符合门槛的模型 |
 
-## 成本与耗时
-
+## 9. 耗时与资源
 | 项 | 参考值 |
 |---|---|
 | LTX-2.5 首轮 24 条 + S03 重跑 1 条 | 1,566.1 秒（约 26.1 分钟）纯执行 |
@@ -147,10 +157,25 @@ node scripts/run-comfy-workflow.mjs workflows/ltx25-i2v-1280x704-5s.json `
 | 显存峰值 | 23,936 MiB |
 | 选片人工 | 约 30–40 分钟（未单独计时） |
 
-## 参考来源与下一步
-
+## 10. 下一步与关联：参考来源与下一步
 - Wan 2.2 官方仓库（Apache-2.0，零条件兜底）：https://github.com/Wan-Video/Wan2.2
 - ComfyUI 官方文档：https://docs.comfy.org/
 - ComfyUI 官方仓库：https://github.com/comfyanonymous/ComfyUI
 
 下一步：[工位 07 剪辑](/studio/edit/)，把 10 条 good 镜头按 50 秒时间线硬切拼成粗剪。
+
+<!-- station-template-v1 -->
+
+## 11. 版本与证据
+
+- 参考机 2026-12-27 实跑：LTX-2.5（附条件，已登记）25 条 take，GPU 执行 1,566.1 秒、峰值显存 23,936 MiB；Wan 2.2 5B 零条件兜底未跑。
+- 模板与资料包 v2.2.0（2026-12-27）；本页为 AI 辅助编辑，参考机为 RTX 5090 Laptop 24GB / Windows。
+- 本页证据只来自主线 B《渡口的灯》参考机 2026-12-27 实跑（L3）；主线 A 产品短片（P3）、C 口播/UGC（P4）、D 竖屏短剧（P5）尚无 10 站完整实跑，不把 B 的数据挪用到它们身上。
+
+## 12. 下载本工位文件
+
+直接下载本工位用到的模板、整包或《渡口的灯》对应样例文件；哈希写在链接旁的说明里。
+
+- [06-prompt-pack.md（本工位模板）](/assets/studio/templates/zh/06-prompt-pack.md)
+- [ferry-lamp-sample-kit.zip（《渡口的灯》样例包）](/assets/studio/downloads/ferry-lamp-sample-kit.zip)
+- [local-ai-film-pack.zip（资料包 v2.2.0）](/assets/studio/downloads/local-ai-film-pack.zip)

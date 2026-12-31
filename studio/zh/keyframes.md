@@ -23,7 +23,7 @@ task: {"产出":"5 张角色/场景参考板、10 张 1280×720 首帧、关键�
 related: [ai.studio-storyboard, ai.studio-video, ai.studio-stack-models, ai.studio-stack-licenses]
 ---
 
-## 先看结论：定妆照是“同一张脸”的唯一凭据
+## 1. 本工位目标：定妆照是“同一张脸”的唯一凭据
 
 图生视频不会记住上一镜长什么样，它只认你喂给它的那一张首帧。所以 04 工位只干两件事：**先锁角色与场景的视觉锚点，再逐镜出首帧**。
 
@@ -34,8 +34,7 @@ related: [ai.studio-storyboard, ai.studio-video, ai.studio-stack-models, ai.stud
 
 **不适合谁**：想跳过定妆照、用纯文生视频直接出 10 镜的人；以及把非商用模型混进主线的人。
 
-## 输入与前置检查
-
+## 2. 开工前检查
 | 输入 | 从哪里来 | 没有会怎样 |
 |---|---|---|
 | `03_storyboard/shotlist.csv` | 工位 03 | 不知道 10 镜各要什么首帧 |
@@ -43,8 +42,15 @@ related: [ai.studio-storyboard, ai.studio-video, ai.studio-stack-models, ai.stud
 | ComfyUI 与横屏工作流 | `workflows/qwen-image-2512-t2i-1280x720.json` | 出了 720×1280 竖图，LTX 横屏吃不下 |
 | 输出目录 | `04_keyframes/boards/`、`04_keyframes/final/`、`out/keyframes/` | 草稿与终稿混在一起，选片无法追溯 |
 
-## 本地路线（主栏）
+## 3. 输入与下载
 
+开工前先把这些输入放进项目目录；模板与整包放在 [资料包下载](/studio/downloads/)，免费素材可先用 [CC BY 4.0 素材库](https://res.tvcn.org/ai-assets/) 的空镜、背景底和源关键帧。
+
+- 03_storyboard/shotlist.csv 与 timeline.json
+- 04-character-sheet.md 角色与场景板模板
+- 06-prompt-pack.md 提示词与 Qwen-Image 2512（Apache-2.0）
+
+## 4. 逐步操作：本地路线（主栏）
 1. **先出 5 张板**：老周三视图两版（`K1_laozhou_t1` / `t2`，seed 20261231 / 20261232）、阿海三视图（`K2_ahai`）、黄昏渡口场景板（`K3_dock_dusk`）、暴雨渡口场景板（`K4_dock_storm`）。
 2. **目视选板**：老周选 `t2`（正面灰白发与深藏青外套清楚、背面站姿自然）；其余 4 张直接用。
 3. **逐镜出 10 张首帧**（q1）：用同一段角色锚点 + 该镜关键画面 + 负面词；输出 1280×720 PNG。
@@ -70,7 +76,7 @@ node scripts/run-comfy-workflow.mjs workflows/qwen-image-2512-t2i-1280x720.json 
 # node scripts/run-comfy-workflow.mjs workflows/ltx25-i2v-1280x704-5s.json --image <首帧> --prompt "<镜头提示词>" --seed <seed> --out out/takes
 ```
 
-## 可复制提示词 / 模板
+## 5. 参数与提示词：可复制提示词 / 模板
 
 ```text
 [K2 · 阿海三视图] 角色设定三视图：阿海，约22岁中国年轻男性，短黑发，肤色偏深，深橄榄绿色旧雨披（帽兜放下），里面深灰粗布衣，裤脚湿透；正面、侧面、背面全身三视图并排，站姿自然，素色浅灰背景，柔和棚拍光，写实电影质感，16:9 横构图，画面无文字无水印。
@@ -121,8 +127,15 @@ node scripts/run-comfy-workflow.mjs workflows/qwen-image-2512-t2i-1280x720.json 
 
 <figure class="studio-figure"><img src="/assets/studio/sample/evidence/04-keyframes.jpg" alt="《渡口的灯》10 镜终稿关键帧 5×2 联系表" width="1936" height="444" loading="lazy" decoding="async"><figcaption>10 张逐镜首帧（按 S01–S10 从左到右、从上到下排列），供 LTX-2.5 做 5 秒图生视频。 <span class="media-credit">AI 生成 · 参考机实跑主样片</span></figcaption></figure>
 
-## 验收清单
+## 6. 输出与文件树
 
+本工位结束后，项目目录里应至少出现这些文件（文件名与《渡口的灯》工程一致）：
+
+- `04_keyframes/boards/：角色与场景设定板 5 张`
+- `04_keyframes/final/S01–S10.png：10 张终选首帧`
+- `04_keyframes/q1/、q2/：重跑候选`：本片 4 张
+
+## 7. 验收清单
 - [ ] 5 张参考板齐全：老周两版、阿海、黄昏渡口、暴雨渡口，且角色板与首帧同源
 - [ ] 10 张首帧齐全、1280×720，命名 `shot_s01_final.png … shot_s10_final.png`
 - [ ] 老周/阿海每镜的年龄、发型、服装、无眼镜/无胡须与定妆照一致
@@ -132,8 +145,7 @@ node scripts/run-comfy-workflow.mjs workflows/qwen-image-2512-t2i-1280x720.json 
 - [ ] 只用 Apache-2.0 / MIT 等宽松许可模型，非商用模型未进管线
 - [ ] 草稿与终稿分开存放，失败版本保留在 raw 目录可追溯
 
-## 常见失败与修复
-
+## 8. 常见失败与修复
 | 症状 | 原因 | 先改什么 | 再改什么 |
 |---|---|---|---|
 | 10 张首帧里老周像两个人 | 每镜只写“老爷爷”没复制外貌锚点 | 固定锚点词（灰白发、深藏青外套、灰白毛巾、无眼镜无胡须）与 seed | 把角色三视图作为参考图工作流再跑，或换更稳构图（背影/特写） |
@@ -142,8 +154,7 @@ node scripts/run-comfy-workflow.mjs workflows/qwen-image-2512-t2i-1280x720.json 
 | 灯的位置每镜乱跳 | 关键画面没写“灯在画面左/右” | 在提示词里写死灯的位置与朝向 | 重新出问题镜头的 q2，不改其他镜 |
 | 想用 FLUX dev / Qwen-Image 2.1 提质量 | 没先看许可 | 回模型门槛：非商用/研究许可直接禁用 | 在 Apache-2.0 / MIT 模型里换质量更高的版本 |
 
-## 成本与耗时
-
+## 9. 耗时与资源
 | 项 | 参考值 |
 |---|---|
 | 参考机 19 个任务纯执行 | 157.8 秒（6–20.2 秒/任务） |
@@ -151,10 +162,26 @@ node scripts/run-comfy-workflow.mjs workflows/qwen-image-2512-t2i-1280x720.json 
 | 显存峰值 | 23,678 MiB |
 | 选片与重出 | 人工抽看约 20–30 分钟（未单独计时） |
 
-## 参考来源与下一步
-
+## 10. 下一步与关联：参考来源与下一步
 - ComfyUI 官方文档：https://docs.comfy.org/
 - Qwen-Image 官方仓库（Apache-2.0）：https://github.com/QwenLM/Qwen-Image
 - Qwen-Image 2512 模型卡：https://huggingface.co/Qwen/Qwen-Image
 
 下一步：[工位 05 声音](/studio/voice/)，先把 5 句旁白、配乐、环境声与 10 个动作音效做出来，再进 06 生成镜头——先有声音，剪辑时更容易卡时长。
+
+<!-- station-template-v1 -->
+
+## 11. 版本与证据
+
+- 参考机 2026-12-27 实跑：19 个 Qwen-Image 2512 任务（5 板 + 10 首帧 + 4 重跑），GPU 执行 157.8 秒、峰值显存 23,678 MiB。
+- 模板与资料包 v2.2.0（2026-12-27）；本页为 AI 辅助编辑，参考机为 RTX 5090 Laptop 24GB / Windows。
+- 本页证据只来自主线 B《渡口的灯》参考机 2026-12-27 实跑（L3）；主线 A 产品短片（P3）、C 口播/UGC（P4）、D 竖屏短剧（P5）尚无 10 站完整实跑，不把 B 的数据挪用到它们身上。
+
+## 12. 下载本工位文件
+
+直接下载本工位用到的模板、整包或《渡口的灯》对应样例文件；哈希写在链接旁的说明里。
+
+- [04-character-sheet.md（本工位模板）](/assets/studio/templates/zh/04-character-sheet.md)
+- [06-prompt-pack.md（本工位模板）](/assets/studio/templates/zh/06-prompt-pack.md)
+- [ferry-lamp-sample-kit.zip（《渡口的灯》样例包）](/assets/studio/downloads/ferry-lamp-sample-kit.zip)
+- [local-ai-film-pack.zip（资料包 v2.2.0）](/assets/studio/downloads/local-ai-film-pack.zip)

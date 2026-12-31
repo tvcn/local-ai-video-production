@@ -23,7 +23,7 @@ task: {"output":"project-brief.md, hardware-log.md and a first version of licens
 related: [ai.studio-project, ai.studio-choose, ai.studio-stack-licenses, ai.studio-story]
 ---
 
-## The short version: three sheets, one gate
+## 1. Station goal: three sheets, one gate
 
 Station 00 is not paperwork. It is the shortest place to prevent rework: write down what the film is, what machine makes it and which licences allow it to be shown. The sample project, *The Ferry Lamp*, fills all three sheets for you; copy the templates and replace the content when you make your own.
 
@@ -40,8 +40,7 @@ Station 00 is not paperwork. It is the shortest place to prevent rework: write d
   <figcaption>Figure 1 · Three gates at Station 00: finish all three sheets before Station 01 <span class="media-credit">Original TVCN diagram · CC BY-SA 4.0</span></figcaption>
 </figure>
 
-## Inputs and pre-flight
-
+## 2. Pre-flight check
 | Input | Where from | If missing |
 |---|---|---|
 | A one-line story | [Sample project](/en/studio/project/) or your own | Can't pick shots or runtime |
@@ -49,15 +48,22 @@ Station 00 is not paperwork. It is the shortest place to prevent rework: write d
 | Free disk | Explorer / `df -h` | Download fails halfway |
 | Licence sources | Model cards, LICENSE files, font and voice terms | Can't declare commercial use |
 
-## Local route (main path)
+## 3. Inputs & downloads
 
+Put these inputs in the project folder before starting; templates and the full pack live on [Downloads](/en/studio/downloads/). For free B-roll, plates and source keyframes, start from the [CC BY 4.0 asset library](https://res.tvcn.org/en/ai-assets/).
+
+- One-line idea, use and distribution channel
+- Film spec: duration / aspect / fps / narration needed
+- Commercial or not; if commercial, run the licence gate and open a ledger first
+
+## 4. Step-by-step: local route (main path)
 1. **Fix the spec in one block.** Sample: 16:9 landscape, 1920×1080, 24 fps, 50.000 s, 10 shots × 5 s, five narration lines, no dialogue, three acts Keep (0–20 s) → Light (20–40 s) → Handover (40–50 s).
 2. **Write the three sheets.** `project-brief.md`: logline, characters, locations, prop, hard red lines, checklist. `hardware-log.md`: real readings. `license-ledger.csv`: one row per asset before download.
 3. **Run the read-only check.** `pwsh scripts/check-local-ai.ps1` or `nvidia-smi` + `ffmpeg -version` + `node -v`. No logins, no uploads, no settings changed.
 4. **Create the project folder.** Make `ferry-lamp-film/` with `00_brief … 10_logs` and `timeline.json` at the root. The eight-station pages all read that same timeline.
 5. **Check scope before Station 01.** If the script needs more than two characters, two locations or one core prop, cut it now.
 
-## Copyable template
+## 5. Parameters & prompts: Copyable template
 
 ```text
 Title: The Ferry Lamp / 渡口的灯
@@ -88,8 +94,20 @@ Licence: free commercial first (conditions logged clause by clause); start from 
 - [ ] LTX-2.5 conditional terms written down; zero-condition fallback noted
 - [ ] Folder `ferry-lamp-film/` and `timeline.json` created
 
-## Common failures and fixes
+## 6. Outputs & file tree
 
+When this station is done, at least these files should exist in the project folder (same names as the Ferry Lamp project):
+
+- `00_brief/project-brief.md`: logline, spec, three acts, characters, licence gate
+- `license-ledger.csv`: model / tool / licence / conditions / decision
+
+## 7. Acceptance checklist
+
+- [ ] The next station can start from this station’s outputs without asking for missing context.
+- [ ] Outputs use the file names in section 6 and are stored in the project folder.
+- [ ] Any commercial model or asset has a licence-ledger entry.
+
+## 8. Common failures and fixes
 | Symptom | Cause | Fix first | Then |
 |---|---|---|---|
 | Film grows to three minutes | No scope limit in the brief | Cut to two characters, two locations, one prop | Re-check shot count and runtime |
@@ -97,8 +115,7 @@ Licence: free commercial first (conditions logged clause by clause); start from 
 | Licence discovered too late | Ledger opened after download | Open [Licences](/en/studio/stack/licenses/) now | Replace banned weights before generating |
 | FFmpeg can't burn Chinese subtitles | Short build or wrong font | Install a full build with libx264 and loudnorm | Use LXGW WenKai (OFL 1.1), not a commercial system font |
 
-## Cost and time
-
+## 9. Time & resources
 | Item | Reference |
 |---|---|
 | Station 00 | About 30 minutes |
@@ -106,11 +123,26 @@ Licence: free commercial first (conditions logged clause by clause); start from 
 | Model disk | Tier A around 120–160GB; tier B around 35–40GB |
 | Reference run GPU compute | 1,744.2 s ≈ 29.1 minutes |
 
-## Sources and next step
-
+## 10. Next steps & links: sources and next step
 - Wan 2.2 (Apache-2.0): https://github.com/Wan-Video/Wan2.2
 - Qwen-Image (Apache-2.0): https://github.com/QwenLM/Qwen-Image
 - Apache License 2.0: https://www.apache.org/licenses/LICENSE-2.0
 - SIL Open Font License: https://openfontlicense.org/
 
 Next: [Station 01 Story](/en/studio/story/) — turn the logline into three acts and ten beats.
+
+<!-- station-template-v1 -->
+
+## 11. Version & evidence
+
+- Reference-machine run 2026-12-27: manual setup about 30 min; outputs are referenced by stations 01–09.
+- Templates and pack v2.2.0 (2026-12-27); this page is AI-assisted editing; reference machine RTX 5090 Laptop 24 GB / Windows.
+- Evidence on this page comes only from mainline B (The Ferry Lamp) reference run on 2026-12-27 (L3). Mainlines A product spot (P3), C talking-head/UGC (P4) and D vertical drama (P5) have no full 10-station run yet; B’s numbers are never borrowed for them.
+
+## 12. Download this station’s files
+
+Download the templates, full pack or matching Ferry Lamp sample files for this station; hashes are noted next to each link.
+
+- [00-project-brief.md (station template)](/assets/studio/templates/en/00-project-brief.md)
+- [local-ai-film-pack.zip (pack v2.2.0)](/assets/studio/downloads/local-ai-film-pack.zip)
+- [local-ai-film-pack.zip.sha256](/assets/studio/downloads/local-ai-film-pack.zip.sha256)

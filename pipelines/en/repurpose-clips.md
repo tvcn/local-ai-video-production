@@ -47,7 +47,7 @@ Clipping is not cutting an arbitrary 30 seconds. The valuable workflow is: confi
 
 ## Station-by-station selection (candidates, primary, fallback, reason and acceptance)
 
-> How to read this: the primary pick assumes the publisher revenue tier and release market satisfy its conditional licence. If not, go straight to the fallback rather than shipping first and fixing rights later. Do not leave a station until the last column says what passing looks like.
+> How to read this (Long-Video & Livestream Recuts): the primary pick assumes the publisher revenue tier and release market satisfy its conditional licence. For Long-Video & Livestream Recuts, if not, go straight to the fallback rather than shipping first and fixing rights later. For Long-Video & Livestream Recuts, do not leave a station until the last column says what passing looks like.
 
 | Station | Candidate shortlist | Primary for this pipeline | Fallback / downgrade | Why, and what to accept |
 | --- | --- | --- | --- | --- |
@@ -85,15 +85,15 @@ For an 18-minute replay with four chapters: generate 30 candidate windows of 20-
 
 ## Input checklist: five things to gather before you start
 
-- **Idea and script**: write a one-page brief with the goal, duration, aspect ratio and must-have / forbidden elements; copy the Acceptance checklist metrics into the brief first. Sample focus of this page: Long-Video & Livestream Recuts: Local AI Video Pipeline (P16).
-- **References and source assets**: list reference films, character/scene reference images, licensed footage or stock; never use unlicensed material, and record source and licence in the delivery sheet.
+- **Idea and script**: for Long-Video & Livestream Recuts, write a one-page brief with the goal, duration, aspect ratio and must-have / forbidden elements; copy the Acceptance checklist metrics into the brief first. Sample focus of this page: Long-Video & Livestream Recuts: Local AI Video Pipeline (P16).
+- **References and source assets**: for Long-Video & Livestream Recuts, list reference films, character/scene reference images, licensed footage or stock; never use unlicensed material, and record source and licence in the delivery sheet.
 - **Models and weights**: confirm local weights are downloaded and SHA-256 checked using the Model and licence check table below; prepare the zero-condition fallback stack (The entire stack uses permissive tools and models with no video diffusion; covers can be pure SVG/FFmpeg.) so you can switch if the primary stack fails licence or VRAM.
-- **Hardware and engineering**: hardware tier A/B/C; run a 5-second smoke first to verify VRAM, encoding and audio output before a full shot list or cue set.
+- **Hardware and engineering**: for Long-Video & Livestream Recuts, hardware tier A/B/C; run a 5-second smoke first to verify VRAM, encoding and audio output before a full shot list or cue set.
 - **Folders and versions**: `repurpose-clips/brief.md`, `repurpose-clips/prompts.csv`, `repurpose-clips/audio/`, `repurpose-clips/out/`; bump v1/v2 on every change and never overwrite a previous cut.
 
 ## Route branch tree: which branch to take
 
-- See the sample block above and the branch centre for main and alternate branches.
+- For Long-Video & Livestream Recuts, see the sample block above and the branch centre for main and alternate branches.
 
 ## Model and licence check table
 
@@ -108,7 +108,7 @@ For an 18-minute replay with four chapters: generate 30 candidate windows of 20-
 ## Template and repro pack: run it straight away
 
 - One-click repro pack (text): `/repro/P16-repurpose-clips-repro-pack.zip` with brief, prompt sheet, acceptance checklist, templates and checksums; large audio/video files are hosted separately per the Release manifest and never enter Git.
-- Order: unzip → read README → 5-second smoke → tick the Acceptance checklist → replace variables for your own brief without changing the pipeline skeleton.
+- Order for Long-Video & Livestream Recuts: unzip → read README → 5-second smoke → tick the Acceptance checklist → replace variables for your own brief without changing the pipeline skeleton.
 - Real sample and branch files for this page live under `/pipelines/assets/P16-repurpose-clips/` (hosted on Release / static assets per plan, not in Git).
 
 ## Related assets and next step (sources included)
@@ -117,6 +117,5 @@ For an 18-minute replay with four chapters: generate 30 candidate windows of 20-
 - Qwen3-ASR repository: https://github.com/QwenLM/Qwen3-ASR
 - FFmpeg official site: https://ffmpeg.org/
 - OpenCV official site: https://opencv.org/
-- Model and licence register: [Models](/en/models/) · Pipeline hub and selector: [24 pipelines](/en/pipelines/)
-
+- Model and licence register: [Models](/en/models/) · Pipeline hub and selector: [24 pipelines](/en/pipelines/) — Long-Video & Livestream Recuts
 > Status note: this pipeline now ships a local vertical recut demo (three 28s vertical hook clips with posters/cards, 2026-12-29), upgraded from spec to evidence. Sources are TVCN’s own AI short films (The Ferry Lamp alternate ending and Echo Post Office episodes 1–2), not a 15-minute livestream; no ASR auto-transcription or automatic highlight detection was run.

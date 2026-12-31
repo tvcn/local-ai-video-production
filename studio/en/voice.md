@@ -23,7 +23,7 @@ task: {"output":"vo.wav (five lines), bgm.wav (50 s), amb_weather.wav (50 s), te
 related: [ai.studio-keyframes, ai.studio-edit, ai.studio-finish, ai.studio-stack-licenses]
 ---
 
-## The short version: four stems, kept separate
+## 1. Station goal: four stems, kept separate
 
 Sound is not “add music at the end”; it sets the cutting rhythm. Station 05 produces four stems: **five narration lines, a 50-second score, a dynamic 50-second ambience and ten action effects**, all 48 kHz / 24-bit WAV, then placed by `timeline.json`.
 
@@ -34,8 +34,7 @@ Sound is not “add music at the end”; it sets the cutting rhythm. Station 05 
 
 **Not for**: cloning a celebrity or streamer voice, or dropping random “free” sound packs into a commercial film.
 
-## Inputs and pre-flight
-
+## 2. Pre-flight check
 | Input | Where from | If missing |
 |---|---|---|
 | Five narration lines and in points | [Station 02](/en/studio/script/) | No cue times |
@@ -43,8 +42,15 @@ Sound is not “add music at the end”; it sets the cutting rhythm. Station 05 
 | Voice licence note | Model card / consent record | Can't declare commercial use |
 | Output folders | `05_audio/`, `10_logs/` | Stems and logs mix up |
 
-## Local route (main path)
+## 3. Inputs & downloads
 
+Put these inputs in the project folder before starting; templates and the full pack live on [Downloads](/en/studio/downloads/). For free B-roll, plates and source keyframes, start from the [CC BY 4.0 asset library](https://res.tvcn.org/en/ai-assets/).
+
+- 5 narration lines and in/out points from 02_script/script.md
+- 05-audio-cue.md cue sheet
+- 10-shot timing from timeline.json
+
+## 4. Step-by-step: local route (main path)
 1. **Generate narration takes**: 3 takes per line with Qwen3-TTS (CPU), filenames `vo_1_take1.wav … vo_5_take3.wav`, 48 kHz / 24-bit mono.
 2. **ASR-check and pick**: transcribe every take with faster-whisper small (CPU int8); reject any take with missing or changed words. Trim head/tail silence and normalise RMS; record picks in `vo-selection.json`.
 3. **Generate the score**: two ACE-Step 1.5 turbo 50 s instrumentals (66 bpm, D minor, no drums, no vocals); measure LUFS and pick take 1. Write gain, fades and source into `timeline.json` beds.
@@ -52,7 +58,7 @@ Sound is not “add music at the end”; it sets the cutting rhythm. Station 05 
 5. **Place on the timeline**: VO starts at 0.6, 5.8, 15.5, 30.6 and 45.4 seconds; effects follow the table below.
 6. **Write `audio-cue.md`**: source, licence, duration, gain and timecode for every file; Stations 07 and 08 read the same JSON.
 
-## Copyable prompts
+## 5. Parameters & prompts: Copyable prompts
 
 ```text
 [VO line prompt · restrained, slow, no rising ending]
@@ -105,8 +111,15 @@ cinematic ambient folk score, solo cello, soft felt piano, distant warm strings,
 
 <figure class="studio-figure"><img src="/assets/studio/sample/evidence/05-audio-waveforms.jpg" alt="Four audio waveform rows: narration full track, 50-second score, dynamic weather ambience and final mix" width="1200" height="600" loading="lazy" decoding="async"><figcaption>Station 05 waveforms: narration (yellow), score (blue), dynamic ambience (green) and final mix (red), from the real WAV files. <span class="media-credit">AI-generated · reference-machine sample</span></figcaption></figure>
 
-## Acceptance checklist
+## 6. Outputs & file tree
 
+When this station is done, at least these files should exist in the project folder (same names as the Ferry Lamp project):
+
+- `05_audio/vo_1..5.wav, vo.wav`
+- `05_audio/bgm.wav, amb_weather.wav`
+- `05_audio/sfx_01..10.wav`: 10 action SFX
+
+## 7. Acceptance checklist
 - [ ] Narration, score, ambience and effects are separate 48 kHz / 24-bit WAV files
 - [ ] Five lines under 5 s, no overlap, each inside its own shot
 - [ ] At least 2 takes per line; ASR check shows no missing or changed words
@@ -116,8 +129,7 @@ cinematic ambient folk score, solo cello, soft felt piano, distant warm strings,
 - [ ] Voice rights traceable; no unauthorised cloning
 - [ ] `audio-cue.md` matches `timeline.json`
 
-## Common failures and fixes
-
+## 8. Common failures and fixes
 | Symptom | Cause | Fix first | Then |
 |---|---|---|---|
 | Narration is buried under music | Score gain guessed without measuring LUFS | Measure raw BGM and VO levels | Rewrite beds gain in `timeline.json` and rerun `mix-audio.mjs` |
@@ -126,8 +138,7 @@ cinematic ambient folk score, solo cello, soft felt piano, distant warm strings,
 | Ambience has one flat loudness | Static noise loop | Build a dynamic envelope: dusk → wind → storm → dawn | Mix under the film at −8 dB |
 | “Free effects pack” has no licence | No source page evidence | Prefer CC0 entries from res.tvcn.org and keep proof | If unavailable, synthesise it yourself and log as self-made |
 
-## Cost and time
-
+## 9. Time & resources
 | Item | Reference |
 |---|---|
 | Narration TTS, 15 takes (CPU) | 245.9 s |
@@ -135,11 +146,26 @@ cinematic ambient folk score, solo cello, soft felt piano, distant warm strings,
 | ASR, 15 takes + final film (CPU) | 27.3 s |
 | Money | 0 CNY |
 
-## Sources and next step
-
+## 10. Next steps & links: sources and next step
 - Qwen3-TTS (Apache-2.0): https://github.com/QwenLM/Qwen3-TTS
 - ACE-Step (MIT): https://github.com/ace-step/ACE-Step
 - faster-whisper (MIT): https://github.com/SYSTRAN/faster-whisper
 - Free commercial media library: [res.tvcn.org](https://res.tvcn.org/)
 
 Next: [Station 06 Video](/en/studio/video/) — use the ten first frames and five narration durations to generate 2–3 takes per shot.
+
+<!-- station-template-v1 -->
+
+## 11. Version & evidence
+
+- Reference-machine run 2026-12-27: Qwen3-TTS 15 takes 245.9 s + ACE-Step 2 takes 20.3 s + faster-whisper ASR 27.3 s, all on CPU.
+- Templates and pack v2.2.0 (2026-12-27); this page is AI-assisted editing; reference machine RTX 5090 Laptop 24 GB / Windows.
+- Evidence on this page comes only from mainline B (The Ferry Lamp) reference run on 2026-12-27 (L3). Mainlines A product spot (P3), C talking-head/UGC (P4) and D vertical drama (P5) have no full 10-station run yet; B’s numbers are never borrowed for them.
+
+## 12. Download this station’s files
+
+Download the templates, full pack or matching Ferry Lamp sample files for this station; hashes are noted next to each link.
+
+- [05-audio-cue.md (station template)](/assets/studio/templates/en/05-audio-cue.md)
+- [ferry-lamp-sample-kit.zip (The Ferry Lamp sample kit)](/assets/studio/downloads/ferry-lamp-sample-kit.zip)
+- [local-ai-film-pack.zip (pack v2.2.0)](/assets/studio/downloads/local-ai-film-pack.zip)

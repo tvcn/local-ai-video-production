@@ -23,7 +23,7 @@ task: {"output":"story-beats.md (ten-beat table), logline.txt, five narration li
 related: [ai.studio-brief, ai.studio-script, ai.studio-benchmarks, ai.studio-stack-models]
 ---
 
-## The short version: a 50-second film needs a goal, a barrier and a handover
+## 1. Station goal: a 50-second film needs a goal, a barrier and a handover
 
 A 50-second film cannot be stretched by adding shots. Compress it into **three acts, ten beats and five narration lines**: each beat does one thing, the five lines only land key information, and the other five shots breathe through picture and sound.
 
@@ -34,8 +34,7 @@ A 50-second film cannot be stretched by adding shots. Compress it into **three a
 
 **Not for**: people who expect one prompt to produce a final story, or who will not read it aloud to test timing.
 
-## Inputs and pre-flight
-
+## 2. Pre-flight check
 | Input | Where from | If missing |
 |---|---|---|
 | Locked specs | [Station 00 Brief](/en/studio/brief/) | Unknown runtime and shot count |
@@ -43,8 +42,15 @@ A 50-second film cannot be stretched by adding shots. Compress it into **three a
 | Character and prop limits | Brief: two characters, two docks, one lamp | Story grows out of scope |
 | Timing budget | 50 s = 10 × 5 s | Narration overlaps or runs too long |
 
-## Local route (main path)
+## 3. Inputs & downloads
 
+Put these inputs in the project folder before starting; templates and the full pack live on [Downloads](/en/studio/downloads/). For free B-roll, plates and source keyframes, start from the [CC BY 4.0 asset library](https://res.tvcn.org/en/ai-assets/).
+
+- Spec and licence gate from 00_brief/project-brief.md
+- Three-act template 01-story-beats.md
+- Reference run: main sample was written by hand, no LLM call
+
+## 4. Step-by-step: local route (main path)
 1. **Write the logline in one sentence**: who wants what, who or what blocks it, what changes. Sample: on the night before the bridge opens, ferryman Lao Zhou lights the ferry lamp one last time and hands it to young Ahai in the storm.
 2. **Split into three acts and ten beats.** Put time, shot ID, event, audience question and narration in a table. Every beat must be shootable in 5 seconds with one main action.
 3. **Write five narration lines.** Speak them aloud and time each one; target 3–4 seconds. If a line runs over 4.5 seconds, cut words, not shots.
@@ -52,7 +58,7 @@ A 50-second film cannot be stretched by adding shots. Compress it into **three a
 5. **Run the duration check.** Add start + measured duration for every line; make sure it ends inside its shot before the next shot starts. Check that voice-over never overlaps an important action.
 6. **If using an LLM, log it.** Record model, quantisation, temperature 0.6, seed and raw output in `story-runs.jsonl`; then edit by hand and fix every timing error.
 
-## Copyable prompt (optional LLM draft)
+## 5. Parameters & prompts: Copyable prompt (optional LLM draft)
 
 ```text
 You are a short-film story editor. Build a 50-second landscape film as three acts, ten beats of 5 seconds each, and five narration lines. Constraints: two characters (Lao Zhou, about 60, ferryman; Ahai, about 22), two docks, one brass kerosene storm lamp, no dialogue. Each narration line must be 14–16 Chinese characters and take under 4 seconds when read slowly. Each beat must contain one visible action. Return a table: shot, time, event, audience question, narration. Then flag any line that exceeds 4 seconds.
@@ -88,8 +94,13 @@ You are a short-film story editor. Build a 50-second landscape film as three act
   <figcaption>Figure 1 · Fifty seconds is not “a longer short film”: three acts, ten beats, narration only to point the story <span class="media-credit">Original TVCN diagram · CC BY-SA 4.0</span></figcaption>
 </figure>
 
-## Acceptance checklist
+## 6. Outputs & file tree
 
+When this station is done, at least these files should exist in the project folder (same names as the Ferry Lamp project):
+
+- `01_story/story-beats.md`: three acts, ten beats, 5 narration lines, obstacle and handover
+
+## 7. Acceptance checklist
 - [ ] Ten beats total exactly 50 seconds and cover three acts
 - [ ] Every beat has one visible action that can be shot in 5 seconds
 - [ ] Five VO lines: each starts and ends inside its shot; no overlap
@@ -98,8 +109,7 @@ You are a short-film story editor. Build a 50-second landscape film as three act
 - [ ] If an LLM was used, model, seed and output are logged; the final text was edited by hand
 - [ ] Timing table checked by arithmetic, not by trusting a summary sentence
 
-## Common failures and fixes
-
+## 8. Common failures and fixes
 | Symptom | Cause | Fix first | Then |
 |---|---|---|---|
 | Total duration lands on 47 or 53 seconds | Line durations copied from a draft instead of measured TTS | Time each line aloud or with TTS | Rebalance text, keep each shot 5 s |
@@ -108,18 +118,31 @@ You are a short-film story editor. Build a 50-second landscape film as three act
 | A model “solves” timing but 12+14+11 = 37 s | Trusting arithmetic from an LLM | Re-add the numbers in a table | Fix any line outside its shot |
 | Story test feels generic | No concrete place and prop | Anchor it on one dock and one lamp | Make the last beat change the status of the prop |
 
-## Cost and time
-
+## 9. Time & resources
 | Item | Reference |
 |---|---|
 | Story and timing | About 30 minutes |
 | LLM route | 0 CNY; optional Qwen2.5 7B/14B in Ollama |
 | Sample | Hand-drafted; no GPU time |
 
-## Sources and next step
-
+## 10. Next steps & links: sources and next step
 - Qwen2.5 official repository (Apache-2.0): https://github.com/QwenLM/Qwen2.5
 - Ollama official site: https://ollama.com/
 - The sample film's reference run: [Reference run](/en/studio/run/)
 
 Next: [Station 02 Script](/en/studio/script/) — turn the ten beats into three scenes and five exact VO cues.
+
+<!-- station-template-v1 -->
+
+## 11. Version & evidence
+
+- Reference-machine run 2026-12-27: hand-written in about 30 min with no LLM; all 5 subtitle lines come from this station.
+- Templates and pack v2.2.0 (2026-12-27); this page is AI-assisted editing; reference machine RTX 5090 Laptop 24 GB / Windows.
+- Evidence on this page comes only from mainline B (The Ferry Lamp) reference run on 2026-12-27 (L3). Mainlines A product spot (P3), C talking-head/UGC (P4) and D vertical drama (P5) have no full 10-station run yet; B’s numbers are never borrowed for them.
+
+## 12. Download this station’s files
+
+Download the templates, full pack or matching Ferry Lamp sample files for this station; hashes are noted next to each link.
+
+- [01-story-beats.md (station template)](/assets/studio/templates/en/01-story-beats.md)
+- [ferry-lamp-sample-kit.zip (The Ferry Lamp sample kit)](/assets/studio/downloads/ferry-lamp-sample-kit.zip)

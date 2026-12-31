@@ -23,7 +23,7 @@ task: {"产出":"交付 zip、README、manifest.json、SHA256SUMS.txt、license-
 related: [ai.studio-finish, ai.studio-downloads, ai.studio-stack-licenses, ai.studio-stack-models]
 ---
 
-## 先看结论：交付不是“发个视频”，是让别人能验收、能复现、能商用
+## 1. 本工位目标：交付不是“发个视频”，是让别人能验收、能复现、能商用
 
 交付包要同时回答三个问题：**成片是什么（规格 + 校验和）？怎么再做一遍（脚本 + 日志 + 时间线）？能不能商用（许可台账）？**
 
@@ -33,8 +33,7 @@ related: [ai.studio-finish, ai.studio-downloads, ai.studio-stack-licenses, ai.st
 
 **不适合谁**：只交一个 `final.mp4`、不给时间线、日志或许可说明的人。
 
-## 输入与前置检查
-
+## 2. 开工前检查
 | 输入 | 从哪里来 | 没有会怎样 |
 |---|---|---|
 | `08_finish/` 成片、字幕、海报、封面、QC | 工位 08 | 没有可交付的核心成品 |
@@ -43,8 +42,15 @@ related: [ai.studio-finish, ai.studio-downloads, ai.studio-stack-licenses, ai.st
 | `license-ledger.csv` | 各工位随手登记 | 交付时补不齐许可，不能声明可商用 |
 | 打包命令 | PowerShell `Compress-Archive` 或 `tar` | 散文件传丢，校验和与包内文件对不上 |
 
-## 本地路线（主栏）
+## 3. 输入与下载
 
+开工前先把这些输入放进项目目录；模板与整包放在 [资料包下载](/studio/downloads/)，免费素材可先用 [CC BY 4.0 素材库](https://res.tvcn.org/ai-assets/) 的空镜、背景底和源关键帧。
+
+- 08_finish/ 成片、字幕、海报、QC 报告
+- license-ledger.csv 与 09-cost-time-log.csv
+- timeline.json 与各样例日志
+
+## 4. 逐步操作：本地路线（主栏）
 1. **冻结版本**：确认 `qc.md` 7/7 通过、成片 SHA-256 已记录；冻结后不再改 `final.mp4`，任何重出都换新日期版本号并重写清单。
 2. **写 `README.md`**：一句话说明、成片规格、10 镜清单、选片表、许可要点、参考机实测（耗时/显存/响度）、如何复现 6 条命令、已知瑕疵（如 S10 远景隐约镜框为保留小瑕疵）。
 3. **写 `manifest.json`**：顶层含 `project`、`version`、`generated_at`、`files`（路径 / 字节数 / SHA-256）、`deliverables` 6 件索引、`license_summary`；同时输出 `SHA256SUMS.txt`（标准 `sha256  path` 两列）。
@@ -69,7 +75,7 @@ Compress-Archive -Path 00_plan,01_story,02_script,03_storyboard,04_keyframes,05_
 (Get-FileHash 09_delivery\ferry-lamp-delivery-20261227.zip -Algorithm SHA256).Hash.ToLower()
 ```
 
-## 可复制提示词 / 模板
+## 5. 参数与提示词：可复制提示词 / 模板
 
 ```text
 [manifest.json 结构模板]
@@ -129,8 +135,15 @@ Compress-Archive -Path 00_plan,01_story,02_script,03_storyboard,04_keyframes,05_
 
 **证据图 6 张**：`04-boards.jpg`、`04-keyframes.jpg`、`05-audio-waveforms.jpg`、`06-takes-mid.jpg`、`07-edit-timeline.jpg`、`08-final-poster.jpg`，随包放 `09_delivery/evidence/`。
 
-## 验收清单
+## 6. 输出与文件树
 
+本工位结束后，项目目录里应至少出现这些文件（文件名与《渡口的灯》工程一致）：
+
+- `09_delivery/ferry-lamp-delivery-20261227.zip`：75,133,118 B
+- `09_delivery/manifest.json、SHA256SUMS.txt`
+- `09_delivery/evidence/`：QC、日志、许可台账
+
+## 7. 验收清单
 - [ ] 00–09 与 `10_logs/` 目录齐全，`required-files.txt` 内必备文件全部存在
 - [ ] 6 件核心交付物齐全且版本一致（没有“海报是旧版、成片是新版”）
 - [ ] `manifest.json` 与 `SHA256SUMS.txt` 覆盖全部交付文件，复算一致
@@ -140,8 +153,7 @@ Compress-Archive -Path 00_plan,01_story,02_script,03_storyboard,04_keyframes,05_
 - [ ] README 写明成片规格、10 镜选片、6 条复现命令、已知瑕疵
 - [ ] 证据图 6 张齐全，均为真实产物抽帧/波形，不含伪造数据
 
-## 常见失败与修复
-
+## 8. 常见失败与修复
 | 症状 | 原因 | 先改什么 | 再改什么 |
 |---|---|---|---|
 | 对方解压后说哈希对不上 | zip 重新压缩过，或 `SHA256SUMS.txt` 是旧版 | 不要改包内文件，按 `SHA256SUMS.txt` 校验包内文件 | 重新生成 `manifest.json` 并复算 zip 哈希写回交付说明 |
@@ -150,8 +162,7 @@ Compress-Archive -Path 00_plan,01_story,02_script,03_storyboard,04_keyframes,05_
 | 成片重出后清单没更新 | 改了 `final.mp4` 没重跑哈希 | 重算字节数与 SHA-256 | 重打 zip 并更新 `manifest.json`、`SHA256SUMS.txt`、README |
 | `local-ai-film-pack.zip` 版本与 manifest 文件数不一致 | 增删文件后忘了重打 starter pack | 重跑打包脚本 | 同步 manifest 的 `files` 数与版本号并重测 |
 
-## 成本与耗时
-
+## 9. 耗时与资源
 | 项 | 参考值 |
 |---|---|
 | 写 README / manifest / 台账核对 | 约 15 分钟 |
@@ -160,11 +171,29 @@ Compress-Archive -Path 00_plan,01_story,02_script,03_storyboard,04_keyframes,05_
 | 全套工程 GPU 峰值显存 | 23,936 MiB（LTX 阶段） |
 | 花费 | 0 元 |
 
-## 参考来源与下一步
-
+## 10. 下一步与关联：参考来源与下一步
 - GNU coreutils `sha256sum` 手册：https://www.gnu.org/software/coreutils/manual/html_node/sha2-utilities.html
 - Microsoft Learn `Get-FileHash`：https://learn.microsoft.com/powershell/module/microsoft.powershell.utility/get-filehash
 - SIL Open Font License 1.1：https://openfontlicense.org/
 - Apache License 2.0：https://www.apache.org/licenses/LICENSE-2.0
 
 下一步：[资料包与模板下载](/studio/downloads/)，或回到 [10 个工位总览](/studio/) 用模板开自己的项目。
+
+<!-- station-template-v1 -->
+
+## 11. 版本与证据
+
+- 参考机 2026-12-27 实跑：交付包 75,133,118 字节并从 10 站产物打包；公开下载为 sample-kit（31,626,359 B）与资料包 v2.2.0。
+- 模板与资料包 v2.2.0（2026-12-27）；本页为 AI 辅助编辑，参考机为 RTX 5090 Laptop 24GB / Windows。
+- 本页证据只来自主线 B《渡口的灯》参考机 2026-12-27 实跑（L3）；主线 A 产品短片（P3）、C 口播/UGC（P4）、D 竖屏短剧（P5）尚无 10 站完整实跑，不把 B 的数据挪用到它们身上。
+
+## 12. 下载本工位文件
+
+直接下载本工位用到的模板、整包或《渡口的灯》对应样例文件；哈希写在链接旁的说明里。
+
+- [09-cost-time-log.csv（本工位模板）](/assets/studio/templates/zh/09-cost-time-log.csv)
+- [10-license-ledger.csv（本工位模板）](/assets/studio/templates/zh/10-license-ledger.csv)
+- [11-archive-manifest.md（本工位模板）](/assets/studio/templates/zh/11-archive-manifest.md)
+- [ferry-lamp-sample-kit.zip（《渡口的灯》样例包）](/assets/studio/downloads/ferry-lamp-sample-kit.zip)
+- [ferry-lamp-sample-kit.zip.sha256](/assets/studio/downloads/ferry-lamp-sample-kit.zip.sha256)
+- [local-ai-film-pack.zip（资料包 v2.2.0）](/assets/studio/downloads/local-ai-film-pack.zip)

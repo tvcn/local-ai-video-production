@@ -47,7 +47,7 @@ The baseline for event highlights is documentary truth. The workflow is not gene
 
 ## Station-by-station selection (candidates, primary, fallback, reason and acceptance)
 
-> How to read this: the primary pick assumes the publisher revenue tier and release market satisfy its conditional licence. If not, go straight to the fallback rather than shipping first and fixing rights later. Do not leave a station until the last column says what passing looks like.
+> How to read this (Event, Wedding & Performance Highlights): the primary pick assumes the publisher revenue tier and release market satisfy its conditional licence. For Event, Wedding & Performance Highlights, if not, go straight to the fallback rather than shipping first and fixing rights later. For Event, Wedding & Performance Highlights, do not leave a station until the last column says what passing looks like.
 
 | Station | Candidate shortlist | Primary for this pipeline | Fallback / downgrade | Why, and what to accept |
 | --- | --- | --- | --- | --- |
@@ -85,15 +85,15 @@ For a three-hour wedding with two cameras and one wireless mic: sync by clap and
 
 ## Input checklist: five things to gather before you start
 
-- **Idea and script**: write a one-page brief with the goal, duration, aspect ratio and must-have / forbidden elements; copy the Acceptance checklist metrics into the brief first. Sample focus of this page: Event, Wedding & Performance Highlights: Local AI Video Pipeline (P18).
-- **References and source assets**: list reference films, character/scene reference images, licensed footage or stock; never use unlicensed material, and record source and licence in the delivery sheet.
+- **Idea and script**: for Event, Wedding & Performance Highlights, write a one-page brief with the goal, duration, aspect ratio and must-have / forbidden elements; copy the Acceptance checklist metrics into the brief first. Sample focus of this page: Event, Wedding & Performance Highlights: Local AI Video Pipeline (P18).
+- **References and source assets**: for Event, Wedding & Performance Highlights, list reference films, character/scene reference images, licensed footage or stock; never use unlicensed material, and record source and licence in the delivery sheet.
 - **Models and weights**: confirm local weights are downloaded and SHA-256 checked using the Model and licence check table below; prepare the zero-condition fallback stack (No video generation model: editing, sync, colour, captions and music are all local tools and permissive models.) so you can switch if the primary stack fails licence or VRAM.
-- **Hardware and engineering**: hardware tier A/B/C; run a 5-second smoke first to verify VRAM, encoding and audio output before a full shot list or cue set.
+- **Hardware and engineering**: for Event, Wedding & Performance Highlights, hardware tier A/B/C; run a 5-second smoke first to verify VRAM, encoding and audio output before a full shot list or cue set.
 - **Folders and versions**: `event-highlight/brief.md`, `event-highlight/prompts.csv`, `event-highlight/audio/`, `event-highlight/out/`; bump v1/v2 on every change and never overwrite a previous cut.
 
 ## Route branch tree: which branch to take
 
-- See the sample block above and the branch centre for main and alternate branches.
+- For Event, Wedding & Performance Highlights, see the sample block above and the branch centre for main and alternate branches.
 
 ## Model and licence check table
 
@@ -108,7 +108,7 @@ For a three-hour wedding with two cameras and one wireless mic: sync by clap and
 ## Template and repro pack: run it straight away
 
 - One-click repro pack (text): `/repro/P18-event-highlight-repro-pack.zip` with brief, prompt sheet, acceptance checklist, templates and checksums; large audio/video files are hosted separately per the Release manifest and never enter Git.
-- Order: unzip → read README → 5-second smoke → tick the Acceptance checklist → replace variables for your own brief without changing the pipeline skeleton.
+- Order for Event, Wedding & Performance Highlights: unzip → read README → 5-second smoke → tick the Acceptance checklist → replace variables for your own brief without changing the pipeline skeleton.
 - Real sample and branch files for this page live under `/pipelines/assets/P18-event-highlight/` (hosted on Release / static assets per plan, not in Git).
 
 ## Related assets and next step (sources included)
@@ -117,6 +117,5 @@ For a three-hour wedding with two cameras and one wireless mic: sync by clap and
 - ACE-Step repository: https://github.com/ace-step/ACE-Step
 - Qwen3-ASR repository: https://github.com/QwenLM/Qwen3-ASR
 - Qwen-Image repository: https://github.com/QwenLM/Qwen-Image
-- Model and licence register: [Models](/en/models/) · Pipeline hub and selector: [24 pipelines](/en/pipelines/)
-
+- Model and licence register: [Models](/en/models/) · Pipeline hub and selector: [24 pipelines](/en/pipelines/) — Event, Wedding & Performance Highlights
 > Status note: this pipeline now ships a local 48s rain-and-light highlight structure demo (2026-12-29), upgraded from spec to evidence. With no licensed real footage, no wedding people, venue or guests were fabricated; original atmosphere plates, beat cards and original music show the structure. Multicam sync, live audio and a real wedding cut await licensed footage.

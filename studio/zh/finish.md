@@ -23,7 +23,7 @@ task: {"产出":"final.mp4（1920×1080、24fps、50s、−14 LUFS）、final.sr
 related: [ai.studio-edit, ai.studio-deliver, ai.studio-benchmarks, ai.studio-voice]
 ---
 
-## 先看结论：字幕和旁白同源，混音读时间线，响度两遍，QC 脚本验收
+## 1. 本工位目标：字幕和旁白同源，混音读时间线，响度两遍，QC 脚本验收
 
 08 工位是“把粗剪变成成片”的一次性流水线：**混音 → 两遍 loudnorm → 画面后期 + 标题 + 5 条字幕 → 编码 → 抽海报帧 → QC 7 项**。所有输入都来自 `timeline.json`，不要手抄数字。
 
@@ -33,8 +33,7 @@ related: [ai.studio-edit, ai.studio-deliver, ai.studio-benchmarks, ai.studio-voi
 
 **不适合谁**：不做响度校正、不看 QC 数字、或者把字幕直接写进生成提示词的人。
 
-## 输入与前置检查
-
+## 2. 开工前检查
 | 输入 | 从哪里来 | 没有会怎样 |
 |---|---|---|
 | `07_edit/edit_v1.mp4` | 工位 07 | 没有 50 秒粗剪可做终版 |
@@ -43,8 +42,15 @@ related: [ai.studio-edit, ai.studio-deliver, ai.studio-benchmarks, ai.studio-voi
 | `final.srt` 5 条字幕 | 按 `timeline.json` 的 `subtitles` 生成 | QC 第 7 项不过 |
 | 字体与磁盘 | LXGW WenKai Medium（OFL 1.1）；剩余 ≥ 5GB | 中文渲染空白或中途写满 |
 
-## 本地路线（主栏）
+## 3. 输入与下载
 
+开工前先把这些输入放进项目目录；模板与整包放在 [资料包下载](/studio/downloads/)，免费素材可先用 [CC BY 4.0 素材库](https://res.tvcn.org/ai-assets/) 的空镜、背景底和源关键帧。
+
+- 07_edit/edit_v1.mp4 粗剪
+- 05_audio/ 四轨分轨与 5 句旁白
+- final.srt 字幕与 08-qc-checklist.md
+
+## 4. 逐步操作：本地路线（主栏）
 1. **生成 `final.srt`（5 条）**：按 `timeline.json` 的 `subtitles` 写入：0.600→4.227 / 5.800→9.337 / 15.500→19.505 / 30.600→33.888 / 45.400→48.820 秒，UTF-8 无 BOM，一行一条字幕。
 2. **五轨混音**：`mix-audio.mjs` 读 `timeline.json` 的 `voice`、`sfx`、`beds`，把旁白、10 个音效、BGM（+3.0 dB，淡入 1.5s / 淡出 2.0s）、动态环境声（−8.0 dB，淡入 0.6s）混成 50 秒 48kHz 立体声 `mix.wav`。
 3. **loudnorm 两遍**：第一遍测输入（−18.12 LUFS / TP +0.01 dBTP），第二遍按测量值归一到 −14 LUFS；实测输出 −14.11 LUFS / TP −1.50 dBTP / LRA 6.20（dynamic）。
@@ -70,7 +76,7 @@ node scripts/qc-report.mjs `
   --out 08_finish/qc.md
 ```
 
-## 可复制提示词 / 模板
+## 5. 参数与提示词：可复制提示词 / 模板
 
 ```text
 [成片字幕 5 条 · final.srt 文本]
@@ -132,8 +138,15 @@ fade（首尾淡入淡出）
 
 <figure class="studio-figure"><img src="/assets/studio/sample/evidence/08-final-poster.jpg" alt="《渡口的灯》成片 32.4 秒海报帧：暴雨夜渡口亮着暖黄煤油灯，远处小船朝灯驶来" width="1280" height="720" loading="lazy" decoding="async"><figcaption>成片 32.4 秒抽帧（1920×1080 原帧缩小到 1280×720，已含调色与颗粒）。 <span class="media-credit">AI 生成 · 参考机实跑主样片</span></figcaption></figure>
 
-## 验收清单
+## 6. 输出与文件树
 
+本工位结束后，项目目录里应至少出现这些文件（文件名与《渡口的灯》工程一致）：
+
+- `08_finish/final.mp4`：H.264 + AAC，1920×1080，24fps，50.000s
+- `08_finish/final.srt、cover.png、final-poster.jpg`
+- `08_finish/qc.md、qc.json`：7 项 QC
+
+## 7. 验收清单
 - [ ] `final.mp4` 时长 50.000 秒 ±1 秒、1920×1080、24fps CFR、H.264 High、10–14 Mbps、AAC 192k/48k 立体声
 - [ ] `final.srt` 5 条，与 5 句旁白逐字一致，时间码误差 ≤ 0.11 秒
 - [ ] 成片实测响度 −14±1 LUFS、真峰值 ≤ −1 dBTP
@@ -143,8 +156,7 @@ fade（首尾淡入淡出）
 - [ ] ASR 回核 5 句旁白可辨（同音字差异可接受，漏字/改字不可接受）
 - [ ] 字体、音乐、音效、模型许可均登记；成片与海报的字节数、SHA-256 写入 `manifest.json`
 
-## 常见失败与修复
-
+## 8. 常见失败与修复
 | 症状 | 原因 | 先改什么 | 再改什么 |
 |---|---|---|---|
 | 响度不到 −14 LUFS 或真峰值超 −1 dBTP | 只做了一遍 loudnorm 或用了 linear 硬拉 | 跑两遍 loudnorm，看 pass1 测量值 | LRA 超目标时回落 dynamic，复测成片后写报告 |
@@ -153,8 +165,7 @@ fade（首尾淡入淡出）
 | 字幕比旁白早消失或晚出现 | 用了计划时长而不是 TTS 实测时长 | 以 `timeline.json` 的 `subtitles` 为准 | 重生成 `final.srt` 并重跑 QC 第 7 项 |
 | 抽帧发现有黑帧/人物崩坏 | 粗剪没逐镜检查 | 回 07/06 换 take | 重跑 `finish-film.mjs`，不要只改成片 |
 
-## 成本与耗时
-
+## 9. 耗时与资源
 | 项 | 参考值 |
 |---|---|
 | 五轨混音 | 0.45 秒 |
@@ -164,10 +175,27 @@ fade（首尾淡入淡出）
 | ASR 回核（CPU） | load 43.72 秒 + 转写 3.41 秒 |
 | 花费 | 0 元 |
 
-## 参考来源与下一步
-
+## 10. 下一步与关联：参考来源与下一步
 - FFmpeg 官方 loudnorm 滤镜文档：https://ffmpeg.org/ffmpeg-filters.html#loudnorm
 - FFmpeg 官方下载与文档：https://ffmpeg.org/
 - faster-whisper 官方仓库：https://github.com/SYSTRAN/faster-whisper
 
 下一步：[工位 09 交付与归档](/studio/deliver/)，把六件交付物、SHA-256 清单与许可台账装进交付包。
+
+<!-- station-template-v1 -->
+
+## 11. 版本与证据
+
+- 参考机 2026-12-27 实跑：两遍 loudnorm + 终版编码 22.09 秒 + QC 2.01 秒；实测 −14.23 LUFS / TP −1.29 dBTP / LRA 6.40，QC 7/7。
+- 模板与资料包 v2.2.0（2026-12-27）；本页为 AI 辅助编辑，参考机为 RTX 5090 Laptop 24GB / Windows。
+- 本页证据只来自主线 B《渡口的灯》参考机 2026-12-27 实跑（L3）；主线 A 产品短片（P3）、C 口播/UGC（P4）、D 竖屏短剧（P5）尚无 10 站完整实跑，不把 B 的数据挪用到它们身上。
+
+## 12. 下载本工位文件
+
+直接下载本工位用到的模板、整包或《渡口的灯》对应样例文件；哈希写在链接旁的说明里。
+
+- [08-qc-checklist.md（本工位模板）](/assets/studio/templates/zh/08-qc-checklist.md)
+- [final.mp4（50 秒成片）](/assets/studio/sample/final.mp4)
+- [final.srt（字幕）](/assets/studio/sample/final.srt)
+- [qc.md（QC 报告）](/assets/studio/sample/qc.md)
+- [final-poster.jpg（成片海报帧）](/assets/studio/sample/final-poster.jpg)

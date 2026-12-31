@@ -47,7 +47,7 @@ Talking-head content turns on trust, not on whether a model can move a mouth. Ne
 
 ## Station-by-station selection (candidates, primary, fallback, reason and acceptance)
 
-> How to read this: the primary pick assumes the publisher revenue tier and release market satisfy its conditional licence. If not, go straight to the fallback rather than shipping first and fixing rights later. Do not leave a station until the last column says what passing looks like.
+> How to read this (Talking Head, Avatar & UGC): the primary pick assumes the publisher revenue tier and release market satisfy its conditional licence. For Talking Head, Avatar & UGC, if not, go straight to the fallback rather than shipping first and fixing rights later. For Talking Head, Avatar & UGC, do not leave a station until the last column says what passing looks like.
 
 | Station | Candidate shortlist | Primary for this pipeline | Fallback / downgrade | Why, and what to accept |
 | --- | --- | --- | --- | --- |
@@ -85,15 +85,15 @@ Example: a 45-second kitchen-appliance talk with a three-second hook, seven seco
 
 ## Input checklist: five things to gather before you start
 
-- **Idea and script**: write a one-page brief with the goal, duration, aspect ratio and must-have / forbidden elements; copy the Acceptance checklist metrics into the brief first. Sample focus of this page: Talking Head, Avatar & UGC: Local AI Video Pipeline (P4).
-- **References and source assets**: list reference films, character/scene reference images, licensed footage or stock; never use unlicensed material, and record source and licence in the delivery sheet.
+- **Idea and script**: for Talking Head, Avatar & UGC, write a one-page brief with the goal, duration, aspect ratio and must-have / forbidden elements; copy the Acceptance checklist metrics into the brief first. Sample focus of this page: Talking Head, Avatar & UGC: Local AI Video Pipeline (P4).
+- **References and source assets**: for Talking Head, Avatar & UGC, list reference films, character/scene reference images, licensed footage or stock; never use unlicensed material, and record source and licence in the delivery sheet.
 - **Models and weights**: confirm local weights are downloaded and SHA-256 checked using the Model and licence check table below; prepare the zero-condition fallback stack (Wan 2.2 S2V-14B/5B (Apache-2.0, licensed presenter or original synthetic avatar) + Qwen3-TTS 0.6B + ACE-Step 1.5; no regional or revenue con) so you can switch if the primary stack fails licence or VRAM.
-- **Hardware and engineering**: hardware tier A/B/C; run a 5-second smoke first to verify VRAM, encoding and audio output before a full shot list or cue set.
+- **Hardware and engineering**: for Talking Head, Avatar & UGC, hardware tier A/B/C; run a 5-second smoke first to verify VRAM, encoding and audio output before a full shot list or cue set.
 - **Folders and versions**: `talking-head-ugc/brief.md`, `talking-head-ugc/prompts.csv`, `talking-head-ugc/audio/`, `talking-head-ugc/out/`; bump v1/v2 on every change and never overwrite a previous cut.
 
 ## Route branch tree: which branch to take
 
-- See the sample block above and the branch centre for main and alternate branches.
+- For Talking Head, Avatar & UGC, see the sample block above and the branch centre for main and alternate branches.
 
 ## Model and licence check table
 
@@ -108,7 +108,7 @@ Example: a 45-second kitchen-appliance talk with a three-second hook, seven seco
 ## Template and repro pack: run it straight away
 
 - One-click repro pack (text): `/repro/P4-talking-head-ugc-repro-pack.zip` with brief, prompt sheet, acceptance checklist, templates and checksums; large audio/video files are hosted separately per the Release manifest and never enter Git.
-- Order: unzip → read README → 5-second smoke → tick the Acceptance checklist → replace variables for your own brief without changing the pipeline skeleton.
+- Order for Talking Head, Avatar & UGC: unzip → read README → 5-second smoke → tick the Acceptance checklist → replace variables for your own brief without changing the pipeline skeleton.
 - Real sample and branch files for this page live under `/pipelines/assets/P4-talking-head-ugc/` (hosted on Release / static assets per plan, not in Git).
 
 ## Related assets and next step (sources included)
@@ -117,6 +117,5 @@ Example: a 45-second kitchen-appliance talk with a three-second hook, seven seco
 - Wan 2.2 S2V model card: https://huggingface.co/Wan-AI/Wan2.2-S2V-14B
 - Qwen3-TTS repository: https://github.com/QwenLM/Qwen3-TTS
 - Kandinsky repository: https://github.com/kandinskylab/kandinsky-5
-- Model and licence register: [Models](/en/models/) · Pipeline hub and selector: [24 pipelines](/en/pipelines/)
-
-> Status note: this page ships local run records and publicly available samples/branches (where the H3 primary is withheld under regional terms, the public branch and note apply; primary samples are 16.8-second evidence cuts by default, with same-frame 5-second A/B and image-model storyboard comparisons; P8 also has an original song); evidence samples are never presented as live footage or full films; full-film and pending boundaries follow this page and the films library.
+- Model and licence register: [Models](/en/models/) · Pipeline hub and selector: [24 pipelines](/en/pipelines/) — Talking Head, Avatar & UGC
+> Status note (Talking Head, Avatar & UGC): this page ships local run records and publicly available samples/branches (where the H3 primary is withheld under regional terms, the public branch and note apply; primary samples are 16.8-second evidence cuts by default, with same-frame 5-second A/B and image-model storyboard comparisons; P8 also has an original song); evidence samples are never presented as live footage or full films; full-film and pending boundaries follow this page and the films library.

@@ -23,7 +23,7 @@ task: {"产出":"vo.wav（5 句）、bgm.wav（50s）、amb_weather.wav（50s）
 related: [ai.studio-keyframes, ai.studio-edit, ai.studio-finish, ai.studio-stack-licenses]
 ---
 
-## 先看结论：四条轨分开存，旁白单独一轨
+## 1. 本工位目标：四条轨分开存，旁白单独一轨
 
 声音不是最后“配个乐”，它决定剪辑节奏。05 工位一次做齐四条轨：**旁白（5 句）、配乐（50s）、环境声（50s 动态）、动作音效（10 个）**，全部 48 kHz / 24-bit WAV 分轨保存，再按 `timeline.json` 摆位。
 
@@ -34,8 +34,7 @@ related: [ai.studio-keyframes, ai.studio-edit, ai.studio-finish, ai.studio-stack
 
 **不适合谁**：想克隆明星/主播声音、或不标来源直接把网上音效混进成片的人。
 
-## 输入与前置检查
-
+## 2. 开工前检查
 | 输入 | 从哪里来 | 没有会怎样 |
 |---|---|---|
 | 5 句旁白与入点 | `02_script/script.md` | 不知道每句何时进、何时出 |
@@ -43,8 +42,15 @@ related: [ai.studio-keyframes, ai.studio-edit, ai.studio-finish, ai.studio-stack
 | 音色与许可口径 | 音色授权说明、模型许可页 | 台账缺项，交付时不能商用 |
 | 输出目录 | `05_audio/`、`10_logs/` | 分轨与日志混在一起，后期找不到版本 |
 
-## 本地路线（主栏）
+## 3. 输入与下载
 
+开工前先把这些输入放进项目目录；模板与整包放在 [资料包下载](/studio/downloads/)，免费素材可先用 [CC BY 4.0 素材库](https://res.tvcn.org/ai-assets/) 的空镜、背景底和源关键帧。
+
+- 02_script/script.md 5 句旁白与进出点
+- 05-audio-cue.md 音频提示表
+- timeline.json 的 10 镜时间
+
+## 4. 逐步操作：本地路线（主栏）
 1. **生成旁白 take**：用 Qwen3-TTS 0.6B CustomVoice（`speaker=Uncle_Fu`，CPU），5 句各生成 3 条 take，文件名 `vo_1_take1.wav … vo_5_take3.wav`，全部 48 kHz / 24-bit 单声道。
 2. **ASR 回听选片**：用 faster-whisper small（CPU int8）逐条转写，核对是否漏字/改字；选片后裁掉首尾静音，统一 RMS 约 −19 dBFS，写进 `10_logs/vo-selection.json`。
 3. **生成配乐**：ACE-Step 1.5 turbo 生成 2 条 50 秒 instrumental（66 bpm、D minor，无鼓无人声），测 LUFS 后选 take 1，进 `timeline.json` 的 `beds`：增益 +3.0 dB、淡入 1.5s / 淡出 2.0s。
@@ -69,6 +75,13 @@ related: [ai.studio-keyframes, ai.studio-edit, ai.studio-finish, ai.studio-stack
 ```text
 cinematic ambient folk score, solo cello, soft felt piano, distant warm strings, slow emotional build from lonely dusk through tense rain to hopeful release, instrumental, no vocals, no drums, 66 bpm, D minor, 50 seconds
 ```
+
+## 5. 参数与提示词
+
+- 旁白：5 句、零对白、单轨整轨导出 vo.wav
+- 配乐：50 秒、取 take 1
+- 环境：动态天气床 amb_weather.wav
+- 音效：10 个动作点，先对齐切点再混音
 
 ## 完整代入例：《渡口的灯》
 
@@ -122,8 +135,15 @@ cinematic ambient folk score, solo cello, soft felt piano, distant warm strings,
 
 <figure class="studio-figure"><img src="/assets/studio/sample/evidence/05-audio-waveforms.jpg" alt="四条音频波形自上而下：旁白整轨、配乐、动态环境声、成片混音" width="1200" height="600" loading="lazy" decoding="async"><figcaption>05 工位波形：旁白整轨（黄）、50 秒配乐（蓝）、动态环境声（绿）、成片混音（红），取自真实 WAV。 <span class="media-credit">AI 生成 · 参考机实跑主样片</span></figcaption></figure>
 
-## 验收清单
+## 6. 输出与文件树
 
+本工位结束后，项目目录里应至少出现这些文件（文件名与《渡口的灯》工程一致）：
+
+- `05_audio/vo_1..5.wav、vo.wav`
+- `05_audio/bgm.wav、amb_weather.wav`
+- `05_audio/sfx_01..10.wav`：10 个动作音效
+
+## 7. 验收清单
 - [ ] 旁白、配乐、环境声、音效分轨保存，全部 48 kHz / 24-bit WAV
 - [ ] 5 句旁白每句 ≤ 5 秒、互不重叠，起点落在各自镜头内
 - [ ] 每句旁白至少 2 条 take，经 ASR 回听无漏字/改字
@@ -133,8 +153,7 @@ cinematic ambient folk score, solo cello, soft felt piano, distant warm strings,
 - [ ] 人声授权可追溯，不使用未经授权的他人声音
 - [ ] `audio-cue.md` 与 `timeline.json` 的时间码一致
 
-## 常见失败与修复
-
+## 8. 常见失败与修复
 | 症状 | 原因 | 先改什么 | 再改什么 |
 |---|---|---|---|
 | 旁白听不清、被 BGM 盖住 | BGM 增益凭感觉写，没测原始 LUFS | 先测 BGM 与旁白 RMS/LUFS | 回写 `timeline.json` 的 `beds` 增益并重跑 `mix-audio.mjs` |
@@ -143,8 +162,7 @@ cinematic ambient folk score, solo cello, soft felt piano, distant warm strings,
 | 环境声从头到尾一个音量 | 静态噪声循环，没有随剧情起伏 | 按“黄昏→风起→暴雨→清晨”做动态包络 | 分段合成后拼接，混音里用 −8 dB 铺底 |
 | 想直接下“免费音效包” | 没核对许可与署名 | 先用 res.tvcn.org 的 CC0 条目并留证据 | 取不到就自制合成，台账写“自制” |
 
-## 成本与耗时
-
+## 9. 耗时与资源
 | 项 | 参考值 |
 |---|---|
 | 旁白 TTS（15 条，CPU） | 245.9 秒 |
@@ -153,11 +171,26 @@ cinematic ambient folk score, solo cello, soft felt piano, distant warm strings,
 | 环境声 + 10 音效自制 | 随脚本生成（未单独计时） |
 | 花费 | 0 元（全本地 + 自制） |
 
-## 参考来源与下一步
-
+## 10. 下一步与关联：参考来源与下一步
 - Qwen3-TTS 官方仓库（Apache-2.0）：https://github.com/QwenLM/Qwen3-TTS
 - ACE-Step 官方仓库（MIT）：https://github.com/ace-step/ACE-Step
 - faster-whisper 官方仓库（MIT）：https://github.com/SYSTRAN/faster-whisper
 - 免费可商用素材库：[res.tvcn.org](https://res.tvcn.org/)
 
 下一步：[工位 06 镜头生成](/studio/video/)，用 10 张首帧和 5 句旁白时长去生成 10 镜 × 2–3 条 take。
+
+<!-- station-template-v1 -->
+
+## 11. 版本与证据
+
+- 参考机 2026-12-27 实跑：Qwen3-TTS 15 条 take 245.9 秒 + ACE-Step 2 条 20.3 秒 + faster-whisper ASR 27.3 秒，全部在 CPU 完成。
+- 模板与资料包 v2.2.0（2026-12-27）；本页为 AI 辅助编辑，参考机为 RTX 5090 Laptop 24GB / Windows。
+- 本页证据只来自主线 B《渡口的灯》参考机 2026-12-27 实跑（L3）；主线 A 产品短片（P3）、C 口播/UGC（P4）、D 竖屏短剧（P5）尚无 10 站完整实跑，不把 B 的数据挪用到它们身上。
+
+## 12. 下载本工位文件
+
+直接下载本工位用到的模板、整包或《渡口的灯》对应样例文件；哈希写在链接旁的说明里。
+
+- [05-audio-cue.md（本工位模板）](/assets/studio/templates/zh/05-audio-cue.md)
+- [ferry-lamp-sample-kit.zip（《渡口的灯》样例包）](/assets/studio/downloads/ferry-lamp-sample-kit.zip)
+- [local-ai-film-pack.zip（资料包 v2.2.0）](/assets/studio/downloads/local-ai-film-pack.zip)

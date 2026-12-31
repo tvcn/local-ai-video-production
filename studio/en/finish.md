@@ -23,7 +23,7 @@ task: {"output":"final.mp4 (1920×1080, 24 fps, 50 s, −14 LUFS), final.srt (fi
 related: [ai.studio-edit, ai.studio-deliver, ai.studio-benchmarks, ai.studio-voice]
 ---
 
-## The short version: subtitles share VO timing, mix reads the timeline, loudness runs twice, QC signs off
+## 1. Station goal: subtitles share VO timing, mix reads the timeline, loudness runs twice, QC signs off
 
 Station 08 turns the rough cut into a finished film in one pass: **mix → two-pass loudnorm → grade + title + five subtitles → encode → poster frame → 7 QC checks**. Every input comes from `timeline.json`; do not retype numbers by hand.
 
@@ -33,8 +33,7 @@ Station 08 turns the rough cut into a finished film in one pass: **mix → two-p
 
 **Not for**: skipping loudness correction, ignoring QC numbers, or asking the image model to “write subtitles” in the picture.
 
-## Inputs and pre-flight
-
+## 2. Pre-flight check
 | Input | Where from | If missing |
 |---|---|---|
 | `07_edit/edit_v1.mp4` | [Station 07](/en/studio/edit/) | No picture to finish |
@@ -43,8 +42,15 @@ Station 08 turns the rough cut into a finished film in one pass: **mix → two-p
 | `final.srt` five cards | Generated from `timeline.json` | QC check 7 fails |
 | Font and disk | LXGW WenKai Medium; ≥5GB free | Blank Chinese glyphs or disk full |
 
-## Local route (main path)
+## 3. Inputs & downloads
 
+Put these inputs in the project folder before starting; templates and the full pack live on [Downloads](/en/studio/downloads/). For free B-roll, plates and source keyframes, start from the [CC BY 4.0 asset library](https://res.tvcn.org/en/ai-assets/).
+
+- 07_edit/edit_v1.mp4 rough cut
+- Four stems and 5 narration lines under 05_audio/
+- final.srt subtitles and 08-qc-checklist.md
+
+## 4. Step-by-step: local route (main path)
 1. **Write `final.srt`** from `timeline.json`: 0.600→4.227, 5.800→9.337, 15.500→19.505, 30.600→33.888, 45.400→48.820 seconds; UTF-8 without BOM.
 2. **Mix five stem types**: `mix-audio.mjs` reads `voice`, `sfx` and `beds`, mixes to a 50-second 48kHz stereo `mix.wav`: VO, ten effects, BGM +3.0 dB (fade in 1.5 s / out 2.0 s) and ambience −8.0 dB (fade in 0.6 s).
 3. **Loudnorm twice**: pass 1 measured −18.12 LUFS and TP +0.01 dBTP; pass 2 output −14.11 LUFS / TP −1.50 dBTP / LRA 6.20 (dynamic).
@@ -64,7 +70,7 @@ node scripts/qc-report.mjs `
   --out 08_finish/qc.md
 ```
 
-## Copyable subtitle template (`final.srt`)
+## 5. Parameters & prompts: Copyable subtitle template (`final.srt`)
 
 ```text
 1
@@ -112,8 +118,15 @@ node scripts/qc-report.mjs `
 
 <figure class="studio-figure"><img src="/assets/studio/sample/evidence/08-final-poster.jpg" alt="The Ferry Lamp poster frame at 32.4 seconds: stormy night ferry lit by a warm brass lamp, a small boat heading toward the light" width="1280" height="720" loading="lazy" decoding="async"><figcaption>Frame at 32.4 s from the final film (downscaled from 1920×1080; grade and grain already applied). <span class="media-credit">AI-generated · reference-machine sample</span></figcaption></figure>
 
-## Acceptance checklist
+## 6. Outputs & file tree
 
+When this station is done, at least these files should exist in the project folder (same names as the Ferry Lamp project):
+
+- `08_finish/final.mp4`: H.264 + AAC, 1920×1080, 24 fps, 50.000 s
+- `08_finish/final.srt, cover.png, final-poster.jpg`
+- `08_finish/qc.md, qc.json`: 7 QC checks
+
+## 7. Acceptance checklist
 - [ ] `final.mp4` is 50.000 s ±1 s, 1920×1080, 24 fps CFR, H.264 High, 10–14 Mbps, AAC 192k/48k stereo
 - [ ] Five subtitle cards, text identical to the five VO lines, timing error ≤ 0.11 s
 - [ ] Measured −14±1 LUFS, true peak ≤ −1 dBTP
@@ -123,8 +136,7 @@ node scripts/qc-report.mjs `
 - [ ] ASR finds all five lines (homophones acceptable; missing words not)
 - [ ] Font, music, effects and model licences logged; bytes and SHA-256 written to `manifest.json`
 
-## Common failures and fixes
-
+## 8. Common failures and fixes
 | Symptom | Cause | Fix first | Then |
 |---|---|---|---|
 | Loudness misses −14 LUFS or TP exceeds −1 dBTP | Only one loudnorm pass or forced linear | Run two passes and read pass1 measurements | If LRA exceeds target use dynamic, re-measure and report |
@@ -133,8 +145,7 @@ node scripts/qc-report.mjs `
 | Subtitle vanishes early or late | Used planned duration instead of measured TTS | Use `timeline.json` subtitles | Regenerate `final.srt` and rerun QC check 7 |
 | Frames show black or broken faces | Rough cut not inspected closely | Replace the take at Stations 07/06 | Rerun the finish script; never patch the final file |
 
-## Cost and time
-
+## 9. Time & resources
 | Item | Reference |
 |---|---|
 | Mix | 0.45 s |
@@ -144,10 +155,27 @@ node scripts/qc-report.mjs `
 | ASR check (CPU) | load 43.72 s + transcribe 3.41 s |
 | Money | 0 CNY |
 
-## Sources and next step
-
+## 10. Next steps & links: sources and next step
 - FFmpeg loudnorm filter documentation: https://ffmpeg.org/ffmpeg-filters.html#loudnorm
 - FFmpeg downloads and docs: https://ffmpeg.org/
 - faster-whisper repository: https://github.com/SYSTRAN/faster-whisper
 
 Next: [Station 09 Delivery and archive](/en/studio/deliver/) — pack the six deliverables, SHA-256 manifest and licence ledger.
+
+<!-- station-template-v1 -->
+
+## 11. Version & evidence
+
+- Reference-machine run 2026-12-27: two-pass loudnorm + final encode 22.09 s + QC 2.01 s; measured −14.23 LUFS / TP −1.29 dBTP / LRA 6.40, QC 7/7.
+- Templates and pack v2.2.0 (2026-12-27); this page is AI-assisted editing; reference machine RTX 5090 Laptop 24 GB / Windows.
+- Evidence on this page comes only from mainline B (The Ferry Lamp) reference run on 2026-12-27 (L3). Mainlines A product spot (P3), C talking-head/UGC (P4) and D vertical drama (P5) have no full 10-station run yet; B’s numbers are never borrowed for them.
+
+## 12. Download this station’s files
+
+Download the templates, full pack or matching Ferry Lamp sample files for this station; hashes are noted next to each link.
+
+- [08-qc-checklist.md (station template)](/assets/studio/templates/en/08-qc-checklist.md)
+- [final.mp4 (50 s final film)](/assets/studio/sample/final.mp4)
+- [final.srt (subtitles)](/assets/studio/sample/final.srt)
+- [qc.md (QC report)](/assets/studio/sample/qc.md)
+- [final-poster.jpg (final poster frame)](/assets/studio/sample/final-poster.jpg)
