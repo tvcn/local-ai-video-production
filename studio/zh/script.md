@@ -159,7 +159,7 @@ related: [ai.studio-story, ai.studio-storyboard, ai.studio-voice, ai.studio-brie
 
 - 参考机 2026-12-27 实跑：文本模板约 20 分钟，旁白表直接进入 05 声音工位。
 - 模板与资料包 v2.2.0（2026-12-27）；本页为 AI 辅助编辑，参考机为 RTX 5090 Laptop 24GB / Windows。
-- 本页证据只来自主线 B《渡口的灯》参考机 2026-12-27 实跑（L3）；主线 A 产品短片（P3）、C 口播/UGC（P4）、D 竖屏短剧（P5）尚无 10 站完整实跑，不把 B 的数据挪用到它们身上。
+- 本页通用步骤来自主线 B《渡口的灯》参考机 2026-12-27 实跑（L3）；主线 A 产品短片（P3）、C 口播/UGC（P4）、D 竖屏短剧（P5）也各自完成 10 站 L3 实跑，可看 [A 实跑档案](/studio/mainlines/product-ecommerce/)、[C 实跑档案](/studio/mainlines/talking-head-ugc/)、[D 实跑档案](/studio/mainlines/vertical-drama/)；各主线的成片规格与实测数字只在各自档案里引用，不互相挪用。
 
 ## 12. 下载本工位文件
 

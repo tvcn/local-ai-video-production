@@ -166,7 +166,7 @@ Next: [Station 07 Edit](/en/studio/edit/) — hard-cut the ten good shots into a
 
 - Reference-machine run 2026-12-27: 25 LTX-2.5 takes (conditional, logged), 1,566.1 s GPU execution, 23,936 MiB peak VRAM; Wan 2.2 5B zero-condition fallback not run.
 - Templates and pack v2.2.0 (2026-12-27); this page is AI-assisted editing; reference machine RTX 5090 Laptop 24 GB / Windows.
-- Evidence on this page comes only from mainline B (The Ferry Lamp) reference run on 2026-12-27 (L3). Mainlines A product spot (P3), C talking-head/UGC (P4) and D vertical drama (P5) have no full 10-station run yet; B’s numbers are never borrowed for them.
+- Universal steps here come from mainline B (The Ferry Lamp) reference run on 2026-12-27 (L3). Mainlines A (P3), C (P4) and D (P5) also have their own 10-station L3 runs: [A run file](/en/studio/mainlines/product-ecommerce/), [C run file](/en/studio/mainlines/talking-head-ugc/), [D run file](/en/studio/mainlines/vertical-drama/). Films, specs and measured numbers stay in each run file and are never borrowed across mainlines.
 
 ## 12. Download this station’s files
 
