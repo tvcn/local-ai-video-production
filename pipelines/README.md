@@ -29,8 +29,8 @@
 
 ## 本地实跑资产（2026-12-28）
 
-- `pipelines/assets/P{id}-{slug}/`（不随内容仓提交，约 662 MB / 181 文件）：15 条管线共 106 个 MP4（75 个分支成片 + 30 个 5 秒同首帧 A/B 锚点片段 `compare/ltx.mp4`、`compare/h3.mp4` + P0 的 1 个 16.8 秒中文标准证据剪辑 `evidence-16s.mp4`）、15 张 Qwen-Image 2512 锚点、15 张海报、45 张真实图像对照样图（Qwen-Image 2512 / Z-Image Turbo / MOSS-Image）。P0 主片沿用 Studio 50 秒《渡口的灯》完整基线，其余 14 条主片为 16.8 秒标准证据剪辑。样片通过 [AI 做视频站](https://ai.tvcn.org/pipelines/) 与 [GitHub Release](https://github.com/tvcn/ai-video/releases/tag/ai-pipelines-2026-12-28) 提供。
+- `pipelines/assets/P{id}-{slug}/`（不随内容仓提交，约 665 MB / 181 文件）：15 条管线共 106 个 MP4（75 个分支成片 + 30 个 5 秒同首帧 A/B 锚点片段 `compare/ltx.mp4`、`compare/wan-5b.mp4` + P0 的 1 个 16.8 秒中文标准证据剪辑 `evidence-16s.mp4`；2027-01-01 起全部公开文件不含 H3 镜头）、15 张 Qwen-Image 2512 锚点、15 张海报、45 张真实图像对照样图（Qwen-Image 2512 / Z-Image Turbo / MOSS-Image）。P0 主片沿用 Studio 50 秒《渡口的灯》完整基线，其余 14 条主片为 16.8 秒标准证据剪辑。样片通过 [AI 做视频站](https://ai.tvcn.org/pipelines/) 与 [GitHub Release](https://github.com/tvcn/ai-video/releases/tag/ai-pipelines-2026-12-28) 提供。
 - 每条管线的 5 个分支文件：`main.mp4`、`main-en.mp4`、`branch-alt.mp4`、`branch-vertical.mp4`、`branch-zero.mp4`；其中 P0 另存 `evidence-16s.mp4`（同管线 16.8 秒中文标准证据剪辑，不单独在页面重复展示）。
-- 实跑模型：视频 LTX-2.5 与 MiniMax H3（同锚点、同 brief 双旗舰 A/B）；图像 Qwen-Image 2512（锚点）、Z-Image Turbo 与 MOSS-Image（分镜对照，已实跑）；文本/旁白 Qwen3-TTS 0.6B（中文/英文，各 14 条，P8 MV 无旁白）；音乐 ACE-Step 1.5 XL（15 条配乐 + P8 34 秒原创歌曲）；合成 FFmpeg + ASS 字幕。
-- 诚实边界：MiniMax H3-Image、FLUX 3 Klein、Z-Image Base 本机缺权重，标 `weight_missing`、不出假图；Qwen3-ForcedAligner 0.6B 未装，P8 页写明以 ACE-Step 节拍 + 人工卡点替代；P8 样片为 34 秒整首歌 + 16.8 秒标准证据剪辑，36–40 秒长版为下一步扩展；P12 主路为程序化 FFmpeg + SVG，双旗舰仅作风格对照。
+- 实跑模型：视频 LTX-2.5 与零条件 Wan 2.2 5B（同锚点、同 brief A/B；2027-01-01 重跑替换原 MiniMax H3 对照与镜头）；图像 Qwen-Image 2512（锚点）、Z-Image Turbo 与 MOSS-Image（分镜对照，已实跑）；文本/旁白 Qwen3-TTS 0.6B（中文/英文，各 14 条，P8 MV 无旁白）；音乐 ACE-Step 1.5 XL（15 条配乐 + P8 34 秒原创歌曲）；合成 FFmpeg + ASS 字幕。
+- 诚实边界：MiniMax H3-Image、FLUX 3 Klein、Z-Image Base 本机缺权重，标 `weight_missing`、不出假图；Qwen3-ForcedAligner 0.6B 已装并实测，旁白/对白可用、48 秒演唱人声退化，P8 歌词字幕仅做 5 个段落块、不冒充逐句同步；P8 完整成片为 48 秒（8 条 LTX-2.5 镜头，F4/F6 于 2027-01-01 重跑），旧 H3 成片已归档；P12 生产主路为程序化 FFmpeg + SVG，公开 16.8 秒样片如实标为 LTX-2.5 / Wan 2.2 5B 风格对照。
 - 逐条验收结果见 `docs/本地AI视频管线实跑验收报告-2026-12-28.md`。

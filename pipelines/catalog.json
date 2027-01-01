@@ -73,8 +73,8 @@
    "zeroEn": "Wan 2.2 5B + Qwen-Image 2512 + Qwen3-TTS 0.6B + ACE-Step 1.5 + FFmpeg; zero extra licence conditions end to end.",
    "budgetZh": "B 档把 LTX 换成 Wan 2.2 5B 720p；C 档用授权图库/静态图 + FFmpeg 运镜 + 本地声音与剪辑。",
    "budgetEn": "Tier B swaps LTX for Wan 2.2 5B at 720p; tier C uses licensed stills or stock plates, FFmpeg moves, local voice and editing.",
-   "licenseZh": "主片实跑栈登记了 LTX-2.5 附条件条款（合并年营收 <US$10M、不得直接竞争、按要求 AI 披露）；Qwen-Image、Qwen3-TTS、ACE-Step 1.5（MIT）与 faster-whisper 无附加条件；H3 作为同场景 A/B 与原生环境声对照，而非本片主选（无对白叙事）。",
-   "licenseEn": "The baseline logs LTX-2.5 conditional terms (combined annual revenue under US$10M, no direct competition, AI disclosure as required); Qwen-Image, Qwen3-TTS, ACE-Step 1.5 (MIT) and faster-whisper carry no extra conditions. MiniMax H3 is the same-scene A/B and native-ambience alternate rather than the lead, because this film is visual narration with no lip-sync dialogue.",
+   "licenseZh": "主片实跑栈登记了 LTX-2.5 附条件条款（合并年营收 <US$10M、不得直接竞争、按要求 AI 披露）；Qwen-Image、Qwen3-TTS、ACE-Step 1.5（MIT）与 faster-whisper 无附加条件；Wan 2.2 5B（Apache-2.0 零条件）为同场景 A/B 对照，LTX/Wan 均无地域排除。",
+   "licenseEn": "The baseline logs LTX-2.5 conditional terms (combined annual revenue under US$10M, no direct competition, AI disclosure as required); Qwen-Image, Qwen3-TTS, ACE-Step 1.5 (MIT) and faster-whisper carry no extra conditions. Wan 2.2 5B (Apache-2.0, zero-condition) is the same-scene A/B comparison; neither LTX nor Wan carries a regional exclusion.",
    "hardware": "A/B/C"
   },
   {
