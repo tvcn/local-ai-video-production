@@ -26,8 +26,7 @@ level: intermediate
 hero_eyebrow: "PIPELINE P5 · VERTICAL MICRO-DRAMA SERIES"
 related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-talking-head-ugc","ai.pipeline-kids-storybook"]
 ---
-## Start with the answer (fit and anti-fit): how the vertical micro-drama series pipeline runs from brief to delivery
-
+## vertical micro-drama series: how the pipeline runs from brief to delivery
 A serial lives or dies on two questions: do viewers recognise the same character next episode, and do they want to tap the next one? Lock the season arc and a small reusable cast and location set first, then write each 90-second episode in five beats. Lip sync is the main fork: distribution market and revenue decide whether a native dialogue model is available.
 
 - **Tier A primary (when conditions fit)**: MiniMax H3 primary for dialogue and performance shots (US/EU/UK/KR regional exclusions apply: limited release outside those markets only; never on global public pages; under US$20M; “Powered by MiniMax H3” credit) + Qwen-Image 2512 character bible + Qwen3-TTS 0.6B fictional voices + ACE-Step 1.5; fallback Wan 2.2 S2V-14B/5B.
@@ -66,16 +65,14 @@ A serial lives or dies on two questions: do viewers recognise the same character
 
 Example: a 12-episode, 90-second vertical mystery with three leads and four standing sets, 16 shots per episode. Eight character-bible plates freeze hair and jacket with Qwen-Image-Edit 2511; dialogue runs about 280 Chinese characters per episode with three Qwen3-TTS 0.6B voices. For limited non-US/EU/UK/KR route (never on global public pages) under US$20M, H3 handles ten dialogue shots with a visible credit while establishing shots use LTX-2.5 or Wan 2.2 5B.
 
-## Failure repair handbook: what goes wrong and how to fix it
-
+## When it breaks: common failures and fixes
 | Symptom | Cause | First fix | Then |
 | --- | --- | --- | --- |
 | The lead looks like a different person in episode two | No shared character bible; references changed every shot | Rebuild front, side, back and expression plates at station 04 | Lock one reference set and wardrobe ID for every later shot |
 | H3 episode rejected or asked to add attribution | Releasing in the US, EU, UK or South Korea, or missing the credited line | Verify market and revenue, add the visible credit or switch stacks | Re-render dialogue shots and keep the licence record |
 | Dialogue runs too long and lips collapse | Picture generated before final audio; lines exceed a five-second mouth shot | Lock audio first and split shots by sentence | Cut to reaction and over-shoulder shots so only short lines need lip sync |
 
-## Acceptance checklist
-
+## Check before you hand off
 - [ ] Character bibles, wardrobe IDs and location IDs hold across the episode
 - [ ] Conflict lands within three seconds and the cliffhanger feels earned
 - [ ] Dialogue duration matches every lip-sync shot sentence by sentence
@@ -83,9 +80,8 @@ Example: a 12-episode, 90-second vertical mystery with three leads and four stan
 - [ ] Subtitle names, titles and episode numbers are error-free; each episode stands alone
 - [ ] Continuity ledger and per-episode delivery pack are complete
 
-## Input checklist: five things to gather before you start
-
-- **Idea and script**: for Vertical Micro-Drama Series, write a one-page brief with the goal, duration, aspect ratio and must-have / forbidden elements; copy the Acceptance checklist metrics into the brief first. Sample focus of this page: Vertical Micro-Drama Series: Local AI Video Pipeline (P5).
+## Gather these five things before you start
+- **Idea and script**: for Vertical Micro-Drama Series, write a one-page brief with the goal, duration, aspect ratio and must-have / forbidden elements; copy the delivery check list metrics into the brief first. Sample focus of this page: Vertical Micro-Drama Series: Local AI Video Pipeline (P5).
 - **References and source assets**: for Vertical Micro-Drama Series, list reference films, character/scene reference images, licensed footage or stock; never use unlicensed material, and record source and licence in the delivery sheet.
 - **Models and weights**: confirm local weights are downloaded and SHA-256 checked using the Model and licence check table below; prepare the zero-condition fallback stack (Wan 2.2 S2V-14B/5B (Apache-2.0) + Qwen-Image 2512 + Qwen3-TTS 0.6B + ACE-Step 1.5; use this route (or LTX-2.5) for US/EU/UK/KR-targeted rele) so you can switch if the primary stack fails licence or VRAM.
 - **Hardware and engineering**: for Vertical Micro-Drama Series, hardware tier A/B/C; run a 5-second smoke first to verify VRAM, encoding and audio output before a full shot list or cue set.
@@ -107,12 +103,11 @@ Example: a 12-episode, 90-second vertical mystery with three leads and four stan
 
 ## Template and repro pack: run it straight away
 
-- One-click repro pack (text): `/repro/P5-vertical-drama-repro-pack.zip` with brief, prompt sheet, acceptance checklist, templates and checksums; large audio/video files are hosted separately per the Release manifest and never enter Git.
-- Order for Vertical Micro-Drama Series: unzip → read README → 5-second smoke → tick the Acceptance checklist → replace variables for your own brief without changing the pipeline skeleton.
+- One-click repro pack (text): `/repro/P5-vertical-drama-repro-pack.zip` with brief, prompt sheet, delivery check list, templates and checksums; large audio/video files are hosted separately per the Release manifest and never enter Git.
+- Order for Vertical Micro-Drama Series: unzip → read README → 5-second smoke → tick the delivery check list → replace variables for your own brief without changing the pipeline skeleton.
 - Real sample and branch files for this page live under `/pipelines/assets/P5-vertical-drama/` (hosted on Release / static assets per plan, not in Git).
 
-## Related assets and next step (sources included)
-
+## What to use next (sources included)
 - MiniMax H3 announcement: https://www.minimaxi.com/news/minimax-h3-open-source
 - Kandinsky repository: https://github.com/kandinskylab/kandinsky-5
 - Qwen-Image repository: https://github.com/QwenLM/Qwen-Image

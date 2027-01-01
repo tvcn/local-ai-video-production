@@ -26,8 +26,7 @@ level: intermediate
 hero_eyebrow: "管线 P5 · 竖屏微短剧 / 连载"
 related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-talking-head-ugc","ai.pipeline-kids-storybook"]
 ---
-## 先看结论（含适用与不适用）：竖屏微短剧 / 连载怎么从立项走到交付
-
+## 竖屏微短剧 / 连载：从立项到交片的实做顺序
 连续短剧的生死线是“下一集还认得出这个人、还想点下一集”。先把整季主线、角色数量与主场景压到可复用，再按 90 秒五段写每集；口型与对白是最大的分岔口，先看发行市场与营收，再决定用原生对白模型还是零条件口型栈。
 
 - **A 档主选（满足条件）**：MiniMax H3 主选对白与表演镜（地域排除适用：仅限非美欧英韩限定发行，全球公开页不使用；<US$20M；署名 “Powered by MiniMax H3”）+ Qwen-Image 2512 角色圣经 + Qwen3-TTS 0.6B 虚构角色音 + ACE-Step 1.5；兜底 Wan 2.2 S2V-14B/5B。
@@ -62,20 +61,17 @@ related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-talking-head-ugc","a
 | 08 导出 | faster-whisper/Qwen3-ASR；FFmpeg loudnorm；Inkscape 标题/集数卡；OFL 字体；SeedVR2 可选 | FFmpeg 竖屏字幕 + 集数/标题 + 封面；−14 LUFS 或平台值 | Qwen3-ASR 难句；SeedVR2 清晰化 | 字幕逐字校对；人物名字/称谓/集数连续；封面标题不标题党；每集可独立看懂 |
 | 09 交付 | 归档脚本；角色圣经/连续性台账；许可台账；decision-log | 六件套 + 角色/服装/场景连续性表 + 分集归档 + 授权书 | 多平台封面/标题版 | 多集命名一致；H3 署名/地域记录；对接平台投流规格；续集可复用角色板 |
 
-## 真实样例与案例复盘：怎样判断这条管线做对了
-
+## 看一条真样片：怎样算做对
 比如 12 集 × 90 秒竖屏悬疑连载：主角 3 人、主场景 4 个（出租屋、公司、天桥、咖啡馆），每集 16 镜。角色圣经 8 张，用 Qwen-Image-Edit 2511 固定发型与外套；对白约 280 字/集，Qwen3-TTS 0.6B 出 3 个声线；非美欧英韩限定发行路线（全球公开页不使用）且营收 <US$20M 时，用 H3 出 10 个对白镜并标 “Powered by MiniMax H3”，其余定场镜用 LTX-2.5 或 Wan 2.2 5B。
 
-## 失败修复手册：常见失败、错误与修复
-
+## 翻车了怎么修：常见失败与补救
 | 症状 | 原因 | 先改什么 | 再改什么 |
 | --- | --- | --- | --- |
 | 第二集角色突然不像同一个人 | 没有统一角色圣经，逐镜随机换参考图 | 回 04 重做正侧背与表情板 | 后续每镜固定同一组参考图与服装编号 |
 | H3 成片被平台下架/要求署名 | 面向美欧英韩发布或漏了 “Powered by MiniMax H3” | 核实市场与营收，补显著署名或换零条件栈 | 重出对白镜并保留许可记录 |
 | 对白太长、口型全乱 | 先出画面后配音，台词超过 5 秒口型时长 | 先定最终音轨，按句拆镜 | 将长台词拆成过肩/反应镜，只保留 5 秒内口型镜 |
 
-## 验收清单
-
+## 交片前逐项核对
 - [ ] 角色圣经、服装编号、场景编号在整集一致
 - [ ] 前 3 秒冲突成立，集尾钩子自然
 - [ ] 台词时长与口型镜逐句对齐
@@ -83,9 +79,8 @@ related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-talking-head-ugc","a
 - [ ] 字幕人名/称谓/集数零错，每集可独立看懂
 - [ ] 连续性台账与分集交付包完整
 
-## 输入准备清单：开工前必须凑齐的 5 类材料
-
-- **创意与脚本**：做竖屏微短剧 / 连载时，先用一页 brief 写清成片目标、时长、画幅与必须出现/禁止出现的内容；把下方“验收清单”的指标先抄进 brief。本页样例定位：竖屏微短剧 / 连载：本地 AI 视频管线（P5）。
+## 开工前先备齐这 5 类材料
+- **创意与脚本**：做竖屏微短剧 / 连载时，先用一页 brief 写清成片目标、时长、画幅与必须出现/禁止出现的内容；把下方“交片核对表”的指标先抄进 brief。本页样例定位：竖屏微短剧 / 连载：本地 AI 视频管线（P5）。
 - **参考与素材**：竖屏微短剧 / 连载要列出参考片、角色/场景参考图、授权实拍或图库；没有授权的素材一律不用，来源与许可写进交付清单。
 - **模型与权重**：按下方“模型与许可核对表”确认本地权重已下载并校验 SHA-256；先准备零条件降级栈（Wan 2.2 S2V-14B/5B（Apache-2.0）+ Qwen-Image 2512 + Qwen3-TTS 0.6B + ACE-Step 1.5；面向美欧英韩定向发行时改用此路线或 LTX-2.5。），主栈被许可或显存卡住时可直接切换。
 - **硬件与工程**：硬件档 A/B/C；竖屏微短剧 / 连载先用 5 秒 smoke 验证显存、编码与音频输出，再跑完整分镜/曲目，不要直接全量。
@@ -105,14 +100,12 @@ related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-talking-head-ugc","a
 
 **本管线许可登记原文**：H3 与 H3-Image 对仅限非美欧英韩限定发行（全球公开页与免费素材库不使用），需 <US$20M 并显著署名 “Powered by MiniMax H3”；MiniMax Music 3 需 <US$20M 并显示 “MiniMax-Music3”；IndexTTS2 商用需书面授权；其余首选 Qwen-Image、Qwen3-TTS、ACE-Step 1.5（MIT）与 Kandinsky 6.0。
 
-## 模板与复现包：拿到就能跑
-
-- 一键复现包（文本包）：`/repro/P5-vertical-drama-repro-pack.zip`，包含 brief、提示词表、验收清单、模板与校验和；音频/视频大文件按 Release 清单单独托管，不进 Git。
-- 竖屏微短剧 / 连载复现顺序：解压 → 读 README → 先跑 5 秒 smoke → 对照“验收清单”逐项打勾 → 再按自己的 brief 替换变量，不要改管线骨架。
+## 模板与复现包：下载后先跑 5 秒
+- 一键复现包（文本包）：`/repro/P5-vertical-drama-repro-pack.zip`，包含 brief、提示词表、交片核对表、模板与校验和；音频/视频大文件按 Release 清单单独托管，不进 Git。
+- 竖屏微短剧 / 连载复现顺序：解压 → 读 README → 先跑 5 秒 smoke → 对照“交片核对表”逐项打勾 → 再按自己的 brief 替换变量，不要改管线骨架。
 - 本页对应的样片与分支真实文件位于 `/pipelines/assets/P5-vertical-drama/`（按计划托管在 Release / 静态资源，不进入 Git 仓库）。
 
-## 相关素材与下一步（含参考来源）
-
+## 接下来读什么、用哪些素材（含来源）
 - MiniMax H3 发布说明：https://www.minimaxi.com/news/minimax-h3-open-source
 - Kandinsky 官方仓库：https://github.com/kandinskylab/kandinsky-5
 - Qwen-Image 官方仓库：https://github.com/QwenLM/Qwen-Image

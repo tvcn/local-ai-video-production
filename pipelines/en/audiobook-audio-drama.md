@@ -26,8 +26,7 @@ level: intermediate
 hero_eyebrow: "PIPELINE P21 · AUDIOBOOK & AUDIO DRAMA"
 related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-property-interior","ai.pipeline-game-stream-vtuber"]
 ---
-## Start with the answer (fit and anti-fit): how the audiobook & audio drama pipeline runs from brief to delivery
-
+## audiobook & audio drama: how the pipeline runs from brief to delivery
 Audio drama has no picture to hide behind: pronunciation, pauses and voice consistency are the whole experience. Clear text copyright and voice rights first, then build chapter and character sheets; after synthesis, ASR-check polyphonic characters, numbers and omissions, and loudness/spot-listen every chapter.
 
 - **Tier A primary (when conditions fit)**: Qwen3-TTS 0.6B CustomVoice (validated multi-voice) + Qwen3-TTS 1.7B (upgrade when weights ready) + VoxCPM2/CosyVoice 3 alternatives + Qwen3 14B chapter/dialogue markup + ACE-Step 1.5 + FFmpeg + ASR back-check.
@@ -66,16 +65,14 @@ Audio drama has no picture to hide behind: pronunciation, pauses and voice consi
 
 For an 8-minute original children story: narrator plus fox and owl voices; audition and lock settings on 0.6B CustomVoice. Qwen3 14B tags speakers and pauses; humans mark 11 polyphones and four numbers. ASR catches two omissions, which are re-synthesised; add light ambience and low theme music, two-pass loudnorm, deliver MP3 + M4B + VTT + cover with AI voice disclosure in show notes.
 
-## Failure repair handbook: what goes wrong and how to fix it
-
+## When it breaks: common failures and fixes
 | Symptom | Cause | First fix | Then |
 | --- | --- | --- | --- |
 | Characters all sound the same | Small voice contrast or no pitch/pace separation | Run a character distinction test before locking settings | Reduce cast or add dialogue cues and scene SFX |
 | Polyphones, years and numbers misread | Relying on default pronunciation without proofing | Build a polyphone/number sheet and test-read in TTS | ASR back-check plus spot listen; re-synthesise bad lines only |
 | Loudness jumps between chapters or peaks clip | Line-by-line synthesis without a full mix | Apply chapter gain and two-pass loudnorm | Limit peaks on climaxes, blind-listen and leave headroom |
 
-## Acceptance checklist
-
+## Check before you hand off
 - [ ] Text rights/public-domain basis and voice permissions clear; no real-voice imitation
 - [ ] Character voices consistent and distinct; ASR back-check and human spot-listen pass
 - [ ] Zero polyphone/number/name errors; omissions re-synthesised
@@ -83,9 +80,8 @@ For an 8-minute original children story: narrator plus fox and owl voices; audit
 - [ ] Cover, chapter metadata, VTT/script and AI-synthesis label present
 - [ ] Chapter audio/collection and show notes complete with per-chapter QC and licence ledger
 
-## Input checklist: five things to gather before you start
-
-- **Idea and script**: for Audiobook & Audio Drama, write a one-page brief with the goal, duration, aspect ratio and must-have / forbidden elements; copy the Acceptance checklist metrics into the brief first. Sample focus of this page: Audiobook & Audio Drama: Local AI Video Pipeline (P21).
+## Gather these five things before you start
+- **Idea and script**: for Audiobook & Audio Drama, write a one-page brief with the goal, duration, aspect ratio and must-have / forbidden elements; copy the delivery check list metrics into the brief first. Sample focus of this page: Audiobook & Audio Drama: Local AI Video Pipeline (P21).
 - **References and source assets**: for Audiobook & Audio Drama, list reference films, character/scene reference images, licensed footage or stock; never use unlicensed material, and record source and licence in the delivery sheet.
 - **Models and weights**: confirm local weights are downloaded and SHA-256 checked using the Model and licence check table below; prepare the zero-condition fallback stack (All Apache-2.0/MIT or tool licences with no conditional model; SFX can be procedural, CC0 or hand-made.) so you can switch if the primary stack fails licence or VRAM.
 - **Hardware and engineering**: for Audiobook & Audio Drama, hardware tier A/B/C; run a 5-second smoke first to verify VRAM, encoding and audio output before a full shot list or cue set.
@@ -107,12 +103,11 @@ For an 8-minute original children story: narrator plus fox and owl voices; audit
 
 ## Template and repro pack: run it straight away
 
-- One-click repro pack (text): `/repro/P21-audiobook-audio-drama-repro-pack.zip` with brief, prompt sheet, acceptance checklist, templates and checksums; large audio/video files are hosted separately per the Release manifest and never enter Git.
-- Order for Audiobook & Audio Drama: unzip → read README → 5-second smoke → tick the Acceptance checklist → replace variables for your own brief without changing the pipeline skeleton.
+- One-click repro pack (text): `/repro/P21-audiobook-audio-drama-repro-pack.zip` with brief, prompt sheet, delivery check list, templates and checksums; large audio/video files are hosted separately per the Release manifest and never enter Git.
+- Order for Audiobook & Audio Drama: unzip → read README → 5-second smoke → tick the delivery check list → replace variables for your own brief without changing the pipeline skeleton.
 - Real sample and branch files for this page live under `/pipelines/assets/P21-audiobook-audio-drama/` (hosted on Release / static assets per plan, not in Git).
 
-## Related assets and next step (sources included)
-
+## What to use next (sources included)
 - Qwen3-TTS repository: https://github.com/QwenLM/Qwen3-TTS
 - Qwen3 repository: https://github.com/QwenLM/Qwen3
 - ACE-Step repository: https://github.com/ace-step/ACE-Step

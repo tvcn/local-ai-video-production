@@ -26,8 +26,7 @@ level: intermediate
 hero_eyebrow: "PIPELINE P1 · SCENERY, ATMOSPHERE & TRAVEL"
 related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-narrative-short","ai.pipeline-brand-corporate"]
 ---
-## Start with the answer (fit and anti-fit): how the scenery, atmosphere & travel pipeline runs from brief to delivery
-
+## scenery, atmosphere & travel: how the pipeline runs from brief to delivery
 Scenery films have no dialogue to hide behind: one light jump, weather mismatch or crooked horizon breaks the spell. Lock the location and time of day first, then build space with a few patient shots. Sound carries at least half of the story.
 
 - **Tier A primary (when conditions fit)**: LTX-2.5 (tier A, under US$10M) + Qwen-Image 2512 anchor boards + MOSS-SoundEffect or hand-built ambience + optional ACE-Step 1.5.
@@ -66,16 +65,14 @@ Scenery films have no dialogue to hide behind: one light jump, weather mismatch 
 
 Example: a 45-second valley-at-dusk film with three location boards and nine shots across four families, averaging five seconds. Ambience has a stream bed, eight leaf-rustle gestures and three bird spot calls. Tier A uses LTX-2.5 for light and 4K texture; tier B renders Wan 2.2 5B at 720p with two takes per shot. Mix around -16 LUFS and let music enter only after 30 seconds.
 
-## Failure repair handbook: what goes wrong and how to fix it
-
+## When it breaks: common failures and fixes
 | Symptom | Cause | First fix | Then |
 | --- | --- | --- | --- |
 | Adjacent shots jump season or light direction | Every shot was prompted independently with no anchor board | Create a location board and freeze colour temperature and sun direction | Feed the anchor image into every shot generation |
 | Water, foliage or crowds melt | Too much motion or interaction for the video model | Reduce motion and use a slow push instead | Inspect three frames; if it still breaks, use a still plate with FFmpeg movement |
 | Music turns the film into a tourism ad | Score is too dense or fast and buries ambience | Mix ambience first, then keep music 6-10 dB lower | Drop narration and let wind and water carry the scene |
 
-## Acceptance checklist
-
+## Check before you hand off
 - [ ] Every location has an anchor board with consistent colour temperature and weather
 - [ ] Adjacent shots avoid repetitive motion or dizzying spins
 - [ ] Ambience uses at least three layers and music never buries it
@@ -83,9 +80,8 @@ Example: a 45-second valley-at-dusk film with three location boards and nine sho
 - [ ] Every shot is tagged live or generated; real landmarks are marked concept
 - [ ] Landscape and vertical exports delivered with licence notes
 
-## Input checklist: five things to gather before you start
-
-- **Idea and script**: for Scenery, Atmosphere & Travel, write a one-page brief with the goal, duration, aspect ratio and must-have / forbidden elements; copy the Acceptance checklist metrics into the brief first. Sample focus of this page: Scenery, Atmosphere & Travel: Local AI Video Pipeline (P1).
+## Gather these five things before you start
+- **Idea and script**: for Scenery, Atmosphere & Travel, write a one-page brief with the goal, duration, aspect ratio and must-have / forbidden elements; copy the delivery check list metrics into the brief first. Sample focus of this page: Scenery, Atmosphere & Travel: Local AI Video Pipeline (P1).
 - **References and source assets**: for Scenery, Atmosphere & Travel, list reference films, character/scene reference images, licensed footage or stock; never use unlicensed material, and record source and licence in the delivery sheet.
 - **Models and weights**: confirm local weights are downloaded and SHA-256 checked using the Model and licence check table below; prepare the zero-condition fallback stack (Wan 2.2 5B + Qwen-Image 2512 + MOSS-SoundEffect or hand-built ambience + ACE-Step 1.5; zero extra conditions throughout.) so you can switch if the primary stack fails licence or VRAM.
 - **Hardware and engineering**: for Scenery, Atmosphere & Travel, hardware tier A/B/C; run a 5-second smoke first to verify VRAM, encoding and audio output before a full shot list or cue set.
@@ -107,12 +103,11 @@ Example: a 45-second valley-at-dusk film with three location boards and nine sho
 
 ## Template and repro pack: run it straight away
 
-- One-click repro pack (text): `/repro/P1-scenery-atmosphere-repro-pack.zip` with brief, prompt sheet, acceptance checklist, templates and checksums; large audio/video files are hosted separately per the Release manifest and never enter Git.
-- Order for Scenery, Atmosphere & Travel: unzip → read README → 5-second smoke → tick the Acceptance checklist → replace variables for your own brief without changing the pipeline skeleton.
+- One-click repro pack (text): `/repro/P1-scenery-atmosphere-repro-pack.zip` with brief, prompt sheet, delivery check list, templates and checksums; large audio/video files are hosted separately per the Release manifest and never enter Git.
+- Order for Scenery, Atmosphere & Travel: unzip → read README → 5-second smoke → tick the delivery check list → replace variables for your own brief without changing the pipeline skeleton.
 - Real sample and branch files for this page live under `/pipelines/assets/P1-scenery-atmosphere/` (hosted on Release / static assets per plan, not in Git).
 
-## Related assets and next step (sources included)
-
+## What to use next (sources included)
 - LTX-2.5 licence: https://ltx.io/model/license
 - Wan 2.2 repository: https://github.com/Wan-Video/Wan2.2
 - HunyuanVideo 1.5 model card: https://huggingface.co/tencent/HunyuanVideo-1.5

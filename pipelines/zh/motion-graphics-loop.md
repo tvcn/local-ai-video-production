@@ -26,8 +26,7 @@ level: intermediate
 hero_eyebrow: "管线 P12 · 动态图形 / 抽象概念 / LOOP"
 related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-photo-memoir","ai.pipeline-game-tech-trailer"]
 ---
-## 先看结论（含适用与不适用）：动态图形 / 抽象概念 / LOOP怎么从立项走到交付
-
+## 动态图形 / 抽象概念 / LOOP：从立项到交片的实做顺序
 动态图形的价值在精确：字要对、线要直、品牌色要准、LOOP 首尾要无缝。这里不依赖视频扩散模型，Inkscape/SVG + Blender + FFmpeg 就能在 C 档电脑上做出出版级图形片；AI 只负责生成 2D 纹理、透明元素或背景氛围。
 
 - **A 档主选（满足条件）**：Inkscape/SVG + Blender + FFmpeg + Qwen-Image 2512（MIT RGBA 元素）+ Qwen-Image 2512 纹理 + ACE-Step 1.5（MIT）节奏配乐。
@@ -62,20 +61,17 @@ related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-photo-memoir","ai.pi
 | 08 导出 | FFmpeg；Inkscape 字/数据；OFL 字体；可选 SeedVR2（纹理放大） | FFmpeg 输出多比例/多版本（含透明通道如平台需要） | SeedVR2 放大背景纹理 | 文字/数字/单位/Logo 0 错；品牌色值准确；安全区不压边；循环片导出完整周期 |
 | 09 交付 | 归档脚本；SVG/Blender 源文件；品牌规范；许可台账；decision-log | 六件套 + 源文件 + 色板/字体清单 + 循环检测报告 | 静态海报版 | 源文件可改；字体/图片/纹理许可入账；不交付带水印/未授权素材 |
 
-## 真实样例与案例复盘：怎样判断这条管线做对了
-
+## 看一条真样片：怎样算做对
 比如一条 12 秒无缝品牌 LOOP：Blender 生成 3 层抽象玻璃环，SVG 做中心 Logo 与 4 个关键词，ACE-Step 1.5 做 120 BPM 电子脉冲；首帧与尾帧像素差为 0，色彩取样与品牌色 #1D4ED8 误差 ΔE < 2；输出 16:9、9:16、1:1 与透明 WebM 四个版本，源文件一并交付。
 
-## 失败修复手册：常见失败、错误与修复
-
+## 翻车了怎么修：常见失败与补救
 | 症状 | 原因 | 先改什么 | 再改什么 |
 | --- | --- | --- | --- |
 | LOOP 接缝跳一下 | 首尾帧不是同一状态或音频没对齐 | 回到首尾同帧设计，音频首尾做同相位/淡出淡入 | 逐帧对比接缝并重新渲染完整周期 |
 | 文字/Logo 被模型改形或糊掉 | 把最终文字交给图像模型生成 | 文字与 Logo 全部改 SVG/Blender 叠加 | 逐字校对安全区与品牌色 |
 | 竖屏版直接裁横屏，主体被切 | 只做了一套 16:9 构图 | 按 9:16 与 1:1 重新排版关键元素 | 检查安全区与字幕/Logo 留白 |
 
-## 验收清单
-
+## 交片前逐项核对
 - [ ] 文字/数字/单位/Logo 零错字、无模型变形
 - [ ] 循环片首尾帧一致、接缝无跳变、音频对齐
 - [ ] 品牌色值取样正确、字体授权齐全
@@ -83,9 +79,8 @@ related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-photo-memoir","ai.pi
 - [ ] 无闪烁、无掉帧、安全区完整
 - [ ] 交付含 SVG/Blender 源文件、色板与字表、循环检测报告
 
-## 输入准备清单：开工前必须凑齐的 5 类材料
-
-- **创意与脚本**：做动态图形 / 抽象概念 / LOOP时，先用一页 brief 写清成片目标、时长、画幅与必须出现/禁止出现的内容；把下方“验收清单”的指标先抄进 brief。本页样例定位：动态图形 / 抽象概念 / LOOP：本地 AI 视频管线（P12）。
+## 开工前先备齐这 5 类材料
+- **创意与脚本**：做动态图形 / 抽象概念 / LOOP时，先用一页 brief 写清成片目标、时长、画幅与必须出现/禁止出现的内容；把下方“交片核对表”的指标先抄进 brief。本页样例定位：动态图形 / 抽象概念 / LOOP：本地 AI 视频管线（P12）。
 - **参考与素材**：动态图形 / 抽象概念 / LOOP要列出参考片、角色/场景参考图、授权实拍或图库；没有授权的素材一律不用，来源与许可写进交付清单。
 - **模型与权重**：按下方“模型与许可核对表”确认本地权重已下载并校验 SHA-256；先准备零条件降级栈（Inkscape/SVG + Blender + FFmpeg + Qwen-Image 2512 纹理 + ACE-Step 1.5；全程零附加条件，C 档可完成。），主栈被许可或显存卡住时可直接切换。
 - **硬件与工程**：硬件档 A/B/C；动态图形 / 抽象概念 / LOOP先用 5 秒 smoke 验证显存、编码与音频输出，再跑完整分镜/曲目，不要直接全量。
@@ -105,14 +100,12 @@ related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-photo-memoir","ai.pi
 
 **本管线许可登记原文**：Qwen-Image 2512（MIT）、Qwen-Image 2512（Apache-2.0）、ACE-Step 1.5（MIT）、Inkscape（GPL 工具）、Blender（GPL 工具）都可商用；Stable Audio 3 仅 <US$1M 且需注册；品牌字体必须 OFL 或已购授权。
 
-## 模板与复现包：拿到就能跑
-
-- 一键复现包（文本包）：`/repro/P12-motion-graphics-loop-repro-pack.zip`，包含 brief、提示词表、验收清单、模板与校验和；音频/视频大文件按 Release 清单单独托管，不进 Git。
-- 动态图形 / 抽象概念 / LOOP复现顺序：解压 → 读 README → 先跑 5 秒 smoke → 对照“验收清单”逐项打勾 → 再按自己的 brief 替换变量，不要改管线骨架。
+## 模板与复现包：下载后先跑 5 秒
+- 一键复现包（文本包）：`/repro/P12-motion-graphics-loop-repro-pack.zip`，包含 brief、提示词表、交片核对表、模板与校验和；音频/视频大文件按 Release 清单单独托管，不进 Git。
+- 动态图形 / 抽象概念 / LOOP复现顺序：解压 → 读 README → 先跑 5 秒 smoke → 对照“交片核对表”逐项打勾 → 再按自己的 brief 替换变量，不要改管线骨架。
 - 本页对应的样片与分支真实文件位于 `/pipelines/assets/P12-motion-graphics-loop/`（按计划托管在 Release / 静态资源，不进入 Git 仓库）。
 
-## 相关素材与下一步（含参考来源）
-
+## 接下来读什么、用哪些素材（含来源）
 - Qwen-Image 2512 模型页：https://huggingface.co/MingLab/Qwen-Image 2512-0.2
 - Qwen-Image 官方仓库：https://github.com/QwenLM/Qwen-Image
 - ACE-Step 官方仓库：https://github.com/ace-step/ACE-Step

@@ -26,8 +26,7 @@ level: intermediate
 hero_eyebrow: "PIPELINE P2 · CORPORATE & BRAND FILM"
 related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-scenery-atmosphere","ai.pipeline-product-ecommerce"]
 ---
-## Start with the answer (fit and anti-fit): how the corporate & brand film pipeline runs from brief to delivery
-
+## corporate & brand film: how the pipeline runs from brief to delivery
 The moment a corporate film uses AI to fake employees, customers or factories, trust goes negative. The right split is simple: interviews, credentials, data and real teams come from filming or licensed footage; local AI only supplies unfilmable B-roll, transitions and atmosphere, with every shot tagged in the storyboard.
 
 - **Tier A primary (when conditions fit)**: LTX-2.5 (tier A, under US$10M) for cinematic B-roll + real interviews or licensed footage + Qwen3-TTS 0.6B narration + ACE-Step 1.5 score.
@@ -66,16 +65,14 @@ The moment a corporate film uses AI to fake employees, customers or factories, t
 
 Example: a 60-second manufacturing brand film with two customer interviews and one plant-manager interview shot live. AI supplies only four B-roll shots (mist over the campus, a robotic-arm macro, night-shift lights, a distant harbour), four seconds each. Charts are built in SVG. The 30-second cut drops the manager and keeps customer proof, while 30/60/120-second versions ship with every AI shot tagged as atmosphere.
 
-## Failure repair handbook: what goes wrong and how to fix it
-
+## When it breaks: common failures and fixes
 | Symptom | Cause | First fix | Then |
 | --- | --- | --- | --- |
 | The film looks polished but the client is afraid to publish it | AI shots look like real staff or facilities and could mislead | Tag each AI shot as illustrative and replace anything that states a fact | Have brand and legal confirm the usable scope |
 | The cut is busy but nobody remembers the message | No single claim; every section sells something else | Return to a one-page claim sheet and keep one evidence chain | Rewrite narration and remove adjectives without proof |
 | Charts or logo turn into garbled AI text | Asking an image model to render layout and typography | Rebuild all text, logo and charts as vector overlays in post | Check colour, spacing and safe zones against brand guidelines |
 
-## Acceptance checklist
-
+## Check before you hand off
 - [ ] Every fact, number and credential traces to approved copy or evidence
 - [ ] All on-camera interviewees signed portrait and voice releases
 - [ ] AI B-roll and real footage are separated by folder and shot ID
@@ -83,9 +80,8 @@ Example: a 60-second manufacturing brand film with two customer interviews and o
 - [ ] 30/60/120-second and landscape/vertical cuts pass brand and legal review
 - [ ] Delivery pack includes fact-check sheet and footage permission log
 
-## Input checklist: five things to gather before you start
-
-- **Idea and script**: for Corporate & Brand Film, write a one-page brief with the goal, duration, aspect ratio and must-have / forbidden elements; copy the Acceptance checklist metrics into the brief first. Sample focus of this page: Corporate & Brand Film: Local AI Video Pipeline (P2).
+## Gather these five things before you start
+- **Idea and script**: for Corporate & Brand Film, write a one-page brief with the goal, duration, aspect ratio and must-have / forbidden elements; copy the delivery check list metrics into the brief first. Sample focus of this page: Corporate & Brand Film: Local AI Video Pipeline (P2).
 - **References and source assets**: for Corporate & Brand Film, list reference films, character/scene reference images, licensed footage or stock; never use unlicensed material, and record source and licence in the delivery sheet.
 - **Models and weights**: confirm local weights are downloaded and SHA-256 checked using the Model and licence check table below; prepare the zero-condition fallback stack (Wan 2.2 5B for B-roll + real interviews or licensed footage + Qwen3-TTS 0.6B + ACE-Step 1.5; zero extra conditions.) so you can switch if the primary stack fails licence or VRAM.
 - **Hardware and engineering**: for Corporate & Brand Film, hardware tier A/B/C; run a 5-second smoke first to verify VRAM, encoding and audio output before a full shot list or cue set.
@@ -107,12 +103,11 @@ Example: a 60-second manufacturing brand film with two customer interviews and o
 
 ## Template and repro pack: run it straight away
 
-- One-click repro pack (text): `/repro/P2-brand-corporate-repro-pack.zip` with brief, prompt sheet, acceptance checklist, templates and checksums; large audio/video files are hosted separately per the Release manifest and never enter Git.
-- Order for Corporate & Brand Film: unzip → read README → 5-second smoke → tick the Acceptance checklist → replace variables for your own brief without changing the pipeline skeleton.
+- One-click repro pack (text): `/repro/P2-brand-corporate-repro-pack.zip` with brief, prompt sheet, delivery check list, templates and checksums; large audio/video files are hosted separately per the Release manifest and never enter Git.
+- Order for Corporate & Brand Film: unzip → read README → 5-second smoke → tick the delivery check list → replace variables for your own brief without changing the pipeline skeleton.
 - Real sample and branch files for this page live under `/pipelines/assets/P2-brand-corporate/` (hosted on Release / static assets per plan, not in Git).
 
-## Related assets and next step (sources included)
-
+## What to use next (sources included)
 - LTX-2.5 licence: https://ltx.io/model/license
 - Wan 2.2 repository: https://github.com/Wan-Video/Wan2.2
 - Qwen3-TTS repository: https://github.com/QwenLM/Qwen3-TTS

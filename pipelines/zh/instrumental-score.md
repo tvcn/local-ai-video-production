@@ -129,7 +129,7 @@ related: ["ai.studio-voice","ai.pipeline-music-video","ai.pipeline-audiobook-aud
 | 附条件模型被误放进免费包 | 未按来源模型过滤 | 跑 `audit-model-license` 与 `audit-free-assets` | 免费包只允许 ACE-Step；页面/元数据写明限制并移除 | 发现混入立即回滚该包并重发审计 |
 | 署名/许可缺项 | 发布页漏写 | 对照四模型许可表逐项勾 | MiniMax 显示 `MiniMax-Music3`；ACE Flash 显示 `ACE Music` 并链接；Stable 显示 `Powered by Stability AI`；全部披露 AI 生成 | 未补齐前不公开该模型样本 |
 
-## 10. 质量验收清单
+## 10. 质量交片核对表
 
 **必须过**：四模型登记与就绪状态真实；无人声（ASR 无 speech + 频谱/听感复核）；目标时长实测达标（短曲 ±1s、长曲 ±3s）；峰值 ≤ −1 dBTP、无削波、响度达标；首尾干净（循环版首尾 100ms 接缝通过）；无版权旋律/真人歌手模仿；模型署名、许可与 AI 披露写入页面和元数据；附条件模型 0 次进入免费素材包；盲测数据中每个入选样本有 8 维评分与理由。
 **可选优化**：立体声宽度、分轨式结构、额外 9:16 可视化、多语 cue sheet、BGM 情绪变体。**AI 多维审核**：覆盖完整性、许可、无人声、链接与性能由 `verify:full` 自动检查；试听判断为 AI 走查，不是真人听感测试，页面如实标注。

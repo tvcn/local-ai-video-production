@@ -26,8 +26,7 @@ level: intermediate
 hero_eyebrow: "PIPELINE P13 · GAME, APP & TECH CONCEPT TRAILER"
 related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-motion-graphics-loop","ai.pipeline-public-service"]
 ---
-## Start with the answer (fit and anti-fit): how the game, app & tech concept trailer pipeline runs from brief to delivery
-
+## game, app & tech concept trailer: how the pipeline runs from brief to delivery
 Game and tech trailers fail hardest when concept footage is cut to look like gameplay. The safe method is to tag four shot classes separately: real capture, real UI, concept footage and data graphics. Concept shots carry a persistent concept-demo label, while store buttons, prices, versions and dates are overlaid in post.
 
 - **Tier A primary (when conditions fit)**: MiniMax H3 primary for concept shots (US/EU/UK/KR regional exclusions apply: limited release outside those markets only; never on global public pages; under US$20M; credit) + LTX-2.5 atmosphere A/B (under US$10M) + Qwen-Image 2512 concept boards + Qwen3-TTS 0.6B narration + ACE-Step 1.5 trailer music.
@@ -66,16 +65,14 @@ Game and tech trailers fail hardest when concept footage is cut to look like gam
 
 Example: a 45-second indie game trailer with a five-second night-island world shot labelled concept demo, 30 seconds of real gameplay and boss footage, a seven-second hero concept beat and a three-second release date plus wishlist card, 18 shots in total. Concept shots come from LTX-2.5 or Wan 2.2 5B; both 16:9 and 9:16 are exported, with all buttons and dates overlaid as vectors and legal sign-off confirming no fake gameplay.
 
-## Failure repair handbook: what goes wrong and how to fix it
-
+## When it breaks: common failures and fixes
 | Symptom | Cause | First fix | Then |
 | --- | --- | --- | --- |
 | Players call the trailer misleading | Concept footage is cut to look like gameplay with no label | Add a persistent concept-demo label to every non-gameplay shot | List in the description and pinned comment what is real and what is concept |
 | UI icons, specs or features are wrong | Letting a model draw final UI or writing specs from memory | Capture UI live and check every spec against product documentation | Overlay buttons, prices and version numbers as vectors in post |
 | Cut is frantic and nobody remembers the selling point | A new shot every two seconds with no information hierarchy | One new message every 10-15 seconds; cut repeated shots | Hold the strongest gameplay demo for five seconds or more |
 
-## Acceptance checklist
-
+## Check before you hand off
 - [ ] Every concept shot keeps a persistent concept-demo label
 - [ ] A shot list separates real capture, UI, concept and data graphics
 - [ ] Features, specs, date and platform buttons match product documentation
@@ -83,9 +80,8 @@ Example: a 45-second indie game trailer with a five-second night-island world sh
 - [ ] UI actions and button prompts are real with no fake interaction
 - [ ] Product and legal sign-off recorded; multi-ratio versions complete
 
-## Input checklist: five things to gather before you start
-
-- **Idea and script**: for Game, App & Tech Concept Trailer, write a one-page brief with the goal, duration, aspect ratio and must-have / forbidden elements; copy the Acceptance checklist metrics into the brief first. Sample focus of this page: Game, App & Tech Concept Trailer: Local AI Video Pipeline (P13).
+## Gather these five things before you start
+- **Idea and script**: for Game, App & Tech Concept Trailer, write a one-page brief with the goal, duration, aspect ratio and must-have / forbidden elements; copy the delivery check list metrics into the brief first. Sample focus of this page: Game, App & Tech Concept Trailer: Local AI Video Pipeline (P13).
 - **References and source assets**: for Game, App & Tech Concept Trailer, list reference films, character/scene reference images, licensed footage or stock; never use unlicensed material, and record source and licence in the delivery sheet.
 - **Models and weights**: confirm local weights are downloaded and SHA-256 checked using the Model and licence check table below; prepare the zero-condition fallback stack (Wan 2.2 5B for concept shots + real capture and UI + Qwen-Image 2512 concept boards + Qwen3-TTS 0.6B + ACE-Step 1.5; zero extra conditions.) so you can switch if the primary stack fails licence or VRAM.
 - **Hardware and engineering**: for Game, App & Tech Concept Trailer, hardware tier A/B/C; run a 5-second smoke first to verify VRAM, encoding and audio output before a full shot list or cue set.
@@ -107,12 +103,11 @@ Example: a 45-second indie game trailer with a five-second night-island world sh
 
 ## Template and repro pack: run it straight away
 
-- One-click repro pack (text): `/repro/P13-game-tech-trailer-repro-pack.zip` with brief, prompt sheet, acceptance checklist, templates and checksums; large audio/video files are hosted separately per the Release manifest and never enter Git.
-- Order for Game, App & Tech Concept Trailer: unzip → read README → 5-second smoke → tick the Acceptance checklist → replace variables for your own brief without changing the pipeline skeleton.
+- One-click repro pack (text): `/repro/P13-game-tech-trailer-repro-pack.zip` with brief, prompt sheet, delivery check list, templates and checksums; large audio/video files are hosted separately per the Release manifest and never enter Git.
+- Order for Game, App & Tech Concept Trailer: unzip → read README → 5-second smoke → tick the delivery check list → replace variables for your own brief without changing the pipeline skeleton.
 - Real sample and branch files for this page live under `/pipelines/assets/P13-game-tech-trailer/` (hosted on Release / static assets per plan, not in Git).
 
-## Related assets and next step (sources included)
-
+## What to use next (sources included)
 - LTX-2.5 licence: https://ltx.io/model/license
 - Wan 2.2 repository: https://github.com/Wan-Video/Wan2.2
 - Qwen-Image 2512 model card: https://huggingface.co/MingLab/Qwen-Image 2512-0.2

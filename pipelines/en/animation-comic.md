@@ -26,8 +26,7 @@ level: intermediate
 hero_eyebrow: "PIPELINE P7 · ANIMATION SHORT & MOTION COMIC"
 related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-kids-storybook","ai.pipeline-music-video"]
 ---
-## Start with the answer (fit and anti-fit): how the animation short & motion comic pipeline runs from brief to delivery
-
+## animation short & motion comic: how the pipeline runs from brief to delivery
 Two failures destroy animated shorts: boiling line art and faces that melt on a turn. The stable local route is limited animation rather than asking a video model to perform full-body acrobatics: layered characters, expression swaps, local motion and Blender parallax, with AI used for atmosphere and selected key actions.
 
 - **Tier A primary (when conditions fit)**: Qwen-Image 2512/Edit 2511 character plates + Qwen-Image-Layered cut-outs + Blender 2.5D compositing + Wan 2.2 5B local motion + Qwen3-TTS + ACE-Step 1.5.
@@ -66,16 +65,14 @@ Two failures destroy animated shorts: boiling line art and faces that melt on a 
 
 Example: a 2 minute 30 second motion comic called The Last Bus with three characters, five sets and 36 panels or shots. Qwen-Image 2512 creates eight anchors, Qwen-Image-Edit 2511 unifies six expressions and Qwen-Image-Layered separates foreground, character and background. Blender handles 8-12 layer parallax; Wan 2.2 5B animates six atmosphere shots only. Any shot with boiling lines falls back to layered stills rather than letting the model redraw a face.
 
-## Failure repair handbook: what goes wrong and how to fix it
-
+## When it breaks: common failures and fixes
 | Symptom | Cause | First fix | Then |
 | --- | --- | --- | --- |
 | Lines boil and the face drifts further each render | Asking a video model to redraw the whole character | Return to layered still characters with local motion or parallax | Allow I2V only for backgrounds and faceless fragments |
 | Fingers multiply when a character turns | Demanding a complex full-body rotation from the model | Switch to alternate-angle character plates, silhouette or a cut | Build the key action with a 2D Blender rig instead |
 | The film looks like three different shows stitched together | Mixing realistic and cartoon models without a fixed palette | Lock one base model, one LoRA and one palette | Rebuild anchors and replace drifting shots one by one |
 
-## Acceptance checklist
-
+## Check before you hand off
 - [ ] Style bible locked: one model, LoRA, palette and line weight
 - [ ] No persistent line boil, face melt or extra fingers
 - [ ] Layered source files (foreground, character, background) archived
@@ -83,9 +80,8 @@ Example: a 2 minute 30 second motion comic called The Last Bus with three charac
 - [ ] Shot rhythm serves action rather than constant transitions
 - [ ] Character, music and style rights clear with no copied IP
 
-## Input checklist: five things to gather before you start
-
-- **Idea and script**: for Animation Short & Motion Comic, write a one-page brief with the goal, duration, aspect ratio and must-have / forbidden elements; copy the Acceptance checklist metrics into the brief first. Sample focus of this page: Animation Short & Motion Comic: Local AI Video Pipeline (P7).
+## Gather these five things before you start
+- **Idea and script**: for Animation Short & Motion Comic, write a one-page brief with the goal, duration, aspect ratio and must-have / forbidden elements; copy the delivery check list metrics into the brief first. Sample focus of this page: Animation Short & Motion Comic: Local AI Video Pipeline (P7).
 - **References and source assets**: for Animation Short & Motion Comic, list reference films, character/scene reference images, licensed footage or stock; never use unlicensed material, and record source and licence in the delivery sheet.
 - **Models and weights**: confirm local weights are downloaded and SHA-256 checked using the Model and licence check table below; prepare the zero-condition fallback stack (Qwen-Image 2512/Edit/Layered + Z-Image Base + Blender + FFmpeg + Wan 2.2 5B + Qwen3-TTS + ACE-Step 1.5; zero extra conditions end to end.) so you can switch if the primary stack fails licence or VRAM.
 - **Hardware and engineering**: for Animation Short & Motion Comic, hardware tier A/B/C; run a 5-second smoke first to verify VRAM, encoding and audio output before a full shot list or cue set.
@@ -107,12 +103,11 @@ Example: a 2 minute 30 second motion comic called The Last Bus with three charac
 
 ## Template and repro pack: run it straight away
 
-- One-click repro pack (text): `/repro/P7-animation-comic-repro-pack.zip` with brief, prompt sheet, acceptance checklist, templates and checksums; large audio/video files are hosted separately per the Release manifest and never enter Git.
-- Order for Animation Short & Motion Comic: unzip → read README → 5-second smoke → tick the Acceptance checklist → replace variables for your own brief without changing the pipeline skeleton.
+- One-click repro pack (text): `/repro/P7-animation-comic-repro-pack.zip` with brief, prompt sheet, delivery check list, templates and checksums; large audio/video files are hosted separately per the Release manifest and never enter Git.
+- Order for Animation Short & Motion Comic: unzip → read README → 5-second smoke → tick the delivery check list → replace variables for your own brief without changing the pipeline skeleton.
 - Real sample and branch files for this page live under `/pipelines/assets/P7-animation-comic/` (hosted on Release / static assets per plan, not in Git).
 
-## Related assets and next step (sources included)
-
+## What to use next (sources included)
 - Qwen-Image repository: https://github.com/QwenLM/Qwen-Image
 - Wan 2.2 repository: https://github.com/Wan-Video/Wan2.2
 - ACE-Step repository: https://github.com/ace-step/ACE-Step

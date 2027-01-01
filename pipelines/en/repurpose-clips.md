@@ -26,8 +26,7 @@ level: intermediate
 hero_eyebrow: "PIPELINE P16 · LONG-VIDEO & LIVESTREAM RECUTS"
 related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-podcast-interview","ai.pipeline-localization-dubbing"]
 ---
-## Start with the answer (fit and anti-fit): how the long-video & livestream recuts pipeline runs from brief to delivery
-
+## long-video & livestream recuts: how the pipeline runs from brief to delivery
 Clipping is not cutting an arbitrary 30 seconds. The valuable workflow is: confirm you own or are licensed to recut the source, find highlights by complete semantic units rather than keywords, preserve context, track the subject without cutting faces, then unify subtitles, covers and title rules.
 
 - **Tier A primary (when conditions fit)**: faster-whisper small / Qwen3-ASR 0.6B + Qwen3 14B/8B highlight and hook proposals + FFmpeg/OpenCV vertical tracking and cropping + Qwen-Image 2512 covers + rule-based title templates.
@@ -66,16 +65,14 @@ Clipping is not cutting an arbitrary 30 seconds. The valuable workflow is: confi
 
 For an 18-minute replay with four chapters: generate 30 candidate windows of 20-45 seconds, score for standalone clarity, conclusion and context, keep eight, then human-select five. Export 1080x1920 vertical and 16:9 source framing, keep captions clear of the bottom 12% platform UI, use one cover template and deliver a title-to-transcript comparison sheet.
 
-## Failure repair handbook: what goes wrong and how to fix it
-
+## When it breaks: common failures and fixes
 | Symptom | Cause | First fix | Then |
 | --- | --- | --- | --- |
 | Clip travels but comments call it out of context | Only cutting the conflict, dropping setup and conclusion | Keep context sentence and check transcript; add on-screen context or drop the clip | Anything ambiguous gets a context card or is dropped |
 | Vertical crop cuts faces or platform UI hides captions | Centre crop without subject tracking | Track subject and lay out to platform safe areas | Reserve bottom 12-15% as no-go and inspect three frames |
 | Batch export has wrong characters and drifting timing | Unproofed ASR or mismatched frame rates | Proof a section table before batch export | Unify 25/30 fps and loudness; inspect beginning, middle and end |
 
-## Acceptance checklist
-
+## Check before you hand off
 - [ ] Source copyright, portrait and music rights plus platform rules confirmed
 - [ ] Every clip keeps complete context; titles match the transcript without exaggeration
 - [ ] Vertical subject never cut, captions inside safe areas
@@ -83,9 +80,8 @@ For an 18-minute replay with four chapters: generate 30 candidate windows of 20-
 - [ ] Batch delivers landscape/vertical, SRT, covers and source-timecode sheet
 - [ ] All hero clips or at least three sampled clips pass cut and text checks
 
-## Input checklist: five things to gather before you start
-
-- **Idea and script**: for Long-Video & Livestream Recuts, write a one-page brief with the goal, duration, aspect ratio and must-have / forbidden elements; copy the Acceptance checklist metrics into the brief first. Sample focus of this page: Long-Video & Livestream Recuts: Local AI Video Pipeline (P16).
+## Gather these five things before you start
+- **Idea and script**: for Long-Video & Livestream Recuts, write a one-page brief with the goal, duration, aspect ratio and must-have / forbidden elements; copy the delivery check list metrics into the brief first. Sample focus of this page: Long-Video & Livestream Recuts: Local AI Video Pipeline (P16).
 - **References and source assets**: for Long-Video & Livestream Recuts, list reference films, character/scene reference images, licensed footage or stock; never use unlicensed material, and record source and licence in the delivery sheet.
 - **Models and weights**: confirm local weights are downloaded and SHA-256 checked using the Model and licence check table below; prepare the zero-condition fallback stack (The entire stack uses permissive tools and models with no video diffusion; covers can be pure SVG/FFmpeg.) so you can switch if the primary stack fails licence or VRAM.
 - **Hardware and engineering**: for Long-Video & Livestream Recuts, hardware tier A/B/C; run a 5-second smoke first to verify VRAM, encoding and audio output before a full shot list or cue set.
@@ -107,12 +103,11 @@ For an 18-minute replay with four chapters: generate 30 candidate windows of 20-
 
 ## Template and repro pack: run it straight away
 
-- One-click repro pack (text): `/repro/P16-repurpose-clips-repro-pack.zip` with brief, prompt sheet, acceptance checklist, templates and checksums; large audio/video files are hosted separately per the Release manifest and never enter Git.
-- Order for Long-Video & Livestream Recuts: unzip → read README → 5-second smoke → tick the Acceptance checklist → replace variables for your own brief without changing the pipeline skeleton.
+- One-click repro pack (text): `/repro/P16-repurpose-clips-repro-pack.zip` with brief, prompt sheet, delivery check list, templates and checksums; large audio/video files are hosted separately per the Release manifest and never enter Git.
+- Order for Long-Video & Livestream Recuts: unzip → read README → 5-second smoke → tick the delivery check list → replace variables for your own brief without changing the pipeline skeleton.
 - Real sample and branch files for this page live under `/pipelines/assets/P16-repurpose-clips/` (hosted on Release / static assets per plan, not in Git).
 
-## Related assets and next step (sources included)
-
+## What to use next (sources included)
 - faster-whisper repository: https://github.com/SYSTRAN/faster-whisper
 - Qwen3-ASR repository: https://github.com/QwenLM/Qwen3-ASR
 - FFmpeg official site: https://ffmpeg.org/

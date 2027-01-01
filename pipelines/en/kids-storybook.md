@@ -26,8 +26,7 @@ level: intermediate
 hero_eyebrow: "PIPELINE P6 · KIDS, FAMILY & STORYBOOK"
 related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-vertical-drama","ai.pipeline-animation-comic"]
 ---
-## Start with the answer (fit and anti-fit): how the kids, family & storybook pipeline runs from brief to delivery
-
+## kids, family & storybook: how the pipeline runs from brief to delivery
 Children’s video starts with do no harm: nothing frightening, nothing out of control, nothing copied from someone else’s IP. Visual consistency, small motion and patient shots matter more than spectacle. Wan 2.2 5B low-motion image-to-video is the stable, Apache-2.0 default; LTX is optional for light and atmosphere.
 
 - **Tier A primary (when conditions fit)**: Wan 2.2 5B low-motion I2V (Apache-2.0) + Qwen-Image 2512 character anchors + Qwen3-TTS 0.6B warm narration + ACE-Step 1.5 light score; optional LTX-2.5 (under US$10M) for atmospheric inserts.
@@ -66,16 +65,14 @@ Children’s video starts with do no harm: nothing frightening, nothing out of c
 
 Example: a two-minute storybook called The Hedgehog Borrows an Umbrella with four characters, three sets and 22 shots averaging 5.5 seconds, narrated in 26 short lines. Qwen-Image 2512 creates six anchors; Wan 2.2 5B adds only breathing and blinking; Qwen3-TTS 0.6B supplies a warm voice; music sits 24 LUFS low to leave room for narration. A parent checks for flicker, startling sound and no more than 12 characters per subtitle screen.
 
-## Failure repair handbook: what goes wrong and how to fix it
-
+## When it breaks: common failures and fixes
 | Symptom | Cause | First fix | Then |
 | --- | --- | --- | --- |
 | Character is round in one shot and photoreal in the next | Mixing realistic and cartoon models or rewriting style words every shot | Freeze one model, one style LoRA and one palette | Keep only first frames that pass the anchor comparison |
 | Motion is too fast and tiring for children | Excessive movement or very short cuts in kids’ shots | Return to 4-8 second shots with breathing and blinking | Remove flash transitions and spinning camera moves |
 | Music or effects frighten the child | Low-end impacts, sudden loudness or shrill effects | Switch to a lighter score and lower it by 6 dB | Have a parent watch the whole cut with headphones before sign-off |
 
-## Acceptance checklist
-
+## Check before you hand off
 - [ ] Age band and safety boundary set; no violence, horror, flicker or purchase pressure
 - [ ] Character design, palette and wardrobe stay consistent throughout
 - [ ] Subtitles are large, short and slow; optional pinyin for early readers
@@ -83,9 +80,8 @@ Example: a two-minute storybook called The Hedgehog Borrows an Umbrella with fou
 - [ ] Gentle loudness with no startling effects
 - [ ] Parent or teacher review sheet signed and private data removed
 
-## Input checklist: five things to gather before you start
-
-- **Idea and script**: for Kids, Family & Storybook, write a one-page brief with the goal, duration, aspect ratio and must-have / forbidden elements; copy the Acceptance checklist metrics into the brief first. Sample focus of this page: Kids, Family & Storybook: Local AI Video Pipeline (P6).
+## Gather these five things before you start
+- **Idea and script**: for Kids, Family & Storybook, write a one-page brief with the goal, duration, aspect ratio and must-have / forbidden elements; copy the delivery check list metrics into the brief first. Sample focus of this page: Kids, Family & Storybook: Local AI Video Pipeline (P6).
 - **References and source assets**: for Kids, Family & Storybook, list reference films, character/scene reference images, licensed footage or stock; never use unlicensed material, and record source and licence in the delivery sheet.
 - **Models and weights**: confirm local weights are downloaded and SHA-256 checked using the Model and licence check table below; prepare the zero-condition fallback stack (Wan 2.2 5B + Qwen-Image 2512 + Qwen3-TTS 0.6B + ACE-Step 1.5 + faster-whisper; Apache-2.0/MIT with zero extra conditions end to end.) so you can switch if the primary stack fails licence or VRAM.
 - **Hardware and engineering**: for Kids, Family & Storybook, hardware tier A/B/C; run a 5-second smoke first to verify VRAM, encoding and audio output before a full shot list or cue set.
@@ -107,12 +103,11 @@ Example: a two-minute storybook called The Hedgehog Borrows an Umbrella with fou
 
 ## Template and repro pack: run it straight away
 
-- One-click repro pack (text): `/repro/P6-kids-storybook-repro-pack.zip` with brief, prompt sheet, acceptance checklist, templates and checksums; large audio/video files are hosted separately per the Release manifest and never enter Git.
-- Order for Kids, Family & Storybook: unzip → read README → 5-second smoke → tick the Acceptance checklist → replace variables for your own brief without changing the pipeline skeleton.
+- One-click repro pack (text): `/repro/P6-kids-storybook-repro-pack.zip` with brief, prompt sheet, delivery check list, templates and checksums; large audio/video files are hosted separately per the Release manifest and never enter Git.
+- Order for Kids, Family & Storybook: unzip → read README → 5-second smoke → tick the delivery check list → replace variables for your own brief without changing the pipeline skeleton.
 - Real sample and branch files for this page live under `/pipelines/assets/P6-kids-storybook/` (hosted on Release / static assets per plan, not in Git).
 
-## Related assets and next step (sources included)
-
+## What to use next (sources included)
 - Wan 2.2 repository: https://github.com/Wan-Video/Wan2.2
 - Qwen-Image repository: https://github.com/QwenLM/Qwen-Image
 - Qwen3-TTS repository: https://github.com/QwenLM/Qwen3-TTS

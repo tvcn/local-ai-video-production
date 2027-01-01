@@ -26,8 +26,7 @@ level: intermediate
 hero_eyebrow: "PIPELINE P20 · INTERIOR, PROPERTY & SPACE TOURS"
 related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-local-life-food","ai.pipeline-audiobook-audio-drama"]
 ---
-## Start with the answer (fit and anti-fit): how the interior, property & space tours pipeline runs from brief to delivery
-
+## interior, property & space tours: how the pipeline runs from brief to delivery
 Spatial films persuade only when the space makes sense: where you look on entry, how the living room connects to the balcony, whether ceiling height and light stay consistent. Draw the real plan and circulation first, then shoot or build anchor shots and label selling points with vector captions; AI can illustrate style, never replace evidence about a real property.
 
 - **Tier A primary (when conditions fit)**: Blender floor plan and camera path + real or licensed listing footage + Qwen-Image 2512 anchor boards and style concepts + Wan 2.2 5B zero-condition transitions/inserts + Qwen3-TTS 0.6B narration + FFmpeg/SVG info cards.
@@ -66,16 +65,14 @@ Spatial films persuade only when the space makes sense: where you look on entry,
 
 For a 68 sqm two-bedroom: draw the real route entry, living room, balcony, main bedroom, second bedroom, bathroom; shoot seven real setups and check windows/doors in a Blender white model. AI adds only one warm-light living-room concept labelled AI concept, not the real space. Area, orientation and price follow the agent-verified sheet; no school or investment guarantees.
 
-## Failure repair handbook: what goes wrong and how to fix it
-
+## When it breaks: common failures and fixes
 | Symptom | Cause | First fix | Then |
 | --- | --- | --- | --- |
 | Rooms do not connect logically | No floor plan or circulation; camera direction jumps | Draw the plan and camera route before shooting/generating | Use same-direction motion or plan graphic at each transition |
 | AI renovation is mistaken for built reality | Tiny corner label or assuming viewers understand | Persistent on-screen AI concept watermark | State in opening/end and on the listing page |
 | Private details or door number leaked | No clearance or frame check before shooting | Make a privacy checklist; blur door numbers and personal items | Frame-check windows, mirrors and parcel labels before release |
 
-## Acceptance checklist
-
+## Check before you hand off
 - [ ] Owner/agent confirms plan/area/orientation/price/rent and matches the cut
 - [ ] Circulation is continuous and real, no axis jumps or invented connections
 - [ ] Every AI style/renovation shot visibly labelled AI concept, not real space
@@ -83,9 +80,8 @@ For a 68 sqm two-bedroom: draw the real route entry, living room, balcony, main 
 - [ ] No unsupported investment/school/appreciation promises
 - [ ] Landscape/vertical, plan route, captions, licence ledger and QC delivered
 
-## Input checklist: five things to gather before you start
-
-- **Idea and script**: for Interior, Property & Space Tours, write a one-page brief with the goal, duration, aspect ratio and must-have / forbidden elements; copy the Acceptance checklist metrics into the brief first. Sample focus of this page: Interior, Property & Space Tours: Local AI Video Pipeline (P20).
+## Gather these five things before you start
+- **Idea and script**: for Interior, Property & Space Tours, write a one-page brief with the goal, duration, aspect ratio and must-have / forbidden elements; copy the delivery check list metrics into the brief first. Sample focus of this page: Interior, Property & Space Tours: Local AI Video Pipeline (P20).
 - **References and source assets**: for Interior, Property & Space Tours, list reference films, character/scene reference images, licensed footage or stock; never use unlicensed material, and record source and licence in the delivery sheet.
 - **Models and weights**: confirm local weights are downloaded and SHA-256 checked using the Model and licence check table below; prepare the zero-condition fallback stack (Zero-condition primary stack; if LTX-2.5 is used for renovation concepts, only for an eligible publisher with disclosure and always labelled) so you can switch if the primary stack fails licence or VRAM.
 - **Hardware and engineering**: for Interior, Property & Space Tours, hardware tier A/B/C; run a 5-second smoke first to verify VRAM, encoding and audio output before a full shot list or cue set.
@@ -107,12 +103,11 @@ For a 68 sqm two-bedroom: draw the real route entry, living room, balcony, main 
 
 ## Template and repro pack: run it straight away
 
-- One-click repro pack (text): `/repro/P20-property-interior-repro-pack.zip` with brief, prompt sheet, acceptance checklist, templates and checksums; large audio/video files are hosted separately per the Release manifest and never enter Git.
-- Order for Interior, Property & Space Tours: unzip → read README → 5-second smoke → tick the Acceptance checklist → replace variables for your own brief without changing the pipeline skeleton.
+- One-click repro pack (text): `/repro/P20-property-interior-repro-pack.zip` with brief, prompt sheet, delivery check list, templates and checksums; large audio/video files are hosted separately per the Release manifest and never enter Git.
+- Order for Interior, Property & Space Tours: unzip → read README → 5-second smoke → tick the delivery check list → replace variables for your own brief without changing the pipeline skeleton.
 - Real sample and branch files for this page live under `/pipelines/assets/P20-property-interior/` (hosted on Release / static assets per plan, not in Git).
 
-## Related assets and next step (sources included)
-
+## What to use next (sources included)
 - Blender official site: https://www.blender.org/
 - Qwen-Image repository: https://github.com/QwenLM/Qwen-Image
 - Wan 2.2 repository: https://github.com/Wan-Video/Wan2.2

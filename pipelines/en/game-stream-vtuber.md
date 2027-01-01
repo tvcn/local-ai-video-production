@@ -26,8 +26,7 @@ level: intermediate
 hero_eyebrow: "PIPELINE P22 · GAME HIGHLIGHTS, STREAMS & VIRTUAL PRESENTERS"
 related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-audiobook-audio-drama"]
 ---
-## Start with the answer (fit and anti-fit): how the game highlights, streams & virtual presenters pipeline runs from brief to delivery
-
+## game highlights, streams & virtual presenters: how the pipeline runs from brief to delivery
 Game highlights persuade through real play and real reactions. Clear gameplay/music/stream rights first, locate highlight windows from event logs or audio peaks, human-check play and context, then finish with fast cutting, captions, vertical tracking and virtual-presenter packaging.
 
 - **Tier A primary (when conditions fit)**: Real screen capture/replay + FFmpeg editing and vertical tracking + Qwen3-ASR/faster-whisper captions + Qwen3 14B/8B highlight candidates and titles + Qwen-Image 2512 covers/title cards + ACE-Step 1.5 original intro (or licensed game audio).
@@ -66,16 +65,14 @@ Game highlights persuade through real play and real reactions. Clear gameplay/mu
 
 For a 40-minute owned replay with event logs: mark six kill/turnaround windows, human-select three 20-35 second highlights. Each gets three factual lines (what happened, why it matters, result) plus a three-second hook. Vertical crops keep health bars and key UI; avatar segment uses an owned illustration with Qwen3-TTS voice only, no fake gameplay/gacha animation, and an end card crediting the game publisher for gameplay footage.
 
-## Failure repair handbook: what goes wrong and how to fix it
-
+## When it breaks: common failures and fixes
 | Symptom | Cause | First fix | Then |
 | --- | --- | --- | --- |
 | Concept shots feel like fake gameplay | AI concept footage mixed into gameplay without labels | Number real capture separately and add AI concept corner label | Shot-check before release and list which shots are concept |
 | Only wins remain, viewers call it fake | Jump cuts hide prerequisites or losses | Keep setup and outcome; never manufacture causality | Let key moments play continuously; no jump-cut fake hits or wins |
 | Game music/audio gets copyright-struck | Using unlicensed commercial music or publisher audio | Follow platform/publisher policy or replace with ACE-Step original | Keep policy evidence and run platform music checks before release |
 
-## Acceptance checklist
-
+## Check before you hand off
 - [ ] Gameplay, music, stream and avatar permissions/policy basis filed
 - [ ] Highlights are real and continuous; no fake gameplay, records, gacha or causality
 - [ ] Vertical keeps key UI/action; captions never cover game info
@@ -83,9 +80,8 @@ For a 40-minute owned replay with event logs: mark six kill/turnaround windows, 
 - [ ] Music/game audio balanced; copyright and platform policy checked
 - [ ] Landscape/vertical, cover, SRT, VO script, rights ledger and QC delivered
 
-## Input checklist: five things to gather before you start
-
-- **Idea and script**: for Game Highlights, Streams & Virtual Presenters, write a one-page brief with the goal, duration, aspect ratio and must-have / forbidden elements; copy the Acceptance checklist metrics into the brief first. Sample focus of this page: Game Highlights, Streams & Virtual Presenters: Local AI Video Pipeline (P22).
+## Gather these five things before you start
+- **Idea and script**: for Game Highlights, Streams & Virtual Presenters, write a one-page brief with the goal, duration, aspect ratio and must-have / forbidden elements; copy the delivery check list metrics into the brief first. Sample focus of this page: Game Highlights, Streams & Virtual Presenters: Local AI Video Pipeline (P22).
 - **References and source assets**: for Game Highlights, Streams & Virtual Presenters, list reference films, character/scene reference images, licensed footage or stock; never use unlicensed material, and record source and licence in the delivery sheet.
 - **Models and weights**: confirm local weights are downloaded and SHA-256 checked using the Model and licence check table below; prepare the zero-condition fallback stack (Editing, captions, covers and score are permissively licensed; avatar lip-sync only with ready, cleared models such as LongCat-Video-Avatar ) so you can switch if the primary stack fails licence or VRAM.
 - **Hardware and engineering**: for Game Highlights, Streams & Virtual Presenters, hardware tier A/B/C; run a 5-second smoke first to verify VRAM, encoding and audio output before a full shot list or cue set.
@@ -107,12 +103,11 @@ For a 40-minute owned replay with event logs: mark six kill/turnaround windows, 
 
 ## Template and repro pack: run it straight away
 
-- One-click repro pack (text): `/repro/P22-game-stream-vtuber-repro-pack.zip` with brief, prompt sheet, acceptance checklist, templates and checksums; large audio/video files are hosted separately per the Release manifest and never enter Git.
-- Order for Game Highlights, Streams & Virtual Presenters: unzip → read README → 5-second smoke → tick the Acceptance checklist → replace variables for your own brief without changing the pipeline skeleton.
+- One-click repro pack (text): `/repro/P22-game-stream-vtuber-repro-pack.zip` with brief, prompt sheet, delivery check list, templates and checksums; large audio/video files are hosted separately per the Release manifest and never enter Git.
+- Order for Game Highlights, Streams & Virtual Presenters: unzip → read README → 5-second smoke → tick the delivery check list → replace variables for your own brief without changing the pipeline skeleton.
 - Real sample and branch files for this page live under `/pipelines/assets/P22-game-stream-vtuber/` (hosted on Release / static assets per plan, not in Git).
 
-## Related assets and next step (sources included)
-
+## What to use next (sources included)
 - FFmpeg official site: https://ffmpeg.org/
 - Qwen3-ASR repository: https://github.com/QwenLM/Qwen3-ASR
 - Qwen-Image repository: https://github.com/QwenLM/Qwen-Image

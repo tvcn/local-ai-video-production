@@ -129,7 +129,7 @@ related: ["ai.studio-voice","ai.pipeline-music-video","ai.pipeline-audiobook-aud
 | Conditional output leaks into free pack | No source-model filter | Run `audit-model-license` and `audit-free-assets` | Free packs accept ACE-Step only; remove and document, roll back pack | Any leakage: roll back pack and rerun audit immediately |
 | Missing credit/licence | Omitted on release page | Check four-model licence table item by item | MiniMax shows `MiniMax-Music3`; ACE Flash shows `ACE Music` linked; Stable shows `Powered by Stability AI`; all disclose AI generation | Do not publish that model's sample until fixed |
 
-## 10. Acceptance checklist
+## 10. delivery check list
 
 **Must pass**: four models registered with honest readiness; no vocals (empty ASR + spectrum/listening review); measured duration on target (±1s short, ±3s long); peak ≤ −1 dBTP, no clipping, loudness on target; clean edges (loop seam first/last 100ms passes); no copyrighted melody or real-singer imitation; model credits, licence and AI disclosure in page/metadata; zero conditional output in free packs; every selected blind-test track has eight scores and a reason.
 **Optional polish**: stereo width, stem-like structure, extra 9:16 visualiser, multilingual cue sheet, mood variants. **AI multidimensional review**: coverage, licence, no-vocal and links/performance are automated by `verify:full`; listening is an AI walkthrough, not a human listening panel, and pages say so.

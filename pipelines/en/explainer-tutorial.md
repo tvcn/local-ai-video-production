@@ -26,8 +26,7 @@ level: intermediate
 hero_eyebrow: "PIPELINE P9 · EXPLAINER, TUTORIAL & SCIENCE"
 related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-music-video","ai.pipeline-documentary-archive"]
 ---
-## Start with the answer (fit and anti-fit): how the explainer, tutorial & science pipeline runs from brief to delivery
-
+## explainer, tutorial & science: how the pipeline runs from brief to delivery
 In an explainer the information is the star, not generated imagery. If a model draws formulas, code, numbers or UI, errors scale fast. Build the skeleton from screen recordings and SVG/Inkscape graphics, then use Qwen-Image or Z-Image only for metaphor illustrations and release compute where it matters.
 
 - **Tier A primary (when conditions fit)**: Real screen capture + Inkscape SVG diagrams + Qwen-Image 2512 concept illustrations + Qwen3-TTS 0.6B narration (CosyVoice 3 for English) + light ACE-Step 1.5 score.
@@ -66,16 +65,14 @@ In an explainer the information is the star, not generated imagery. If a model d
 
 Example: a six-minute Excel pivot-table lesson with 70 percent real screen capture, 15 percent SVG diagrams, 10 percent Qwen-Image 2512 concept art and five percent Wan 2.2 5B transition B-roll. It has seven steps, one knowledge map and one common-mistakes table. Qwen3-TTS 0.6B narrates at about 220 Chinese characters per minute; subtitles include a glossary and the exact Excel version, and the pack ships the script and SVG sources.
 
-## Failure repair handbook: what goes wrong and how to fix it
-
+## When it breaks: common failures and fixes
 | Symptom | Cause | First fix | Then |
 | --- | --- | --- | --- |
 | Formula, code or number is wrong after AI generation | Letting an image model draw formulas, code or charts | Rebuild with screen capture, SVG or an exact chart screenshot | Do a second human check and attach source plus version date |
 | Viewer still cannot perform the task after watching | Script stacks jargon instead of procedural steps | Rewrite as a question chain with one visual evidence per step | Add a common-mistakes table and pause-friendly demonstration screens |
 | Terms are mispronounced and subtitles are full of typos | Trusting default TTS pronunciation or raw ASR captions | Build a pronunciation sheet and listen through every subtitle line | Add proper nouns and abbreviations to TTS prompts or pick a corrected take |
 
-## Acceptance checklist
-
+## Check before you hand off
 - [ ] Learning goal, audience level and version date are explicit
 - [ ] Formulas, code, numbers and UI come from live capture or vectors, never AI-drawn
 - [ ] Every key claim carries a citation marker and sources are reachable
@@ -83,9 +80,8 @@ Example: a six-minute Excel pivot-table lesson with 70 percent real screen captu
 - [ ] Music stays under narration and each step holds long enough to read
 - [ ] Pack includes script, SVG/chart sources and reference list; regulated topics reviewed
 
-## Input checklist: five things to gather before you start
-
-- **Idea and script**: for Explainer, Tutorial & Science, write a one-page brief with the goal, duration, aspect ratio and must-have / forbidden elements; copy the Acceptance checklist metrics into the brief first. Sample focus of this page: Explainer, Tutorial & Science: Local AI Video Pipeline (P9).
+## Gather these five things before you start
+- **Idea and script**: for Explainer, Tutorial & Science, write a one-page brief with the goal, duration, aspect ratio and must-have / forbidden elements; copy the delivery check list metrics into the brief first. Sample focus of this page: Explainer, Tutorial & Science: Local AI Video Pipeline (P9).
 - **References and source assets**: for Explainer, Tutorial & Science, list reference films, character/scene reference images, licensed footage or stock; never use unlicensed material, and record source and licence in the delivery sheet.
 - **Models and weights**: confirm local weights are downloaded and SHA-256 checked using the Model and licence check table below; prepare the zero-condition fallback stack (Screen capture/SVG/Blender + Qwen-Image 2512 or Z-Image Turbo illustrations + Qwen3-TTS 0.6B + ACE-Step 1.5; zero extra conditions.) so you can switch if the primary stack fails licence or VRAM.
 - **Hardware and engineering**: for Explainer, Tutorial & Science, hardware tier A/B/C; run a 5-second smoke first to verify VRAM, encoding and audio output before a full shot list or cue set.
@@ -107,12 +103,11 @@ Example: a six-minute Excel pivot-table lesson with 70 percent real screen captu
 
 ## Template and repro pack: run it straight away
 
-- One-click repro pack (text): `/repro/P9-explainer-tutorial-repro-pack.zip` with brief, prompt sheet, acceptance checklist, templates and checksums; large audio/video files are hosted separately per the Release manifest and never enter Git.
-- Order for Explainer, Tutorial & Science: unzip → read README → 5-second smoke → tick the Acceptance checklist → replace variables for your own brief without changing the pipeline skeleton.
+- One-click repro pack (text): `/repro/P9-explainer-tutorial-repro-pack.zip` with brief, prompt sheet, delivery check list, templates and checksums; large audio/video files are hosted separately per the Release manifest and never enter Git.
+- Order for Explainer, Tutorial & Science: unzip → read README → 5-second smoke → tick the delivery check list → replace variables for your own brief without changing the pipeline skeleton.
 - Real sample and branch files for this page live under `/pipelines/assets/P9-explainer-tutorial/` (hosted on Release / static assets per plan, not in Git).
 
-## Related assets and next step (sources included)
-
+## What to use next (sources included)
 - Qwen-Image repository: https://github.com/QwenLM/Qwen-Image
 - Qwen3-TTS repository: https://github.com/QwenLM/Qwen3-TTS
 - Wan 2.2 repository: https://github.com/Wan-Video/Wan2.2

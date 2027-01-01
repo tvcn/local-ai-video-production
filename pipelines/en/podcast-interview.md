@@ -26,8 +26,7 @@ level: intermediate
 hero_eyebrow: "PIPELINE P15 · PODCAST, INTERVIEW & ROUNDTABLE"
 related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-public-service","ai.pipeline-repurpose-clips"]
 ---
-## Start with the answer (fit and anti-fit): how the podcast, interview & roundtable pipeline runs from brief to delivery
-
+## podcast, interview & roundtable: how the pipeline runs from brief to delivery
 Interviews and roundtables live or die on who said what and whether context survives. Lock guest releases and a speaker roster first, then separate, denoise and transcribe, proof proper nouns and numbers, and only then cut audio, subtitled video and clips by chapter and hook.
 
 - **Tier A primary (when conditions fit)**: Qwen3-ASR 0.6B plus faster-whisper small cross-check + Qwen3 14B/8B for chapter and pull-quote candidates + Qwen3-TTS 0.6B CustomVoice (clearly labelled AI narration/synthetic branch only) + ACE-Step 1.5 + FFmpeg.
@@ -66,16 +65,14 @@ Interviews and roundtables live or die on who said what and whether context surv
 
 For a 24-minute two-person interview: both guests sign releases; preserve a lossless master and a 16 kHz mono work track; cross-check 12 proper nouns with two ASR passes; cut a 75-second exchange and three 30-second vertical clips on budget, first failure and advice, each keeping the surrounding sentence. Synthetic narration appears only in a 5-second intro, labelled AI narration.
 
-## Failure repair handbook: what goes wrong and how to fix it
-
+## When it breaks: common failures and fixes
 | Symptom | Cause | First fix | Then |
 | --- | --- | --- | --- |
 | Clip goes viral but changes the meaning | Selecting lines by keywords or emotion only, dropping conditions | Keep at least one sentence of context before and after | Human re-listen against transcript; drop the clip if context fails |
 | Speakers cross over and subtitles drift | Unstable diarisation or no human timecode check | Use speaker-labelled transcripts and align section by section | Keep overlapping speech with a simultaneous-speech tag |
 | Synthetic narration is mistaken for the guest | Synthetic branch mixed into the real recording track | Export separately and label AI synthesis in the intro/notes | Check tracks before release; never replace real guest audio |
 
-## Acceptance checklist
-
+## Check before you hand off
 - [ ] Guest portrait, voice and content releases filed
 - [ ] Transcript human-proofed with zero name/number/speaker errors
 - [ ] Every vertical clip keeps context and does not distort meaning
@@ -83,9 +80,8 @@ For a 24-minute two-person interview: both guests sign releases; preserve a loss
 - [ ] Audio and video loudness both pass with no clipping
 - [ ] Deliver audio, subtitled video, three clips, cover, chapters and licence ledger
 
-## Input checklist: five things to gather before you start
-
-- **Idea and script**: for Podcast, Interview & Roundtable, write a one-page brief with the goal, duration, aspect ratio and must-have / forbidden elements; copy the Acceptance checklist metrics into the brief first. Sample focus of this page: Podcast, Interview & Roundtable: Local AI Video Pipeline (P15).
+## Gather these five things before you start
+- **Idea and script**: for Podcast, Interview & Roundtable, write a one-page brief with the goal, duration, aspect ratio and must-have / forbidden elements; copy the delivery check list metrics into the brief first. Sample focus of this page: Podcast, Interview & Roundtable: Local AI Video Pipeline (P15).
 - **References and source assets**: for Podcast, Interview & Roundtable, list reference films, character/scene reference images, licensed footage or stock; never use unlicensed material, and record source and licence in the delivery sheet.
 - **Models and weights**: confirm local weights are downloaded and SHA-256 checked using the Model and licence check table below; prepare the zero-condition fallback stack (The whole primary stack is free-commercial Apache-2.0/MIT models and tools with no conditional video model; Qwen-Image 2512 covers artwork a) so you can switch if the primary stack fails licence or VRAM.
 - **Hardware and engineering**: for Podcast, Interview & Roundtable, hardware tier A/B/C; run a 5-second smoke first to verify VRAM, encoding and audio output before a full shot list or cue set.
@@ -107,12 +103,11 @@ For a 24-minute two-person interview: both guests sign releases; preserve a loss
 
 ## Template and repro pack: run it straight away
 
-- One-click repro pack (text): `/repro/P15-podcast-interview-repro-pack.zip` with brief, prompt sheet, acceptance checklist, templates and checksums; large audio/video files are hosted separately per the Release manifest and never enter Git.
-- Order for Podcast, Interview & Roundtable: unzip → read README → 5-second smoke → tick the Acceptance checklist → replace variables for your own brief without changing the pipeline skeleton.
+- One-click repro pack (text): `/repro/P15-podcast-interview-repro-pack.zip` with brief, prompt sheet, delivery check list, templates and checksums; large audio/video files are hosted separately per the Release manifest and never enter Git.
+- Order for Podcast, Interview & Roundtable: unzip → read README → 5-second smoke → tick the delivery check list → replace variables for your own brief without changing the pipeline skeleton.
 - Real sample and branch files for this page live under `/pipelines/assets/P15-podcast-interview/` (hosted on Release / static assets per plan, not in Git).
 
-## Related assets and next step (sources included)
-
+## What to use next (sources included)
 - Qwen3-ASR repository: https://github.com/QwenLM/Qwen3-ASR
 - Qwen3-TTS repository: https://github.com/QwenLM/Qwen3-TTS
 - faster-whisper repository: https://github.com/SYSTRAN/faster-whisper

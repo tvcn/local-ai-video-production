@@ -26,8 +26,7 @@ level: intermediate
 hero_eyebrow: "PIPELINE P17 · MULTILINGUAL DUBBING & LOCALISATION"
 related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-repurpose-clips","ai.pipeline-event-highlight"]
 ---
-## Start with the answer (fit and anti-fit): how the multilingual dubbing & localisation pipeline runs from brief to delivery
-
+## multilingual dubbing & localisation: how the pipeline runs from brief to delivery
 Localisation is not pasting subtitles into a translator. Confirm source and voice rights first, then work in three layers: subtitles keep terminology consistent, dubbing rewrites to the picture timing, and lip-sync needs extra authorisation and real tests. Never claim every language works.
 
 - **Tier A primary (when conditions fit)**: Qwen3 14B/8B translation with glossary constraints + Qwen3-ForcedAligner 0.6B timing alignment + Qwen3-TTS 0.6B/1.7B (ready voices) with CosyVoice 3/VoxCPM2 alternatives + faster-whisper/Qwen3-ASR back-check + FFmpeg.
@@ -66,16 +65,14 @@ Localisation is not pasting subtitles into a translator. Confirm source and voic
 
 For a 45-second owned interview: deliver English subtitles (one native review round), then an English synthetic narration version with ready Qwen3-TTS voice clearly labelled AI narration while keeping the original guest audio separately. If lip-sync is requested, test five seconds first and verify model readiness and regional licences; if it fails, deliver subtitles plus dubbed track only.
 
-## Failure repair handbook: what goes wrong and how to fix it
-
+## When it breaks: common failures and fixes
 | Symptom | Cause | First fix | Then |
 | --- | --- | --- | --- |
 | Grammar is right but characters sound flat | Literal translation without target speech rhythm or idiom | Rewrite spoken dubbing lines and synthesise per clause | ASR back-check and native blind-listen; rewrite full sentences if needed |
 | Subtitles flash too fast to read | Long clauses or unrealistic timecodes | Split or compress captions to target reading speed | Keep meaning and always preserve negations and numbers |
 | Lip-sync mouths twitch or voice changes mid-clip | Untested lip model or unstable per-line settings | Run a 5-10 second test and lock voice settings | Drop lip-sync and ship subtitles/dubbing with a clear label |
 
-## Acceptance checklist
-
+## Check before you hand off
 - [ ] Source, script, voice and portrait rights plus target-language list clear
 - [ ] Subtitles human/native reviewed with zero number/name/disclaimer errors
 - [ ] Dubbing frame-aligned, voice-consistent and ASR back-checked
@@ -83,9 +80,8 @@ For a 45-second owned interview: deliver English subtitles (one native review ro
 - [ ] Only tested languages shipped; untested languages marked pending
 - [ ] Deliver multilingual SRT/VTT, audio/video tracks, glossary, comparison sheet and licence ledger
 
-## Input checklist: five things to gather before you start
-
-- **Idea and script**: for Multilingual Dubbing & Localisation, write a one-page brief with the goal, duration, aspect ratio and must-have / forbidden elements; copy the Acceptance checklist metrics into the brief first. Sample focus of this page: Multilingual Dubbing & Localisation: Local AI Video Pipeline (P17).
+## Gather these five things before you start
+- **Idea and script**: for Multilingual Dubbing & Localisation, write a one-page brief with the goal, duration, aspect ratio and must-have / forbidden elements; copy the delivery check list metrics into the brief first. Sample focus of this page: Multilingual Dubbing & Localisation: Local AI Video Pipeline (P17).
 - **References and source assets**: for Multilingual Dubbing & Localisation, list reference films, character/scene reference images, licensed footage or stock; never use unlicensed material, and record source and licence in the delivery sheet.
 - **Models and weights**: confirm local weights are downloaded and SHA-256 checked using the Model and licence check table below; prepare the zero-condition fallback stack (All components are Apache-2.0/MIT or commercial-use tools; lip-sync ships only when a licensed, ready model is confirmed, otherwise it is no) so you can switch if the primary stack fails licence or VRAM.
 - **Hardware and engineering**: for Multilingual Dubbing & Localisation, hardware tier A/B/C; run a 5-second smoke first to verify VRAM, encoding and audio output before a full shot list or cue set.
@@ -107,12 +103,11 @@ For a 45-second owned interview: deliver English subtitles (one native review ro
 
 ## Template and repro pack: run it straight away
 
-- One-click repro pack (text): `/repro/P17-localization-dubbing-repro-pack.zip` with brief, prompt sheet, acceptance checklist, templates and checksums; large audio/video files are hosted separately per the Release manifest and never enter Git.
-- Order for Multilingual Dubbing & Localisation: unzip → read README → 5-second smoke → tick the Acceptance checklist → replace variables for your own brief without changing the pipeline skeleton.
+- One-click repro pack (text): `/repro/P17-localization-dubbing-repro-pack.zip` with brief, prompt sheet, delivery check list, templates and checksums; large audio/video files are hosted separately per the Release manifest and never enter Git.
+- Order for Multilingual Dubbing & Localisation: unzip → read README → 5-second smoke → tick the delivery check list → replace variables for your own brief without changing the pipeline skeleton.
 - Real sample and branch files for this page live under `/pipelines/assets/P17-localization-dubbing/` (hosted on Release / static assets per plan, not in Git).
 
-## Related assets and next step (sources included)
-
+## What to use next (sources included)
 - Qwen3 repository: https://github.com/QwenLM/Qwen3
 - Qwen3-TTS repository: https://github.com/QwenLM/Qwen3-TTS
 - Qwen3-ForcedAligner: https://github.com/QwenLM/Qwen3-ForcedAligner

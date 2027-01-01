@@ -26,8 +26,7 @@ level: intermediate
 hero_eyebrow: "管线 P9 · 知识讲解 / 教程 / 科普"
 related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-music-video","ai.pipeline-documentary-archive"]
 ---
-## 先看结论（含适用与不适用）：知识讲解 / 教程 / 科普怎么从立项走到交付
-
+## 知识讲解 / 教程 / 科普：从立项到交片的实做顺序
 知识片的主角是信息，不是生成画面。公式、代码、数字、UI 一旦让图像模型代画，错误就会被放大；正确路线是先用录屏、SVG/Inkscape 图表把骨架搭稳，再用 Qwen-Image/Z-Image 做比喻插图，把算力省给真正需要的镜头。
 
 - **A 档主选（满足条件）**：真实录屏 + Inkscape SVG 图表 + Qwen-Image 2512 概念插图 + Qwen3-TTS 0.6B 讲解+ ACE-Step 1.5 轻配乐。
@@ -62,20 +61,17 @@ related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-music-video","ai.pip
 | 08 导出 | faster-whisper/Qwen3-ASR；FFmpeg loudnorm；Inkscape 术语/引用角标；OFL 字体 | 字幕 + 术语表 + 引用/来源角标 + 版本日期；1080p | 多语言字幕 | 字幕与口播一致；公式/代码/数字逐项复核；引用可点击/可查；更新版本号 |
 | 09 交付 | 归档脚本；来源与引用清单；事实核查表；许可台账；decision-log | 六件套 + 讲稿/引用清单/图表源文件 + 录制原素材 | 课程包/切片版 | 事实核查签核；引用来源与日期；免责声明；保留工程文件可更新 |
 
-## 真实样例与案例复盘：怎样判断这条管线做对了
-
+## 看一条真样片：怎样算做对
 比如一条 6 分钟的“Excel 数据透视表入门”：真实录屏占 70%，SVG 图表占 15%，Qwen-Image 2512 概念插图占 10%，Wan 2.2 5B 转场 B-roll 占 5%；全片 7 个步骤、1 张知识地图、1 个常见错误对照表；旁白用 Qwen3-TTS 0.6B，语速约每分钟 220 字；字幕附术语表与 Excel 版本号，交付含讲稿、SVG 与素材清单。
 
-## 失败修复手册：常见失败、错误与修复
-
+## 翻车了怎么修：常见失败与补救
 | 症状 | 原因 | 先改什么 | 再改什么 |
 | --- | --- | --- | --- |
 | 公式、代码或数字被 AI 写错 | 让图像模型直接生成公式/代码/数据图 | 改用录屏、SVG 或真实图表截图重做 | 二次人工复核并加来源与版本日期 |
 | 观众听完还是不会做 | 讲稿堆术语，没有按操作步骤拆解 | 改成问题链 + 每步一个画面证据 | 补常见错误对照与可暂停的演示画面 |
 | 术语读错、字幕错字多 | 只信 TTS 默认发音或 ASR 直接出字幕 | 建术语读音表，人工逐句听校字幕 | 专名/缩写加入 TTS 提示或换读音版本 |
 
-## 验收清单
-
+## 交片前逐项核对
 - [ ] 学习目标、受众基础与版本日期明确
 - [ ] 公式/代码/数字/UI 均为真实录屏或矢量，无 AI 生成错误
 - [ ] 每个关键结论都有来源角标，引用可查
@@ -83,9 +79,8 @@ related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-music-video","ai.pip
 - [ ] 配乐不抢人声，步骤画面停留足够可读
 - [ ] 交付包含讲稿、SVG/图表源与引用清单，专业主题已审阅
 
-## 输入准备清单：开工前必须凑齐的 5 类材料
-
-- **创意与脚本**：做知识讲解 / 教程 / 科普时，先用一页 brief 写清成片目标、时长、画幅与必须出现/禁止出现的内容；把下方“验收清单”的指标先抄进 brief。本页样例定位：知识讲解 / 教程 / 科普：本地 AI 视频管线（P9）。
+## 开工前先备齐这 5 类材料
+- **创意与脚本**：做知识讲解 / 教程 / 科普时，先用一页 brief 写清成片目标、时长、画幅与必须出现/禁止出现的内容；把下方“交片核对表”的指标先抄进 brief。本页样例定位：知识讲解 / 教程 / 科普：本地 AI 视频管线（P9）。
 - **参考与素材**：知识讲解 / 教程 / 科普要列出参考片、角色/场景参考图、授权实拍或图库；没有授权的素材一律不用，来源与许可写进交付清单。
 - **模型与权重**：按下方“模型与许可核对表”确认本地权重已下载并校验 SHA-256；先准备零条件降级栈（录屏/SVG/Blender + Qwen-Image 2512 或 Z-Image Turbo 插图 + Qwen3-TTS 0.6B + ACE-Step 1.5，零附加条件。），主栈被许可或显存卡住时可直接切换。
 - **硬件与工程**：硬件档 A/B/C；知识讲解 / 教程 / 科普先用 5 秒 smoke 验证显存、编码与音频输出，再跑完整分镜/曲目，不要直接全量。
@@ -105,14 +100,12 @@ related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-music-video","ai.pip
 
 **本管线许可登记原文**：Qwen-Image、Z-Image、Qwen3-TTS、ACE-Step 1.5（MIT）、MOSS-SoundEffect 均为零条件；Stable Audio 3 仅 <US$1M 且需注册；引用他人截图/图表/论文图必须核对授权与署名。
 
-## 模板与复现包：拿到就能跑
-
-- 一键复现包（文本包）：`/repro/P9-explainer-tutorial-repro-pack.zip`，包含 brief、提示词表、验收清单、模板与校验和；音频/视频大文件按 Release 清单单独托管，不进 Git。
-- 知识讲解 / 教程 / 科普复现顺序：解压 → 读 README → 先跑 5 秒 smoke → 对照“验收清单”逐项打勾 → 再按自己的 brief 替换变量，不要改管线骨架。
+## 模板与复现包：下载后先跑 5 秒
+- 一键复现包（文本包）：`/repro/P9-explainer-tutorial-repro-pack.zip`，包含 brief、提示词表、交片核对表、模板与校验和；音频/视频大文件按 Release 清单单独托管，不进 Git。
+- 知识讲解 / 教程 / 科普复现顺序：解压 → 读 README → 先跑 5 秒 smoke → 对照“交片核对表”逐项打勾 → 再按自己的 brief 替换变量，不要改管线骨架。
 - 本页对应的样片与分支真实文件位于 `/pipelines/assets/P9-explainer-tutorial/`（按计划托管在 Release / 静态资源，不进入 Git 仓库）。
 
-## 相关素材与下一步（含参考来源）
-
+## 接下来读什么、用哪些素材（含来源）
 - Qwen-Image 官方仓库：https://github.com/QwenLM/Qwen-Image
 - Qwen3-TTS 官方仓库：https://github.com/QwenLM/Qwen3-TTS
 - Wan 2.2 官方仓库：https://github.com/Wan-Video/Wan2.2

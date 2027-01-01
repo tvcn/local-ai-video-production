@@ -26,8 +26,7 @@ level: intermediate
 hero_eyebrow: "PIPELINE P14 · PUBLIC SERVICE, SAFETY & POLICY"
 related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-game-tech-trailer"]
 ---
-## Start with the answer (fit and anti-fit): how the public service, safety & policy pipeline runs from brief to delivery
-
+## public service, safety & policy: how the pipeline runs from brief to delivery
 A public-service film that misquotes a law, prints a dead hotline or fakes an official emblem harms the people it meant to help. This pipeline starts with an authoritative-text table and a sign-off chain. Real footage, infographics and consented actors carry the story; AI supplies only atmosphere and concept illustrations, always marked as dramatisation.
 
 - **Tier A primary (when conditions fit)**: Real footage + Inkscape SVG infographics + Qwen3-TTS 0.6B steady narration + restrained ACE-Step 1.5 score + Wan 2.2 5B dramatised inserts; optional LTX-2.5 under US$10M.
@@ -66,16 +65,14 @@ A public-service film that misquotes a law, prints a dead hotline or fakes an of
 
 Example: a 90-second anti-fraud film with two real segments featuring police and community workers, three consented dramatised shots carrying a persistent dramatisation label, four SVG infographics and three Wan 2.2 5B atmosphere inserts. Eighteen script lines map one-to-one to official text. Captions give the verified hotline and app download steps, the QR code is tested and the closing institutional name and date are checked by legal. Communications, legal and programme owners sign off before release.
 
-## Failure repair handbook: what goes wrong and how to fix it
-
+## When it breaks: common failures and fixes
 | Symptom | Cause | First fix | Then |
 | --- | --- | --- | --- |
 | Hotline is wrong or the QR code will not scan | Copying numbers from an old poster without testing | Check the latest official text for numbers and links | Test the code on two phones and provide a text link as backup |
 | AI frame shows a real institution emblem or person | Feeding official photos or real case subjects into a model | Remove it and replace with licensed footage or an infographic | Keep a persistent dramatisation label on all acted scenes |
 | Policy explanation accused of taking a clause out of context | Quoting one sentence without scope or conditions | Restore eligible groups and conditions from the official text | Have legal and programme owners re-approve and update the version date |
 
-## Acceptance checklist
-
+## Check before you hand off
 - [ ] Legal references, institution names, hotlines, dates and eligibility match official text
 - [ ] QR codes tested and signatures/dates accurate
 - [ ] Every dramatised shot labelled; no AI-faked official imagery
@@ -83,9 +80,8 @@ Example: a 90-second anti-fraud film with two real segments featuring police and
 - [ ] No fear tactics, stigma or absolute promises
 - [ ] Business, legal and communications sign-off recorded; multilingual versions reviewed too
 
-## Input checklist: five things to gather before you start
-
-- **Idea and script**: for Public Service, Safety & Policy, write a one-page brief with the goal, duration, aspect ratio and must-have / forbidden elements; copy the Acceptance checklist metrics into the brief first. Sample focus of this page: Public Service, Safety & Policy: Local AI Video Pipeline (P14).
+## Gather these five things before you start
+- **Idea and script**: for Public Service, Safety & Policy, write a one-page brief with the goal, duration, aspect ratio and must-have / forbidden elements; copy the delivery check list metrics into the brief first. Sample focus of this page: Public Service, Safety & Policy: Local AI Video Pipeline (P14).
 - **References and source assets**: for Public Service, Safety & Policy, list reference films, character/scene reference images, licensed footage or stock; never use unlicensed material, and record source and licence in the delivery sheet.
 - **Models and weights**: confirm local weights are downloaded and SHA-256 checked using the Model and licence check table below; prepare the zero-condition fallback stack (Wan 2.2 5B (Apache-2.0) + Qwen3-TTS 0.6B + ACE-Step 1.5 + Inkscape/SVG + licensed live footage; zero extra conditions.) so you can switch if the primary stack fails licence or VRAM.
 - **Hardware and engineering**: for Public Service, Safety & Policy, hardware tier A/B/C; run a 5-second smoke first to verify VRAM, encoding and audio output before a full shot list or cue set.
@@ -107,12 +103,11 @@ Example: a 90-second anti-fraud film with two real segments featuring police and
 
 ## Template and repro pack: run it straight away
 
-- One-click repro pack (text): `/repro/P14-public-service-repro-pack.zip` with brief, prompt sheet, acceptance checklist, templates and checksums; large audio/video files are hosted separately per the Release manifest and never enter Git.
-- Order for Public Service, Safety & Policy: unzip → read README → 5-second smoke → tick the Acceptance checklist → replace variables for your own brief without changing the pipeline skeleton.
+- One-click repro pack (text): `/repro/P14-public-service-repro-pack.zip` with brief, prompt sheet, delivery check list, templates and checksums; large audio/video files are hosted separately per the Release manifest and never enter Git.
+- Order for Public Service, Safety & Policy: unzip → read README → 5-second smoke → tick the delivery check list → replace variables for your own brief without changing the pipeline skeleton.
 - Real sample and branch files for this page live under `/pipelines/assets/P14-public-service/` (hosted on Release / static assets per plan, not in Git).
 
-## Related assets and next step (sources included)
-
+## What to use next (sources included)
 - Wan 2.2 repository: https://github.com/Wan-Video/Wan2.2
 - Qwen3-TTS repository: https://github.com/QwenLM/Qwen3-TTS
 - ACE-Step repository: https://github.com/ace-step/ACE-Step

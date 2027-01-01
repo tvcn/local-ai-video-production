@@ -26,8 +26,7 @@ level: intermediate
 hero_eyebrow: "PIPELINE P3 · PRODUCT & E-COMMERCE AD"
 related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-brand-corporate","ai.pipeline-talking-head-ugc"]
 ---
-## Start with the answer (fit and anti-fit): how the product & e-commerce ad pipeline runs from brief to delivery
-
+## product & e-commerce ad: how the pipeline runs from brief to delivery
 In product advertising the bottle must remain the same bottle and every label character must survive. Local AI belongs in backgrounds, lighting and tightly controlled micro-motion, not in redrawing packaging. One action per shot; if generation distorts the product, fall back to live plates or stills with camera moves.
 
 - **Tier A primary (when conditions fit)**: LTX-2.5 (tier A, under US$10M) for hero and macro micro-motion + real product plates with Qwen-Image-Edit 2511 scene compositing + Qwen3-TTS 0.6B voiceover + ACE-Step 1.5 score.
@@ -66,16 +65,14 @@ In product advertising the bottle must remain the same bottle and every label ch
 
 Example: a 15-second serum ad with a three-second dropper macro, a four-second bottle hero, four seconds of texture on skin, two seconds of ingredient proof and a two-second price/CTA card, eight shots in total. The bottle comes from a real plate with Qwen-Image-Edit 2511 changing only the background; LTX generates the droplet and light caustics. Deliver both 9:16 and 1:1 after a character-by-character subtitle check.
 
-## Failure repair handbook: what goes wrong and how to fix it
-
+## When it breaks: common failures and fixes
 | Symptom | Cause | First fix | Then |
 | --- | --- | --- | --- |
 | Packaging label turns into gibberish | Letting an image or video model redraw packaging or final type | Use the real product plate and generate background or light separately | Overlay label, price and claims as vectors and proofread every character |
 | Hands bend while holding the product | Asking for complex hand interaction in a micro-motion shot | Reduce to one action, keep fingers out of frame or film hands live | If still unstable, return to a still product plate with FFmpeg movement |
 | Ad gets flagged for exaggerated claims | Script uses absolute or medical-sounding promises | Edit every line against ad rules and the test report | Show the evidence as an on-screen proof card and keep sign-off on file |
 
-## Acceptance checklist
-
+## Check before you hand off
 - [ ] Shape, label, colour and volume match the physical product
 - [ ] Price, promotion rules and claims have zero typos and written approval
 - [ ] Each shot has one motion and hands are anatomically clean
@@ -83,9 +80,8 @@ Example: a 15-second serum ad with a three-second dropper macro, a four-second b
 - [ ] Subtitles clear platform UI and loudness meets -14 LUFS or platform spec
 - [ ] Delivery pack maps real product plates to generated sources
 
-## Input checklist: five things to gather before you start
-
-- **Idea and script**: for Product & E-commerce Ad, write a one-page brief with the goal, duration, aspect ratio and must-have / forbidden elements; copy the Acceptance checklist metrics into the brief first. Sample focus of this page: Product & E-commerce Ad: Local AI Video Pipeline (P3).
+## Gather these five things before you start
+- **Idea and script**: for Product & E-commerce Ad, write a one-page brief with the goal, duration, aspect ratio and must-have / forbidden elements; copy the delivery check list metrics into the brief first. Sample focus of this page: Product & E-commerce Ad: Local AI Video Pipeline (P3).
 - **References and source assets**: for Product & E-commerce Ad, list reference films, character/scene reference images, licensed footage or stock; never use unlicensed material, and record source and licence in the delivery sheet.
 - **Models and weights**: confirm local weights are downloaded and SHA-256 checked using the Model and licence check table below; prepare the zero-condition fallback stack (Wan 2.2 5B I2V for micro-motion + Qwen-Image 2512/Edit 2511 + Qwen3-TTS 0.6B + ACE-Step 1.5; zero extra conditions.) so you can switch if the primary stack fails licence or VRAM.
 - **Hardware and engineering**: for Product & E-commerce Ad, hardware tier A/B/C; run a 5-second smoke first to verify VRAM, encoding and audio output before a full shot list or cue set.
@@ -107,12 +103,11 @@ Example: a 15-second serum ad with a three-second dropper macro, a four-second b
 
 ## Template and repro pack: run it straight away
 
-- One-click repro pack (text): `/repro/P3-product-ecommerce-repro-pack.zip` with brief, prompt sheet, acceptance checklist, templates and checksums; large audio/video files are hosted separately per the Release manifest and never enter Git.
-- Order for Product & E-commerce Ad: unzip → read README → 5-second smoke → tick the Acceptance checklist → replace variables for your own brief without changing the pipeline skeleton.
+- One-click repro pack (text): `/repro/P3-product-ecommerce-repro-pack.zip` with brief, prompt sheet, delivery check list, templates and checksums; large audio/video files are hosted separately per the Release manifest and never enter Git.
+- Order for Product & E-commerce Ad: unzip → read README → 5-second smoke → tick the delivery check list → replace variables for your own brief without changing the pipeline skeleton.
 - Real sample and branch files for this page live under `/pipelines/assets/P3-product-ecommerce/` (hosted on Release / static assets per plan, not in Git).
 
-## Related assets and next step (sources included)
-
+## What to use next (sources included)
 - LTX-2.5 licence: https://ltx.io/model/license
 - FLUX 3 Klein announcement: https://bfl.ai/blog/flux-3-image-klein/
 - Qwen-Image repository: https://github.com/QwenLM/Qwen-Image

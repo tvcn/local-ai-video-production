@@ -26,8 +26,7 @@ level: intermediate
 hero_eyebrow: "PIPELINE P0 · NARRATIVE SHORT FILM"
 related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-scenery-atmosphere"]
 ---
-## Start with the answer (fit and anti-fit): how the narrative short film pipeline runs from brief to delivery
-
+## narrative short film: how the pipeline runs from brief to delivery
 A narrative short succeeds or fails on continuity, not on one flashy frame: the character must hold, the light must carry, the narration must leave room, and cuts must land on action. This pipeline uses the reference-machine run of The Ferry Lamp (50 s, 1920x1080, 24 fps, ten shots) as its baseline.
 
 - **Tier A primary (when conditions fit)**: LTX-2.5 (tier A, under US$10M) + Qwen-Image 2512 + Qwen3-TTS 0.6B + ACE-Step 1.5 (MIT) + FFmpeg.
@@ -66,16 +65,14 @@ A narrative short succeeds or fails on continuity, not on one flashy frame: the 
 
 Baseline case: The Ferry Lamp ran all ten stations on a 24 GB laptop GPU. Keyframes took 19 jobs and 157.8 s at a 23,678 MiB peak; LTX-2.5 rendered 25 takes in 1,566.1 s at a 23,936 MiB peak. The final film measured 50.000 s at -14.23 LUFS with 7/7 QC passed. When an early frame for S03 made the ferryman look too young, it was regenerated instead of pushed into video.
 
-## Failure repair handbook: what goes wrong and how to fix it
-
+## When it breaks: common failures and fixes
 | Symptom | Cause | First fix | Then |
 | --- | --- | --- | --- |
 | The protagonist changes face every shot | No character board; jumping straight to image-to-video | Create five fixed character/wardrobe/location boards | Check every first frame against the board before station 06 |
 | Narration overruns or sounds rushed | Writing to page length without a TTS test read | Cut words to the five-second cap and re-record | Write narration duration into the timeline before editing |
 | Final looks dark or turns noisy after upload | Single-pass loudness or an unchecked high-bitrate master | Mix to a -14 LUFS reference with two-pass loudnorm | Run black-frame, frozen-frame and loudness QC before export |
 
-## Acceptance checklist
-
+## Check before you hand off
 - [ ] Ten shots total exactly 50.000 seconds
 - [ ] Character, wardrobe and props stay consistent across all ten shots
 - [ ] All five narration lines pass an ASR check
@@ -83,9 +80,8 @@ Baseline case: The Ferry Lamp ran all ten stations on a 24 GB laptop GPU. Keyfra
 - [ ] Licence ledger records LTX-2.5 conditions, AI disclosure and a fallback path
 - [ ] Delivery pack includes final.mp4, SRT, cover, QC report, ledger and project files
 
-## Input checklist: five things to gather before you start
-
-- **Idea and script**: for Narrative Short Film, write a one-page brief with the goal, duration, aspect ratio and must-have / forbidden elements; copy the Acceptance checklist metrics into the brief first. Sample focus of this page: Narrative Short Film: Local AI Video Pipeline (P0 Baseline).
+## Gather these five things before you start
+- **Idea and script**: for Narrative Short Film, write a one-page brief with the goal, duration, aspect ratio and must-have / forbidden elements; copy the delivery check list metrics into the brief first. Sample focus of this page: Narrative Short Film: Local AI Video Pipeline (P0 Baseline).
 - **References and source assets**: for Narrative Short Film, list reference films, character/scene reference images, licensed footage or stock; never use unlicensed material, and record source and licence in the delivery sheet.
 - **Models and weights**: confirm local weights are downloaded and SHA-256 checked using the Model and licence check table below; prepare the zero-condition fallback stack (Wan 2.2 5B + Qwen-Image 2512 + Qwen3-TTS 0.6B + ACE-Step 1.5 + FFmpeg; zero extra licence conditions end to end.) so you can switch if the primary stack fails licence or VRAM.
 - **Hardware and engineering**: for Narrative Short Film, hardware tier A/B/C; run a 5-second smoke first to verify VRAM, encoding and audio output before a full shot list or cue set.
@@ -107,12 +103,11 @@ Baseline case: The Ferry Lamp ran all ten stations on a 24 GB laptop GPU. Keyfra
 
 ## Template and repro pack: run it straight away
 
-- One-click repro pack (text): `/repro/P0-narrative-short-repro-pack.zip` with brief, prompt sheet, acceptance checklist, templates and checksums; large audio/video files are hosted separately per the Release manifest and never enter Git.
-- Order for Narrative Short Film: unzip → read README → 5-second smoke → tick the Acceptance checklist → replace variables for your own brief without changing the pipeline skeleton.
+- One-click repro pack (text): `/repro/P0-narrative-short-repro-pack.zip` with brief, prompt sheet, delivery check list, templates and checksums; large audio/video files are hosted separately per the Release manifest and never enter Git.
+- Order for Narrative Short Film: unzip → read README → 5-second smoke → tick the delivery check list → replace variables for your own brief without changing the pipeline skeleton.
 - Real sample and branch files for this page live under `/pipelines/assets/P0-narrative-short/` (hosted on Release / static assets per plan, not in Git).
 
-## Related assets and next step (sources included)
-
+## What to use next (sources included)
 - LTX-2.5 licence: https://ltx.io/model/license
 - Wan 2.2 repository: https://github.com/Wan-Video/Wan2.2
 - Qwen-Image repository: https://github.com/QwenLM/Qwen-Image

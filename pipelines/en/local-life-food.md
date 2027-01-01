@@ -26,8 +26,7 @@ level: intermediate
 hero_eyebrow: "PIPELINE P19 · LOCAL LIFE, FOOD & STORE VISITS"
 related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-event-highlight","ai.pipeline-property-interior"]
 ---
-## Start with the answer (fit and anti-fit): how the local life, food & store visits pipeline runs from brief to delivery
-
+## local life, food & store visits: how the pipeline runs from brief to delivery
 The fastest way to lose trust is a store video that does not match the shop. Real footage or authorised merchant material must carry storefront, menu, dishes, prices and room; AI only adds abstract intros, seasonal atmosphere, menu motion and clearly labelled illustrative B-roll.
 
 - **Tier A primary (when conditions fit)**: Real store/dish footage + Qwen-Image 2512 menu and info cards + Wan 2.2 5B zero-condition atmosphere B-roll + Qwen3-TTS 0.6B narration + ACE-Step 1.5 light score + FFmpeg.
@@ -66,16 +65,14 @@ The fastest way to lose trust is a store video that does not match the shop. Rea
 
 For a neighbourhood café: shoot six real setups (storefront, bar, pour-over, latte art, signature set, seating). The 15-second deal runs hook (15-yuan breakfast set), pour-over close-up, deal card with hours/location, and map CTA. Wan 2.2 5B adds only one morning-window light transition labelled AI illustrative; no dish is AI-generated.
 
-## Failure repair handbook: what goes wrong and how to fix it
-
+## When it breaks: common failures and fixes
 | Symptom | Cause | First fix | Then |
 | --- | --- | --- | --- |
 | Dish looks nothing like the video, complaint follows | AI dishes or over-retouched footage without checked price/portion | Use 100% real dish shots and keep originals | Merchant confirms price/portion/deal rules before on-screen |
 | Info card flashes by, nobody reads the address | Short duration or too much copy per card | Limit each card to two facts and hold over two seconds | End card carries only store, address, deal and validity |
 | Ad language triggers platform rejection | Absolute or health claims such as best/no.1/cures | Run banned-word check plus human review | Remove unprovable sales/rankings/reviews |
 
-## Acceptance checklist
-
+## Check before you hand off
 - [ ] Merchant confirms store/dishes/prices/deals/address and matches the cut
 - [ ] All dish shots are real; AI shots clearly labelled illustrative
 - [ ] No fake queues, sales, reviews or health claims
@@ -83,9 +80,8 @@ For a neighbourhood café: shoot six real setups (storefront, bar, pour-over, la
 - [ ] Music/font/trademark rights clear; narration never fakes customer reviews
 - [ ] Landscape/vertical, captions, cover, verification sheet and licence ledger delivered
 
-## Input checklist: five things to gather before you start
-
-- **Idea and script**: for Local Life, Food & Store Visits, write a one-page brief with the goal, duration, aspect ratio and must-have / forbidden elements; copy the Acceptance checklist metrics into the brief first. Sample focus of this page: Local Life, Food & Store Visits: Local AI Video Pipeline (P19).
+## Gather these five things before you start
+- **Idea and script**: for Local Life, Food & Store Visits, write a one-page brief with the goal, duration, aspect ratio and must-have / forbidden elements; copy the delivery check list metrics into the brief first. Sample focus of this page: Local Life, Food & Store Visits: Local AI Video Pipeline (P19).
 - **References and source assets**: for Local Life, Food & Store Visits, list reference films, character/scene reference images, licensed footage or stock; never use unlicensed material, and record source and licence in the delivery sheet.
 - **Models and weights**: confirm local weights are downloaded and SHA-256 checked using the Model and licence check table below; prepare the zero-condition fallback stack (The entire stack uses permissive models and tools with no conditional models; all B-roll is labelled AI illustrative.) so you can switch if the primary stack fails licence or VRAM.
 - **Hardware and engineering**: for Local Life, Food & Store Visits, hardware tier A/B/C; run a 5-second smoke first to verify VRAM, encoding and audio output before a full shot list or cue set.
@@ -107,12 +103,11 @@ For a neighbourhood café: shoot six real setups (storefront, bar, pour-over, la
 
 ## Template and repro pack: run it straight away
 
-- One-click repro pack (text): `/repro/P19-local-life-food-repro-pack.zip` with brief, prompt sheet, acceptance checklist, templates and checksums; large audio/video files are hosted separately per the Release manifest and never enter Git.
-- Order for Local Life, Food & Store Visits: unzip → read README → 5-second smoke → tick the Acceptance checklist → replace variables for your own brief without changing the pipeline skeleton.
+- One-click repro pack (text): `/repro/P19-local-life-food-repro-pack.zip` with brief, prompt sheet, delivery check list, templates and checksums; large audio/video files are hosted separately per the Release manifest and never enter Git.
+- Order for Local Life, Food & Store Visits: unzip → read README → 5-second smoke → tick the delivery check list → replace variables for your own brief without changing the pipeline skeleton.
 - Real sample and branch files for this page live under `/pipelines/assets/P19-local-life-food/` (hosted on Release / static assets per plan, not in Git).
 
-## Related assets and next step (sources included)
-
+## What to use next (sources included)
 - Qwen-Image repository: https://github.com/QwenLM/Qwen-Image
 - Wan 2.2 repository: https://github.com/Wan-Video/Wan2.2
 - ACE-Step repository: https://github.com/ace-step/ACE-Step

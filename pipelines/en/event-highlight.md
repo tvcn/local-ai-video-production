@@ -26,8 +26,7 @@ level: intermediate
 hero_eyebrow: "PIPELINE P18 · EVENT, WEDDING & PERFORMANCE HIGHLIGHTS"
 related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-localization-dubbing","ai.pipeline-local-life-food"]
 ---
-## Start with the answer (fit and anti-fit): how the event, wedding & performance highlights pipeline runs from brief to delivery
-
+## event, wedding & performance highlights: how the pipeline runs from brief to delivery
 The baseline for event highlights is documentary truth. The workflow is not generating scenes; it is aligning timecode, audio and emotion across cameras: lock three to five must-keep moments, shape the rise and release with music and live sound, then unify skin tones, loudness and captions.
 
 - **Tier A primary (when conditions fit)**: FFmpeg multicam sync and edit + human selects + Qwen3-ASR captions and interview transcription + Qwen-Image 2512 title cards + ACE-Step 1.5 original score + FFmpeg loudnorm.
@@ -66,16 +65,14 @@ The baseline for event highlights is documentary truth. The workflow is not gene
 
 For a three-hour wedding with two cameras and one wireless mic: sync by clap and lock five must-keep moments (entrance, vows, rings, embrace, applause). Cut a 75-second live-sound version, then add 90 BPM original score via ACE-Step 1.5. Reframe vertical around the subject; proof names and titles in vow captions with Qwen3-ASR; swap unauthorised guest close-ups for backs or soft focus.
 
-## Failure repair handbook: what goes wrong and how to fix it
-
+## When it breaks: common failures and fixes
 | Symptom | Cause | First fix | Then |
 | --- | --- | --- | --- |
 | Multicam audio drifts half a second | Manual picture alignment without waveform/timecode | Use clap or waveform as sync sample and verify whole clip | Check lips and applause at every cut before export |
 | Music is exciting but buries the vows | Wall-to-wall loud music with no live-sound breathing | Mix live sound first; lift music only at transitions/peaks | Drop or mute music under key speeches |
 | Hit song gets the film taken down | Commercial music used without clearance | Switch to ACE-Step 1.5 original or licensed library | Keep music licence and generation log before release |
 
-## Acceptance checklist
-
+## Check before you hand off
 - [ ] Venue, guest, minor and performer releases filed
 - [ ] Multicam sync checked across the whole cut
 - [ ] All highlights come from real footage, no AI faked scenes
@@ -83,9 +80,8 @@ For a three-hour wedding with two cameras and one wireless mic: sync by clap and
 - [ ] 45-90 second film, balanced live sound/music, correct caption names
 - [ ] Landscape/vertical or single-camera label, QC sheet, licence ledger and asset list
 
-## Input checklist: five things to gather before you start
-
-- **Idea and script**: for Event, Wedding & Performance Highlights, write a one-page brief with the goal, duration, aspect ratio and must-have / forbidden elements; copy the Acceptance checklist metrics into the brief first. Sample focus of this page: Event, Wedding & Performance Highlights: Local AI Video Pipeline (P18).
+## Gather these five things before you start
+- **Idea and script**: for Event, Wedding & Performance Highlights, write a one-page brief with the goal, duration, aspect ratio and must-have / forbidden elements; copy the delivery check list metrics into the brief first. Sample focus of this page: Event, Wedding & Performance Highlights: Local AI Video Pipeline (P18).
 - **References and source assets**: for Event, Wedding & Performance Highlights, list reference films, character/scene reference images, licensed footage or stock; never use unlicensed material, and record source and licence in the delivery sheet.
 - **Models and weights**: confirm local weights are downloaded and SHA-256 checked using the Model and licence check table below; prepare the zero-condition fallback stack (No video generation model: editing, sync, colour, captions and music are all local tools and permissive models.) so you can switch if the primary stack fails licence or VRAM.
 - **Hardware and engineering**: for Event, Wedding & Performance Highlights, hardware tier A/B/C; run a 5-second smoke first to verify VRAM, encoding and audio output before a full shot list or cue set.
@@ -107,12 +103,11 @@ For a three-hour wedding with two cameras and one wireless mic: sync by clap and
 
 ## Template and repro pack: run it straight away
 
-- One-click repro pack (text): `/repro/P18-event-highlight-repro-pack.zip` with brief, prompt sheet, acceptance checklist, templates and checksums; large audio/video files are hosted separately per the Release manifest and never enter Git.
-- Order for Event, Wedding & Performance Highlights: unzip → read README → 5-second smoke → tick the Acceptance checklist → replace variables for your own brief without changing the pipeline skeleton.
+- One-click repro pack (text): `/repro/P18-event-highlight-repro-pack.zip` with brief, prompt sheet, delivery check list, templates and checksums; large audio/video files are hosted separately per the Release manifest and never enter Git.
+- Order for Event, Wedding & Performance Highlights: unzip → read README → 5-second smoke → tick the delivery check list → replace variables for your own brief without changing the pipeline skeleton.
 - Real sample and branch files for this page live under `/pipelines/assets/P18-event-highlight/` (hosted on Release / static assets per plan, not in Git).
 
-## Related assets and next step (sources included)
-
+## What to use next (sources included)
 - FFmpeg official site: https://ffmpeg.org/
 - ACE-Step repository: https://github.com/ace-step/ACE-Step
 - Qwen3-ASR repository: https://github.com/QwenLM/Qwen3-ASR

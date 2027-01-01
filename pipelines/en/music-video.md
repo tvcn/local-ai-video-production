@@ -26,8 +26,7 @@ level: intermediate
 hero_eyebrow: "PIPELINE P8 · MUSIC VIDEO & MUSIC VISUALS"
 related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-animation-comic","ai.pipeline-explainer-tutorial"]
 ---
-## Start with the answer (fit and anti-fit): how the music video & music visuals pipeline runs from brief to delivery
-
+## music video & music visuals: how the pipeline runs from brief to delivery
 A music video is not B-roll laid over someone else’s song: we write and generate the song ourselves, then retell its structure in pictures. Map BPM and sections before choosing the visual motif. From lyrics, composition and vocals to shots, edit, bilingual subtitles and mix, the whole chain runs locally; no ready-made MV or unverified outside track is used.
 
 - **Tier A primary (when conditions fit)**: Atmosphere/concept route (preferred for public samples): ACE-Step 1.5 XL (MIT original song) + Qwen3-ForcedAligner + Qwen-Image 2512/Edit 2511 + LTX-2.5 (tier A, under US$10M, no regional exclusion) + FFmpeg beat edit; **for sung songs first compare ① ACE-Step 1.5 XL Turbo / ② MiniMax Music 3 / ③ ACE Music V1 Flash on the same original lyrics** (see `/en/models/audio/`), and route instrumental work to P23 four-model comparison including Stable Audio 3 Medium; performance/lip-sync routing is split by market at Station 06.
@@ -66,16 +65,14 @@ A music video is not B-roll laid over someone else’s song: we write and genera
 
 The sample run for this pipeline is the original dream-pop piece Last Tram: ACE-Step 1.5 XL writes and renders a 34-second song (MIT) from original lyrics about a rainy-night tram and city glimmers, and Qwen-Image 2512 produces the 1280×720 rain-streaked tram-window anchor. LTX-2.5 (primary for rainy-night atmosphere) and zero-condition Wan 2.2 5B each render a 5-second shot from the same anchor and brief (re-run on 1 Jan 2027 to replace the legacy MiniMax H3 comparison). The standard cut now live is a 16.8-second evidence edit (2.4 s title + two 4.8 s shots + 2.6 s anchor still + 2.2 s end card) with bilingual narration/subtitles and an excerpt of the original song, plus four branches: English cut, route comparison, vertical 9:16 and zero-condition stack. The full 48-second cut of Last Tram uses a 3.5s title card + eight 5s shots (all LTX-2.5, with F4/F6 re-run on 1 Jan 2027) + 4.5s end card, with a 48-second ACE-Step 1.5 XL original song (82 bpm, E minor, 18 lyric lines). Qwen3-ForcedAligner 0.6B is installed and tested: it works on spoken VO (10 lines measured), but degenerated on the 48s sung vocal (all-zero or an 11s span for one character), so the film uses five section-block lyric subtitles and explicitly says they are not line-synced. All music, images and subtitles are generated locally; no ready-made MV, outside song or third-party footage is used.
 
-## Failure repair handbook: what goes wrong and how to fix it
-
+## When it breaks: common failures and fixes
 | Symptom | Cause | First fix | Then |
 | --- | --- | --- | --- |
 | Lyrics drift from the vocal or the beat | Estimating timestamps from ASR alone without word-level alignment | Use ForcedAligner for spoken VO; for singing it degenerated locally, so use section blocks or manual timing | Spoken cues within 0.3s; never claim line sync for sung blocks |
 | The finished MV is accused of music infringement | Unlicensed outside song, sample or footage slipped in | Take it down and replace with locally generated ACE-Step/HeartMuLa original music and visuals | Audit prompts, seeds and stems, log the licence ledger and add AI labels |
 | The chorus has less impact than the verse | Visual motif never escalates with the song structure | Design a stronger chorus key visual, light and camera move | Redistribute shot density and palette contrast |
 
-## Acceptance checklist
-
+## Check before you hand off
 - [ ] Lyrics, arrangement and vocals generated locally with prompts, seeds, stems and run records archived
 - [ ] Zero lyric typos; spoken subtitle cues within 0.3 seconds; sung lyrics use labelled blocks or manual timing.
 - [ ] Verse, chorus and bridge shot density and palette serve the song structure
@@ -83,9 +80,8 @@ The sample run for this pipeline is the original dream-pop piece Last Tram: ACE-
 - [ ] Music and mix are complete and clear with no unlicensed outside track or sample
 - [ ] Landscape, 9:16 and bilingual lyric versions exported and labelled AI-generated
 
-## Input checklist: five things to gather before you start
-
-- **Idea and script**: for Music Video & Music Visuals, write a one-page brief with the goal, duration, aspect ratio and must-have / forbidden elements; copy the Acceptance checklist metrics into the brief first. Sample focus of this page: Music Video & Music Visuals: Local AI Video Pipeline (P8).
+## Gather these five things before you start
+- **Idea and script**: for Music Video & Music Visuals, write a one-page brief with the goal, duration, aspect ratio and must-have / forbidden elements; copy the delivery check list metrics into the brief first. Sample focus of this page: Music Video & Music Visuals: Local AI Video Pipeline (P8).
 - **References and source assets**: for Music Video & Music Visuals, list reference films, character/scene reference images, licensed footage or stock; never use unlicensed material, and record source and licence in the delivery sheet.
 - **Models and weights**: confirm local weights are downloaded and SHA-256 checked using the Model and licence check table below; prepare the zero-condition fallback stack (Wan 2.2 5B + Kandinsky 6.0 (MIT audio-video/lip sync) + Qwen-Image 2512 + ACE-Step 1.5/XL + Qwen3-ForcedAligner; no region or revenue condit) so you can switch if the primary stack fails licence or VRAM.
 - **Hardware and engineering**: for Music Video & Music Visuals, hardware tier A/B/C; run a 5-second smoke first to verify VRAM, encoding and audio output before a full shot list or cue set.
@@ -116,12 +112,11 @@ The sample run for this pipeline is the original dream-pop piece Last Tram: ACE-
 
 ## Template and repro pack: run it straight away
 
-- One-click repro pack (text): `/repro/P8-music-video-repro-pack.zip` with brief, prompt sheet, acceptance checklist, templates and checksums; large audio/video files are hosted separately per the Release manifest and never enter Git.
-- Order for Music Video & Music Visuals: unzip → read README → 5-second smoke → tick the Acceptance checklist → replace variables for your own brief without changing the pipeline skeleton.
+- One-click repro pack (text): `/repro/P8-music-video-repro-pack.zip` with brief, prompt sheet, delivery check list, templates and checksums; large audio/video files are hosted separately per the Release manifest and never enter Git.
+- Order for Music Video & Music Visuals: unzip → read README → 5-second smoke → tick the delivery check list → replace variables for your own brief without changing the pipeline skeleton.
 - Real sample and branch files for this page live under `/pipelines/assets/P8-music-video/` (hosted on Release / static assets per plan, not in Git).
 
-## Related assets and next step (sources included)
-
+## What to use next (sources included)
 - ACE-Step repository: https://github.com/ace-step/ACE-Step
 - HeartMuLa / heartlib repository: https://github.com/HeartMuLa/heartlib
 - MiniMax Music 3 tutorial: https://docs.comfy.org/tutorials/audio/minimax/minimax-music-3

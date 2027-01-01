@@ -26,8 +26,7 @@ level: intermediate
 hero_eyebrow: "PIPELINE P10 · HUMANITIES DOCUMENTARY & ARCHIVE"
 related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-explainer-tutorial","ai.pipeline-photo-memoir"]
 ---
-## Start with the answer (fit and anti-fit): how the humanities documentary & archive pipeline runs from brief to delivery
-
+## humanities documentary & archive: how the pipeline runs from brief to delivery
 The real risk in a history film is not a plain frame; it is letting a generated image pass as historical evidence. Archive originals, maps, timelines and consented oral history carry the facts. Local AI only supplies atmospheric inserts and sound, always labelled as illustrative or re-created in both picture and delivery notes.
 
 - **Tier A primary (when conditions fit)**: SeedVR2/SeedVR2 archive photo restoration + BiRefNet cut-outs + restrained LTX-2.5 atmosphere inserts (tier A, under US$10M) + Qwen3-TTS 0.6B narration + quiet ACE-Step 1.5 score.
@@ -66,16 +65,14 @@ The real risk in a history film is not a plain frame; it is letting a generated 
 
 Example: a four-minute film about 80 years of one street, using 12 archive photos (restored and upscaled only, never redrawn), two consented oral-history clips, one map and four AI illustration inserts (wet pavement, an old platform lamp, tree shadow, river surface). Each AI shot carries a persistent corner label. Of 18 narration lines, 11 cite an archive page or accession number, and two conflicting founding dates are shown side by side.
 
-## Failure repair handbook: what goes wrong and how to fix it
-
+## When it breaks: common failures and fixes
 | Symptom | Cause | First fix | Then |
 | --- | --- | --- | --- |
 | AI restoration turns a face into a different person | Sending the old photo to a generative model to redraw or colourise | Use SeedVR2/SeedVR2 for restoration only, never face generation | Keep original and restored side by side and get family or client confirmation |
 | Viewers mistake AI inserts for real archive footage | No persistent label, only a note in the credits | Put a persistent AI-illustration label on the picture | List AI shots in the delivery sheet and mention them in narration |
 | A historical fact is challenged as wrong | Quoting second-hand blogs without returning to archives or primary sources | Check and correct against archives, gazetteers or oral testimony | Present contested claims side by side and publish the source table |
 
-## Acceptance checklist
-
+## Check before you hand off
 - [ ] Every date, place, name and quotation traces to a source
 - [ ] Old photos restored without face redrawing, with comparisons
 - [ ] Every AI shot carries a persistent illustrative label
@@ -83,9 +80,8 @@ Example: a four-minute film about 80 years of one street, using 12 archive photo
 - [ ] Archive photo, map and music rights logged item by item
 - [ ] Fact checker signed off and contested points recorded
 
-## Input checklist: five things to gather before you start
-
-- **Idea and script**: for Humanities Documentary & Archive, write a one-page brief with the goal, duration, aspect ratio and must-have / forbidden elements; copy the Acceptance checklist metrics into the brief first. Sample focus of this page: Humanities Documentary & Archive: Local AI Video Pipeline (P10).
+## Gather these five things before you start
+- **Idea and script**: for Humanities Documentary & Archive, write a one-page brief with the goal, duration, aspect ratio and must-have / forbidden elements; copy the delivery check list metrics into the brief first. Sample focus of this page: Humanities Documentary & Archive: Local AI Video Pipeline (P10).
 - **References and source assets**: for Humanities Documentary & Archive, list reference films, character/scene reference images, licensed footage or stock; never use unlicensed material, and record source and licence in the delivery sheet.
 - **Models and weights**: confirm local weights are downloaded and SHA-256 checked using the Model and licence check table below; prepare the zero-condition fallback stack (Wan 2.2 5B subtle living inserts + FFmpeg 2.5D parallax + SeedVR2/SeedVR2 + BiRefNet + Qwen3-TTS 0.6B + ACE-Step 1.5; no regional conditions) so you can switch if the primary stack fails licence or VRAM.
 - **Hardware and engineering**: for Humanities Documentary & Archive, hardware tier A/B/C; run a 5-second smoke first to verify VRAM, encoding and audio output before a full shot list or cue set.
@@ -107,12 +103,11 @@ Example: a four-minute film about 80 years of one street, using 12 archive photo
 
 ## Template and repro pack: run it straight away
 
-- One-click repro pack (text): `/repro/P10-documentary-archive-repro-pack.zip` with brief, prompt sheet, acceptance checklist, templates and checksums; large audio/video files are hosted separately per the Release manifest and never enter Git.
-- Order for Humanities Documentary & Archive: unzip → read README → 5-second smoke → tick the Acceptance checklist → replace variables for your own brief without changing the pipeline skeleton.
+- One-click repro pack (text): `/repro/P10-documentary-archive-repro-pack.zip` with brief, prompt sheet, delivery check list, templates and checksums; large audio/video files are hosted separately per the Release manifest and never enter Git.
+- Order for Humanities Documentary & Archive: unzip → read README → 5-second smoke → tick the delivery check list → replace variables for your own brief without changing the pipeline skeleton.
 - Real sample and branch files for this page live under `/pipelines/assets/P10-documentary-archive/` (hosted on Release / static assets per plan, not in Git).
 
-## Related assets and next step (sources included)
-
+## What to use next (sources included)
 - LTX-2.5 licence: https://ltx.io/model/license
 - Wan 2.2 repository: https://github.com/Wan-Video/Wan2.2
 - SeedVR2 project: https://github.com/ByteDance-Seed/SeedVR

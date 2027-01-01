@@ -26,8 +26,7 @@ level: intermediate
 hero_eyebrow: "PIPELINE P12 · MOTION GRAPHICS, ABSTRACT & LOOP"
 related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-photo-memoir","ai.pipeline-game-tech-trailer"]
 ---
-## Start with the answer (fit and anti-fit): how the motion graphics, abstract & loop pipeline runs from brief to delivery
-
+## motion graphics, abstract & loop: how the pipeline runs from brief to delivery
 Motion graphics are judged on precision: correct type, straight lines, exact brand colours and a seamless loop. This pipeline does not depend on video diffusion at all; Inkscape/SVG, Blender and FFmpeg deliver broadcast-clean graphics even on a tier C machine, while AI only supplies 2D textures, transparent elements or atmospheric backdrops.
 
 - **Tier A primary (when conditions fit)**: Inkscape/SVG + Blender + FFmpeg + Qwen-Image 2512 (MIT RGBA elements) + Qwen-Image 2512 textures + ACE-Step 1.5 (MIT) rhythmic score.
@@ -66,16 +65,14 @@ Motion graphics are judged on precision: correct type, straight lines, exact bra
 
 Example: a 12-second seamless brand loop. Blender renders three layers of abstract glass rings, SVG sets a central logo and four keywords, and ACE-Step 1.5 writes a 120 BPM electronic pulse. First and last frames have zero pixel difference and sampled colour sits within Delta E under 2 of the brand value #1D4ED8. Export 16:9, 9:16, 1:1 and an alpha WebM, with source files in the pack.
 
-## Failure repair handbook: what goes wrong and how to fix it
-
+## When it breaks: common failures and fixes
 | Symptom | Cause | First fix | Then |
 | --- | --- | --- | --- |
 | The loop visibly jumps at the seam | First and last frames differ or audio is not aligned | Return to identical end frames and phase-match or fade audio at the seam | Compare seam frames and render one full cycle again |
 | Text or logo turns wobbly or blurry | Asking an image model to render final type | Rebuild all type and logos as SVG or Blender overlays | Proofread every character and check safe zones and brand colours |
 | Vertical version simply crops the wide cut and loses the subject | Only a 16:9 composition exists | Re-layout key elements for 9:16 and 1:1 | Check safe zones and logo or subtitle margins on each ratio |
 
-## Acceptance checklist
-
+## Check before you hand off
 - [ ] Type, numbers, units and logos error-free with no model distortion
 - [ ] Loop endpoints match, seam is clean and audio aligns
 - [ ] Brand colours sampled correctly and font licences clear
@@ -83,9 +80,8 @@ Example: a 12-second seamless brand loop. Blender renders three layers of abstra
 - [ ] No flicker or dropped frames; safe zones intact
 - [ ] Pack includes SVG/Blender sources, palette, font list and loop test report
 
-## Input checklist: five things to gather before you start
-
-- **Idea and script**: for Motion Graphics, Abstract & Loop, write a one-page brief with the goal, duration, aspect ratio and must-have / forbidden elements; copy the Acceptance checklist metrics into the brief first. Sample focus of this page: Motion Graphics, Abstract & Loop: Local AI Video Pipeline (P12).
+## Gather these five things before you start
+- **Idea and script**: for Motion Graphics, Abstract & Loop, write a one-page brief with the goal, duration, aspect ratio and must-have / forbidden elements; copy the delivery check list metrics into the brief first. Sample focus of this page: Motion Graphics, Abstract & Loop: Local AI Video Pipeline (P12).
 - **References and source assets**: for Motion Graphics, Abstract & Loop, list reference films, character/scene reference images, licensed footage or stock; never use unlicensed material, and record source and licence in the delivery sheet.
 - **Models and weights**: confirm local weights are downloaded and SHA-256 checked using the Model and licence check table below; prepare the zero-condition fallback stack (Inkscape/SVG + Blender + FFmpeg + Qwen-Image 2512 textures + ACE-Step 1.5; zero extra conditions and fully doable on tier C.) so you can switch if the primary stack fails licence or VRAM.
 - **Hardware and engineering**: for Motion Graphics, Abstract & Loop, hardware tier A/B/C; run a 5-second smoke first to verify VRAM, encoding and audio output before a full shot list or cue set.
@@ -107,12 +103,11 @@ Example: a 12-second seamless brand loop. Blender renders three layers of abstra
 
 ## Template and repro pack: run it straight away
 
-- One-click repro pack (text): `/repro/P12-motion-graphics-loop-repro-pack.zip` with brief, prompt sheet, acceptance checklist, templates and checksums; large audio/video files are hosted separately per the Release manifest and never enter Git.
-- Order for Motion Graphics, Abstract & Loop: unzip → read README → 5-second smoke → tick the Acceptance checklist → replace variables for your own brief without changing the pipeline skeleton.
+- One-click repro pack (text): `/repro/P12-motion-graphics-loop-repro-pack.zip` with brief, prompt sheet, delivery check list, templates and checksums; large audio/video files are hosted separately per the Release manifest and never enter Git.
+- Order for Motion Graphics, Abstract & Loop: unzip → read README → 5-second smoke → tick the delivery check list → replace variables for your own brief without changing the pipeline skeleton.
 - Real sample and branch files for this page live under `/pipelines/assets/P12-motion-graphics-loop/` (hosted on Release / static assets per plan, not in Git).
 
-## Related assets and next step (sources included)
-
+## What to use next (sources included)
 - Qwen-Image 2512 model card: https://huggingface.co/MingLab/Qwen-Image 2512-0.2
 - Qwen-Image repository: https://github.com/QwenLM/Qwen-Image
 - ACE-Step repository: https://github.com/ace-step/ACE-Step
