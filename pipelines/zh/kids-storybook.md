@@ -111,4 +111,4 @@ related: ["ai.studio-brief","ai.studio-choose","ai.pipeline-vertical-drama","ai.
 - Qwen3-TTS 官方仓库：https://github.com/QwenLM/Qwen3-TTS
 - ACE-Step 官方仓库：https://github.com/ace-step/ACE-Step
 - 模型许可总表：[本地模型与许可见证](/models/) · 管线总入口：[24 条管线与选型器](/pipelines/)（儿童 / 亲子 / 绘本故事）
-> 状态说明：本页已附本地实跑记录与可公开样片/分支（主样片默认 16.8 秒标准证据剪辑，另见同首帧 5 秒 LTX-2.5 vs Wan 2.2 5B A/B 与图像模型分镜对照，P8 另有原创歌曲；2027-01-01 起公开样片不含 H3 镜头）；页面不把证据样片写成完整成片或实拍，完整成片与待补边界见本页与成片库标注。
+> 状态说明：2027-01-02 已补齐全片——主样片为 40.5 秒《小满的纸飞机》完整成片（6 镜，1920×1080 / 24fps，中英双语旁白与字幕，Qwen-Image 2512 + LTX-2.5 + Qwen3-TTS 0.6B + ACE-Step 1.5 XL 全部在本机生成，QC 7/7）；另保留 16.8 秒原证据剪辑（evidence-16s.mp4）、同首帧 LTX-2.5 / Wan 2.2 5B A/B、13.2 秒路线对照、16.8 秒竖屏与 12 秒零条件降级分支。人物、品牌、地点与档案均为原创虚构，AI 合成；2027-01-01 起公开样片不含 H3 镜头。
